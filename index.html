@@ -114,7 +114,7 @@ button.sm{padding:6px 10px;font-size:13px}
 @keyframes lowhp{50%{box-shadow:0 0 10px 2px rgba(255,61,90,.8)}}
 .gl{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:64px}
 .gil{display:flex;align-items:center;gap:5px;font:600 15px Inter,system-ui,sans-serif;color:#FFC93D;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
-.coin{width:12px;height:12px;border-radius:50%;display:inline-block;background:radial-gradient(circle at 35% 35%,#FFF3C2,#FFC93D 60%,#9a700e)}
+.coin{width:16px;height:16px;display:inline-block;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR4XmNgGGjAiMsB/89Y/keXYzQ5jqEeQwCbRnwGMSFLEqMZBL6vUYW7DsUAZHDp2h+s/B8P3qCIww3AZzvIMD0tFhSNMFfgdAEMIGtGtx0E8BpASDNBA0DOBhmCzWYYIOgFmCG4ANwAbIkEZDMIYzOEM+Q2OA2hBi0UgDSpcaHaiR4LMICREpETCS4Asx0EcOYFbAYha6QaAAD/mUkTj0WiJAAAAABJRU5ErkJggg==) center/contain no-repeat;image-rendering:pixelated}
 .lring{width:24px;height:24px;border-radius:50%;background:conic-gradient(#FFC93D calc(var(--p,0)*1%),rgba(255,255,255,.12) 0);display:flex;align-items:center;justify-content:center}
 .lring em{width:15px;height:15px;border-radius:50%;background:#120E3A;box-shadow:inset 0 0 4px #000}
 .lring.full{background:conic-gradient(#FF3D5A,#FFC93D,#22D39A,#3D7BFF,#B06BFF,#FF3D5A);animation:spin 2s linear infinite;box-shadow:0 0 10px #FFC93D}
@@ -289,7 +289,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.7.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.7.1';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -459,12 +459,12 @@ const CARDS={
  hunt:      {n:'Call the Hunt',r:'E',k:'self',      d:'Your next Fate Die is a Hard fight with double rewards.'},
  warp:      {n:'Warp',         r:'R',k:'self',      d:'Your next move goes straight to the next Merchant ahead.'},
  rest:      {n:'Second Wind',  r:'C',k:'now',       d:'Restore 20% HP and MP now.'},
- windfall:  {n:'Windfall',     r:'C',k:'now',       d:'Gain some gil now.'},
+ windfall:  {n:'Windfall',     r:'C',k:'now',       d:'Gain some K-Buks now.'},
  barrier:   {n:'Barrier',      r:'C',k:'buff',      d:'Your next fight starts with a shield worth 30% of your max HP.'},
  surge:     {n:'Surge',        r:'C',k:'buff',      d:'Your next fight starts with at least half a Limit gauge.'},
  berserk:   {n:'Berserk',      r:'C',k:'buff',      d:'Next fight: deal 30% more damage, take 20% more.'},
  opening:   {n:'Opening',      r:'R',k:'buff',      d:'Next fight: enemies start with their stagger bars half full.'},
- bounty:    {n:'Bounty',       r:'R',k:'buff',      d:'Double EXP and gil from your next fight win.'},
+ bounty:    {n:'Bounty',       r:'R',k:'buff',      d:'Double EXP and K-Buks from your next fight win.'},
  ward:      {n:'Ward',         r:'C',k:'def',       d:'Cancels the next hostile card played on you.'},
  mirror:    {n:'Mirror',       r:'E',k:'def',       d:'Bounces the next hostile card back at whoever played it.'},
  reverse:   {n:'Reverse',      r:'C',k:'hostile',   d:"A rival's next roll moves them backwards."},
@@ -501,7 +501,7 @@ const WIPE=.2; // share of distance travelled lost when you are defeated
 const DIFF={
  story:  {n:'Story',  hp:1,   atk:1,   rec:1,   rw:.8, d:'The old v0.2 fights. For relaxing.'},
  normal: {n:'Normal', hp:1.45,atk:1.5, rec:.75, rw:1,  d:'Guard, dodge and weaknesses all matter.'},
- hard:   {n:'Hard',   hp:1.8, atk:1.85,rec:.6,  rw:1.3,d:'Mistakes hurt. +30% EXP and gil.'}};
+ hard:   {n:'Hard',   hp:1.8, atk:1.85,rec:.6,  rw:1.3,d:'Mistakes hurt. +30% EXP and K-Buks.'}};
 const DF=()=>DIFF[(G.m&&G.m.diff)||(G.p&&G.p.diff)||'normal'];
 const RIVALS=['Brann','Sera','Ilko','Maeve','Dax','Orla','Tobin','Vessa'];
 const RCOL=['#ff8a6b','#c79bff','#8dffb0'];
@@ -606,7 +606,7 @@ async function moveTok(i,steps,dir,delay,warp){
   }finally{if(warp){G.beam[i]=0;const p=G.tokPos[i];if(p)burst(p[0],p[1],THEME.gem.amethyst.core,18);}setTimeout(()=>{if(G.dir[i]===dir)G.dir[i]=1;},700);}
 }
 function lapBonus(i){const s=G.m.story;if(s){if(i===0)s.laps++;else G.m.riv[i-1].laps=(G.m.riv[i-1].laps||0)+1;}
-  if(i===0){const p=G.p,g=40+p.lvl*8;p.gil+=g;heal(.25);toast(`Circuit complete! +${g} gil, a little rest`);}
+  if(i===0){const p=G.p,g=40+p.lvl*8;p.gil+=g;heal(.25);toast(`Circuit complete! +${g} Kb, a little rest`);}
   else{const r=G.m.riv[i-1];r.hpf=Math.min(1,r.hpf+.25);}
 }
 async function rollDice(){let a,b;SFX.dice();for(let i=0;i<9;i++){a=rnd(1,6);b=rnd(1,6);$('d1').textContent=DIE(a);$('d2').textContent=DIE(b);await sleep(55);}return[a,b];}
@@ -647,11 +647,11 @@ async function restOfRound(){
 function standings(key){const m=G.m;return[{n:'You',me:true,v:m[key]},...m.riv.filter(r=>!r.out).map(r=>({n:r.n,r,v:r[key]}))].sort((a,b)=>b.v-a.v);}
 async function finishMatch(){if(G.m.story)return storyEnd(null);
   const p=G.p,race=standings('dist'),dmg=standings('dmg'),k=1+p.lvl*.05;let gil=0,extra=[];
-  const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' gil'+(i===0?' + treasure':'');if(e.me){gil+=g;if(i===0){extra.push(giveRare(),giveCard(true));p.golds++;}else if(Math.random()<.5)extra.push(giveCard(false));}}
+  const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb'+(i===0?' + treasure':'');if(e.me){gil+=g;if(i===0){extra.push(giveRare(),giveCard(true));p.golds++;}else if(Math.random()<.5)extra.push(giveCard(false));}}
     return `<div class="${e.me?'me':''}"><span>${i+1}. ${e.n} <small>(${fmt(e.v)} ${unit})</small></span><span>${pr}</span></div>`;}).join('')+'</div>';
   const h=`<p><b>Race</b> - furthest travelled</p>${pod(race,'tiles')}<p><b>Might</b> - most damage dealt</p>${pod(dmg,'dmg')}`;
   p.gil+=gil;p.matches++;const tx0=p.tix==null?1:p.tix,earn=1+(race[0].me||dmg[0].me?1:0);p.tix=Math.min(TIXMAX,tx0+earn);const txg=p.tix-tx0;
-  await card('The Circuit Ends',h+`<p>Your winnings: <b class="gilc">${gil} gil</b>${extra.length?' + '+extra.join(', '):''}</p>${txg?`<p>🎟️ +${txg} Colosseum ticket${txg>1?'s':''} (${p.tix}/${TIXMAX})</p>`:`<p>🎟️ Colosseum tickets full (${TIXMAX}/${TIXMAX})</p>`}`,[['Continue','ok','gold']]);
+  await card('The Circuit Ends',h+`<p>Your winnings: <b class="gilc">${gil} Kb</b>${extra.length?' + '+extra.join(', '):''}</p>${txg?`<p>🎟️ +${txg} Colosseum ticket${txg>1?'s':''} (${p.tix}/${TIXMAX})</p>`:`<p>🎟️ Colosseum tickets full (${TIXMAX}/${TIXMAX})</p>`}`,[['Continue','ok','gold']]);
   if(race[0].me||dmg[0].me){ // Triple Triad nod: beat them and take one of their cards
     const offer=shuffle([...new Set(G.m.riv.flatMap(r=>RDECKS[r.arch].cards))]).slice(0,3);
     const c=await card('Claim a Rival Card',`<p>You topped a podium. Take one card from your rivals' decks for your collection.</p>`,offer.map(id=>[`${CARDS[id].n} (${RAR[CARDS[id].r].n})`,id]));
@@ -676,10 +676,10 @@ async function playerFight(spec,tile,mult){
   if(res.win){
     let exp=0,gil=0;res.en.forEach(e=>{const k=1+0.3*(e.lvl-1);exp+=Math.round(e.b.exp*k);gil+=Math.round(e.b.gil*(1+.12*(e.lvl-1))*rf(.8,1.2));});exp=Math.round(exp*mult*DF().rw);gil=Math.round(gil*mult*DF().rw);
     const drops=rollDrops(spec.drops),cd=cardDrop(spec.drops);if(spec.drops==='bossround'){addMat(p,'core');drops.push('🔮 Boss Core');}if(cd)drops.push('New '+cd);p.gil+=gil;p.wins++;if(G.m&&G.m.story){G.m.story.wins++;if(spec.script)G.m.story.done=true;}if(spec.final)p.crowns++;const ups=gainExp(exp);
-    await card(spec.final?'The Tyrant Falls!':'Victory!',`<div class="rw"><span>EXP${mult>1?' (x2)':''}</span><b>+${exp}</b><span>Gil${mult>1?' (x2)':''}</span><b class="gilc">+${gil}</b>${drops.map(d=>`<span>Found</span><b>${d}</b>`).join('')}</div>${ups?`<p><b style="color:#ffd66d">Level up! Now Lv ${p.lvl}</b></p>`:''}`,OK);
+    await card(spec.final?'The Tyrant Falls!':'Victory!',`<div class="rw"><span>EXP${mult>1?' (x2)':''}</span><b>+${exp}</b><span>K-Buks${mult>1?' (x2)':''}</span><b class="gilc">+${gil}</b>${drops.map(d=>`<span>Found</span><b>${d}</b>`).join('')}</div>${ups?`<p><b style="color:#ffd66d">Level up! Now Lv ${p.lvl}</b></p>`:''}`,OK);
   }else{
     const lost=G.m.story?0:Math.floor(p.gil*0.25);p.gil-=lost;const st=S();p.hp=Math.round(st.maxhp*.5);p.mp=Math.max(p.mp,Math.round(st.maxmp*.25));G.m.pos=0;G.doubles=false;const lt=wipeDist(G.m);
-    await card('Defeated...',`<p>You wake at the Sanctuary at half health${lost?`, ${lost} gil lighter`:''}.</p><p>You lose <b style="color:#ff7b7b">${lt} tiles</b> of travel distance.</p>`,OK);
+    await card('Defeated...',`<p>You wake at the Sanctuary at half health${lost?`, ${lost} Kb lighter`:''}.</p><p>You lose <b style="color:#ff7b7b">${lt} tiles</b> of travel distance.</p>`,OK);
   }
   return res.win;
 }
@@ -763,7 +763,7 @@ async function fate(tile){
       if(w!=='x'){m.ps.hand.splice(m.ps.hand.indexOf(bk),1);if(!bk.t)m.ps.disc.push(bk);m.ps.plays++;passed=true;await passBuck('me',+w,comp,T,tile);}
     }
     if(!passed)await playerFight({n:T.n,comp,off:T.off,drops:tier,c:T.c},tile,1);
-  }else if(f.t==='gil'){const g=rnd(15,35)+p.lvl*5;p.gil+=g;await card('Lucky Find',`${die}<p>A pouch in the dust: <b class="gilc">+${g} gil</b>.</p>`,OK);}
+  }else if(f.t==='gil'){const g=rnd(15,35)+p.lvl*5;p.gil+=g;await card('Lucky Find',`${die}<p>A pouch in the dust: <b class="gilc">+${g} Kb</b>.</p>`,OK);}
   else if(f.t==='card'){const id=pick(vendorStock());m.ps.hand.push({id,t:true});await card('A Trick Up Your Sleeve',`${die}<p>You find a card: <b>${CARDS[id].n}</b> (temporary, added to your hand).</p><p><small>${CARDS[id].d}</small></p>`,OK);}
   else if(f.t==='item'){const e=Math.random()<.35;if(e)p.ether++;else p.potion++;await card('Supplies',`${die}<p>You find ${e?'an <b>Ether</b>':'a <b>Potion</b>'}.</p>`,OK);}
   else if(f.t==='spring'){heal(.25);await card('Healing Spring',`${die}<p>Cool water restores 25% HP and MP.</p>`,OK);}
@@ -775,7 +775,7 @@ async function fate(tile){
 }
 function giveGem(){const un=Object.keys(GEMS).filter(k=>!G.p.gems.includes(k));if(!un.length)return null;const k=pick(un);G.p.gems.push(k);return GEMS[k].n+' Gem';}
 function giveAcc(){const un=Object.keys(ACC).filter(k=>!G.p.accs.includes(k));if(!un.length)return null;const k=pick(un);G.p.accs.push(k);return ACC[k].n;}
-function giveRare(){let g=Math.random()<.6?giveGem()||giveAcc():giveAcc()||giveGem();if(!g){G.p.gil+=150;g='150 gil';}return g;}
+function giveRare(){let g=Math.random()<.6?giveGem()||giveAcc():giveAcc()||giveGem();if(!g){G.p.gil+=150;g='150 Kb';}return g;}
 function rollDrops(tier){const p=G.p,out=[],r=Math.random();
   if(tier==='easy'){if(r<.2){p.potion++;out.push('Potion');}}
   else if(tier==='normal'){if(r<.35){p.potion++;out.push('Potion');}else if(r<.5){p.ether++;out.push('Ether');}}
@@ -844,7 +844,7 @@ async function playCard(key,c,tgt,choice){
   else if(C.k==='pace'){ps.mod+=choice;msg=`${who} ${ply} Pace: ${choice>0?'+':''}${choice} to the next roll`;}
   else if(C.k==='fate'){ps.fate+=choice;msg=`${who} ${ply} Fate Shift (${choice>0?'+1':'-1'})`;}
   else if(C.k==='self'){ps[c.id]=true;msg=`${who} ${ply} ${C.n}`;}
-  else if(C.k==='now'){if(c.id==='rest'){if(me)heal(.2);else A.r.hpf=Math.min(1,A.r.hpf+.2);}else if(me){const g=30+G.p.lvl*8;G.p.gil+=g;msg=`Windfall: +${g} gil`;}msg=msg||`${who} ${ply} ${C.n}`;}
+  else if(C.k==='now'){if(c.id==='rest'){if(me)heal(.2);else A.r.hpf=Math.min(1,A.r.hpf+.2);}else if(me){const g=30+G.p.lvl*8;G.p.gil+=g;msg=`Windfall: +${g} Kb`;}msg=msg||`${who} ${ply} ${C.n}`;}
   else if(C.k==='buff'){ps.buf[c.id]=true;msg=`${who} ${ply} ${C.n} for the next fight`;}
   else if(C.k==='def'){ps[c.id]=true;msg=`${who} ${ply} ${C.n}`;}
   else if(C.k==='trap'){m.traps.push({pos:me?m.pos:A.r.pos,id:c.id,owner:key,round:m.round});msg=me?`${C.n} hidden on this tile`:'';} // rivals' traps are secret
@@ -1209,7 +1209,7 @@ function renderMenu(){
   let h=`<div class="mhead">${backTo}<b>${NAMES[G.menuTab]}</b><button class="sm" data-act="closeMenu">✕</button></div><div class="mbody">`;
   const T=G.menuTab,up=id=>p.up[id]?' +'+p.up[id]:'';
   if(T==='hub'){
-    const used=p.ws.concat(p.as).filter(Boolean).length,shopT=G.shop?menuTile('tab','shop','🛒','Shop',{g:'#FFC93D',sub:`${p.gil} gil`})+menuTile('tab','forge','⚒️','Forge',{g:'#FF8A5C',sub:'Temper and bore'}):'';
+    const used=p.ws.concat(p.as).filter(Boolean).length,shopT=G.shop?menuTile('tab','shop','🛒','Shop',{g:'#FFC93D',sub:`${p.gil} Kb`})+menuTile('tab','forge','⚒️','Forge',{g:'#FF8A5C',sub:'Temper and bore'}):'';
     h+=`<div class="herocard"><div class="pg" style="--cc:${st.cls.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${st.cls.n}</b><small>${m.def.n} · round ${m.round} of ${RND(m)} · ${Math.ceil(p.hp)}/${st.maxhp} HP</small></div></div>`;
     h+='<div class="tiles">'+shopT+menuTile('tab','status','📜','Status',{g:st.cls.c})+menuTile('tab','cards','🃏','Cards',{g:'#B06BFF',badge:m.ps.hand.length})+menuTile('tab','rivals','👥','Rivals',{g:'#FF8A5C'})
       +menuTile('tab','equip','🗡️','Equip',{g:'#CFD6FF'})+menuTile('tab','gems','💎','Gems',{g:'#6FD3FF',badge:used})+menuTile('tab','craft','🔨','Crafting',{g:'#FFC93D',badge:p.sig?'✓':null})+menuTile('tab','settings','⚙️','Settings',{g:'#1FB5C9'})
@@ -1262,19 +1262,19 @@ function renderMenu(){
     h+='<div class="row"><small><b>Linked sockets</b> (joined with =) let a Support gem power up the spell next to it. Elemental + Fire on your weapon makes your strikes deal Fire damage (great against Fire-weak foes and it gets past weapon resistance on a weakness). Elemental + Fire on armour halves Fire damage you take. An enemy\'s outline colour is the element it attacks with, and the dot by its health bar is its weakness. Spells work from any socket (up to 4 in battle). Landing weapon hits refills MP. Tap Guard just before a hit lands for a PERFECT guard.</small></div>';
   }else if(T==='shop'){
     const buy=(k,price)=>btn(price+' gil','buy',k,p.gil<price);
-    h+=`<h3>Your gil: <span class="gilc">${p.gil}</span></h3>`;
+    h+=`<h3>Your K-Buks: <span class="gilc"><i class="coin"></i> ${p.gil}</span></h3>`;
     const SK=G.stock||rollStock();G.stock=SK;
     h+='<div class="row"><small>Stock changes every visit. Gear above your level is shown so you know what to aim for, and you can buy it once you reach that level.</small></div><h3>Items</h3>'+SK.items.map(k=>`<div class="row"><div class="g">${ITEMS[k].n} <small>You have ${p[k]||0} · ${ITEMS[k].d}</small></div>${buy('item:'+k,ITEMS[k].price)}</div>`).join('');
     const ps=m.ps,dsz=ps.deck.length+ps.disc.length+ps.hand.length;
     h+=`<h3>Cards - temporary, this circuit only</h3><div class="row"><small>Shuffled into your deck. Your circuit deck has ${dsz} cards: every extra card makes the one you want less likely to turn up.</small></div>`;
     h+=SK.cards.map(id=>`<div class="row"><div class="g"><b style="color:${RAR[CARDS[id].r].c}">${CARDS[id].n}</b> <small>${RAR[CARDS[id].r].n} · ${CARDS[id].d}</small></div>${buy('card:'+id,RAR[CARDS[id].r].price)}</div>`).join('');
     const tl=[...ps.deck.map((c,i)=>({c,w:'deck',i})),...ps.disc.map((c,i)=>({c,w:'disc',i}))].filter(x=>x.c.t);
-    if(tl.length)h+='<h3>Trim - remove a temporary card (40 gil)</h3>'+tl.map(x=>`<div class="row"><div class="g">${CARDS[x.c.id].n}<small>in your ${x.w==='deck'?'deck':'discard pile'}</small></div>${btn('40 gil','trim',x.w+':'+x.i,p.gil<40)}</div>`).join('');
-    const sec=(title,list,tbl,kind,name,desc,own)=>{const ids=list.filter(k=>!own.includes(k)),lock=id=>(kind==='weapon'||kind==='armour')&&tbl[id].lvl>p.lvl;return `<h3>${title}</h3>`+(ids.length?ids.map(id=>`<div class="row${lock(id)?' locked':''}"><div class="g">${name(id)}<small>${lock(id)?`<b style="color:#FFC93D">Requires Lv ${tbl[id].lvl}</b> · ${tbl[id].price} gil · `:''}${desc(id)}</small></div>${lock(id)?btn('Lv '+tbl[id].lvl,'buy','',true):buy(kind+':'+id,tbl[id].price)}</div>`).join(''):'<div class="row"><small>Sold out - check the next merchant.</small></div>');};
+    if(tl.length)h+='<h3>Trim - remove a temporary card (40 Kb)</h3>'+tl.map(x=>`<div class="row"><div class="g">${CARDS[x.c.id].n}<small>in your ${x.w==='deck'?'deck':'discard pile'}</small></div>${btn('40 Kb','trim',x.w+':'+x.i,p.gil<40)}</div>`).join('');
+    const sec=(title,list,tbl,kind,name,desc,own)=>{const ids=list.filter(k=>!own.includes(k)),lock=id=>(kind==='weapon'||kind==='armour')&&tbl[id].lvl>p.lvl;return `<h3>${title}</h3>`+(ids.length?ids.map(id=>`<div class="row${lock(id)?' locked':''}"><div class="g">${name(id)}<small>${lock(id)?`<b style="color:#FFC93D">Requires Lv ${tbl[id].lvl}</b> · ${tbl[id].price} Kb · `:''}${desc(id)}</small></div>${lock(id)?btn('Lv '+tbl[id].lvl,'buy','',true):buy(kind+':'+id,tbl[id].price)}</div>`).join(''):'<div class="row"><small>Sold out - check the next merchant.</small></div>');};
     h+=sec('Weapons',SK.weapons,WEAPONS,'weapon',wName,wDesc,p.weapons)+sec('Armour',SK.armour,ARMOUR,'armour',id=>ARMOUR[id].n,aDesc,p.armours)+sec('Gems',SK.gems,GEMS,'gem',id=>GEMS[id].n,id=>GEMS[id].d,p.gems)+sec('Accessories',SK.accs,ACC,'acc',id=>ACC[id].n,id=>ACC[id].d,p.accs);
   }else if(T==='forge'){
     const wu=p.up[p.weapon]||0,au=p.up[p.armour]||0,wc=60*(wu+1),ac=60*(au+1);
-    h+=`<h3>Your gil: <span class="gilc">${p.gil}</span></h3>`;
+    h+=`<h3>Your K-Buks: <span class="gilc"><i class="coin"></i> ${p.gil}</span></h3>`;
     h+=`<div class="row"><div class="g">Temper ${wName(p.weapon)}${up(p.weapon)}<small>+2 ATK, +1 MAG per level (max +${MAXUP})</small></div>${wu>=MAXUP?'<b>Max</b>':btn(wc+' gil','forge','weapon',p.gil<wc)}</div>`;
     h+=`<div class="row"><div class="g">Reinforce ${ARMOUR[p.armour].n}${up(p.armour)}<small>+2 DEF, +6 HP per level (max +${MAXUP})</small></div>${au>=MAXUP?'<b>Max</b>':btn(ac+' gil','forge','armour',p.gil<ac)}</div>`;
     h+=`<div class="row"><div class="g">Bore gem slot in ${wName(p.weapon)}<small>Adds one extra gem slot (once per weapon)</small></div>${p.bore[p.weapon]?'<b>Done</b>':btn(PRICES.bore+' gil','forge','bore',p.gil<PRICES.bore)}</div>`;
@@ -1352,7 +1352,7 @@ const ACT={
   async gauntCash(){const R=G.gaunt;if(!R)return;if(R.round===0){const r=await card('Walk away?','<p>You lose the ticket.</p>',[['Walk away','go'],['Stay','no']]);if(r!=='go')return;}gauntEnd('cash');},
   cupLocked(k){const c=CUPS[k];toast(`Reach Lv ${c.lvl} or win the ${CUPS[c.need].n} to enter`);},
   async cupPick(k){const c=CUPS[k],p=G.p;if(G.m){toast('Finish your circuit before entering a cup');return;}
-    const r=await card(`${c.ico} ${c.n}`,`<p>${c.rounds.length} rounds, ending with <b>${FOES[c.rounds[c.rounds.length-1][0]].n}</b>. Foes are your level ${c.rounds[0][1]<0?'minus 1':''} up to <b>+${Math.max(...c.rounds.map(x=>x[1]))}</b>.</p><p>Entry: ${c.tix} 🎟️ ticket${c.tix>1?'s':''} (you have ${tixOf(p)}) and <b class="gilc">${c.fee} gil</b> (you have ${p.gil}).<br>Between rounds you heal ${Math.round(c.heal*100)}% HP and MP.<br>Purse: ${Math.round(c.pay*100)}% of normal fight rewards. Lose and you keep half.<br>EXP is capped at ${Math.round(c.xcap*100)}% of a level (${Math.round(need(p.lvl)*c.xcap)} EXP).<br>Cup prize: ${c.prize}.</p>`,tixOf(p)<c.tix?[['Not enough tickets','no']]:p.gil>=c.fee?[['Enter','go','gold'],['Not yet','no']]:[['Not enough gil','no']]);
+    const r=await card(`${c.ico} ${c.n}`,`<p>${c.rounds.length} rounds, ending with <b>${FOES[c.rounds[c.rounds.length-1][0]].n}</b>. Foes are your level ${c.rounds[0][1]<0?'minus 1':''} up to <b>+${Math.max(...c.rounds.map(x=>x[1]))}</b>.</p><p>Entry: ${c.tix} 🎟️ ticket${c.tix>1?'s':''} (you have ${tixOf(p)}) and <b class="gilc">${c.fee} Kb</b> (you have ${p.gil}).<br>Between rounds you heal ${Math.round(c.heal*100)}% HP and MP.<br>Purse: ${Math.round(c.pay*100)}% of normal fight rewards. Lose and you keep half.<br>EXP is capped at ${Math.round(c.xcap*100)}% of a level (${Math.round(need(p.lvl)*c.xcap)} EXP).<br>Cup prize: ${c.prize}.</p>`,tixOf(p)<c.tix?[['Not enough tickets','no']]:p.gil>=c.fee?[['Enter','go','gold'],['Not yet','no']]:[['Not enough K-Buks','no']]);
     if(r!=='go')return;p.tix=tixOf(p)-c.tix;p.gil-=c.fee;const st=S();
     G.cup={id:k,round:0,gil:0,exp:0,xmax:Math.round(need(p.lvl)*c.xcap),m:G.m,keep:{hp:p.hp,mp:p.mp,limit:p.limit,maxhp:st.maxhp}};
     p.hp=st.maxhp;p.mp=st.maxmp;p.limit=0;G.m=null;G.arena='cup';
@@ -1377,7 +1377,7 @@ const ACT={
 <p><b>The goal.</b> A circuit is ${ROUNDS} rounds against three AI rivals. At the end, prizes go to the top three for <b>distance travelled</b> and for <b>damage dealt</b>. Bosses arrive on rounds 10, 20 and 30.</p>
 <p><b>Your turn.</b> Play up to 2 cards from your hand, then roll 2d6 and move. Doubles roll again. Land on a normal tile and the 12-sided Fate Die decides what happens: 1, 4, 8 and 12 are fights (1 easiest, 12 hardest).</p>
 <p><b>Fights.</b> Drag anywhere to move. Attack, Guard, Dodge, your class Skill and spells are on the right. Tap Guard just before a hit for a PERFECT guard. Grey damage numbers mean the enemy resists your weapon: use magic, or hit its weakness (the coloured dot by its health bar).</p>
-<p><b>Losing a fight</b> sends you back to the Sanctuary with 25% less gil and 20% less distance.</p>
+<p><b>Losing a fight</b> sends you back to the Sanctuary with 25% less K-Buks and 20% less distance.</p>
 <p><b>Cards.</b> Your hand refills to 5 for the cards you used. Hostile cards hit a rival and make them Wary for the round. Traps are hidden. Rivals hold grudges against whoever hurts them.</p>
 <p><b>Gear.</b> Merchants change their stock every visit. Weapons and armour have gem sockets: link Elemental with an element spell to add it to your strikes, or to resist it on armour.</p>
 <p><b>Heroes.</b> Make as many heroes as you like, one of each class or several. Each keeps their own level, gear and deck.</p></div>`,[['Got it','ok','gold']]);},
@@ -1408,7 +1408,7 @@ function drawReview(){
   $('card').classList.remove('hidden');
 }
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
+const CHANGES=[['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
 const menuTile=(act,arg,ico,label,o={})=>`<button class="tile${o.on?' on':''}${o.cls?' '+o.cls:''}" ${act?`data-act="${act}"`:''} ${arg!=null?`data-arg="${arg}"`:''} ${o.attr||''} style="--g:${o.g||'#6FD3FF'}"><span class="ti">${ico}</span><span class="tl">${label}</span>${o.badge!=null?`<span class="tb">${o.badge}</span>`:''}${o.sub?`<small>${o.sub}</small>`:''}</button>`;
 function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1,c=Math.min(46/w,46/h),n=r.pts.length,cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
   return `<svg viewBox="0 0 48 48" width="44" height="44">${r.pts.map((p,i)=>`<rect x="${(1+(p[0]-mx)*c+(46-w*c)/2).toFixed(1)}" y="${(1+(p[1]-my)*c+(46-h*c)/2).toFixed(1)}" width="${(c*.82).toFixed(1)}" height="${(c*.82).toFixed(1)}" rx="${(c*.2).toFixed(1)}" fill="${i===0?'#F4F7FF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
@@ -1421,7 +1421,7 @@ function renderTitle(){
   }else{
     if(!G.cup&&!G.gaunt&&!G.hallR){G.p=s.p;G.m=s.m;}const p=(G.cup||G.gaunt||G.hallR)?G.p:s.p,C=CLASSES[p.cls];
     if(v==='main'){
-      h+=`<div class="herocard"><div class="pg" style="--cc:${C.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${C.n}</b><small>${p.gil} gil · ${p.golds} podium golds · ${p.crowns} Tyrants slain</small></div></div>`;
+      h+=`<div class="herocard"><div class="pg" style="--cc:${C.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${C.n}</b><small>${p.gil} Kb · ${p.golds} podium golds · ${p.crowns} Tyrants slain</small></div></div>`;
       if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
       h+=`<button class="${s.m?'':'gold '}big" data-act="view" data-arg="circuit">${s.m?'New circuit':'Start a circuit'}<small>${ROUNDS} rounds against three rivals</small></button>`;
       h+=`<button class="big storyb" data-act="view" data-arg="story">📖 Story · Felix's Journal<small>${(p.story||0)>=STORY.length?'Prologue complete · reread or replay':`Prologue · Chapter ${(p.story||0)+1} of ${STORY.length}: ${STORY[p.story||0].t}`}</small></button>`;
@@ -1440,7 +1440,7 @@ function renderTitle(){
     }else if(v==='custom'){
       h+=back('circuit','Boards')+`<h3>Custom board</h3><p class="note">Type a path with R, L, U or D and a tile count. End where you began. 12 to 120 tiles.</p><input id="cpath" value="${G.cpath||'R6 D3 R4 D8 L10 U11'}" autocomplete="off" spellcheck="false"><div class="cprev" id="cprev">${boardSVG(G.cpath||'R6 D3 R4 D8 L10 U11')}</div><button class="gold big" data-act="custom">Play this board</button>`;
     }else if(v==='heroes'){
-      h+=back()+'<h3>Your heroes</h3><div class="tiles two">'+a.slots.map((x,i)=>{const c=CLASSES[x.p.cls];return menuTile('hero',i,CLASS_GLYPH[x.p.cls],`Lv ${x.p.lvl} ${c.n}`,{g:c.c,on:i===a.cur,sub:`${x.p.gil} gil${x.m?' · mid-circuit':''}`,cls:'wide'});}).join('')
+      h+=back()+'<h3>Your heroes</h3><div class="tiles two">'+a.slots.map((x,i)=>{const c=CLASSES[x.p.cls];return menuTile('hero',i,CLASS_GLYPH[x.p.cls],`Lv ${x.p.lvl} ${c.n}`,{g:c.c,on:i===a.cur,sub:`${x.p.gil} Kb${x.m?' · mid-circuit':''}`,cls:'wide'});}).join('')
         +menuTile('newhero',null,'＋','New hero',{g:'#22D39A',sub:'Any class',cls:'wide'})+'</div>'
         +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('retire',null,'🕯️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n}`})}</div>`;
     }else if(v==='settings'){
@@ -1508,29 +1508,29 @@ function arenaDone(b,win){if(G.arena==='story'){storyBout(b,win);return;}if(G.ar
 const TIXMAX=3;
 const CUPS={
  bronze: {n:'Bronze Cup', ico:'🥉',c:'#d9925a',fee:60, tix:1,lvl:1, need:null,    pay:.75,xcap:.5,heal:.3,
-   rounds:[['easy',-1],['normal',0],['normal',0],['hard',0],['warden',1]],prize:'A card, a new gem and 100 gil'},
+   rounds:[['easy',-1],['normal',0],['normal',0],['hard',0],['warden',1]],prize:'A card, a new gem and 100 Kb'},
  silver: {n:'Silver Cup', ico:'🥈',c:'#cfd6ff',fee:180,tix:1,lvl:5, need:'bronze',pay:.85,xcap:.8,heal:.25,
-   rounds:[['normal',0],['hard',0],['hard',1],['deadly',1],['hard',2],['gatekeeper',2]],prize:'A card (better odds of a rare), a rare find and 250 gil'},
+   rounds:[['normal',0],['hard',0],['hard',1],['deadly',1],['hard',2],['gatekeeper',2]],prize:'A card (better odds of a rare), a rare find and 250 Kb'},
  crystal:{n:'Crystal Cup',ico:'💎',c:'#6FD3FF',fee:450,tix:2,lvl:10,need:'silver',pay:1,xcap:1.2,heal:.2,
-   rounds:[['hard',1],['deadly',1],['hard',2],['deadly',2],['hexarch',2],['deadly',3],['tyrant',3]],prize:'Two cards (better odds of a rare), a rare find and 500 gil'}};
+   rounds:[['hard',1],['deadly',1],['hard',2],['deadly',2],['hexarch',2],['deadly',3],['tyrant',3]],prize:'Two cards (better odds of a rare), a rare find and 500 Kb'}};
 const CUPGIL={bronze:100,silver:250,crystal:500};
 const tixOf=p=>p.tix==null?1:p.tix;
 function cupOpen(p,k){const c=CUPS[k];return p.lvl>=c.lvl||(c.need&&(p.cups||{})[c.need]);}
 function cupsHTML(p){let h=`<p class="note">Take your real hero through a run of fights. Spend a 🎟️ ticket and pay the entry fee, then after each win choose: take the purse and leave, or push on. Lose and you keep only half the purse. Win the final for the cup prize. HP carries between rounds, and any potions you use are gone for good.</p><p class="note">🎟️ You earn a ticket for every circuit you finish, and a second one for topping a podium. You can hold ${TIXMAX}. Cups are fought between circuits, so your winnings go into the next one.</p>`;
   if(G.m)h+=`<p class="warn">You have a circuit in progress (round ${G.m.round} on ${G.m.def.n}). Finish it, or start a new one, before entering a cup.</p>`;
   if(G.cupLast){const r=G.cupLast;h+=`<div class="ares ${r.win?'w':'l'}"><b>${r.title}</b><br><small>${r.lines.join(' · ')}</small></div>`;}
-  h+=`<div class="ac-row"><div><b>Lv ${p.lvl} ${CLASSES[p.cls].n}</b><small>🎟️ ${tixOf(p)}/${TIXMAX} tickets · ${p.gil} gil · ${p.potion} Potions · ${p.ether} Ethers${p.hipot?` · ${p.hipot} Hi-Potions`:''}</small></div></div>`;
+  h+=`<div class="ac-row"><div><b>Lv ${p.lvl} ${CLASSES[p.cls].n}</b><small>🎟️ ${tixOf(p)}/${TIXMAX} tickets · ${p.gil} Kb · ${p.potion} Potions · ${p.ether} Ethers${p.hipot?` · ${p.hipot} Hi-Potions`:''}</small></div></div>`;
   h+='<div class="tiles two">'+Object.keys(CUPS).map(k=>{const c=CUPS[k],open=cupOpen(p,k),won=(p.cups||{})[k]||0;
-    return menuTile(open?'cupPick':'cupLocked',k,c.ico,c.n,{g:c.c,cls:'wide',badge:won?'×'+won:null,sub:open?`${c.rounds.length} rounds · ${'🎟️'.repeat(c.tix)} + ${c.fee} gil`:`Reach Lv ${c.lvl} or win the ${CUPS[c.need].n}`});}).join('')+'</div>';
+    return menuTile(open?'cupPick':'cupLocked',k,c.ico,c.n,{g:c.c,cls:'wide',badge:won?'×'+won:null,sub:open?`${c.rounds.length} rounds · ${'🎟️'.repeat(c.tix)} + ${c.fee} Kb`:`Reach Lv ${c.lvl} or win the ${CUPS[c.need].n}`});}).join('')+'</div>';
   return h;}
 function cupFoe(k,lvl){const f=FOES[k];return{n:f.n,comp:f.comp||pick(TIERS[f.tier].comps),lvl:Math.max(1,lvl)};}
 function cupRoundHTML(p){const C=G.cup,c=CUPS[C.id],st=S(),n=c.rounds.length,nx=c.rounds[C.round];
   let h=`<h3>${c.ico} ${c.n}</h3><div class="cupdots">${c.rounds.map((r,i)=>`<i class="${i<C.round?'d':i===C.round?'n':''}${i===n-1?' f':''}">${i===n-1?'★':i+1}</i>`).join('')}</div>`;
-  h+=`<div class="ac-row"><div><b>HP ${Math.ceil(p.hp)} / ${st.maxhp}</b><small>MP ${Math.floor(p.mp)} / ${st.maxmp} · Limit ${Math.round(p.limit)}%</small></div><div><b class="gilc">${C.gil} gil</b><small>${C.exp}${C.exp>=C.xmax?' (max)':''} EXP in the purse</small></div></div>`;
+  h+=`<div class="ac-row"><div><b>HP ${Math.ceil(p.hp)} / ${st.maxhp}</b><small>MP ${Math.floor(p.mp)} / ${st.maxmp} · Limit ${Math.round(p.limit)}%</small></div><div><b class="gilc">${C.gil} Kb</b><small>${C.exp}${C.exp>=C.xmax?' (max)':''} EXP in the purse</small></div></div>`;
   h+=`<div class="tiles">${menuTile('cupItem','potion','🧪','Potion',{g:'#22D39A',sub:'x'+p.potion})}${menuTile('cupItem','hipot','⚗️','Hi-Potion',{g:'#22D39A',sub:'x'+(p.hipot||0)})}${menuTile('cupItem','ether','🔷','Ether',{g:'#3D7BFF',sub:'x'+p.ether})}</div>`;
   h+=`<button class="gold big" data-act="cupNext">${C.round===n-1?'Fight the final':'Next fight'}<small>Round ${C.round+1}: ${FOES[nx[0]].n} · Lv ${Math.max(1,p.lvl+nx[1])}</small></button>`;
-  if(C.round>0)h+=`<button class="big" data-act="cupCash">Take the purse and leave<small>${C.gil} gil and ${C.exp} EXP</small></button>`;
-  else h+=`<button class="big" data-act="cupCash">Walk away<small>The ${c.fee} gil entry fee is not refunded</small></button>`;
+  if(C.round>0)h+=`<button class="big" data-act="cupCash">Take the purse and leave<small>${C.gil} Kb and ${C.exp} EXP</small></button>`;
+  else h+=`<button class="big" data-act="cupCash">Walk away<small>The ${c.fee} Kb entry fee is not refunded</small></button>`;
   return h;}
 function cupFought(b,win){const C=G.cup,c=CUPS[C.id],p=G.p,st=S();$('bYield').classList.add('hidden');$('top').classList.remove('arena');
   if(win){let exp=0,gil=0;b.en.forEach(e=>{exp+=Math.round(e.b.exp*(1+.3*(e.lvl-1)));gil+=Math.round(e.b.gil*(1+.12*(e.lvl-1)));});
@@ -1542,8 +1542,8 @@ function cupFought(b,win){const C=G.cup,c=CUPS[C.id],p=G.p,st=S();$('bYield').cl
 function cupEnd(how){const C=G.cup,c=CUPS[C.id],p=G.p;let gil=C.gil,exp=C.exp;const lines=[];
   if(how==='lost'){gil=Math.floor(gil/2);exp=Math.floor(exp/2);}
   const pre=p.lvl;p.gil+=gil;const ups=gainExp(exp);
-  if(gil||exp)lines.push(`+${gil} gil`,`+${exp} EXP`);
-  if(how==='won'){p.cups=p.cups||{};p.cups[C.id]=(p.cups[C.id]||0)+1;addMat(p,'laurel_'+C.id);lines.push(MATS['laurel_'+C.id].ico+' '+MATS['laurel_'+C.id].n);p.gil+=CUPGIL[C.id];lines.push(`+${CUPGIL[C.id]} gil prize`);
+  if(gil||exp)lines.push(`+${gil} Kb`,`+${exp} EXP`);
+  if(how==='won'){p.cups=p.cups||{};p.cups[C.id]=(p.cups[C.id]||0)+1;addMat(p,'laurel_'+C.id);lines.push(MATS['laurel_'+C.id].ico+' '+MATS['laurel_'+C.id].n);p.gil+=CUPGIL[C.id];lines.push(`+${CUPGIL[C.id]} Kb prize`);
     const rich=C.id!=='bronze';lines.push('New '+giveCard(rich));if(C.id==='crystal')lines.push('New '+giveCard(true));
     lines.push(C.id==='bronze'?(giveGem()||giveRare()):giveRare());}
   if(ups)lines.push(`Level up! Lv ${pre} → ${p.lvl}`);
@@ -1612,7 +1612,7 @@ function gauntEnd(how){const R=G.gaunt,p=G.p,lines=[];
    (fate table, enemy groups, scripted fights, fewer rivals), except chapter 8 (the Proving Hall).
    Progress lives on the hero: p.story = chapters finished, p.storyR = chapters already rewarded. */
 const FELIX=t=>`<div class="parch">${t}<span class="sig">— F.</span></div>`;
-const LESSON={gil:'Gil buys gear, gems and cards from merchants.',item:'Potions heal HP and Ethers restore MP. Use them in battle.',spring:'Healing springs top you up between fights.',
+const LESSON={gil:'K-Buks buy gear, gems and cards from merchants.',item:'Potions heal HP and Ethers restore MP. Use them in battle.',spring:'Healing springs top you up between fights.',
  trap:'Fate traps sting, but they never finish you off.',merchant:'Merchants sell gear, gems and cards. Their stock changes every visit.',exp:"A Hero's Echo is free EXP towards your next level.",
  rare:'Hidden caches hold gems and accessories.',fight:'Encounters: 1 is easy, 4 normal, 8 hard, 12 deadly. The higher, the bigger the reward.',card:'Cards you find are temporary: they last until the board ends.'};
 const SABLE_DECK=['sticky','snare','skip','reverse','slow','slow','ward','haste','haste','curse','sap','reverse','sticky','snare','ward'];
@@ -1622,22 +1622,22 @@ const STORY=[
   teach:'Rolling the dice, doubles, the Sanctuary',learn:'Board movement',
   j:"Little one,<br>If you're reading this, you've nicked my journal again. Fine. Keep it. Lesson one: the dice don't care how badly you want it. Roll, move, breathe. Don't chase doubles. They'll come when they come, and when they do, go again before the board notices.",
   intro:"Chalk tiles loop around the yard behind the forge cottage. Felix watches from a chair by the door, wrapped in a blanket. \"Two laps. Try not to trip over your own feet.\"",
-  how:'Tap <b>ROLL</b>. The two dice move you that many tiles. Roll a <b>double</b> and you roll again. Passing the <b>Sanctuary</b> (the white start tile) pays a little gil and heals you.',
+  how:'Tap <b>ROLL</b>. The two dice move you that many tiles. Roll a <b>double</b> and you roll again. Passing the <b>Sanctuary</b> (the white start tile) pays a little K-Buks and heals you.',
   outro:"As you finish your lap of honour, Felix coughs into his sleeve. Behind him the Hearthstone in the hearth flickers a sickly amber. He waves it off. \"Lap of honour. Go on.\"",reward:{gil:50}},
  {t:'Reading the Ley',ico:'🎲',place:'The Old Towpath',path:'R6 D3 L6 U3',rounds:10,noShop:1,preview:1,lessons:1,goal:{laps:2},fmap:{3:{t:'gil'}},
   teach:'The Fate Die and what each roll means',learn:'Tile outcomes and encounter previews',
   j:"Every tile hums. Put your hand on one and you'll feel it. The D12 is just the Circuit's way of asking what the ley wants to give you today. Low is gentle, high is trouble. 1, 4, 8, 12, those are the ones that bite. Twelve once took two of my teeth.",
   intro:'The canal-side towpath is paved with the village\'s first public ley-tiles. They thrum softly underfoot.',
-  how:'Landing on a tile rolls the <b>Fate Die</b> (a D12): gil, supplies, healing springs, traps, merchants and more. Rolls of <b>1, 4, 8 and 12</b> are encounters, easiest to deadliest. For now you\'ll only see what you would face.',
+  how:'Landing on a tile rolls the <b>Fate Die</b> (a D12): K-Buks, supplies, healing springs, traps, merchants and more. Rolls of <b>1, 4, 8 and 12</b> are encounters, easiest to deadliest. For now you\'ll only see what you would face.',
   outro:'At the end of the towpath one tile flickers the same sickly amber as the Hearthstone at home. You crouch to look. Nobody else walking past seems to notice it at all.',reward:{potion:1}},
  {t:'Steel First',ico:'⚔️',place:'The Old Towpath',path:'R6 D3 L6 U3',rounds:14,noShop:1,goal:{wins:3},off:-1,
   fmap:{2:{t:'fight',tier:'easy'},3:{t:'gil'},5:{t:'fight',tier:'normal'},8:{t:'fight',tier:'easy'},12:{t:'fight',tier:'normal'}},
   comps:{easy:[['wisp']],normal:[['wisp','wisp'],['gloop','wisp']]},
-  firstTips:[[.6,'Move: drag anywhere on the screen (or WASD)'],[4.5,'Hold ATTACK to swing at the nearest enemy'],[9,'Keep swinging: the last hit of a combo hits hardest'],[14,'Wins give EXP and gil. Level up to grow stronger']],
+  firstTips:[[.6,'Move: drag anywhere on the screen (or WASD)'],[4.5,'Hold ATTACK to swing at the nearest enemy'],[9,'Keep swinging: the last hit of a combo hits hardest'],[14,'Wins give EXP and K-Buks. Level up to grow stronger']],
   teach:'Moving, attacking and combos in the arena',learn:'Combat, EXP and levelling',
   j:"When the ley pulls you in, you'll be somewhere else. Small, closed off, just you and whatever crawled out of the crack. Move first, then hit. Don't stand there swinging at air like you did at the harvest fair. Everyone saw.",
   intro:'Back on the towpath, and this time the ley-wisps are real. Felix\'s notes are scrawled in the margin: <i>"They\'re weak. You\'re not. Probably."</i>',
-  how:'Encounters pull you into an arena. Move, then hold <b>ATTACK</b>. Three hits in a row make a combo. Win fights for EXP and gil.',
+  how:'Encounters pull you into an arena. Move, then hold <b>ATTACK</b>. Three hits in a row make a combo. Win fights for EXP and K-Buks.',
   outro:'The last wisp bursts into glittering dust. It isn\'t ash. It\'s fine grains of amber glass, warm to the touch. You pinch some into a twist of paper and pocket it.',reward:{ether:1,gil:60}},
  {t:'Stand Your Ground',ico:'🛡️',place:'Millbrook Lock',path:'R5 D3 L5 U3',rounds:12,noShop:1,goal:{script:1},
   fmap:{1:{t:'spring'},3:{t:'gil'},4:{t:'item'},8:{t:'exp'},12:{t:'gil'}},
@@ -1728,7 +1728,7 @@ async function storyCheck(){const m=G.m,s=m&&m.story;if(!s)return false;const g=
   if((g.laps&&s.laps>=g.laps)||(g.wins&&s.wins>=g.wins)||(g.script&&s.done)){await storyEnd(true);return true;}
   return false;}
 function storyReward(rw,half){const p=G.p,out=[];if(!rw)return out;
-  if(rw.gil){const g=Math.round(rw.gil*(half?.5:1));p.gil+=g;out.push(`<span>Gil</span><b class="gilc">+${g}</b>`);}
+  if(rw.gil){const g=Math.round(rw.gil*(half?.5:1));p.gil+=g;out.push(`<span>K-Buks</span><b class="gilc">+${g}</b>`);}
   if(rw.potion){p.potion+=rw.potion;out.push(`<span>Potion</span><b>+${rw.potion}</b>`);}
   if(rw.ether){p.ether+=rw.ether;out.push(`<span>Ether</span><b>+${rw.ether}</b>`);}
   if(rw.gem){const g=giveGem()||giveRare();out.push(`<span>Found</span><b>${g}</b>`);}
@@ -2409,7 +2409,7 @@ html:not(.kg-can-install) [data-install]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.7.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.7.1",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}

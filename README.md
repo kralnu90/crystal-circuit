@@ -25,6 +25,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.7.1 · 26 November 2026
+- Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were.
+
 ### 1.7.0 · 18 November 2026
 - **Story mode: the Prologue, Felix's Journal.** A new Story button on the main menu. Eight short chapters, each opening with a page from Felix Galloway's journal and teaching one part of the game: moving and doubles, the Fate Die, fighting, guarding and dodging, magic, gem links, cards and rivals, and the Colosseum.
 - New story foes: the **Lock Warden** (slow, honest wind-ups, and it counters button-mashers) and **Mire Shells** (shrug off steel, weak to your spells).

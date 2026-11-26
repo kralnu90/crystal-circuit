@@ -23,3 +23,6 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - Defeat: back to the Sanctuary, −25% gil, −20% distance. No auto-revive items.
 - Cards: 15-card owned deck, hand of 5, refill only what you used, 2 plays + 1 discard a turn. Vendor cards are temporary for the circuit. Traps are hidden; owners are immune. Dice cards are locked in before the roll.
 - Rivals target by personality (Wildcard, Opportunist, Vengeful) using grudges; Wary limits hostile cards to one per target per round.
+
+## 26 Nov 2026 · 1.7.1
+- Gil renamed to **K-Buks** (Kb), the shared Kralnu Games currency. Player-facing text only: the save still uses `p.gil`, and gems are untouched (they are socket items, not money). The `.coin` icon is now Kris's hand-drawn 16×16 K coin as a data URI.
