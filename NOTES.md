@@ -26,3 +26,14 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 
 ## 26 Nov 2026 · 1.7.1
 - Gil renamed to **K-Buks** (Kb), the shared Kralnu Games currency. Player-facing text only: the save still uses `p.gil`, and gems are untouched (they are socket items, not money). The `.coin` icon is now Kris's hand-drawn 16×16 K coin as a data URI.
+
+## 7 Dec 2026 · 1.8.0 · Fight balance, Phase 1 of the fight review
+- **Gear score** `gearScore(p)` (also `S().gs`): floor((weapon shop lvl + armour shop lvl) / 3) + floor((weapon forge + armour forge) / 4). Added to enemy level in `fate()`, `bossRound()` and Colosseum practice (`arenaOff`). Not in Story (chapters keep their tuned fights), Cups or the Gauntlet (they keep their own hand-set offsets). Shown on the encounter card as "(+N for your gear)".
+- Enemy growth per level in `mkEnemy`: HP 0.22 → 0.28, attack 0.17 → 0.20 (`simFight` HP too).
+- `TIERS`: off -3/0/+3/+6, `hpm` 1/1/1.15/1.3 (applied in `startBattle` via `spec.hpm`, starting group only, not summons). `soff` keeps the old -2/0/+2/+4 for Story chapters.
+- `hitEnemy`: weakness × stagger capped at `BONUSCAP` = 2.5. Crits and Berserk still stack on top (outside the brief's cap). Limit: 5× → 3.5× max(Str, Mag).
+- Telegraphs in `drawBattle`: every wind-up is red. Shots/volleys get aim lines, hex gets a red circle on the player's feet, flurry gets a red arc + hit counter, boss ring gets spokes + aim line. `windup()` enforces `MULTIMIN` 0.55s for multi-hit modes (shot, flurry, ring, volley); flurry follow-ups also 0.55s. Lock Warden (1.35s slam) and Mire Shells untouched.
+- Level cap `LVMAX` = 30 (`gainExp`, `rivExp`), Colosseum level steppers 1–30. Colosseum group fights now apply their tier offset (before, every group fought at the chosen enemy level).
+- **Not done yet (from the locked decisions / twist plan):** gear ladder to 30, crafted signature weapons, Tyrant +10, round 21–25 ramp, Tyrant's Shadow practice fight, crafting highlight, defeat hint. Phase 2 not started.
+- **Known gap:** the brief's absolute target (Normal Lv 10 Brute: 9–11 hits to kill, 6–8 to die) is not met; it measures ~19–25 player hits and ~3.5–4.5 Brute hits. The gear-flatness goal is met. See the 1.8.0 test notes in the session reply.
+- Hub news post for 1.8.0 still to do (separate repo).

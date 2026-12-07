@@ -25,6 +25,15 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.8.0 · 7 December 2026
+- **Enemies match your gear.** Enemy level now comes from your level plus a gear score (weapon and armour tier, plus forge level). The fight preview shows it, e.g. "Enemy Lv 18 (+8 for your gear)". New kit still feels stronger, but it no longer flattens every fight.
+- **Fate tiers are further apart.** Easy is 3 levels below you, Hard 3 above with 15% more HP, Deadly 6 above with 30% more HP. Easy is still the breather.
+- Enemies grow a little faster per level (HP and attack), so the late game holds up once your gear is maxed.
+- **No more one-shots.** Weakness and stagger together now multiply damage by at most ×2.5 (was up to ×4). Crystal Burst (Limit) is toned down from 5× to 3.5× your best stat. Big yellow numbers and STAGGER are unchanged.
+- **Every attack telegraphs in red.** Shots and volleys show aim lines, hexes show a red circle on your feet, flurries show a red arc with a hit counter, the Tyrant's ring shows its spokes. Any attack that hits more than once winds up for at least 0.55 seconds.
+- **Colosseum:** group fights now use their tier's level offset and your gear score, just like on the board, and the Fight button shows the real enemy level. Levels go from 1 to 30.
+- Heroes now top out at **level 30**, one level per round of the circuit.
+
 ### 1.7.1 · 26 November 2026
 - Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were.
 
