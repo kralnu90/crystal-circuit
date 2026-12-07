@@ -37,3 +37,4 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - **Not done yet (from the locked decisions / twist plan):** gear ladder to 30, crafted signature weapons, Tyrant +10, round 21–25 ramp, Tyrant's Shadow practice fight, crafting highlight, defeat hint. Phase 2 not started.
 - **Decision (Kris, 7 Dec):** keep the current fight length. A Normal Lv 10 Brute takes ~19–25 player hits and ~3.5–4.5 Brute hits kill you, the same at every gear level. The brief's 9–11 / 6–8 target is dropped; don't retune Normal enemy HP/attack to chase it.
 - Hub news post for 1.8.0 still to do (separate repo).
+- **Tyrant twist secrecy (Kris, 7 Dec):** fine to mention in repo docs (NOTES, CHANGES files). It must never appear in-game: UI, How to Play, What's New, or hub news posts.
