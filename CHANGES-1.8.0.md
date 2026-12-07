@@ -10,7 +10,7 @@ Branch: `ccr-ec4ce4cc-pnf32u` · Date: 7 December 2026 · Not live yet (not merg
 | 3 | Cap stacked multipliers | Done |
 | 4 | Every attack telegraphs the same way | Done |
 | – | Level cap 30, Colosseum range 1–30 (locked decisions) | Done |
-| – | Gear ladder to 30, signature weapons, endgame plan, Phase 2 | Not started |
+| – | Gear ladder to 30, signature weapons, Tyrant twist, Phase 2 | Not started |
 
 ---
 
@@ -93,6 +93,7 @@ Gloop HP: 163 on Easy → 393 on Deadly (2.4×, was 1.5×). Deadly may be too st
 - **Colosseum:** level steppers go 1–30, and the Fight button shows the real enemy level, e.g. "Lv 19 Deadly group (+6 Deadly, +8 gear)".
 - **How to Play:** one line saying enemies match your level and gear, and one explaining the red warnings.
 - **Release:** version 1.7.1 → **1.8.0** (`GAME_VERSION`, `BUILD`, `version.json`), What's New, README changelog and `NOTES.md`.
+- Nothing in the game or the docs mentions the level 40 Tyrant.
 
 ## Side effects to know about
 - The faster enemy growth also reaches Cups and Story. At Lv 13, enemies have about 20% more HP and 12% more attack; the Story Lock Warden has about 8% more HP.
@@ -101,7 +102,7 @@ Gloop HP: 163 on Easy → 393 on Deadly (2.4×, was 1.5×). Deadly may be too st
 ## Still to do
 - Hub news post for 1.8.0.
 - Hands-on check of Deadly fights.
-- Locked decisions not yet built: gear ladder to Lv 30, crafted signature weapons (equip Lv 30), and the rest of the endgame plan.
+- Locked decisions not yet built: gear ladder to Lv 30, crafted signature weapons (equip Lv 30), Tyrant twist steps (rounds 21–25 ramp, Tyrant's Shadow, crafting highlight, defeat hint).
 - Phase 2 (Limit gain, potions, enemy speed, round scaling, Colosseum readouts).
 
 ## How it was tested
