@@ -991,7 +991,7 @@ function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (element
   if(res){d*=e.b.phys;stag*=.6;}if(weak)stag*=wep?2.5:4;d*=Math.min(BONUSCAP,(weak?(wep?1.5:2):1)*(e.stagT>0?2:1));d=Math.round(d*(B.dmgMul||1));if(crit)floater(e.x,e.y-e.r-30,'CRIT','#ffd84a',true);if(wep&&st.drain&&G.p.hp>0){G.p.hp=Math.min(st.maxhp,G.p.hp+Math.max(1,Math.round(d*.06)));}if(G.m)G.m.dmg+=Math.min(d,e.hp);objEv('hit');if(weak)objEv('weak');e.hp-=d;e.hurt=.12;if(e.type==='lockwarden')wardenMash(e);
   if(kb&&!e.b.boss){const f=e.b.hero?.25:1;e.kx+=kx*kb*f;e.ky+=ky*kb*f;}
   SFX.hit(weak||crit);floater(e.x,e.y-e.r-10,d,weak?'#ffd84a':res?'#8a93b8':el?EL[el].c:'#fff',weak);spark(e.x,e.y,el?EL[el].c:'#fff',5,160);
-  if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);e.st='chase';e.t=1;e.gT=0;objEv('stagger');floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
+  if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);if(e.st!=='ult'){e.st='chase';e.t=1;}e.gT=0;objEv('stagger');floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
   if(e.hp<=0){e.hp=0;e.dead=.4;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);}
 }
 function hurtPlayer(raw,src,el,ranged){
@@ -1074,7 +1074,7 @@ function readInput(){
   const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l;}inp.mx=mx;inp.my=my;
 }
 function upBattle(dt){
-  B.t+=dt;if(B.tq&&B.tq.length&&B.t>=B.tq[0][0])toast(B.tq.shift()[1],3800);if(B.obj&&B.obj.st==='live'&&B.obj.id==='fast'){if(B.t>45){B.obj.st='fail';objDraw();}else if(Math.floor(B.t)!==B.obj.ls){B.obj.ls=Math.floor(B.t);objDraw();}}B.shake=Math.max(0,B.shake-dt*30);ambient(dt);
+  B.t+=dt;if(B.flash>0&&B.biome.id!=='storm')B.flash=Math.max(0,B.flash-dt*2);if(B.tq&&B.tq.length&&B.t>=B.tq[0][0])toast(B.tq.shift()[1],3800);if(B.obj&&B.obj.st==='live'&&B.obj.id==='fast'){if(B.t>45){B.obj.st='fail';objDraw();}else if(Math.floor(B.t)!==B.obj.ls){B.obj.ls=Math.floor(B.t);objDraw();}}B.shake=Math.max(0,B.shake-dt*30);ambient(dt);
   if(!B.over){upPlayer(dt);upEnemies(dt);}
   upProjectiles(dt);
   for(const z of B.zn){z.t-=dt;if(z.t<=0){B.fx.push({k:'ring',x:z.x,y:z.y,r:z.r,t:.25,T:.25,c:z.from==='p'?EL.fire.c:'#ff5a5a'});
@@ -1170,6 +1170,19 @@ const TYRC={
   mage:{mpPress:.3,rangeRain:1,hold:6,sig:{rangeRain:0,hold:3}},                                              // holds back while you have MP, presses in when you run dry
   ranger:{rush:{cd:6,spd:2.2,rec:1.6},rangeRain:1,hold:6,sig:{rangeRain:0,hold:5}} // rushes in for a burst, then a long recovery to punish
 };
+// Crystal Cataclysm: the round 30 Tyrant's ultimate, at 66% and 33% of its HP. Covers the whole arena; a dodge doesn't save you.
+// Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard, which leaves about 5-10% from full HP, and never kills.
+// Perfect guard negates it. Lancer's Jump and Monk's Chi Dash pass through it. Staggering it doesn't stop the countdown.
+const ULT={at:[.66,.33],charge:3,mult:1.5,hard:1.6,guard:.88,name:'Crystal Cataclysm'};
+function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
+  B.fx.push({k:'ring',x:e.x,y:e.y,r:B.R*1.3,t:.6,T:.6,c:'#ffffff'});B.shake=16;B.flash=1;spark(e.x,e.y,'#ff9fc4',40,600);
+  if(p.jumpT>0||(p.chi&&p.dodgeT>0)){floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
+  if(p.guard&&B.t-p.gStart<.25){objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',16,220);gainLimit(8);p.inv=.25;return;}
+  let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?ULT.guard:1)*(B.takeMul||1));
+  if(p.guard){objEv('guard');d=Math.max(0,Math.min(d,P.hp-1));floater(p.x,p.y-46,'GUARD','#9fd0ff',true);}
+  SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;P.hp-=d;p.hurt=.4;p.inv=.4;
+  floater(p.x,p.y-20,d,'#ff3b3b',true);gainLimit(d/st.maxhp*90);
+  if(P.hp<=0){P.hp=0;endBattle(false);}}
 const tyrProf=(cls,sig)=>{const c=TYRC[cls]||{};return Object.assign({},TYRC.base,c,sig?c.sig:{},{sig:undefined});};
 const FLANKERS={gloop:1,brute:1,cinder:1,dart:1},HUNTERS={wisp:1,hexer:1,dart:1};
 const HUNT={far:320,after:1.2,spd:1.6}; // ranged foes hunt you down if you stay this far away for this long
@@ -1183,12 +1196,15 @@ function upEnemies(dt){
   for(const e of B.en.slice()){
     if(e.hp<=0)continue;e.hurt-=dt;e.slow-=dt;
     e.x+=e.kx*dt;e.y+=e.ky*dt;const dk=Math.exp(-8*dt);e.kx*=dk;e.ky*=dk;
-    if(e.stagT>0){e.stagT-=dt;e.airT=0;e.dgT=0;}
+    if(e.stagT>0){e.stagT-=dt;e.airT=0;e.dgT=0;if(e.st==='ult'){e.ultT-=dt;if(e.ultT<=0){cataclysm(e);e.st='rec';e.t=1.4;}}} // a stagger doesn't stop the Cataclysm
     else if(e.b.hero&&(e.airT>0||e.dgT>0))heroMove(e,dt);
     else{
       const rage=e.b.boss&&e.hp<e.maxhp/2?(e.type==='tyrant'?1.4:1.2):1,sl=(e.slow>0?.5:1)*rage,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,sp=e.b.spd*sl*dt;
       e.t-=dt*sl;
-      if(e.st==='dash'){ // charging in a locked direction
+      if(e.keepOff&&e.st!=='ult'&&e.st!=='dash'&&!(e.leapT>0)&&(e.ultN||0)<ULT.at.length&&e.hp<=e.maxhp*ULT.at[e.ultN||0]){ // Crystal Cataclysm begins
+        e.ultN=(e.ultN||0)+1;e.st='ult';e.ultT=ULT.charge;e.rushing=0;B.shake=5;floater(e.x,e.y-e.r-40,ULT.name.toUpperCase(),'#ff5a5a',true);}
+      if(e.st==='ult'){e.ultT-=dt;if(e.ultT<=0){cataclysm(e);e.st='rec';e.t=1.4;}}
+      else if(e.st==='dash'){ // charging in a locked direction
         if(e.b.hero){const a0=Math.atan2(e.cy,e.cx),da=((Math.atan2(uy,ux)-a0+9.425)%6.283)-3.1416,na=a0+clamp(da,-2.6*dt,2.6*dt);e.cx=Math.cos(na);e.cy=Math.sin(na);}
         e.x+=e.cx*e.dsp*dt;e.y+=e.cy*e.dsp*dt;
         if(!e.hit&&d<e.r+(e.b.hero?22:14)){e.hit=true;hurtPlayer(e.atk*e.mult,e);}
@@ -2389,6 +2405,10 @@ function drawBattle(){
   ctx.save();const shk=SET.shake?B.shake:0;ctx.translate(cx+rf(-1,1)*shk,cy+rf(-1,1)*shk);ctx.scale(z,z);ctx.translate(-B.cam.x,-B.cam.y);
   {const q=Math.min(2.2,z*DPR),al=arenaLayer(bio,B.R,q),S=GFX.asz;ctx.drawImage(al,-S/2,-S/2,S,S);}
   {const lg=ctx.createRadialGradient(p.x,p.y,4,p.x,p.y,150);lg.addColorStop(0,BIO_LIGHT[bio.id]+'33');lg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.arc(p.x,p.y,150,0,6.3);ctx.fill();}
+  for(const e of B.en){if(e.hp<=0||e.st!=='ult')continue;const k=clamp(1-e.ultT/ULT.charge,0,1),pl=.5+.5*Math.sin(B.t*(8+k*16)); // Cataclysm: the whole arena fills red
+    ctx.fillStyle=`rgba(255,30,60,${.14+.3*k+.08*pl})`;ctx.beginPath();ctx.arc(0,0,B.R,0,6.3);ctx.fill();
+    ctx.strokeStyle='#ff5a5a';ctx.lineWidth=4+4*pl;ctx.beginPath();ctx.arc(0,0,B.R,0,6.3);ctx.stroke();
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y,e.r+12+B.R*(1-k),0,6.3);ctx.stroke();}
   // telegraphs: red = danger, it lands when the inner shape fills
   for(const e of B.en){if(e.hp<=0||e.st!=='wind'||e.stagT>0)continue;const k=clamp(1-e.t/e.T,0,1);
     if(e.tr>0){ctx.beginPath();ctx.arc(e.x,e.y,e.tr,0,6.3);ctx.fillStyle='#ff3b3b2a';ctx.fill();ctx.strokeStyle='#ff5a5a';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(e.x,e.y,e.tr*k,0,6.3);ctx.fillStyle='#ff3b3b40';ctx.fill();
@@ -2450,6 +2470,10 @@ function drawBattle(){
   ctx.globalAlpha=1;ctx.restore();
   ctx.drawImage(vignette(),0,0,W,H);
   if(B.flash>.01){ctx.fillStyle=`rgba(220,230,255,${B.flash*.28})`;ctx.fillRect(0,0,W,H);}
+  {const u=B.en.find(e=>e.hp>0&&e.st==='ult');if(u){ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#000';ctx.lineWidth=5;
+    ctx.font='800 20px Cinzel,Georgia,serif';ctx.fillStyle='#ff9fc4';ctx.strokeText(ULT.name.toUpperCase(),W/2,H*.29);ctx.fillText(ULT.name.toUpperCase(),W/2,H*.29);
+    const n=String(Math.max(1,Math.ceil(u.ultT)));ctx.font='900 64px system-ui';ctx.fillStyle='#ff5a5a';ctx.lineWidth=7;ctx.strokeText(n,W/2,H*.29+50);ctx.fillText(n,W/2,H*.29+50);
+    ctx.font='800 16px system-ui';ctx.fillStyle='#fff';ctx.lineWidth=4;ctx.strokeText("GUARD! You can't dodge this",W/2,H*.29+96);ctx.fillText("GUARD! You can't dodge this",W/2,H*.29+96);ctx.restore();}}
   if(inp.joy){const j=inp.joy,dx=clamp(j.x-j.ox,-46,46),dy=clamp(j.y-j.oy,-46,46);ctx.strokeStyle='#ffffff55';ctx.lineWidth=3;ctx.beginPath();ctx.arc(j.ox,j.oy,46,0,6.3);ctx.stroke();ctx.fillStyle='#ffffff66';ctx.beginPath();ctx.arc(j.ox+dx,j.oy+dy,22,0,6.3);ctx.fill();}
   if(B.over){ctx.fillStyle=B.win?'#ffd66d':'#ff5a6e';ctx.font='800 34px system-ui';ctx.textAlign='center';ctx.strokeStyle='#000';ctx.lineWidth=5;const m=B.win?'VICTORY':'DEFEATED';ctx.strokeText(m,W/2,H*.3);ctx.fillText(m,W/2,H*.3);}
 }
