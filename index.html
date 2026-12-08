@@ -2472,8 +2472,7 @@ function drawBattle(){
   if(B.flash>.01){ctx.fillStyle=`rgba(220,230,255,${B.flash*.28})`;ctx.fillRect(0,0,W,H);}
   {const u=B.en.find(e=>e.hp>0&&e.st==='ult');if(u){ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#000';ctx.lineWidth=5;
     ctx.font='800 20px Cinzel,Georgia,serif';ctx.fillStyle='#ff9fc4';ctx.strokeText(ULT.name.toUpperCase(),W/2,H*.29);ctx.fillText(ULT.name.toUpperCase(),W/2,H*.29);
-    const n=String(Math.max(1,Math.ceil(u.ultT)));ctx.font='900 64px system-ui';ctx.fillStyle='#ff5a5a';ctx.lineWidth=7;ctx.strokeText(n,W/2,H*.29+50);ctx.fillText(n,W/2,H*.29+50);
-    ctx.font='800 16px system-ui';ctx.fillStyle='#fff';ctx.lineWidth=4;ctx.strokeText("GUARD! You can't dodge this",W/2,H*.29+96);ctx.fillText("GUARD! You can't dodge this",W/2,H*.29+96);ctx.restore();}}
+    const n=String(Math.max(1,Math.ceil(u.ultT)));ctx.font='900 64px system-ui';ctx.fillStyle='#ff5a5a';ctx.lineWidth=7;ctx.strokeText(n,W/2,H*.29+50);ctx.fillText(n,W/2,H*.29+50);ctx.restore();}}
   if(inp.joy){const j=inp.joy,dx=clamp(j.x-j.ox,-46,46),dy=clamp(j.y-j.oy,-46,46);ctx.strokeStyle='#ffffff55';ctx.lineWidth=3;ctx.beginPath();ctx.arc(j.ox,j.oy,46,0,6.3);ctx.stroke();ctx.fillStyle='#ffffff66';ctx.beginPath();ctx.arc(j.ox+dx,j.oy+dy,22,0,6.3);ctx.fill();}
   if(B.over){ctx.fillStyle=B.win?'#ffd66d':'#ff5a6e';ctx.font='800 34px system-ui';ctx.textAlign='center';ctx.strokeStyle='#000';ctx.lineWidth=5;const m=B.win?'VICTORY':'DEFEATED';ctx.strokeText(m,W/2,H*.3);ctx.fillText(m,W/2,H*.3);}
 }
