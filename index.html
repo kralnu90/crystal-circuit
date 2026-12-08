@@ -363,8 +363,8 @@ const CLASSES={
    hp:.9,mp:1,str:1.05,mag:.9,def:.85,spd:1.1,  atk:{type:'shot',stat:'str',cd:.36,dmg:.87,sp:800,close:.8},       skill:{id:'volley',n:'VOLLEY',cd:6}},
  lancer:  {n:'Lancer',  wpn:'Lance',    c:'#7fe3e3',d:'Long, narrow thrusts that need good aim. Skill: Jump leaps untouchable, then crashes down.',
    hp:1,mp:.9,str:1.15,mag:.8,def:1,spd:1,      atk:{type:'arc',reach:128,cos:.82,cd:.42,dmg:1.25,hits:3},skill:{id:'jump',n:'JUMP',cd:8}},
- guardian:{n:'Guardian',wpn:'Mace',     c:'#ffd66d',d:'Slow, heavy 2-hit swings and the best guard: blocks 90% and hits attackers back. Skill: Shield Bash.',
-   hp:1.3,mp:.9,str:.5,mag:.9,def:1.35,spd:.9,   atk:{type:'arc',reach:84,cos:-.1,cd:.5,dmg:1.5,hits:2},  skill:{id:'bash',n:'BASH',cd:7},guard:.1,reflect:true}};
+ guardian:{n:'Guardian',wpn:'Mace',     c:'#ffd66d',d:'Slow, heavy 2-hit swings and the best guard: blocks 90% and hits attackers back. Skill: Bulwark raises a shield that soaks up damage and turns part of every hit into health.',
+   hp:1.3,mp:.9,str:.5,mag:.9,def:1.35,spd:.9,   atk:{type:'arc',reach:84,cos:-.1,cd:.5,dmg:1.5,hits:2},  skill:{id:'bulwark',n:'BULWARK',cd:7},guard:.1,reflect:true}};
 
 // The D12 "fate" table. 1/4/8/12 are encounters (easiest -> hardest). The rest are placeholders to redesign.
 const FATE={
@@ -990,6 +990,8 @@ function spark(x,y,c,n,sp){for(let i=0;i<n;i++){const a=rf(0,6.28),s=rf(.3,1)*sp
 // Pace of the big moves: class skill cooldowns are doubled and the Limit gauge fills at half speed (Fury and limit weapons still speed it up).
 const PACE={skill:2,limit:.5};
 // Monk's Chi Prayer: heals a share of max HP, then for t seconds fists swing faster (spd) and hits hurt less (take). The signature heals more and lasts longer.
+// Guardian's Bulwark: a shield worth shield x max HP for t seconds; while it's up, heal turns that share of every hit's damage into health. The signature also bounces shots back for refl seconds.
+const BULW={shield:.25,t:8,heal:.25,refl:3};
 const PRAY={heal:.12,sigHeal:.2,t:5,sigT:8,spd:1.3,take:.8};
 function gainLimit(n){G.p.limit=Math.min(100,G.p.limit+n*B.st.limitRate*PACE.limit);}
 function nearest(){let best=null,bd=1e9;for(const e of B.en){if(e.hp<=0)continue;const d=Math.hypot(e.x-B.pl.x,e.y-B.pl.y)-e.r;if(d<bd){bd=d;best=e;}}return best;}
@@ -1016,6 +1018,8 @@ function hurtPlayer(raw,src,el,ranged){
   const rs=el&&st.res.includes(el);if(rs)d*=.5;
   if(p.guard){objEv('guard');d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0)hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);}
   d=Math.max(1,Math.round(d*(B.takeMul||1)*(B.prayT>0?PRAY.take:1)));
+  if(B.bulT>0){const h=Math.round(d*BULW.heal);if(h>0){G.p.hp=Math.min(st.maxhp,G.p.hp+h);floater(p.x+18,p.y-30,'+'+h,'#8dffb0');}
+    if(B.bulS>0){const ab=Math.min(B.bulS,d);B.bulS-=ab;d-=ab;floater(p.x,p.y-46,'-'+ab+' bulwark','#7fe3ff');if(d<=0){p.inv=.18;return;}}}
   if(B.shield>0){const ab=Math.min(B.shield,d);B.shield-=ab;d-=ab;floater(p.x,p.y-46,'-'+ab+' shield','#7fe3ff');if(d<=0){p.inv=.18;return;}}
   if(st.thorns&&src&&src.hp>0&&!ranged)hitEnemy(src,raw*.35,null,6,0,0,0);
   SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;G.p.hp-=d;p.hurt=.2;p.inv=.18;B.shake=p.guard?3:8;
@@ -1041,8 +1045,7 @@ function skill(){
     if(st.sig){const o=B.en.filter(q=>q.hp>0&&q!==e);for(let i=0;i<2;i++){const q=o[i],a=rf(0,6.28);B.zn.push({x:q?q.x:e.x+Math.cos(a)*120,y:q?q.y:e.y+Math.sin(a)*120,r:85,t:.9+i*.15,T:.9+i*.15,dmg:st.mag*2.6,from:'p',el:'fire'});}}}
   else if(id==='volley'){for(let i=-3;i<=3;i++){const a=Math.atan2(dy,dx)+i*.14;B.pr.push({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:6,from:'p',el:null,c:st.sig?'#ffd66d':C.c,dmg:st.str*.57,life:1.2,pierce:st.sig});}}
   else if(id==='jump'){p.jumpT=.7;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
-  else if(id==='bash'){for(const q of B.en){const ex=q.x-p.x,ey=q.y-p.y,d=Math.hypot(ex,ey)||1;if(d<100+q.r&&(ex*dx+ey*dy)/d>0)hitEnemy(q,st.str*1.8,null,60,700,dx,dy);}
-    B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(dy,dx),r:100,w:1.5,t:.2,T:.2,fin:true});const h=Math.round(st.maxhp*.08);G.p.hp=Math.min(st.maxhp,G.p.hp+h);floater(p.x,p.y-30,'+'+h,'#8dffb0');B.shake=6;if(st.sig){B.reflT=2;floater(p.x,p.y-48,'REFLECT','#ffe9a8',true);}}
+  else if(id==='bulwark'){B.bulS=Math.round(st.maxhp*BULW.shield);B.bulT=BULW.t;floater(p.x,p.y-48,'BULWARK','#7fe3ff',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:60,t:.45,T:.45,c:'#7fe3ff'});spark(p.x,p.y,'#7fe3ff',16,160);B.shake=4;if(st.sig){B.reflT=BULW.refl;floater(p.x,p.y-64,'REFLECT','#ffe9a8',true);}}
   p.skCd=C.skill.cd*PACE.skill;
   gainLimit(5);objEv('skill');p.skAnim=.4;
 }
@@ -1106,7 +1109,7 @@ function upPlayer(dt){
   p.atkT-=dt;p.atkCd-=dt;p.comboT-=dt;p.skAnim=(p.skAnim||0)-dt;p.dodgeT-=dt;p.dodgeCd-=dt;p.inv-=dt;p.lungeT-=dt;p.hurt-=dt;p.gcd-=dt;p.skCd-=dt;
   for(const k in p.cds)p.cds[k]-=dt;
   if(st.cls.mpRegen)P.mp=Math.min(st.maxmp,P.mp+dt*st.cls.mpRegen); // only the Mage regains MP in a fight
-  if(B.reflT>0)B.reflT-=dt;if(B.prayT>0){B.prayT-=dt;if(Math.random()<.2)spark(p.x,p.y,'#ffd66d',1,70);}
+  if(B.reflT>0)B.reflT-=dt;if(B.prayT>0){B.prayT-=dt;if(Math.random()<.2)spark(p.x,p.y,'#ffd66d',1,70);}if(B.bulT>0){B.bulT-=dt;if(B.bulT<=0)B.bulS=0;else if(Math.random()<.12)B.fx.push({k:'ring',x:p.x,y:p.y,r:30+20*(B.bulS>0),t:.3,T:.3,c:'#7fe3ff'});}
   if(st.regen&&P.hp>0)P.hp=Math.min(st.maxhp,P.hp+st.maxhp*.004*dt);
   if(p.jumpT>0){ // Lancer's Jump: untouchable in the air, then crash down on the target
     p.jumpT-=dt;const k=Math.min(1,dt*6);p.x+=(p.jx-p.x)*k;p.y+=(p.jy-p.y)*k;inp.dodgeP=false;
@@ -1148,14 +1151,14 @@ function heroAI(e,dt,d,ux,uy,sp){const k=e.b.hero,p=B.pl,ranged=!HREACH[k],reach
   else{if(d>e.r+reach-10){e.x+=ux*s2;e.y+=uy*s2;}else{e.x+=-uy*s2*.35*e.sdir;e.y+=ux*s2*.35*e.sdir;}}
   if(e.gT>0)return;
   if(e.skT<=0){ // class skill
-    const go={warrior:d<150,monk:e.hp<e.maxhp*.7,mage:true,ranger:d<480,lancer:d<420,guardian:d<120}[k];
+    const go={warrior:d<150,monk:e.hp<e.maxhp*.7,mage:true,ranger:d<480,lancer:d<420,guardian:e.hp<e.maxhp*.7}[k];
     if(go){e.skT=rf(6.5,9)*DF().rec/.75;floater(e.x,e.y-e.r-26,CLASSES[k].skill.n,CLASSES[k].c,true);
       if(k==='warrior')windup(e,'slam',.85,135,1.9,1.1);
       else if(k==='monk'){const h=Math.round(e.maxhp*PRAY.heal);e.hp=Math.min(e.maxhp,e.hp+h);floater(e.x,e.y-e.r-8,'+'+h,'#8dffb0');B.fx.push({k:'ring',x:e.x,y:e.y,r:60,t:.4,T:.4,c:'#ffd66d'});}
       else if(k==='mage'){B.zn.push({x:p.x,y:p.y,r:115,t:1.15,T:1.15,dmg:e.atk*2.2,from:'e',el:'fire'});e.st='rec';e.t=.9;}
       else if(k==='ranger')windup(e,'volley',.6,0,1,.8);
       else if(k==='lancer'){B.zn.push({x:p.x,y:p.y,r:105,t:.9,T:.9,dmg:e.atk*2,from:'e',el:null});e.jx=p.x;e.jy=p.y;e.airT=.88;e.st='rec';e.t=1.1;}
-      else{e.gT=.9;windup(e,'slam',.55,98,1.3,1);}
+      else{const h=Math.round(e.maxhp*.12);e.hp=Math.min(e.maxhp,e.hp+h);floater(e.x,e.y-e.r-8,'+'+h,'#8dffb0');B.fx.push({k:'ring',x:e.x,y:e.y,r:60,t:.4,T:.4,c:'#7fe3ff'});e.gT=1.2;}
       return;}}
   if(e.t>0)return;
   e.gcCd=(e.gcCd||0)-dt;if(!ranged&&d>200&&d<460&&e.gcCd<=0){e.gcCd=rf(2.2,3.4);windup(e,'charge',.45,0,1.15,.8);e.cx=ux;e.cy=uy;e.dsp=k==='monk'?760:640;e.dur=Math.min(.5,(d-30)/(k==='monk'?760:640));return;}
@@ -1705,7 +1708,7 @@ const SIGS={
  mage:    {n:'Starfall Staff',  ico:'📖',d:'Meteor splits: two smaller meteors fall on other enemies.',need:{ess_guardian:3,ess_ranger:2,ess_monk:1},atk:SIGSTAT.minor,mag:SIGSTAT.main},
  ranger:  {n:'Piercing Longbow',ico:'🏹',d:'Volley arrows pierce through every enemy in their path.',need:{ess_mage:3,ess_lancer:2,ess_warrior:1}},
  lancer:  {n:'Dragoon Lance',   ico:'🐉',d:'Jump lands with a wider shockwave that staggers what it hits.',need:{ess_monk:3,ess_mage:2,ess_ranger:1}},
- guardian:{n:'Mirror Aegis Mace',ico:'🪞',d:'Shield Bash makes you reflect projectiles back for 2 seconds.',need:{ess_warrior:3,ess_mage:2,ess_monk:1}}};
+ guardian:{n:'Mirror Aegis Mace',ico:'🪞',d:'Bulwark also bounces enemy shots back at whoever fired them for its first 3 seconds.',need:{ess_warrior:3,ess_mage:2,ess_monk:1}}};
 for(const k in SIGS)Object.assign(SIGS[k].need,{core:1,laurel_bronze:1,laurel_silver:1,seal:1});
 const sigW=cls=>{const g=SIGS[cls];return Object.assign({},WEAPONS.sig,{pre:g.n,atk:g.atk||SIGSTAT.main,mag:g.mag||SIGSTAT.minor,crit:SIGSTAT.crit,stag:SIGSTAT.stag,limit:SIGSTAT.limit,drain:SIGSTAT.drain});};
 const wOf=(id,cls)=>id==='sig'?sigW(cls):WEAPONS[id];

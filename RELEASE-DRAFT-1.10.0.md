@@ -4,7 +4,7 @@ Branch: `ccr-ec4ce4cc-pnf32u` · Draft for Kris to approve. Nothing below is in 
 
 ## 1. What's New entry (player-facing)
 
-> **1.10.0** · Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk's skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder, and the Guardian blocks 90% but hits softer. Sage's and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like.
+> **1.10.0** · Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk's skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage's and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like.
 
 Kept secret on purpose: the Crystal Cataclysm, the Tyrant's class-based tactics, guard/perfect-guard against it, the signature softening it, the Tyrant losing its weakness, and anything about the Lv 40 Tyrant.
 
@@ -59,7 +59,7 @@ New paragraph after Fights:
 - Skill cooldowns doubled; Limit gauge fills at half speed.
 - Monk: Chi Prayer replaces Chi Dash. Heals 12% (signature 20%), then 5s (signature 8s) of +30% fist speed and 20% less damage taken; 12s cooldown.
 - Ranger: arrows +36% damage, faster (640 → 800), point-blank penalty 70% → 80%.
-- Guardian: guard blocks 90% (was 88%), strength 1.0 → 0.5.
+- Guardian: guard blocks 90% (was 88%), strength 1.0 → 0.5. Bulwark replaces Bash: a shield worth 25% of max HP for 8s; while it's up, 25% of every hit's damage comes back as health. Signature (Mirror Aegis Mace): shots bounce back for its first 3s. 14s cooldown. Gauntlet Guardian heroes heal 12% with it.
 
 **Settings**
 - Button size: Small, Normal, Large, Extra large.
@@ -68,4 +68,4 @@ New paragraph after Fights:
 **Known follow-ups**
 - Guard Charm now does nothing for a Guardian (both block 90%).
 - Bot testing no longer reflects real play under the new MP rules; Kris's play tests are the reference.
-- Lancer and Guardian are not yet play-tested on the Shadow.
+- Lancer not yet play-tested on the Shadow; Guardian's Bulwark not yet play-tested.
