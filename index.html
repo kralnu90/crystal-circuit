@@ -395,7 +395,7 @@ const ENEMY={
  hexarch:   {phys:.55,el:'bolt',n:'Storm Hexarch', hp:500,atk:13,def:3,spd:80,r:36,c:'#b06bff',exp:170,gil:120,boss:true,moves:['rain','ring','summon']},
  lockwarden:{phys:.8,n:'Lock Warden',  hp:160,atk:9, def:2,spd:60,r:36,c:'#7a9bb0',exp:60, gil:40, boss:true,moves:['slam']}, // story ch.4: slow, honest wind-ups
  mireshell: {phys:.3,n:'Mire Shell',   hp:55, atk:7, def:2,spd:70,r:20,c:'#5f8f7e',exp:18, gil:10}, // story ch.5: shrugs off steel
- tyrant:    {phys:.6,n:'Crystal Tyrant',hp:900,atk:14,def:5,spd:80,r:46,c:'#ff4f8a',exp:320,gil:250,boss:true,moves:['slam','ring','charge','rain','summon']}};
+ tyrant:    {phys:.6,n:'Crystal Tyrant',hp:900,atk:14,def:5,spd:80,r:46,c:'#ff4f8a',exp:320,gil:250,boss:true,noWeak:1,moves:['slam','ring','charge','rain','summon']}};
 
 // Hero opponents for the Gauntlet: one per class, built from the class stats.
 function mkHeroTypes(){for(const k in CLASSES){const C=CLASSES[k];ENEMY['h_'+k]={hero:k,phys:1,n:C.n,hp:Math.round(420*C.hp),atk:Math.round(12*(k==='mage'?C.mag:C.str)),def:Math.round(3*C.def),spd:Math.round(185*C.spd),r:15,c:C.c,exp:0,gil:0};}}
@@ -410,7 +410,7 @@ const GEMS={
  focus:   {n:'Focus',   kind:'passive',price:200,d:'+20% Magic.'},
  fury:    {n:'Fury',    kind:'passive',price:260,d:'Limit gauge fills 50% faster.'},
  elemental:{n:'Elemental',kind:'support',price:250,d:'Link with an element spell. On a weapon: your strikes carry that element. On armour: halves damage from that element.'},
- spread:  {n:'Spread',  kind:'support',price:300,d:'Link with a spell to widen it: more projectiles, bigger blasts, stronger Cure. Costs 50% more MP.'}};
+ spread:  {n:'Spread',  kind:'support',price:300,d:'Link with a spell to widen it: Fire and Blizzard split into three shots that seek different foes, bigger blasts, stronger Cure. Costs 50% more MP.'}};
 // Weapons are named "<pre> <class weapon>", e.g. Iron Lance. lvl = level they start appearing in shops.
 // Traits: el = strikes carry that element, drain = heal from hits, crit = 15% double damage, mphit = extra MP per hit, stag = staggers faster, limit = Limit fills faster.
 const WEAPONS={
@@ -947,7 +947,7 @@ function battle(spec,tile,buf){return new Promise(res=>{startBattle(spec,tile,bu
 const GROW={board:{hp:.28,atk:.20},legacy:{hp:.22,atk:.17}};
 const growth=()=>GROW[(G.arena==='cup'||G.arena==='gaunt'||G.arena==='story'||(G.m&&G.m.story))?'legacy':'board'];
 function mkEnemy(type,lvl,x,y,biome){const b=ENEMY[type],k=lvl-1,D=DF(),gr=growth(),hp=Math.round(b.hp*(1+gr.hp*k)*D.hp);
-  return{type,b,lvl,x,y,hp,maxhp:hp,atk:b.atk*1.3*(1+gr.atk*k)*D.atk,def:b.def+k*0.8,r:b.r,weak:b.weak||biome.opp,el:b.el||biome.el,st:'chase',t:rf(.8,1.8),tr:0,mode:'',mult:1,rec:1,
+  return{type,b,lvl,x,y,hp,maxhp:hp,atk:b.atk*1.3*(1+gr.atk*k)*D.atk,def:b.def+k*0.8,r:b.r,weak:b.noWeak?null:(b.weak||biome.opp),el:b.el||biome.el,st:'chase',t:rf(.8,1.8),tr:0,mode:'',mult:1,rec:1,
     cx:0,cy:0,hit:false,fq:0,sums:0,stag:0,stagT:0,slow:0,hurt:0,kx:0,ky:0,sdir:Math.random()<.5?1:-1,dead:0};}
 function startBattle(spec,tile,buf){ULTKO=false;
   const lvl=Math.max(1,G.p.lvl+spec.off);fixVitals();
@@ -1045,8 +1045,8 @@ function cast(i){
   else if(id==='aero'){const ar=spr?210:135;B.fx.push({k:'ring',x:p.x,y:p.y,r:ar,t:.3,T:.3,c:EL.wind.c});aoe(p.x,p.y,ar,st.mag*pw,'wind',12,900);}
   else if(id==='thunder'){if(!e)return;B.fx.push({k:'bolt',x:e.x,y:e.y,t:.25,T:.25});B.shake=4;aoe(e.x,e.y,spr?150:70,st.mag*pw,'bolt',12,0);}
   else{let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
-    const a0=Math.atan2(dy,dx);for(const o of spr?[-.35,0,.35]:[0]){const tgt=spr&&o?B.en.filter(q=>q.hp>0).sort((a,b)=>Math.abs(Math.atan2(a.y-p.y,a.x-p.x)-a0-o)-Math.abs(Math.atan2(b.y-p.y,b.x-p.x)-a0-o))[0]:e;
-      B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw,home:tgt,life:2,slow:id==='blizzard'});}}
+    const a0=Math.atan2(dy,dx),used=new Set([e]);for(const o of spr?[-.35,0,.35]:[0]){let tgt=e;if(spr&&o){tgt=B.en.filter(q=>q.hp>0&&!used.has(q)).sort((a,b)=>Math.abs(Math.atan2(a.y-p.y,a.x-p.x)-a0-o)-Math.abs(Math.atan2(b.y-p.y,b.x-p.x)-a0-o))[0]||e;used.add(tgt);}
+      B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard'});}}
   P.mp-=mp;p.cds[id]=g.cd;p.gcd=.35;
 }
 function limitBreak(){
@@ -1848,7 +1848,7 @@ async function storyLand(tile){const s=G.m.story,C=STORY[s.ch];
 function storyBattle(spec){
   if(spec.hpMul)B.en.forEach(e=>{e.hp=e.maxhp=Math.round(e.maxhp*spec.hpMul);});
   if(spec.atkMul)B.en.forEach(e=>{e.atk*=spec.atkMul;});
-  if(spec.weak)B.en.forEach(e=>{e.weak=spec.weak;});
+  if(spec.weak)B.en.forEach(e=>{if(!e.b.noWeak)e.weak=spec.weak;});
   if(spec.obj){B.obj={id:spec.obj,st:'live',n:0};objDraw();}
   let tips=spec.tips;const s=G.m&&G.m.story;if(!tips&&s&&s.nextTips){s.nextTips=0;tips=STORY[s.ch].firstTips;}
   if(tips)B.tq=tips.map(x=>x.slice());}
@@ -2448,7 +2448,7 @@ function drawBattle(){
     if(e.hp>0){const w=Math.max(34,e.r*2),bx=e.x-w/2,by=e.y-e.r*1.3-12;
       ctx.fillStyle='#000a';ctx.fillRect(bx-1,by-1,w+2,9);ctx.fillStyle='#ff5a6e';ctx.fillRect(bx,by,w*e.hp/e.maxhp,4);
       ctx.fillStyle=e.stagT>0?'#ff9df0':'#ffb84d';ctx.fillRect(bx,by+5,w*(e.stagT>0?1:e.stag/100),2);
-      ctx.fillStyle=EL[e.weak].c;ctx.beginPath();ctx.arc(bx-7,by+3,4,0,6.3);ctx.fill();
+      if(e.weak){ctx.fillStyle=EL[e.weak].c;ctx.beginPath();ctx.arc(bx-7,by+3,4,0,6.3);ctx.fill();}
       if(e.slow>0){ctx.fillStyle=EL.ice.c;ctx.fillRect(bx+w+3,by,4,7);}
       if(e.b.boss||e.b.hero){ctx.font='700 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(e.label||e.b.n,e.x,by-9);}}
     ctx.globalAlpha=1;
