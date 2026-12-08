@@ -206,6 +206,8 @@ button.sm{padding:6px 10px;font-size:13px}
 #chud .cb small{font-size:9px;opacity:.85;font-weight:500}
 #bAtk{right:16px;bottom:calc(26px + env(safe-area-inset-bottom));width:88px;height:88px;font-size:15px!important;background:radial-gradient(circle at 35% 30%,#ff8a6bcc,#8c1d2bcc)!important}
 #bDodge{right:114px;bottom:calc(20px + env(safe-area-inset-bottom));width:62px;height:62px}
+@keyframes ultglow{0%,100%{box-shadow:0 0 0 0 rgba(159,208,255,0),inset 0 0 0 1px #0008}50%{box-shadow:0 0 22px 6px rgba(159,208,255,.75),inset 0 0 0 1px #0008}}
+#bGuard.ult{animation:ultglow .6s ease-in-out infinite;border-color:#cfe8ff}
 #bGuard{right:24px;bottom:calc(124px + env(safe-area-inset-bottom));width:62px;height:62px}
 #bSkill{right:100px;bottom:calc(94px + env(safe-area-inset-bottom));width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#b98affcc,#44208acc)!important}
 #bLimit{background:radial-gradient(circle at 35% 30%,#ffe28acc,#b3560fcc)!important;color:#1a1200!important}
@@ -699,6 +701,7 @@ const OK=[['Continue','ok']];
 const foeNames=comp=>comp.map(k=>ENEMY[k].n).join(', ');
 // A real fight for the player. spec:{n,comp,off,drops,c}. mult = reward multiplier (2 when the buck was passed to you).
 const BEYOND='That foe was beyond your steel. Something forged from the Circuit might fare better…';
+const CATAHINT="The Tyrant's light broke over you. Those who stood their ground still stand.";let ULTKO=false; // shown after the Crystal Cataclysm kills you
 async function playerFight(spec,tile,mult){
   const p=G.p,ps=G.m&&G.m.ps,buf=ps?ps.buf:{};if(ps)ps.buf={};if(buf.bounty)mult*=2;
   const res=await battle(spec,tile,buf);
@@ -708,7 +711,7 @@ async function playerFight(spec,tile,mult){
     await card(spec.final?'The Tyrant Falls!':'Victory!',`<div class="rw"><span>EXP${mult>1?' (x2)':''}</span><b>+${exp}</b><span>K-Buks${mult>1?' (x2)':''}</span><b class="gilc">+${gil}</b>${drops.map(d=>`<span>Found</span><b>${d}</b>`).join('')}</div>${ups?`<p><b style="color:#ffd66d">Level up! Now Lv ${p.lvl}</b></p>`:''}${craftNews(p)}`,OK);
   }else{
     const lost=G.m.story?0:Math.floor(p.gil*0.25);p.gil-=lost;const st=S();p.hp=Math.round(st.maxhp*.5);p.mp=Math.max(p.mp,Math.round(st.maxmp*.25));G.m.pos=0;G.doubles=false;const lt=wipeDist(G.m);
-    const hint=spec.final?`<p><i>${BEYOND}</i></p>`:'';
+    const hint=(ULTKO?`<p><i>${CATAHINT}</i></p>`:'')+(spec.final&&!st.sig?`<p><i>${BEYOND}</i></p>`:'');
     const c=await card('Defeated...',`${hint}<p>You wake at the Sanctuary at half health${lost?`, ${lost} Kb lighter`:''}.</p><p>You lose <b style="color:#ff7b7b">${lt} tiles</b> of travel distance.</p>`,spec.final?[['🔨 Crafting','craft','gold'],['Continue','ok']]:OK);
     if(c==='craft'){G.menuTab='craft';renderMenu();$('menu').classList.remove('hidden');await new Promise(r=>{menuClose=r;});}
   }
@@ -946,7 +949,7 @@ const growth=()=>GROW[(G.arena==='cup'||G.arena==='gaunt'||G.arena==='story'||(G
 function mkEnemy(type,lvl,x,y,biome){const b=ENEMY[type],k=lvl-1,D=DF(),gr=growth(),hp=Math.round(b.hp*(1+gr.hp*k)*D.hp);
   return{type,b,lvl,x,y,hp,maxhp:hp,atk:b.atk*1.3*(1+gr.atk*k)*D.atk,def:b.def+k*0.8,r:b.r,weak:b.weak||biome.opp,el:b.el||biome.el,st:'chase',t:rf(.8,1.8),tr:0,mode:'',mult:1,rec:1,
     cx:0,cy:0,hit:false,fq:0,sums:0,stag:0,stagT:0,slow:0,hurt:0,kx:0,ky:0,sdir:Math.random()<.5?1:-1,dead:0};}
-function startBattle(spec,tile,buf){
+function startBattle(spec,tile,buf){ULTKO=false;
   const lvl=Math.max(1,G.p.lvl+spec.off);fixVitals();
   B={spec,biome:tile.biome,R:430,t:0,heals:{lo:0,hi:0},over:false,win:false,endT:0,lvl,st:S(),cam:{x:0,y:150},shake:0,
     pl:{x:0,y:150,fx:0,fy:-1,atkT:0,atkCd:0,combo:0,comboT:0,atkHit:true,dodgeT:0,dodgeCd:0,inv:0,dx:0,dy:0,lungeT:0,hurt:0,cds:{},gcd:0,guard:false,gStart:-9,skCd:0,jumpT:0,jx:0,jy:0,chi:null},
@@ -1171,18 +1174,18 @@ const TYRC={
   ranger:{rush:{cd:6,spd:2.2,rec:1.6},rangeRain:1,hold:6,sig:{rangeRain:0,hold:5}} // rushes in for a burst, then a long recovery to punish
 };
 // Crystal Cataclysm: the round 30 Tyrant's ultimate, at 66% and 33% of its HP. Covers the whole arena; a dodge doesn't save you.
-// Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard, which leaves about 5-10% from full HP, and never kills.
+// Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard (shop steel, about 5% left from full HP) or x sigGuard (signature, about 12% left). A guarded hit never kills.
 // Perfect guard negates it. Lancer's Jump and Monk's Chi Dash pass through it. Staggering it doesn't stop the countdown.
-const ULT={at:[.66,.33],charge:3,mult:1.5,hard:1.6,guard:.88,name:'Crystal Cataclysm'};
+const ULT={at:[.66,.33],charge:3,mult:1.5,hard:1.6,guard:.9,sigGuard:.84,name:'Crystal Cataclysm'};
 function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
   B.fx.push({k:'ring',x:e.x,y:e.y,r:B.R*1.3,t:.6,T:.6,c:'#ffffff'});B.shake=16;B.flash=1;spark(e.x,e.y,'#ff9fc4',40,600);
   if(p.jumpT>0||(p.chi&&p.dodgeT>0)){floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
   if(p.guard&&B.t-p.gStart<.25){objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',16,220);gainLimit(8);p.inv=.25;return;}
-  let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?ULT.guard:1)*(B.takeMul||1));
+  let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?(st.sig?ULT.sigGuard:ULT.guard):1)*(B.takeMul||1));
   if(p.guard){objEv('guard');d=Math.max(0,Math.min(d,P.hp-1));floater(p.x,p.y-46,'GUARD','#9fd0ff',true);}
   SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;P.hp-=d;p.hurt=.4;p.inv=.4;
   floater(p.x,p.y-20,d,'#ff3b3b',true);gainLimit(d/st.maxhp*90);
-  if(P.hp<=0){P.hp=0;endBattle(false);}}
+  if(P.hp<=0){P.hp=0;B.ultKO=1;ULTKO=true;endBattle(false);}}
 const tyrProf=(cls,sig)=>{const c=TYRC[cls]||{};return Object.assign({},TYRC.base,c,sig?c.sig:{},{sig:undefined});};
 const FLANKERS={gloop:1,brute:1,cinder:1,dart:1},HUNTERS={wisp:1,hexer:1,dart:1};
 const HUNT={far:320,after:1.2,spd:1.6}; // ranged foes hunt you down if you stay this far away for this long
@@ -1594,7 +1597,7 @@ const ASAVE='crystal-circuit-arena';
 function arenaBest(){try{return JSON.parse(localStorage.getItem(ASAVE))||{};}catch(e){return{};}}
 function arenaCfg(p){if(!G.ac){const lv=p?p.lvl:5;G.ac={cls:p?p.cls:'warrior',lvl:lv,elvl:lv,weapon:'iron',armour:'leather',up:0,ws:['fire','elemental','cure'],as:['blizzard','elemental','vigor'],pot:2,eth:1,hipot:0,foe:'normal',biome:'any',diff:(p&&p.diff)||'normal'};}return G.ac;}
 function arenaHTML(p){const a=arenaCfg(p),C=CLASSES[a.cls];let h='<p class="note">Practice fights. Pick a class, level and gear, then choose a foe. Nothing you do here touches your heroes, and there are no rewards.</p>';
-  if(G.arenaLast){const r=G.arenaLast;h+=`<div class="ares ${r.win?'w':'l'}"><b>${r.win?'Victory':'Defeated'}</b> vs ${r.n}<br><small>${r.time} · ${r.dmg} damage dealt · ${r.taken} taken${r.best?' · new best time!':''}</small>${r.shadow&&!r.win?`<p><i>${BEYOND}</i></p>`:''}</div>`;if(r.shadow&&!r.win&&p)h+=`<div class="tiles two">${menuTile('craftOpen','arena','🔨','Crafting',{g:'#FFC93D',cls:'wide',sub:SIGS[p.cls].n})}</div>`;}
+  if(G.arenaLast){const r=G.arenaLast;h+=`<div class="ares ${r.win?'w':'l'}"><b>${r.win?'Victory':'Defeated'}</b> vs ${r.n}<br><small>${r.time} · ${r.dmg} damage dealt · ${r.taken} taken${r.best?' · new best time!':''}</small>${r.ultKO?`<p><i>${CATAHINT}</i></p>`:''}${r.shadow&&!r.win&&!r.sig?`<p><i>${BEYOND}</i></p>`:''}</div>`;if(r.shadow&&!r.win&&p)h+=`<div class="tiles two">${menuTile('craftOpen','arena','🔨','Crafting',{g:'#FFC93D',cls:'wide',sub:SIGS[p.cls].n})}</div>`;}
   const eff=Math.max(1,a.lvl+arenaOff(a)),gsA=arenaGS(a),T=FOES[a.foe].tier?TIERS[FOES[a.foe].tier]:null;
   if(FOES[a.foe].shadow)h+=`<button class="gold big" data-act="arenaFight">Fight!<small>Lv ${LVMAX} ${C.n} vs ${FOES[a.foe].n}</small></button><p class="note">The Shadow is the heart of the circuit, as you'll meet it on round 30. Your hero fights at Lv ${LVMAX} with the gear you pick. No rewards, no risk.</p>`;
   else h+=`<button class="gold big" data-act="arenaFight">Fight!<small>Lv ${a.lvl} ${C.n} vs Lv ${eff} ${FOES[a.foe].n}${gsA||(T&&T.off)?` (${[T&&T.off?`${T.off>0?'+':''}${T.off} ${T.n}`:'',gsA?`+${gsA} gear`:''].filter(Boolean).join(', ')})`:''}</small></button>`;
@@ -1620,7 +1623,7 @@ function arenaHero(){const a=G.ac,p=newPlayer(a.cls);Object.assign(p,{lvl:a.lvl,
   p.ws=Array.from({length:ns},(_,i)=>a.ws[i]||null);p.as=Array.from({length:na},(_,i)=>a.as[i]||null);p.gems=[...new Set(p.ws.concat(p.as).filter(Boolean))];return p;}
 function arenaDone(b,win){if(G.arena==='story'){storyBout(b,win);return;}if(G.arena==='cup'){cupFought(b,win);return;}if(G.arena==='gaunt'){gauntFought(b,win);return;}G.arena=false;$('bYield').classList.add('hidden');$('top').classList.remove('arena');
   const k=G.ac.foe,best=arenaBest(),t=b.t;let nb=false;if(win&&(!best[k]||t<best[k])){best[k]=t;nb=!!1;try{localStorage.setItem(ASAVE,JSON.stringify(best));}catch(e){}}
-  G.arenaLast={win,shadow:!!FOES[k].shadow,n:FOES[k].n,time:fmtT(t),dmg:Math.round(b.en.reduce((s,e)=>s+(e.maxhp-Math.max(0,e.hp)),0)),taken:Math.round(b.taken||0),best:nb&&win};
+  G.arenaLast={win,shadow:!!FOES[k].shadow,n:FOES[k].n,time:fmtT(t),dmg:Math.round(b.en.reduce((s,e)=>s+(e.maxhp-Math.max(0,e.hp)),0)),taken:Math.round(b.taken||0),best:nb&&win,ultKO:!!b.ultKO,sig:!!b.st.sig};
   G.retView='arena';setScene('title');document.getElementById('title').scrollTop=0;}
 
 /* ---------------- COLOSSEUM CUPS (your real hero, real rewards) ---------------- */
@@ -1791,7 +1794,7 @@ const STORY=[
    d:'Up the forge road, fire spirits are sparking off a cracked ley-tile. Garrick shouts after you: "Elemental and Fire, linked on your armour!"',
    tips:[[.6,'Cinders burst when they reach you. Guard or dodge the blast'],[5,'An Elemental + Fire link on your armour halves fire damage']]},
   teach:'Equipment, gem slots and linked gems',learn:'Gear, gem slots, links and merchants',
-  j:"Find Garrick Vale in Emberford. Best smith in the county and the only one who won't rob you. Tell him you're my sibling and he'll pretend to be grumpy about it. Let him show you the gem links. I never got the hang of them, and I'd rather you didn't lose because of my bad habits. He told me once that shop steel will carry you round the Circuit, but not through the heart of it. For that you want something forged from the Circuit itself. I laughed at him. I'm not laughing now.",
+  j:"Find Garrick Vale in Emberford. Best smith in the county and the only one who won't rob you. Tell him you're my sibling and he'll pretend to be grumpy about it. Let him show you the gem links. I never got the hang of them, and I'd rather you didn't lose because of my bad habits. He told me once that shop steel will carry you round the Circuit, but not through the heart of it. For that you want something forged from the Circuit itself. I laughed at him. I'm not laughing now. He said one more thing: when the heart blazes, there's no outrunning it. Plant your feet, and go in healthy.",
   intro:'Emberford\'s market ring is loud with hammer-song. In the middle of it all is a forge with its doors thrown open.',
   how:'Gems sit in slots on your weapon and armour. <b>[o]</b> is a single slot and <b>[o=o]</b> a linked pair. <b>Elemental</b> linked with a spell on your <b>weapon</b> adds that element to your strikes. On your <b>armour</b> it halves damage from that element.',
   outro:'Garrick turns your twist of amber dust over in his fingers and goes quiet. "I\'ll keep a pinch of this. For curiosity." Maren brings tea. In the back room, baby Corin sleeps beside a warded Hearthstone. Garrick looks at it a moment too long.',reward:{gil:100}},
@@ -2491,7 +2494,8 @@ function updHud(){
   const low=p.hp/st.maxhp<.3;if(hc.low!==low){hc.low=low;$('hpB').classList.toggle('low',low);}
   const xp=p.lvl>=LVMAX?100:Math.round(clamp(p.exp/need(p.lvl),0,1)*100);if(hc.xp!==xp){hc.xp=xp;$('xpB').firstElementChild.style.width=xp+'%';}
   const lm=Math.round(p.limit);if(hc.lm!==lm){hc.lm=lm;const r=$('lmR');r.style.setProperty('--p',lm);r.classList.toggle('full',lm>=100);}
-  if(B){{const L=healsLeft(p,B);setT('nPot',L.lo?L.lo+'/'+HEALCAP.lo+(L.hi?' +Hi':''):L.hi?'1 Hi':'—');}setT('nEth','x'+p.ether);
+  if(B){{const u=B.en.some(e=>e.hp>0&&e.st==='ult');if(hc.ult!==u){hc.ult=u;$('bGuard').classList.toggle('ult',u);}}
+    {const L=healsLeft(p,B);setT('nPot',L.lo?L.lo+'/'+HEALCAP.lo+(L.hi?' +Hi':''):L.hi?'1 Hi':'—');}setT('nEth','x'+p.ether);
     const rdy=p.limit>=100,lb=$('bLimit');if(lb&&hc.lr!==rdy){hc.lr=rdy;lb.classList.toggle('rdy',rdy);lb.style.opacity=rdy?1:.35;}
     const sb=$('spells').children;for(let i=1;i<sb.length;i++){const id=B.spells[i-1];op(sb[i],(B.pl.cds[id]||0)<=0&&p.mp>=GEMS[id].mp*(st.spread.includes(id)?1.5:1),'.4');}
     op($('bDodge'),B.pl.dodgeCd<=0,'.45');op($('bSkill'),B.pl.skCd<=0,'.4');}
