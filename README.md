@@ -25,6 +25,16 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.9.0 · 8 December 2026
+- **The high road: new gear from Lv 16 to 28.** Seven weapon tiers (Rimeglass, Shardsteel, Heartstone, Hollowmoon, Prismforged, Leystorm, Starforged) and seven armour tiers (Leyweave Mail, Shardplate, Heartstone Mail, Moonsilk Coat, Prism Plate, Briar Aegis, Starforged Plate). One tier every 2 levels, small steps (+2 to +3 ATK, +2 DEF), up to 5 gem sockets, and a trait on every piece. Top kit costs around 8,000 Kb, a goal across several circuits.
+- **Gear score is capped at +10.** Past that, better gear is a real edge instead of being matched by tougher enemies.
+- **Signature weapons.** Your class signature is now a crafted weapon (Oathblade, Tiger Prayer Fists, Starfall Staff, Piercing Longbow, Dragoon Lance, Mirror Aegis Mace) with its skill change, crits, faster stagger, faster Limit and healing on hit. Craft it any time, equip it at Lv 30. Crafting shows it side by side with Dragonbone and the best shop weapon. Heroes who already crafted their signature item find the weapon in their bag.
+- **The road to the heart.** Rounds 21 to 24 are marked 💀 Tougher than you. Round 25 brings a new boss, the Heartwarden, who drops a Boss Core. Felix's Journal and the merchants have a word of warning about the final battle.
+- **Tyrant's Shadow:** a new Colosseum practice fight against the round 30 boss, at Lv 30 with the gear you pick. No rewards, no risk.
+- Your first Boss Core or essence now lights up Crafting.
+- **Balance:** Deadly fights are a little gentler (5 levels above you, +20% HP). Story, Cups and the Gauntlet are back to the enemy strength they were tuned for.
+- Shop and forge prices now show in Kb.
+
 ### 1.8.0 · 7 December 2026
 - **Enemies match your gear.** Enemy level now comes from your level plus a gear score (weapon and armour tier, plus forge level). The fight preview shows it, e.g. "Enemy Lv 18 (+8 for your gear)". New kit still feels stronger, but it no longer flattens every fight.
 - **Fate tiers are further apart.** Easy is 3 levels below you, Hard 3 above with 15% more HP, Deadly 6 above with 30% more HP. Easy is still the breather.
