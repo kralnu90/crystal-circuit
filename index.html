@@ -353,8 +353,8 @@ const CLASSES={
    hp:1.1,mp:.9,str:1.1,mag:.8,def:1.1,spd:1,   atk:{type:'arc',reach:78,cos:.2,cd:.3,dmg:1,hits:3},     skill:{id:'whirl',n:'WHIRL',cd:6}},
  monk:    {n:'Monk',    wpn:'Gauntlets',c:'#ffb35c',d:'Very fast 5-hit fists at close range, quick on its feet. Skill: Chi Dash strikes through enemies.',
    hp:1,mp:.8,str:1,mag:.7,def:.9,spd:1.15,     atk:{type:'arc',reach:62,cos:.1,cd:.17,dmg:.62,hits:5},  skill:{id:'chi',n:'CHI DASH',cd:5}},
- mage:    {n:'Mage',    wpn:'Staff',    c:'#c78bff',d:'Fragile. Fires magic bolts from range, big MP pool that slowly refills, stronger spells. Skill: Meteor.',
-   hp:.8,mp:1.6,str:.6,mag:1.35,def:.8,spd:1,   atk:{type:'shot',stat:'mag',cd:.42,dmg:1,sp:480},        skill:{id:'meteor',n:'METEOR',cd:10},mpRegen:1,spell:1.2},
+ mage:    {n:'Mage',    wpn:'Staff',    c:'#c78bff',d:'Fragile. Fires magic bolts from range, big MP pool, slightly stronger spells. Skill: Meteor.',
+   hp:.8,mp:1.6,str:.6,mag:1.35,def:.8,spd:1,   atk:{type:'shot',stat:'mag',cd:.42,dmg:1,sp:480},        skill:{id:'meteor',n:'METEOR',cd:10},spell:1.1},
  ranger:  {n:'Ranger',  wpn:'Bow',      c:'#8dffb0',d:'Fast arrows from a distance, light armour. Arrows lose power at point-blank range, so keep your distance. Skill: Volley fires a fan of seven arrows.',
    hp:.9,mp:1,str:1.05,mag:.9,def:.85,spd:1.1,  atk:{type:'shot',stat:'str',cd:.36,dmg:.87,sp:640,close:.7},       skill:{id:'volley',n:'VOLLEY',cd:6}},
  lancer:  {n:'Lancer',  wpn:'Lance',    c:'#7fe3e3',d:'Long, narrow thrusts that need good aim. Skill: Jump leaps untouchable, then crashes down.',
@@ -401,11 +401,11 @@ const ENEMY={
 function mkHeroTypes(){for(const k in CLASSES){const C=CLASSES[k];ENEMY['h_'+k]={hero:k,phys:1,n:C.n,hp:Math.round(420*C.hp),atk:Math.round(12*(k==='mage'?C.mag:C.str)),def:Math.round(3*C.def),spd:Math.round(185*C.spd),r:15,c:C.c,exp:0,gil:0};}}
 // Gems slot into weapons (like materia). Spell gems give combat spells, passive gems give bonuses.
 const GEMS={
- fire:    {n:'Fire',    kind:'spell',el:'fire',mp:4,pow:1.6,cd:1.4,price:120,d:'Homing fireball.'},
- blizzard:{n:'Blizzard',kind:'spell',el:'ice', mp:4,pow:1.3,cd:1.6,price:150,d:'Ice shard that slows.'},
- thunder: {n:'Thunder', kind:'spell',el:'bolt',mp:5,pow:1.8,cd:1.9,price:150,d:'Instant strike, small blast.'},
- aero:    {n:'Aero',    kind:'spell',el:'wind',mp:5,pow:1.2,cd:2.2,price:150,d:'Gust around you, knocks foes back.'},
- cure:    {n:'Cure',    kind:'spell',el:null,  mp:8,pow:0,  cd:4.0,price:120,d:'Restore some HP.'},
+ fire:    {n:'Fire',    kind:'spell',el:'fire',mp:20,pow:1.6,cd:1.4,price:120,d:'Homing fireball.'},
+ blizzard:{n:'Blizzard',kind:'spell',el:'ice', mp:20,pow:1.3,cd:1.6,price:150,d:'Ice shard that slows.'},
+ thunder: {n:'Thunder', kind:'spell',el:'bolt',mp:25,pow:1.8,cd:1.9,price:150,d:'Instant strike, small blast.'},
+ aero:    {n:'Aero',    kind:'spell',el:'wind',mp:25,pow:1.2,cd:2.2,price:150,d:'Gust around you, knocks foes back.'},
+ cure:    {n:'Cure',    kind:'spell',el:null,  mp:30,pow:0,  cd:4.0,price:120,d:'Restore some HP.'},
  vigor:   {n:'Vigor',   kind:'passive',price:200,d:'+20% max HP.'},
  focus:   {n:'Focus',   kind:'passive',price:200,d:'+20% Magic.'},
  fury:    {n:'Fury',    kind:'passive',price:260,d:'Limit gauge fills 50% faster.'},
@@ -1004,7 +1004,7 @@ function hurtPlayer(raw,src,el,ranged){
   const p=B.pl,st=B.st;if(B.over||p.inv>0||p.jumpT>0)return;
   let d=Math.max(1,raw-st.def*0.5);
   if(p.guard&&B.t-p.gStart<.25){ // PERFECT GUARD: tapped guard just before the hit
-    objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);G.p.mp=Math.min(st.maxmp,G.p.mp+3);p.inv=.25;
+    objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);p.inv=.25;
     if(src&&src.hp>0){src.stag+=src.b.boss?25:45;if(st.cls.reflect)hitEnemy(src,raw*2+st.def,null,30,300,0,0);}return;}
   const rs=el&&st.res.includes(el);if(rs)d*=.5;
   if(p.guard){objEv('guard');d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0)hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);}
@@ -1020,7 +1020,7 @@ function swingHit(){
   for(const e of B.en){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>reach+e.r)continue;
     const dot=d<e.r?1:(dx*p.fx+dy*p.fy)/d;if(dot<cosA)continue;
     hitEnemy(e,st.str*A.dmg*(fin?1.7:1)*rf(.9,1.1),st.wEl,fin?16:8*A.dmg,fin?600:250,p.fx,p.fy,true);any=true;}
-  if(any){gainLimit(fin?6:3*A.dmg);G.p.mp=Math.min(st.maxmp,G.p.mp+(fin?2:1)+(st.mphit?1:0));if(fin)B.shake=5;}
+  if(any){gainLimit(fin?6:3*A.dmg);if(fin)B.shake=5;}
   B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(p.fy,p.fx),r:reach,w:Math.acos(clamp(cosA,-1,1)),t:.16,T:.16,fin,c:st.wEl?EL[st.wEl].c:null});
 }
 function aoe(x,y,r,dmg,el,stag,kb){for(const q of B.en){const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy)||1;if(d<r+q.r)hitEnemy(q,dmg,el,stag,kb,dx/d,dy/d);}}
@@ -1097,7 +1097,6 @@ function upPlayer(dt){
   p.atkT-=dt;p.atkCd-=dt;p.comboT-=dt;p.skAnim=(p.skAnim||0)-dt;p.dodgeT-=dt;p.dodgeCd-=dt;p.inv-=dt;p.lungeT-=dt;p.hurt-=dt;p.gcd-=dt;p.skCd-=dt;
   for(const k in p.cds)p.cds[k]-=dt;
   if(B.reflT>0)B.reflT-=dt;if(p.chain&&B.t>p.chainUntil){p.chain=false;p.skCd=Math.max(p.skCd,p.cdEnd-B.t);}
-  if(st.cls.mpRegen)P.mp=Math.min(st.maxmp,P.mp+dt*st.cls.mpRegen);
   if(st.regen&&P.hp>0)P.hp=Math.min(st.maxhp,P.hp+st.maxhp*.004*dt);
   if(p.jumpT>0){ // Lancer's Jump: untouchable in the air, then crash down on the target
     p.jumpT-=dt;const k=Math.min(1,dt*6);p.x+=(p.jx-p.x)*k;p.y+=(p.jy-p.y)*k;inp.dodgeP=false;
@@ -1300,7 +1299,7 @@ function upProjectiles(dt){
     if(q.home&&q.home.hp>0){const dx=q.home.x-q.x,dy=q.home.y-q.y,d=Math.hypot(dx,dy)||1;q.vx+=(dx/d*440-q.vx)*Math.min(1,dt*7);q.vy+=(dy/d*440-q.vy)*Math.min(1,dt*7);}
     q.x+=q.vx*dt;q.y+=q.vy*dt;
     if(Math.hypot(q.x,q.y)>B.R+30)q.life=0;
-    if(q.from==='p'){for(const e of B.en){if(e.hp>0&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+q.r){if(q.pierce){const hs=q.hs||(q.hs=new Set());if(!hs.has(e)){hs.add(e);const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,7,120,q.vx/s,q.vy/s);}continue;}const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,q.basic?7:12,q.basic?120:200,q.vx/s,q.vy/s,q.basic);if(q.slow)e.slow=3;if(q.basic){gainLimit(2);G.p.mp=Math.min(B.st.maxmp,G.p.mp+(B.st.mphit?1.2:.6));}q.life=0;break;}}}
+    if(q.from==='p'){for(const e of B.en){if(e.hp>0&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+q.r){if(q.pierce){const hs=q.hs||(q.hs=new Set());if(!hs.has(e)){hs.add(e);const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,7,120,q.vx/s,q.vy/s);}continue;}const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,q.basic?7:12,q.basic?120:200,q.vx/s,q.vy/s,q.basic);if(q.slow)e.slow=3;if(q.basic){gainLimit(2);}q.life=0;break;}}}
     else if(B.reflT>0&&Math.hypot(p.x-q.x,p.y-q.y)<q.r+42){q.vx*=-1.3;q.vy*=-1.3;q.from='p';q.dmg*=1.5;q.home=null;q.c='#ffe9a8';q.life=2;spark(q.x,q.y,'#ffe9a8',6,160);}
     else if(!B.over&&Math.hypot(p.x-q.x,p.y-q.y)<q.r+12){if(p.inv<=0&&p.jumpT<=0){hurtPlayer(q.dmg,q.src,null,true);q.life=0;}}
   }
@@ -1320,7 +1319,7 @@ function shopVisit(){G.stock=rollStock();G.shop=true;openMenu('hub');return new 
 function openMenu(tab){G.menuTab=tab||'hub';renderMenu();$('menu').classList.remove('hidden');}
 function closeMenu(){$('menu').classList.add('hidden');G.shop=false;fixVitals();save();if(menuClose){const r=menuClose;menuClose=null;r();}}
 const btn=(label,act,arg,dis,cls)=>`<button class="sm ${cls||''}" data-act="${act}" data-arg="${arg}" ${dis?'disabled':''}>${label}</button>`;
-const wTr=w=>[w.el?`${EL[w.el].n} strikes`:'',w.drain?'heals from hits':'',w.crit?'15% crits':'',w.mphit?'+MP per hit':'',w.stag?'staggers faster':'',w.limit?'Limit fills faster':''].filter(Boolean);
+const wTr=w=>[w.el?`${EL[w.el].n} strikes`:'',w.drain?'heals from hits':'',w.crit?'15% crits':'',w.stag?'staggers faster':'',w.limit?'Limit fills faster':''].filter(Boolean);
 function wDesc(id){const w=wOf(id,G.p.cls),u=G.p.up[id]||0,t=wTr(w);return `ATK ${w.atk+2*u} · MAG ${w.mag+u} · slots ${sockTxt(layoutOf('w',id))}${t.length?' · <b style="color:#ffd66d">'+t.join(', ')+'</b>':''}`;}
 const aTr=a=>[a.res?`halves ${EL[a.res].n}`:'',a.mp?`+${a.mp} MP`:'',a.regen?'regenerates in fights':'',a.thorns?'thorns':'',a.dodge?'faster dodge':'',a.guard?'guard blocks 85%':''].filter(Boolean);
 function aDesc(id){const a=ARMOUR[id],u=G.p.up[id]||0,t=aTr(a);return `DEF ${a.def+2*u} · HP +${a.hp+6*u} · slots ${sockTxt(layoutOf('a',id))}${t.length?' · <b style="color:#ffd66d">'+t.join(', ')+'</b>':''}`;}
@@ -1611,7 +1610,7 @@ function arenaHTML(p){const a=arenaCfg(p),C=CLASSES[a.cls];let h='<p class="note
   const step=(k,label,val,sub)=>`<div class="ac-row"><div><b>${label}</b>${sub?`<small>${sub}</small>`:''}</div><div class="step"><button class="sm" data-act="ac" data-arg="${k}:-1">−</button><span>${val}</span><button class="sm" data-act="ac" data-arg="${k}:+1">+</button></div></div>`;
   h+='<h3>Class</h3><div class="tiles">'+Object.keys(CLASSES).map(k=>menuTile('ac','cls:'+k,CLASS_GLYPH[k],CLASSES[k].n,{g:CLASSES[k].c,on:k===a.cls})).join('')+'</div>';
   h+='<h3>Levels</h3>'+step('lvl','Your level',a.lvl)+step('elvl','Enemy level',a.elvl,a.elvl===a.lvl?'Even fight':a.elvl>a.lvl?`${a.elvl-a.lvl} above you`:`${a.lvl-a.elvl} below you`);
-  const wo=Object.keys(WEAPONS).map(k=>{const w=wOf(k,a.cls);return `<option value="${k}"${k===a.weapon?' selected':''}>${k==='sig'?w.pre+' (signature, Lv 30)':w.pre+' '+C.wpn} · ATK ${w.atk} MAG ${w.mag}${w.el?' · '+w.el:''}${w.drain?' · drain':''}${w.crit?' · crit':''}${w.stag?' · stagger':''}${w.mphit?' · MP on hit':''}${w.limit?' · limit':''}</option>`;}).join('');
+  const wo=Object.keys(WEAPONS).map(k=>{const w=wOf(k,a.cls);return `<option value="${k}"${k===a.weapon?' selected':''}>${k==='sig'?w.pre+' (signature, Lv 30)':w.pre+' '+C.wpn} · ATK ${w.atk} MAG ${w.mag}${w.el?' · '+w.el:''}${w.drain?' · drain':''}${w.crit?' · crit':''}${w.stag?' · stagger':''}${w.limit?' · limit':''}</option>`;}).join('');
   const ao=Object.keys(ARMOUR).map(k=>{const r=ARMOUR[k];return `<option value="${k}"${k===a.armour?' selected':''}>${r.n} · DEF ${r.def} HP +${r.hp}${r.res?' · resists '+r.res:''}${r.mp?' · MP +'+r.mp:''}${r.regen?' · regen':''}${r.thorns?' · thorns':''}${r.dodge?' · dodge':''}${r.guard?' · guard':''}</option>`;}).join('');
   const socks=(where,L,arr)=>{let i=0,o='<div class="socks">';for(const g of L){o+=`<div class="sg${g===2?' link':''}">`;for(let j=0;j<g;j++){const cur=arr[i]||'';o+=(j?'<i>⟷</i>':'')+`<select data-ac="${where}${i}"><option value="">empty</option>${Object.keys(GEMS).map(k=>`<option value="${k}"${k===cur?' selected':''}>${GEMS[k].n}</option>`).join('')}</select>`;i++;}o+='</div>';}return o+'</div>';};
   h+='<h3>Gear</h3>'+`<select data-ac="weapon">${wo}</select>`+socks('ws',WEAPONS[a.weapon].slots,a.ws)+`<select data-ac="armour">${ao}</select>`+socks('as',ARMOUR[a.armour].slots,a.as);
