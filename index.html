@@ -1176,7 +1176,8 @@ const TYRC={
 // Crystal Cataclysm: the round 30 Tyrant's ultimate, at 66% and 33% of its HP. Covers the whole arena; a dodge doesn't save you.
 // Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard (shop steel, about 5% left from full HP) or x sigGuard (signature, about 12% left). A guarded hit never kills. With a signature an unguarded hit leaves you on 1% instead of a KO.
 // Perfect guard negates it. Lancer's Jump and Monk's Chi Dash pass through it. Staggering it doesn't stop the countdown.
-const ULT={at:[.66,.33],charge:3,mult:1.5,hard:1.6,guard:.9,sigGuard:.84,name:'Crystal Cataclysm'};
+// Aftershock: straight after, it presses with ULT.after (rain, charge, rain) and barely pauses, about 4s, before you can settle and heal.
+const ULT={at:[.66,.33],after:['rain','charge','rain'],charge:3,mult:1.5,hard:1.6,guard:.9,sigGuard:.84,name:'Crystal Cataclysm'};
 function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
   B.fx.push({k:'ring',x:e.x,y:e.y,r:B.R*1.3,t:.6,T:.6,c:'#ffffff'});B.shake=16;B.flash=1;spark(e.x,e.y,'#ff9fc4',40,600);
   if(p.jumpT>0||(p.chi&&p.dodgeT>0)){floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
@@ -1201,14 +1202,14 @@ function upEnemies(dt){
   for(const e of B.en.slice()){
     if(e.hp<=0)continue;e.hurt-=dt;e.slow-=dt;
     e.x+=e.kx*dt;e.y+=e.ky*dt;const dk=Math.exp(-8*dt);e.kx*=dk;e.ky*=dk;
-    if(e.stagT>0){e.stagT-=dt;e.airT=0;e.dgT=0;if(e.st==='ult'){e.ultT-=dt;if(e.ultT<=0){cataclysm(e);e.st='rec';e.t=1.4;}}} // a stagger doesn't stop the Cataclysm
+    if(e.stagT>0){e.stagT-=dt;e.airT=0;e.dgT=0;if(e.st==='ult'){e.ultT-=dt;if(e.ultT<=0){cataclysm(e);e.st='rec';e.t=.3;e.after=ULT.after.slice();}}} // a stagger doesn't stop the Cataclysm
     else if(e.b.hero&&(e.airT>0||e.dgT>0))heroMove(e,dt);
     else{
       const rage=e.b.boss&&e.hp<e.maxhp/2?(e.type==='tyrant'?1.4:1.2):1,sl=(e.slow>0?.5:1)*rage,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,sp=e.b.spd*sl*dt;
       e.t-=dt*sl;
       if(e.keepOff&&e.st!=='ult'&&e.st!=='dash'&&!(e.leapT>0)&&(e.ultN||0)<ULT.at.length&&e.hp<=e.maxhp*ULT.at[e.ultN||0]){ // Crystal Cataclysm begins
         e.ultN=(e.ultN||0)+1;e.st='ult';e.ultT=ULT.charge;e.rushing=0;B.shake=5;floater(e.x,e.y-e.r-40,ULT.name.toUpperCase(),'#ff5a5a',true);}
-      if(e.st==='ult'){e.ultT-=dt;if(e.ultT<=0){cataclysm(e);e.st='rec';e.t=1.4;}}
+      if(e.st==='ult'){e.ultT-=dt;if(e.ultT<=0){cataclysm(e);e.st='rec';e.t=.3;e.after=ULT.after.slice();}}
       else if(e.st==='dash'){ // charging in a locked direction
         if(e.b.hero){const a0=Math.atan2(e.cy,e.cx),da=((Math.atan2(uy,ux)-a0+9.425)%6.283)-3.1416,na=a0+clamp(da,-2.6*dt,2.6*dt);e.cx=Math.cos(na);e.cy=Math.sin(na);}
         e.x+=e.cx*e.dsp*dt;e.y+=e.cy*e.dsp*dt;
@@ -1228,7 +1229,7 @@ function upEnemies(dt){
             if(e.type==='cinder'){e.hp=0;e.dead=.4;spark(e.x,e.y,e.b.c,20,300);}
             if(m==='flurry'&&--e.fq>0){e.st='wind';e.t=e.T=MULTIMIN;}}
         }
-      }else if(e.st==='rec'){if(e.t<=0){e.st='chase';e.t=(e.b.boss?rf(.7,1.4):(e.type==='wisp'||e.type==='hexer')?rf(1.4,2.1):rf(.4,1))*DF().rec;if(e.prof){e.t*=e.prof.pace;if(e.rushRec){e.t+=e.prof.rush.rec;e.rushRec=0;}}}}
+      }else if(e.st==='rec'){if(e.t<=0){e.st='chase';e.t=(e.b.boss?rf(.7,1.4):(e.type==='wisp'||e.type==='hexer')?rf(1.4,2.1):rf(.4,1))*DF().rec;if(e.after&&e.after.length)e.t=.05;else if(e.prof){e.t*=e.prof.pace;if(e.rushRec){e.t+=e.prof.rush.rec;e.rushRec=0;}}}}
       else if(e.b.hero)heroAI(e,dt,d,ux,uy,sp);
       else if(e.b.boss){
         const ty=e.type==='tyrant'&&e.keepOff,P=ty?e.prof:null;
@@ -1248,7 +1249,9 @@ function upEnemies(dt){
             if(d<e.r+130)ok.push(...P.close.filter(q=>!(P.noRing&&q==='ring')));
             else{if(!P.rangeRain)ok=ok.filter(q=>q!=='rain');ok.push(...P.far);if(!press)for(let i=0;i<P.hold;i++)ok.push('hold');}} // up close it reaches for ring and rain; at range it bides its time
           let m=ok.length?pick(ok):null;
-          if(ty&&e.rushing){if(d<e.r+100){m=P.noMelee?'rain':'flurry';e.rushing=0;e.rushRec=1;}else m='wait';}
+          const aft=ty&&e.after&&e.after.length; // aftershock
+          if(aft){m=e.after.shift();if(m==='charge'&&d<=120)m='rain';}
+          else if(ty&&e.rushing){if(d<e.r+100){m=P.noMelee?'rain':'flurry';e.rushing=0;e.rushRec=1;}else m='wait';}
           else if(ty&&e.ringNext){m=P.noRing&&P.after==='ring'?'rain':P.after;e.ringNext=0;}
           else if(ty&&P.rush&&e.rushCd<=0&&d>P.keep-60){m='rush';}
           else if(ty&&d<e.r+130&&e.leapCd<=0)m='leap'; // crowded: leap clear, then answer with a ring
@@ -1256,8 +1259,8 @@ function upEnemies(dt){
           if(m==='slam')windup(e,'slam',e.type==='lockwarden'?1.35:1.0,155,e.type==='lockwarden'?1.3:1.6,1.1);
           else if(m==='flurry'){windup(e,'flurry',.7,125,.8,1.1);e.fq=4;}
           else if(m==='ring')windup(e,'ring',.7,0,1,.9);
-          else if(m==='charge'){windup(e,'charge',.8,0,1.7,1.0);e.cx=ux;e.cy=uy;e.dsp=600;e.dur=.5;}
-          else if(m==='rain'){B.zn.push({x:p.x,y:p.y,r:78,t:1,T:1,dmg:e.atk*1.3,from:'e',el:e.el});for(let i=0;i<3;i++){const a=rf(0,6.28),r=rf(90,170);B.zn.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,r:78,t:1.1+i*.15,T:1.1+i*.15,dmg:e.atk*1.3,from:'e',el:e.el});}e.st='rec';e.t=1.2*(ty?P.pace:1);}
+          else if(m==='charge'){windup(e,'charge',.8,0,1.7,aft?.35:1.0);e.cx=ux;e.cy=uy;e.dsp=600;e.dur=.5;}
+          else if(m==='rain'){B.zn.push({x:p.x,y:p.y,r:78,t:1,T:1,dmg:e.atk*1.3,from:'e',el:e.el});for(let i=0;i<3;i++){const a=rf(0,6.28),r=rf(90,170);B.zn.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,r:78,t:1.1+i*.15,T:1.1+i*.15,dmg:e.atk*1.3,from:'e',el:e.el});}e.st='rec';e.t=aft?.4:1.2*(ty?P.pace:1);}
           else if(m==='rush'){e.rushing=1;e.rushCd=P.rush.cd;spark(e.x,e.y,'#ff5a5a',14,300);floater(e.x,e.y-e.r-20,'!','#ff5a5a',true);e.t=.1;}
           else if(m==='wait')e.t=.1;
           else if(m==='leap'){e.leapCd=P.leapCd*P.pace;e.leapT=P.leapT;const cx=-e.x/(Math.hypot(e.x,e.y)||1),cy=-e.y/(Math.hypot(e.x,e.y)||1),w=Math.hypot(e.x,e.y)/B.R,lx=-ux+cx*w*1.2,ly=-uy+cy*w*1.2,l=Math.hypot(lx,ly)||1;e.lx=lx/l;e.ly=ly/l;spark(e.x,e.y,e.b.c,12,260);e.ringNext=1;e.t=P.leapT+.05;}
