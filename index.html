@@ -202,21 +202,21 @@ button.sm{padding:6px 10px;font-size:13px}
 .sg div{display:flex;justify-content:space-between}
 .gilc{color:#ffd66d;font-weight:700}
 
-#chud .cb{position:fixed;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.1;background:radial-gradient(circle at 35% 30%,#4a62d8cc,#141d60cc);touch-action:none}
-#chud .cb small{font-size:9px;opacity:.85;font-weight:500}
-#bAtk{right:16px;bottom:calc(26px + env(safe-area-inset-bottom));width:88px;height:88px;font-size:15px!important;background:radial-gradient(circle at 35% 30%,#ff8a6bcc,#8c1d2bcc)!important}
-#bDodge{right:114px;bottom:calc(20px + env(safe-area-inset-bottom));width:62px;height:62px}
+#chud .cb{position:fixed;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(12px*var(--bs,1));line-height:1.1;background:radial-gradient(circle at 35% 30%,#4a62d8cc,#141d60cc);touch-action:none}
+#chud .cb small{font-size:calc(9px*var(--bs,1));opacity:.85;font-weight:500}
+#bAtk{right:calc(16px*var(--bs,1));bottom:calc(26px*var(--bs,1) + env(safe-area-inset-bottom));width:calc(88px*var(--bs,1));height:calc(88px*var(--bs,1));font-size:calc(15px*var(--bs,1))!important;background:radial-gradient(circle at 35% 30%,#ff8a6bcc,#8c1d2bcc)!important}
+#bDodge{right:calc(114px*var(--bs,1));bottom:calc(20px*var(--bs,1) + env(safe-area-inset-bottom));width:calc(62px*var(--bs,1));height:calc(62px*var(--bs,1))}
 @keyframes ultglow{0%,100%{box-shadow:0 0 0 0 rgba(159,208,255,0),inset 0 0 0 1px #0008}50%{box-shadow:0 0 22px 6px rgba(159,208,255,.75),inset 0 0 0 1px #0008}}
 #bGuard.ult{animation:ultglow .6s ease-in-out infinite;border-color:#cfe8ff}
-#bGuard{right:24px;bottom:calc(124px + env(safe-area-inset-bottom));width:62px;height:62px}
-#bSkill{right:100px;bottom:calc(94px + env(safe-area-inset-bottom));width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#b98affcc,#44208acc)!important}
+#bGuard{right:calc(24px*var(--bs,1));bottom:calc(124px*var(--bs,1) + env(safe-area-inset-bottom));width:calc(62px*var(--bs,1));height:calc(62px*var(--bs,1))}
+#bSkill{right:calc(100px*var(--bs,1));bottom:calc(94px*var(--bs,1) + env(safe-area-inset-bottom));width:calc(64px*var(--bs,1));height:calc(64px*var(--bs,1));background:radial-gradient(circle at 35% 30%,#b98affcc,#44208acc)!important}
 #bLimit{background:radial-gradient(circle at 35% 30%,#ffe28acc,#b3560fcc)!important;color:#1a1200!important}
 #bLimit.rdy{animation:pulse .7s infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 22px 6px #ffc24d}}
-#spells{position:fixed;right:10px;bottom:calc(198px + env(safe-area-inset-bottom));display:flex;gap:6px}
-#spells .cb,#items .cb{position:static!important;width:52px;height:52px;font-size:11px!important}
+#spells{position:fixed;right:10px;bottom:calc(198px*var(--bs,1) + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;max-width:calc(100vw - 20px);gap:6px}
+#spells .cb,#items .cb{position:static!important;width:calc(52px*var(--bs,1));height:calc(52px*var(--bs,1));font-size:calc(11px*var(--bs,1))!important}
 #items{position:fixed;left:10px;top:calc(150px + env(safe-area-inset-top));display:flex;gap:8px}
-#items .cb{width:48px;height:48px}
+#items .cb{width:calc(48px*var(--bs,1));height:calc(48px*var(--bs,1))}
 #khelp{position:fixed;left:10px;bottom:8px;font-size:11px;opacity:.5;pointer-events:none}
 @media (pointer:coarse){#khelp{display:none}}
 /* Story mode: Felix's journal pages */
@@ -314,8 +314,11 @@ const THEME = {
   ms: { tap: 100, hop: 180, select: 220, play: 450, draw: 350, flip: 300, glint: [6000, 10000], sweep: 8000, sigilTurn: 90000 }
 };
 let SPD=1,TS=1; // SPD speeds up board waits (Settings > Board speed); TS is a test hook for battle time
-const SET=(()=>{try{return Object.assign({sound:true,shake:true,speed:'normal'},JSON.parse(localStorage.getItem('cc-settings'))||{});}catch(e){return{sound:true,shake:true,speed:'normal'};}})();
-function applySet(){SPD=SET.speed==='fast'?2.2:1;try{localStorage.setItem('cc-settings',JSON.stringify(SET));}catch(e){}}
+const SET=(()=>{try{return Object.assign({sound:true,shake:true,speed:'normal',btn:'normal'},JSON.parse(localStorage.getItem('cc-settings'))||{});}catch(e){return{sound:true,shake:true,speed:'normal'};}})();
+// Fight button sizes (Settings > Button size)
+const BTNSZ={small:{n:'Small',v:.85},normal:{n:'Normal',v:1},large:{n:'Large',v:1.2},xl:{n:'Extra large',v:1.4}},BTNORD=['small','normal','large','xl'];
+function applySet(){SPD=SET.speed==='fast'?2.2:1;if(!BTNSZ[SET.btn])SET.btn='normal';try{document.documentElement.style.setProperty('--bs',BTNSZ[SET.btn].v);}catch(e){}try{localStorage.setItem('cc-settings',JSON.stringify(SET));}catch(e){}}
+applySet();
 let AC=null,lastHit=0;
 function tone(f,d,type,v,when){if(!SET.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(when||0);o.type=type||'square';o.frequency.setValueAtTime(f,t);
@@ -1169,8 +1172,8 @@ const TYRC={
   // Shop steel: it uses its heavy attacks (rain at range, charges, slams). Circuit-forged signature: it turns wary and keeps to the lighter ring.
   warrior:{rangeRain:1,hold:0,leapCd:1.8,pace:.4,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam','rain'],     // keep-away; leaps out of your combos
     sig:{rangeRain:0,hold:3,leapCd:2.5,pace:1,after:'ring',far:[],close:['ring','rain','rain']}},
-  monk:{rangeRain:1,hold:1,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam'],        // keep-away, rains on the gap: Chi Dash through it
-    sig:{rangeRain:0,hold:3,after:'ring',far:[],close:['ring','ring','rain']}},
+  monk:{rangeRain:1,hold:1,leapCd:4,leapSpd:560,pace:1.15,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam'], // keeps away, but leaps less and slower, so a Monk that gets close can stay close
+    sig:{rangeRain:0,hold:3,leapCd:5,pace:1.25,after:'ring',far:[],close:['ring','ring','rain']}},
   lancer:{circle:1,rangeRain:1,hold:0,leapCd:1.8,pace:.7,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam','rain'], // circles hard, so thrusts need aim
     sig:{rangeRain:0,hold:2,leapCd:2.5,pace:1,after:'ring',far:[],close:['ring','rain','ring','rain']}},
   guardian:{hold:0,noMelee:1,sums:5,pace:.22,after:'rain',rangeRain:1,far:['rain','rain','charge'],close:['rain','rain','rain'], // zones you have to leave instead of guarding
@@ -1344,7 +1347,7 @@ function renderMenu(){
       +menuTile('howto',null,'❓','How to play',{g:'#22D39A'})+(G.shop?'':menuTile('toTitle',null,'🏠','Save & quit',{g:'#FF3D5A'}))+'</div>';
   }else if(T==='craft'){h+=craftHTML(p);
   }else if(T==='settings'){
-    h+='<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+'</div>';
+    h+='<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+'</div>';
   }else if(T==='status'){
     h+=`<h3>${st.cls.n} - Level ${p.lvl}</h3><div class="sg"><div>HP<b>${Math.ceil(p.hp)} / ${st.maxhp}</b></div><div>MP<b>${Math.floor(p.mp)} / ${st.maxmp}</b></div><div>Strength<b>${st.str}</b></div><div>Magic<b>${st.mag}</b></div><div>Defence<b>${st.def}</b></div><div>Next level<b>${p.lvl>=LVMAX?'Max level':need(p.lvl)-p.exp+' EXP'}</b></div><div>Battles won<b>${p.wins}</b></div><div>Circuits played<b>${p.matches}</b></div><div>Podium golds<b>${p.golds}</b></div><div>Tyrants slain<b>${p.crowns}</b></div></div>`;
     h+=`<p style="font-size:12.5px;opacity:.8;margin:8px 0 0">${st.cls.d}</p>`;
@@ -1492,7 +1495,7 @@ const ACT={
   async cupCash(){const C=G.cup;if(!C)return;if(C.round===0){const r=await card('Walk away?','<p>You lose the entry fee.</p>',[['Walk away','go'],['Stay','no']]);if(r!=='go')return;}cupEnd('cash');},
   yieldFight(){if(B&&!B.over&&G.arena){if(G.arena==='gaunt'){card('Give up?','<p>Leaving counts as a fall: you lose everything banked in this run.</p>',[['Give up','go'],['Keep fighting','no']]).then(r=>{if(r==='go'&&B&&!B.over)endBattle(false);});return;}if(G.arena==='cup'){card('Give up?','<p>Leaving counts as a defeat: you keep half the purse.</p>',[['Give up','go'],['Keep fighting','no']]).then(r=>{if(r==='go'&&B&&!B.over)endBattle(false);});return;}endBattle(false);}},
   view(v){G.view=v;G.picking=false;renderTitle();document.getElementById('title').scrollTop=0;},
-  setTog(k){if(k==='sound')SET.sound=!SET.sound;else if(k==='shake')SET.shake=!SET.shake;else SET.speed=SET.speed==='fast'?'normal':'fast';applySet();if(!$('menu').classList.contains('hidden'))renderMenu();else renderTitle();},
+  setTog(k){if(k==='sound')SET.sound=!SET.sound;else if(k==='shake')SET.shake=!SET.shake;else if(k==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else SET.speed=SET.speed==='fast'?'normal':'fast';applySet();if(!$('menu').classList.contains('hidden'))renderMenu();else renderTitle();},
   cancelpick(){G.picking=false;G.view='heroes';renderTitle();},
   async retire(){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const C=CLASSES[s.p.cls];if(await card('Retire this hero?',`<p>Lv ${s.p.lvl} ${C.n} and everything they own (gear, gems, cards, any circuit in progress) will be gone for good.</p>`,[['Keep them','x','gold'],['Retire','yes']])!=='yes')return;a.slots.splice(a.cur,1);a.cur=0;storeAll(a);G.p=null;G.m=null;G.slot=null;renderTitle();toast('Hero retired');},
   cls(k){G.p=newPlayer(k);G.m=null;G.slot=loadAll().slots.length;const st=S();G.p.hp=st.maxhp;G.p.mp=st.maxmp;save();G.picking=false;G.view=loadAll().slots.length===1?'story':'main';renderTitle();toast('A new '+CLASSES[k].n+' joins your roster');},
@@ -1509,7 +1512,7 @@ const ACT={
 <p><b>Cards.</b> Your hand refills to 5 for the cards you used. Hostile cards hit a rival and make them Wary for the round. Traps are hidden. Rivals hold grudges against whoever hurts them.</p>
 <p><b>Gear.</b> Merchants change their stock every visit. Weapons and armour have gem sockets: link Elemental with an element spell to add it to your strikes, or to resist it on armour.</p>
 <p><b>Heroes.</b> Make as many heroes as you like, one of each class or several. Each keeps their own level, gear and deck.</p></div>`,[['Got it','ok','gold']]);},
-  settings(){const r=()=>card('Settings',`<div class="help"><p>Sound effects: <b>${SET.sound?'On':'Off'}</b></p><p>Screen shake in fights: <b>${SET.shake?'On':'Off'}</b></p><p>Board speed: <b>${SET.speed==='fast'?'Fast':'Normal'}</b></p></div>`,[['Sound','sound'],['Shake','shake'],['Speed','speed'],['Done','ok','gold']]).then(a=>{if(a==='sound')SET.sound=!SET.sound;else if(a==='shake')SET.shake=!SET.shake;else if(a==='speed')SET.speed=SET.speed==='fast'?'normal':'fast';else return;applySet();r();});r();},
+  settings(){const r=()=>card('Settings',`<div class="help"><p>Sound effects: <b>${SET.sound?'On':'Off'}</b></p><p>Screen shake in fights: <b>${SET.shake?'On':'Off'}</b></p><p>Board speed: <b>${SET.speed==='fast'?'Fast':'Normal'}</b></p><p>Button size: <b>${BTNSZ[SET.btn].n}</b></p></div>`,[['Sound','sound'],['Shake','shake'],['Speed','speed'],['Buttons','btn'],['Done','ok','gold']]).then(a=>{if(a==='sound')SET.sound=!SET.sound;else if(a==='shake')SET.shake=!SET.shake;else if(a==='speed')SET.speed=SET.speed==='fast'?'normal':'fast';else if(a==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else return;applySet();r();});r();},
   credits(){card('Credits',`<p><b>Crystal Circuit</b><br>A Kralnu Games game · v${GAME_VERSION}</p><p>Ideas, design and testing by Kris.<br>Built with Claude, an AI by Anthropic.</p><p><small>Free to play, no ads. If you enjoy it, a coffee on Ko-fi keeps the games coming.</small></p>`,[['Thanks!','ok','gold']]);},
   review(){RV={rating:0,sent:false};drawReview();},
   rvStar(n){RV.rating=+n;keepReview();drawReview();},
@@ -1572,7 +1575,7 @@ function renderTitle(){
         +menuTile('newhero',null,'＋','New hero',{g:'#22D39A',sub:'Any class',cls:'wide'})+'</div>'
         +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('retire',null,'🕯️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n}`})}</div>`;
     }else if(v==='settings'){
-      h+=back()+'<h3>Settings</h3><div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+'</div>';
+      h+=back()+'<h3>Settings</h3><div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+'</div>';
     }else if(v==='arena'){h+=back()+`<div class="tiles">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):arenaHTML(p));
     }else if(v==='gaunt'){h+=gauntRoundHTML(p);
     }else if(v==='craft'){h+=back(G.craftBack||'main',G.craftBack==='arena'?'Colosseum':'Main menu')+'<h3>Crafting</h3>'+craftHTML(p);
