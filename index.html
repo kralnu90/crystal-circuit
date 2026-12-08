@@ -1173,11 +1173,11 @@ const TYRC={
   guardian:{hold:0,noMelee:1,sums:5,pace:.22,after:'rain',rangeRain:1,far:['rain','rain','charge'],close:['rain','rain','rain'], // zones you have to leave instead of guarding
     sig:{noRing:1,pace:.35,after:'charge',far:['charge','charge','rain','rain'],close:['rain','rain','charge']}}, // ...charges instead of the ring vs Mirror Aegis
   mage:{mpPress:.3,rangeRain:1,hold:6,sig:{rangeRain:0,hold:3}},                                              // holds back while you have MP, presses in when you run dry
-  ranger:{rush:{cd:6,spd:2.2,rec:1.6},rangeRain:1,hold:6,sig:{rangeRain:0,hold:5}} // rushes in for a burst, then a long recovery to punish
+  ranger:{rush:{cd:3.5,spd:2.6,rec:1},rangeRain:1,hold:2,pace:.75,far:['rain','charge','rain'],sig:{rangeRain:1,hold:3,pace:.85}} // rushes in often, rains and charges at range: no safe distance
 };
 // Crystal Cataclysm: the round 30 Tyrant's ultimate, at 66% and 33% of its HP. Covers the whole arena; a dodge doesn't save you.
 // Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard (shop steel, about 5% left from full HP) or x sigGuard (signature, about 12% left). A guarded hit never kills. With a signature an unguarded hit leaves you on 1% instead of a KO.
-// Perfect guard negates it. Lancer's Jump and Monk's Chi Dash pass through it. Staggering it doesn't stop the countdown.
+// Perfect guard: you're left on half health at most (ULT.perfect). Lancer's Jump and Monk's Chi Dash pass through it. Staggering it doesn't stop the countdown.
 // Aftershock: straight after, it presses with ULT.after (rain, charge, rain) and barely pauses, about 4s, before you can settle and heal.
 const ULT={perfect:.5,at:[.66,.33],after:['rain','charge','rain'],charge:3,mult:1.5,hard:1.6,guard:.9,sigGuard:.84,name:'Crystal Cataclysm'};
 function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
