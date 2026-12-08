@@ -38,3 +38,8 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - **Decision (Kris, 7 Dec):** keep the current fight length. A Normal Lv 10 Brute takes ~19–25 player hits and ~3.5–4.5 Brute hits kill you, the same at every gear level. The brief's 9–11 / 6–8 target is dropped; don't retune Normal enemy HP/attack to chase it.
 - Hub news post for 1.8.0 still to do (separate repo).
 - **Tyrant twist secrecy (Kris, 7 Dec):** fine to mention in repo docs (NOTES, CHANGES files). It must never appear in-game: UI, How to Play, What's New, or hub news posts.
+
+## 8 Dec 2026 · Phase 2 prep (still 1.8.0, not bumped)
+- Deadly pulled back: off +6 → **+5**, HP ×1.3 → **×1.2**. 48-fight Colosseum test (Lv 10, Iron/Leather, 3 potions): dodging bot 6/48 → 11/48 wins, guard+skill bot 19/48 → 20/48. 1.7.1 board Deadly was 21/48 and 37/48.
+- Enemy growth split (`GROW`, `growth()`): board fights and Colosseum practice use 0.28/0.20; Story, Cups and the Gauntlet use the 1.7 rates 0.22/0.17. Lock Warden, Cup and Gauntlet enemies are identical to 1.7.1 again.
+- Gear score capped at `GSMAX` = 10. Dragonbone / Dragon Scale +5 already reaches it.

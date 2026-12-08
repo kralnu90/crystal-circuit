@@ -369,7 +369,7 @@ const TIERS={
  easy:  {key:'easy',n:'Easy',  off:-3,hpm:1,   soff:-2,c:'#8dffb0',p:.95,cost:.08,comps:[['gloop','gloop'],['dart','gloop'],['wisp','gloop'],['cinder','gloop']]},
  normal:{key:'normal',n:'Normal',off:0, hpm:1,   soff:0, c:'#ffe45c',p:.82,cost:.15,comps:[['gloop','wisp','gloop'],['dart','dart','wisp'],['hexer','gloop','gloop'],['cinder','cinder','wisp'],['brute','gloop']]},
  hard:  {key:'hard',n:'Hard',  off:3, hpm:1.15,soff:2, c:'#ff9a4a',p:.62,cost:.25,comps:[['wisp','brute','wisp','gloop'],['hexer','brute','dart'],['dart','dart','dart','hexer'],['cinder','cinder','brute','wisp']]},
- boss:  {key:'boss',n:'Deadly',off:6, hpm:1.3, soff:4, c:'#ff5a6e',p:.42,cost:.35,comps:[['gloop','warden','gloop'],['hexer','warden','dart']]}};
+ boss:  {key:'boss',n:'Deadly',off:5, hpm:1.2, soff:4, c:'#ff5a6e',p:.42,cost:.35,comps:[['gloop','warden','gloop'],['hexer','warden','dart']]}};
 // Boss rounds: everyone must face these at the end of the round.
 const BOSSR={
  10:{n:'The Gatekeeper',   d:'A giant of stone and iron bars the road. Every challenger must face it.',comp:['gatekeeper'],off:1,p:.7,cost:.3,c:'#ff9a4a'},
@@ -536,7 +536,8 @@ function linkFx(where){ // what each linked pair does
 function migrate(p){if(!p.deck){p.deck=STARTER.slice();p.coll=counts(STARTER);delete p.cards;}if(!p.ws){p.ws=(p.slotted||[]).slice();p.as=[];delete p.slotted;}if(!p.gems.includes('elemental'))p.gems.push('elemental');return p;}
 // Gear score: extra enemy levels for the kit you carry, so a forged Crystal blade doesn't flatten the same fights as a rusty one.
 // (weapon tier + armour tier) / 3, using their shop levels, + forge levels across both pieces / 4.
-function gearScore(p){const w=WEAPONS[p.weapon],a=ARMOUR[p.armour],wu=p.up[p.weapon]||0,au=p.up[p.armour]||0;return Math.floor((w.lvl+a.lvl)/3)+Math.floor((wu+au)/4);}
+function gearScore(p){const w=WEAPONS[p.weapon],a=ARMOUR[p.armour],wu=p.up[p.weapon]||0,au=p.up[p.armour]||0;return Math.min(GSMAX,Math.floor((w.lvl+a.lvl)/3)+Math.floor((wu+au)/4));}
+const GSMAX=10; // gear score cap: past this, better kit is a real edge rather than being cancelled out
 function S(){ // derived stats
   const p=G.p,C=CLASSES[p.cls],w=WEAPONS[p.weapon],a=ARMOUR[p.armour],c=ACC[p.acc]||{},wu=p.up[p.weapon]||0,au=p.up[p.armour]||0,L=p.lvl-1;
   const has=g=>p.ws.includes(g)||p.as.includes(g),lw=linkFx('w'),la=linkFx('a');
@@ -690,7 +691,7 @@ async function playerFight(spec,tile,mult){
 }
 // A rival's fight, resolved behind the scenes. They can lose, and wins cost them health.
 function simFight(r,comp,off,pBase,cost,mult){
-  const lvl=Math.max(1,r.lvl+off);let hp=0,exp=0;comp.forEach(k=>{const b=ENEMY[k];hp+=Math.round(b.hp*(1+.28*(lvl-1)));exp+=Math.round(b.exp*(1+.3*(lvl-1)));});
+  const lvl=Math.max(1,r.lvl+off);let hp=0,exp=0;comp.forEach(k=>{const b=ENEMY[k];hp+=Math.round(b.hp*(1+growth().hp*(lvl-1)));exp+=Math.round(b.exp*(1+.3*(lvl-1)));});
   let bonus=0;const ps=r.ps;if(ps){for(const b of['barrier','surge','berserk','opening'])if(ps.buf[b])bonus+=.08;if(ps.buf.bounty)mult*=2;ps.buf={};}
   const win=Math.random()<pBase*(.55+.45*r.hpf)+bonus;
   hp=Math.round(hp*1.3);if(win){r.dmg+=hp;r.wins++;r.hpf=Math.max(.05,r.hpf-cost*rf(.6,1.3));rivExp(r,exp*mult);}
@@ -914,8 +915,11 @@ function activeFx(ps){const f=[];if(ps.mod)f.push(`Next roll ${ps.mod>0?'+':''}$
 /* ---------------- 5. BATTLE (real-time ARPG arena) ---------------- */
 const inp={mx:0,my:0,atk:false,guard:false,dodgeP:false,keys:{},joy:null};
 function battle(spec,tile,buf){return new Promise(res=>{startBattle(spec,tile,buf||{});B.resolve=res;});}
-function mkEnemy(type,lvl,x,y,biome){const b=ENEMY[type],k=lvl-1,D=DF(),hp=Math.round(b.hp*(1+0.28*k)*D.hp);
-  return{type,b,lvl,x,y,hp,maxhp:hp,atk:b.atk*1.3*(1+0.20*k)*D.atk,def:b.def+k*0.8,r:b.r,weak:b.weak||biome.opp,el:b.el||biome.el,st:'chase',t:rf(.8,1.8),tr:0,mode:'',mult:1,rec:1,
+// Enemy growth per level. Board and Colosseum practice use the 1.8 rates; Story, Cups and the Gauntlet keep the 1.7 rates they were tuned on.
+const GROW={board:{hp:.28,atk:.20},legacy:{hp:.22,atk:.17}};
+const growth=()=>GROW[(G.arena==='cup'||G.arena==='gaunt'||G.arena==='story'||(G.m&&G.m.story))?'legacy':'board'];
+function mkEnemy(type,lvl,x,y,biome){const b=ENEMY[type],k=lvl-1,D=DF(),gr=growth(),hp=Math.round(b.hp*(1+gr.hp*k)*D.hp);
+  return{type,b,lvl,x,y,hp,maxhp:hp,atk:b.atk*1.3*(1+gr.atk*k)*D.atk,def:b.def+k*0.8,r:b.r,weak:b.weak||biome.opp,el:b.el||biome.el,st:'chase',t:rf(.8,1.8),tr:0,mode:'',mult:1,rec:1,
     cx:0,cy:0,hit:false,fq:0,sums:0,stag:0,stagT:0,slow:0,hurt:0,kx:0,ky:0,sdir:Math.random()<.5?1:-1,dead:0};}
 function startBattle(spec,tile,buf){
   const lvl=Math.max(1,G.p.lvl+spec.off);fixVitals();
