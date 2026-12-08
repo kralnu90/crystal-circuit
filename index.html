@@ -412,7 +412,7 @@ const GEMS={
  elemental:{n:'Elemental',kind:'support',price:250,d:'Link with an element spell. On a weapon: your strikes carry that element. On armour: halves damage from that element.'},
  spread:  {n:'Spread',  kind:'support',price:300,d:'Link with a spell to widen it: Fire and Blizzard split into three shots that seek different foes, bigger blasts, stronger Cure. Costs 50% more MP.'}};
 // Weapons are named "<pre> <class weapon>", e.g. Iron Lance. lvl = level they start appearing in shops.
-// Traits: el = strikes carry that element, drain = heal from hits, crit = 15% double damage, mphit = extra MP per hit, stag = staggers faster, limit = Limit fills faster.
+// Traits: el = strikes carry that element, drain = heal from hits, crit = 15% double damage, mpkill = restores MP on each kill (MPKILL of max MP), extra MP per hit, stag = staggers faster, limit = Limit fills faster.
 const WEAPONS={
  rust:   {pre:"Traveller's",atk:6, mag:0, slots:[2],    price:0,   lvl:0},
  bronze: {pre:'Bronze',     atk:8, mag:1, slots:[1,1],  price:90,  lvl:1},
@@ -425,14 +425,14 @@ const WEAPONS={
  vamp:   {pre:'Vampiric',   atk:14,mag:3, slots:[2],    price:450, lvl:6, drain:1},
  keen:   {pre:'Keen',       atk:15,mag:2, slots:[1,1],  price:420, lvl:6, crit:1},
  cleaver:{pre:"Warlord's",  atk:19,mag:0, slots:[1,1],  price:520, lvl:7, stag:1},
- sage:   {pre:"Sage's",     atk:10,mag:14,slots:[2,2],  price:650, lvl:8, mphit:1},
+ sage:   {pre:"Sage's",     atk:10,mag:14,slots:[2,2],  price:650, lvl:8, mpkill:1},
  crystal:{pre:'Crystal',    atk:16,mag:12,slots:[2,2,1],price:900, lvl:10},
  tyrant: {pre:"Tyrant's",   atk:22,mag:6, slots:[2,1],  price:1100,lvl:12,crit:1,stag:1},
  dragon: {pre:'Dragonbone', atk:24,mag:10,slots:[2,2],  price:1350,lvl:14,limit:1},
  // The high road, Lv 16-28: one tier every 2 levels, small steps, more sockets and a trait each.
  rime:   {pre:'Rimeglass',  atk:26,mag:15,slots:[2,2],  price:1300,lvl:16,el:'ice'},
  shard:  {pre:'Shardsteel', atk:28,mag:17,slots:[2,2],  price:1320,lvl:18,crit:1},
- hearth: {pre:'Heartstone', atk:30,mag:19,slots:[2,2,1],price:1340,lvl:20,mphit:1},
+ hearth: {pre:'Heartstone', atk:30,mag:19,slots:[2,2,1],price:1340,lvl:20,mpkill:1},
  hollow: {pre:'Hollowmoon', atk:32,mag:21,slots:[2,2,1],price:1360,lvl:22,drain:1},
  prism:  {pre:'Prismforged',atk:35,mag:23,slots:[2,2,1],price:1400,lvl:24,stag:1},
  storm2: {pre:'Leystorm',   atk:37,mag:25,slots:[2,2,1],price:1450,lvl:26,limit:1,el:'bolt'},
@@ -568,7 +568,7 @@ function S(){ // derived stats
   let maxhp=Math.round((100+18*L)*C.hp)+a.hp+au*6; if(has('vigor'))maxhp=Math.round(maxhp*1.2);
   let mag=Math.round((8+2*L)*C.mag)+w.mag+wu+(c.mag||0); if(has('focus'))mag=Math.round(mag*1.2);
   return{cls:C,maxhp,maxmp:Math.round((20+4*L)*C.mp)+(c.mp||0)+(a.mp||0),str:Math.round((8+2*L)*C.str)+w.atk+2*wu+(c.str||0),mag,
-    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1.5:1)*(w.limit?1.3:1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:w.crit,mphit:w.mphit,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p)};
+    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1.5:1)*(w.limit?1.3:1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:w.crit,mpkill:w.mpkill,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p)};
 }
 function fixVitals(){const st=S(),p=G.p;p.hp=clamp(p.hp,0,st.maxhp);p.mp=clamp(p.mp,0,st.maxmp);const fit=(arr,n)=>{arr.length=Math.max(arr.length,0);while(arr.length>n)arr.pop();};fit(p.ws,slotsOf(p.weapon));fit(p.as,aSlotsOf(p.armour));}
 function heal(fh,fm){const st=S(),p=G.p;p.hp=Math.min(st.maxhp,p.hp+Math.round(st.maxhp*fh));p.mp=Math.min(st.maxmp,p.mp+Math.round(st.maxmp*(fm==null?fh:fm)));}
@@ -988,6 +988,7 @@ const PACE={skill:2,limit:.5};
 function gainLimit(n){G.p.limit=Math.min(100,G.p.limit+n*B.st.limitRate*PACE.limit);}
 function nearest(){let best=null,bd=1e9;for(const e of B.en){if(e.hp<=0)continue;const d=Math.hypot(e.x-B.pl.x,e.y-B.pl.y)-e.r;if(d<bd){bd=d;best=e;}}return best;}
 
+const MPKILL=.15; // Sage's and Heartstone weapons: 15% of max MP back for each foe you defeat
 const BONUSCAP=2.5; // weakness x stagger together never multiply damage by more than this
 function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (elemental or not)
   if(e.hp<=0)return;let d=Math.max(1,raw-e.def*0.5);const st=B.st;let crit=false;
@@ -997,7 +998,7 @@ function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (element
   if(kb&&!e.b.boss){const f=e.b.hero?.25:1;e.kx+=kx*kb*f;e.ky+=ky*kb*f;}
   SFX.hit(weak||crit);floater(e.x,e.y-e.r-10,d,weak?'#ffd84a':res?'#8a93b8':el?EL[el].c:'#fff',weak);spark(e.x,e.y,el?EL[el].c:'#fff',5,160);
   if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);if(e.st!=='ult'){e.st='chase';e.t=1;}e.gT=0;objEv('stagger');floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
-  if(e.hp<=0){e.hp=0;e.dead=.4;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);}
+  if(e.hp<=0){e.hp=0;e.dead=.4;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(st.maxmp*MPKILL);G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
 }
 function hurtPlayer(raw,src,el,ranged){
   el=el||(src&&src.el);
@@ -1319,7 +1320,7 @@ function shopVisit(){G.stock=rollStock();G.shop=true;openMenu('hub');return new 
 function openMenu(tab){G.menuTab=tab||'hub';renderMenu();$('menu').classList.remove('hidden');}
 function closeMenu(){$('menu').classList.add('hidden');G.shop=false;fixVitals();save();if(menuClose){const r=menuClose;menuClose=null;r();}}
 const btn=(label,act,arg,dis,cls)=>`<button class="sm ${cls||''}" data-act="${act}" data-arg="${arg}" ${dis?'disabled':''}>${label}</button>`;
-const wTr=w=>[w.el?`${EL[w.el].n} strikes`:'',w.drain?'heals from hits':'',w.crit?'15% crits':'',w.stag?'staggers faster':'',w.limit?'Limit fills faster':''].filter(Boolean);
+const wTr=w=>[w.el?`${EL[w.el].n} strikes`:'',w.drain?'heals from hits':'',w.crit?'15% crits':'',w.mpkill?'MP on kill':'',w.stag?'staggers faster':'',w.limit?'Limit fills faster':''].filter(Boolean);
 function wDesc(id){const w=wOf(id,G.p.cls),u=G.p.up[id]||0,t=wTr(w);return `ATK ${w.atk+2*u} · MAG ${w.mag+u} · slots ${sockTxt(layoutOf('w',id))}${t.length?' · <b style="color:#ffd66d">'+t.join(', ')+'</b>':''}`;}
 const aTr=a=>[a.res?`halves ${EL[a.res].n}`:'',a.mp?`+${a.mp} MP`:'',a.regen?'regenerates in fights':'',a.thorns?'thorns':'',a.dodge?'faster dodge':'',a.guard?'guard blocks 85%':''].filter(Boolean);
 function aDesc(id){const a=ARMOUR[id],u=G.p.up[id]||0,t=aTr(a);return `DEF ${a.def+2*u} · HP +${a.hp+6*u} · slots ${sockTxt(layoutOf('a',id))}${t.length?' · <b style="color:#ffd66d">'+t.join(', ')+'</b>':''}`;}
@@ -1610,7 +1611,7 @@ function arenaHTML(p){const a=arenaCfg(p),C=CLASSES[a.cls];let h='<p class="note
   const step=(k,label,val,sub)=>`<div class="ac-row"><div><b>${label}</b>${sub?`<small>${sub}</small>`:''}</div><div class="step"><button class="sm" data-act="ac" data-arg="${k}:-1">−</button><span>${val}</span><button class="sm" data-act="ac" data-arg="${k}:+1">+</button></div></div>`;
   h+='<h3>Class</h3><div class="tiles">'+Object.keys(CLASSES).map(k=>menuTile('ac','cls:'+k,CLASS_GLYPH[k],CLASSES[k].n,{g:CLASSES[k].c,on:k===a.cls})).join('')+'</div>';
   h+='<h3>Levels</h3>'+step('lvl','Your level',a.lvl)+step('elvl','Enemy level',a.elvl,a.elvl===a.lvl?'Even fight':a.elvl>a.lvl?`${a.elvl-a.lvl} above you`:`${a.lvl-a.elvl} below you`);
-  const wo=Object.keys(WEAPONS).map(k=>{const w=wOf(k,a.cls);return `<option value="${k}"${k===a.weapon?' selected':''}>${k==='sig'?w.pre+' (signature, Lv 30)':w.pre+' '+C.wpn} · ATK ${w.atk} MAG ${w.mag}${w.el?' · '+w.el:''}${w.drain?' · drain':''}${w.crit?' · crit':''}${w.stag?' · stagger':''}${w.limit?' · limit':''}</option>`;}).join('');
+  const wo=Object.keys(WEAPONS).map(k=>{const w=wOf(k,a.cls);return `<option value="${k}"${k===a.weapon?' selected':''}>${k==='sig'?w.pre+' (signature, Lv 30)':w.pre+' '+C.wpn} · ATK ${w.atk} MAG ${w.mag}${w.el?' · '+w.el:''}${w.drain?' · drain':''}${w.crit?' · crit':''}${w.mpkill?' · MP on kill':''}${w.stag?' · stagger':''}${w.limit?' · limit':''}</option>`;}).join('');
   const ao=Object.keys(ARMOUR).map(k=>{const r=ARMOUR[k];return `<option value="${k}"${k===a.armour?' selected':''}>${r.n} · DEF ${r.def} HP +${r.hp}${r.res?' · resists '+r.res:''}${r.mp?' · MP +'+r.mp:''}${r.regen?' · regen':''}${r.thorns?' · thorns':''}${r.dodge?' · dodge':''}${r.guard?' · guard':''}</option>`;}).join('');
   const socks=(where,L,arr)=>{let i=0,o='<div class="socks">';for(const g of L){o+=`<div class="sg${g===2?' link':''}">`;for(let j=0;j<g;j++){const cur=arr[i]||'';o+=(j?'<i>⟷</i>':'')+`<select data-ac="${where}${i}"><option value="">empty</option>${Object.keys(GEMS).map(k=>`<option value="${k}"${k===cur?' selected':''}>${GEMS[k].n}</option>`).join('')}</select>`;i++;}o+='</div>';}return o+'</div>';};
   h+='<h3>Gear</h3>'+`<select data-ac="weapon">${wo}</select>`+socks('ws',WEAPONS[a.weapon].slots,a.ws)+`<select data-ac="armour">${ao}</select>`+socks('as',ARMOUR[a.armour].slots,a.as);
