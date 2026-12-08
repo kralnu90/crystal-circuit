@@ -25,6 +25,17 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.10.0 · 8 December 2026
+- **Fights reworked.** Magic is a tool, not your main weapon: spells cost more MP (Fire and Blizzard 20, Thunder and Aero 25, Cure 30), each has its own cooldown, and there's a short gap between casts. Nothing refills MP during a fight except Ethers. The Mage slowly regains MP and pays less for spells.
+- **Spread** splits a spell into three smaller shots that seek different foes.
+- Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal on hit.
+- **Monk:** Chi Prayer replaces Chi Dash: a heal, then a few seconds of faster fists and softer hits.
+- **Ranger:** faster, harder-hitting arrows with a smaller point-blank penalty.
+- **Guardian:** blocks 90% but hits softer. Bulwark replaces Bash: a shield that soaks up damage and turns part of every hit into health.
+- Sage's and Heartstone weapons give MP back when you defeat a foe.
+- Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks.
+- **New settings:** resize the fight buttons, and drag them wherever you like.
+
 ### 1.9.0 · 8 December 2026
 - **The high road: new gear from Lv 16 to 28.** Seven weapon tiers (Rimeglass, Shardsteel, Heartstone, Hollowmoon, Prismforged, Leystorm, Starforged) and seven armour tiers (Leyweave Mail, Shardplate, Heartstone Mail, Moonsilk Coat, Prism Plate, Briar Aegis, Starforged Plate). One tier every 2 levels, small steps (+2 to +3 ATK, +2 DEF), up to 5 gem sockets, and a trait on every piece. Top kit costs around 8,000 Kb, a goal across several circuits.
 - **Gear score is capped at +10.** Past that, better gear is a real edge instead of being matched by tougher enemies.

@@ -1,6 +1,6 @@
-# Crystal Circuit 1.10.0: release draft (not live)
+# Crystal Circuit 1.10.0: what changed (fights reworked)
 
-Branch: `ccr-ec4ce4cc-pnf32u` · Draft for Kris to approve. Nothing below is in the game yet: version, What's New and How to Play stay on 1.9.0 until approved.
+Branch: `ccr-ec4ce4cc-pnf32u` · Date: 8 December 2026 · Approved by Kris. Version, What's New, How to Play, README and NOTES updated.
 
 ## 1. What's New entry (player-facing)
 
@@ -24,13 +24,7 @@ New paragraph after Fights:
 
 > Link Spread with a spell to split it into three smaller shots that seek different foes, or to widen a blast or a Cure.
 
-## 3. Release steps once approved
-- Version 1.9.0 → 1.10.0 in the game and `version.json` (players get the update notice).
-- What's New and How to Play text above.
-- NOTES.md and README brought up to date (no Lv 40 Tyrant mention).
-- Hub news post left for Kris.
-
-## 4. Full change list (for Kris, not player-facing)
+## 3. Full change list (for Kris, not player-facing)
 **Enemies**
 - Speed: Brute 60 → 90, Gloop 95 → 120, Warden 70 → 85. Brutes dash in when you're 200–400 away.
 - In groups of 2+, one enemy tries to cut you off. Dart, Wisp and Hexer hunt a player who stays at range.
@@ -68,4 +62,15 @@ New paragraph after Fights:
 **Known follow-ups**
 - Guard Charm now does nothing for a Guardian (both block 90%).
 - Bot testing no longer reflects real play under the new MP rules; Kris's play tests are the reference.
-- Lancer not yet play-tested on the Shadow; Guardian's Bulwark not yet play-tested.
+- Guardian's Bulwark not yet play-tested.
+- Hub news post for 1.10.0 is Kris's.
+
+## 4. Play tests (Kris, Tyrant's Shadow, Lv 30)
+| Class | Time | Damage taken |
+|---|---|---|
+| Mage | 1:04 | 912 |
+| Monk | 1:13 | 1,200 |
+| Lancer | 1:25 | 1,093 (jumped the Cataclysm) |
+| Ranger | 1:41 | 1,672 |
+| Warrior | 2:03 | 2,487 (the target feel) |
+| Guardian | 2:43 | 4,987 (with Bash, before Bulwark) |

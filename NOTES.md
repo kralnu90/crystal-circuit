@@ -54,3 +54,9 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - **Known issues**: Ranger is the weakest class against the final boss even with its signature (9/16), and Guardian beats it either way. The brief rules out Ranger damage nerfs or buffs; fix with enemy behaviour in the Phase 2 follow-ups. Bots react faster than people, so real players will find every fight harder than these numbers suggest.
 - **Not done yet** (Phase 2 follow-ups, in order): Limit gain, potions, enemy speed + Brute dash, round scaling, Colosseum readouts. Hub news post for 1.9.0 is Kris's.
 - Also: shop and forge buttons said "gil" (missed in 1.7.1), now Kb. The top bar's "boss on N" now includes round 25.
+
+## 8 Dec 2026 · 1.10.0 · Fights reworked (released)
+- Full list in `CHANGES-1.10.0.md`. Version 1.10.0 in `GAME_VERSION`, update-notice `BUILD` and `version.json`; service worker cache `cc-v5`.
+- Key knobs: `GEMS` mp/cd, `spellMp()`, `p.gcd=.5`, `PACE` {skill:2, limit:.5}, `MPKILL` .15, `PRAY`, `BULW`, `ULT.perfect` .5, `TYRC` per-class Tyrant profiles, Tyrant `noWeak`. Settings `SET.btn` / `SET.lay`, `applySet()`, `applyLayout()`, `ACT.layoutEdit()`.
+- Kris's play tests are the balance reference now; the bots underrate players under the no-MP rules. Warrior (2:03, ~2,500 taken) is the target feel; Mage and Monk are easiest.
+- **Known issues:** Guard Charm does nothing for a Guardian (both 90%). Bulwark not yet play-tested. Tyrant summons count as kills for MP on kill (Kris: fine). Hub news post is Kris's.
