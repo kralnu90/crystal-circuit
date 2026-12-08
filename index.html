@@ -983,7 +983,9 @@ function objDraw(){const o=B&&B.obj,el=$('obj');if(!o){el.classList.add('hidden'
   el.className='glass '+o.st;el.innerHTML=`<div><small>Objective</small><b>${O.n}${O.need&&o.st==='live'?` (${o.n}/${O.need})`:''}${o.id==='fast'&&o.st==='live'?` · ${Math.max(0,Math.ceil(45-B.t))}s`:''}</b></div><i>${o.st==='done'?'✓':o.st==='fail'?'✗':'◇'}</i>`;}
 function floater(x,y,txt,c,big){B.fl.push({x:x+rf(-8,8),y,txt,c,t:0.8,big});}
 function spark(x,y,c,n,sp){for(let i=0;i<n;i++){const a=rf(0,6.28),s=rf(.3,1)*sp;B.fx.push({k:'p',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rf(.25,.5),T:.5,c});}}
-function gainLimit(n){G.p.limit=Math.min(100,G.p.limit+n*B.st.limitRate);}
+// Pace of the big moves: class skill cooldowns are doubled and the Limit gauge fills at half speed (Fury and limit weapons still speed it up).
+const PACE={skill:2,limit:.5};
+function gainLimit(n){G.p.limit=Math.min(100,G.p.limit+n*B.st.limitRate*PACE.limit);}
 function nearest(){let best=null,bd=1e9;for(const e of B.en){if(e.hp<=0)continue;const d=Math.hypot(e.x-B.pl.x,e.y-B.pl.y)-e.r;if(d<bd){bd=d;best=e;}}return best;}
 
 const BONUSCAP=2.5; // weakness x stagger together never multiply damage by more than this
@@ -1033,8 +1035,8 @@ function skill(){
   else if(id==='jump'){p.jumpT=.7;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
   else if(id==='bash'){for(const q of B.en){const ex=q.x-p.x,ey=q.y-p.y,d=Math.hypot(ex,ey)||1;if(d<100+q.r&&(ex*dx+ey*dy)/d>0)hitEnemy(q,st.str*1.8,null,60,700,dx,dy);}
     B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(dy,dx),r:100,w:1.5,t:.2,T:.2,fin:true});const h=Math.round(st.maxhp*.08);G.p.hp=Math.min(st.maxhp,G.p.hp+h);floater(p.x,p.y-30,'+'+h,'#8dffb0');B.shake=6;if(st.sig){B.reflT=2;floater(p.x,p.y-48,'REFLECT','#ffe9a8',true);}}
-  if(st.sig&&id==='chi'&&!p.chain){p.chain=true;p.chainUntil=B.t+1.6;p.cdEnd=B.t+C.skill.cd;p.skCd=.45;}
-  else if(p.chain){p.chain=false;p.skCd=Math.max(.45,p.cdEnd-B.t);}else p.skCd=C.skill.cd;
+  if(st.sig&&id==='chi'&&!p.chain){p.chain=true;p.chainUntil=B.t+1.6;p.cdEnd=B.t+C.skill.cd*PACE.skill;p.skCd=.45;}
+  else if(p.chain){p.chain=false;p.skCd=Math.max(.45,p.cdEnd-B.t);}else p.skCd=C.skill.cd*PACE.skill;
   gainLimit(5);objEv('skill');p.skAnim=.4;
 }
 function cast(i){
