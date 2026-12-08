@@ -41,7 +41,7 @@ button.sm{padding:6px 10px;font-size:13px}
 #tbox .tile small,#menuIn .tile small{display:block;font-weight:400;font-size:11px;opacity:.75;line-height:1.3}
 #tbox .tile.wide,#menuIn .tile.wide{min-height:96px;padding:12px 8px}
 #tbox .tile .tb,#menuIn .tile .tb{position:absolute;top:6px;right:6px;min-width:18px;padding:1px 6px;border-radius:999px;background:#FFC93D;color:#1a1200;font-size:11px;font-weight:800}
-#tbox .back{align-self:flex-start;background:rgba(255,255,255,.06)}
+#tbox .back{align-self:flex-start;background:rgba(255,255,255,.06)}#tbox .backrow{display:flex;justify-content:space-between;align-items:center;gap:8px}#tbox .backrow .back{align-self:auto}
 #tbox .big{display:flex;flex-direction:column;align-items:center;font:700 17px Cinzel,Georgia,serif;letter-spacing:1px;padding:12px}
 #tbox .big small{font:400 12px Inter,system-ui,sans-serif;letter-spacing:0;opacity:.85;margin-top:2px}
 #tbox .herocard{display:flex;align-items:center;gap:12px;padding:6px 2px 4px}
@@ -178,7 +178,7 @@ button.sm{padding:6px 10px;font-size:13px}
 .overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
 #cardIn{width:min(380px,100%);max-height:100%;overflow-y:auto;padding:18px;text-align:center;touch-action:pan-y}
 #cardIn h2{margin:0 0 8px;font-size:21px}
-#repBtn{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:12;padding:8px 14px;border-radius:999px;background:#141a52;border:1px solid #6FD3FF;color:#EEF1FF;font:700 13px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.repIn{background:#141a52!important;border:1px solid #6FD3FF!important;color:#EEF1FF!important;font-weight:700}#cardIn .repIn{display:block;margin:0 auto 10px}
 #rep{z-index:26}#repIn{width:min(420px,100%);max-height:100%;overflow-y:auto;padding:16px 16px 12px;touch-action:pan-y;text-align:left}#repIn h2{margin:0 0 2px;font-size:20px;text-align:center}#repIn .sub{text-align:center;opacity:.8;font-size:13px;margin-bottom:8px}#repIn h3{margin:12px 0 5px;font-size:14px;letter-spacing:.04em;display:flex;justify-content:space-between}#repIn h3 b{color:#ffd66d}.rr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;align-items:center;margin:3px 0}.rr i{grid-column:1/3;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.rr i u{display:block;height:100%;border-radius:3px}.rn{font-size:12px;opacity:.8;margin:4px 0}#repIn svg{width:100%;height:auto;display:block;background:rgba(0,0,0,.25);border-radius:10px}#repIn .btns{text-align:center;margin-top:12px}
 #cardIn p{margin:6px 0;line-height:1.4}
 #cardIn .btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
@@ -281,7 +281,6 @@ button.sm{padding:6px 10px;font-size:13px}
 </div>
 
 <div id="card" class="overlay hidden"><div class="win" id="cardIn"></div></div>
-<button id="repBtn" class="hidden" data-act="repShow">📊 Battle report</button>
 <div id="rep" class="overlay hidden"><div class="win" id="repIn"></div></div>
 <div id="menu" class="overlay hidden"><div class="win" id="menuIn"></div></div>
 
@@ -701,7 +700,8 @@ async function finishMatch(){if(G.m.story)return storyEnd(null);
 /* ---------------- 4. FATE (D12), RIVALS, BOSS ROUNDS ---------------- */
 let cardRes=null;
 function card(title,html,btns){
-  $('cardIn').innerHTML=`<h2>${title}</h2>${html}<div class="btns">${btns.map(b=>`<button class="${b[2]||''}" data-act="card" data-arg="${b[1]}">${b[0]}</button>`).join('')}</div>`;
+  const rb=REPCARD&&LASTREP?'<button class="sm repIn" data-act="repShow">📊 Battle report</button>':'';REPCARD=false;
+  $('cardIn').innerHTML=`<h2>${title}</h2>${rb}${html}<div class="btns">${btns.map(b=>`<button class="${b[2]||''}" data-act="card" data-arg="${b[1]}">${b[0]}</button>`).join('')}</div>`;
   $('card').classList.remove('hidden');
   return new Promise(r=>{cardRes=r;});
 }
@@ -969,7 +969,7 @@ function startBattle(spec,tile,buf){ULTKO=false;
   if(spec.final)B.en.forEach(e=>{if(e.type==='tyrant'){e.keepOff=1;e.prof=tyrProf(G.p.cls,B.st.sig);}}); // only the round 30 Tyrant (and its Shadow) fights at range; Story, Cup and practice Tyrants are unchanged
   {const fl=B.en.filter(e=>FLANKERS[e.type]);if(B.en.length>=2&&fl.length)(fl[1]||fl[0]).flank=true;} // one of them cuts you off instead of queueing behind the rest
   B.shield=buf.barrier?Math.round(B.st.maxhp*.3):0;if(buf.surge)G.p.limit=Math.max(G.p.limit,50);B.dmgMul=buf.berserk?1.3:1;B.takeMul=buf.berserk?1.2:1;if(buf.opening)B.en.forEach(e=>e.stag=50);
-  B.rep={dmg:{},heal:{},taken:{},shield:{},mpGain:{},items:{},casts:{},blocked:0,guards:0,perfect:0,dodges:0,crit:0,weak:0,stag:0,kills:0,skills:0,mpUse:0,hp:[],ev:[],low:1,under:0,ts:0,cata:[]};B.rsrc=null;$('repBtn').classList.add('hidden');
+  B.rep={dmg:{},heal:{},taken:{},shield:{},mpGain:{},items:{},casts:{},blocked:0,guards:0,perfect:0,dodges:0,crit:0,weak:0,stag:0,kills:0,skills:0,mpUse:0,hp:[],ev:[],low:1,under:0,ts:0,cata:[]};B.rsrc=null;REPCARD=false;
   B.cardFx=Object.keys(buf).filter(k=>buf[k]).map(k=>CARDS[k].n);
   setTimeout(applyLayout,0);$('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellMp(g,B.st)} MP</small></button>`).join('');
   $('bSkill').textContent=B.st.cls.skill.n;hc.lr=undefined;if(!G.p.tips){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, use magic. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
@@ -977,7 +977,7 @@ function startBattle(spec,tile,buf){ULTKO=false;
   setScene('battle');toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
 }
 function endBattle(win){if(!B||B.over)return;if(win)objWin();B.over=true;B.win=win;(win?SFX.win:SFX.lose)();repKeep(win);
-  setTimeout(()=>{const b=B;B=null;$('repBtn').classList.remove('hidden');if(G.arena){arenaDone(b,win);return;}$('obj').classList.add('hidden');setScene('board');b.resolve({win,en:b.en});},(win?1100:1500)/SPD);}
+  setTimeout(()=>{const b=B;B=null;REPCARD=true;if(G.arena){arenaDone(b,win);return;}$('obj').classList.add('hidden');setScene('board');b.resolve({win,en:b.en});},(win?1100:1500)/SPD);}
 // Gauntlet objectives: one per fight, shown as a banner. Complete it and win to earn essence.
 const OBJ={first:{n:'Land the first strike'},nohit:{n:"Don't take any damage"},stagger:{n:'Stagger an opponent'},limit:{n:'Finish with a Limit Break'},
  noitem:{n:'Win without using items'},fast:{n:'Win in under 45 seconds'},skill:{n:'Use your class skill 3 times',need:3},weak:{n:'Hit a weakness 3 times',need:3},guard:{n:'Guard 3 attacks',need:3}};
@@ -1559,6 +1559,7 @@ function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.
 function renderTitle(){
   const a=loadAll(),s=a.slots[a.cur]||null;let v=G.view||'main';if(G.cup)v=G.view='cup';if(G.gaunt)v=G.view='gaunt';let h='';G.slot=s?a.cur:null;
   const back=(to,label)=>`<button class="sm back" data-act="view" data-arg="${to||'main'}">← ${label||'Main menu'}</button>`;
+  const repB=`<button class="sm repIn" data-act="repShow">📊 Battle report</button>`,backR=()=>LASTREP?`<div class="backrow">${back()}${repB}</div>`:back(); // menus carry the report button in the panel; board fights put it on the result card
   if(!s||G.picking){ // pick a class
     if(s)h+=back('heroes','Your heroes');
     h+=`<h3>${s?'Choose a class for your new hero':'Choose your class'}</h3><p>Each hero keeps their own level, gear and deck, so you can try them all.</p><div class="tiles two">`+Object.keys(CLASSES).map(k=>{const C=CLASSES[k];return menuTile('cls',k,CLASS_GLYPH[k],C.n,{g:C.c,sub:C.d,cls:'wide'});}).join('')+'</div>';
@@ -1589,11 +1590,11 @@ function renderTitle(){
         +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('retire',null,'🕯️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n}`})}</div>`;
     }else if(v==='settings'){
       h+=back()+'<h3>Settings</h3><div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+menuTile('layoutEdit','','✋','Button layout',{g:'#6FD3FF',on:!!Object.keys(SET.lay||{}).length,sub:Object.keys(SET.lay||{}).length?'Custom':'Default'})+'</div>';
-    }else if(v==='arena'){h+=back()+`<div class="tiles">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):arenaHTML(p));
-    }else if(v==='gaunt'){h+=gauntRoundHTML(p);
+    }else if(v==='arena'){h+=backR()+`<div class="tiles">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):arenaHTML(p));
+    }else if(v==='gaunt'){h+=(LASTREP?`<div class="backrow"><span></span>${repB}</div>`:'')+gauntRoundHTML(p);
     }else if(v==='craft'){h+=back(G.craftBack||'main',G.craftBack==='arena'?'Colosseum':'Main menu')+'<h3>Crafting</h3>'+craftHTML(p);
-    }else if(v==='cup'){h+=cupRoundHTML(p);
-    }else if(v==='story'){h+=back()+storyHTML(p);
+    }else if(v==='cup'){h+=(LASTREP?`<div class="backrow"><span></span>${repB}</div>`:'')+cupRoundHTML(p);
+    }else if(v==='story'){h+=backR()+storyHTML(p);
     }else if(v==='news'){
       h+=back()+"<h3>What's new</h3>"+CHANGES.map(([vv,t])=>`<div class="news"><b>v${vv}</b><span>${t}</span></div>`).join('');
     }
@@ -1981,7 +1982,7 @@ Object.assign(ACT,STORY_ACT);
 
 /* input wiring */
 // Battle report: everything that happened in the last fight, opened from the "Battle report" button after any fight.
-let LASTREP=null;
+var LASTREP=null,REPCARD=false; // REPCARD: the first card after a fight carries the report button
 function repAdd(o,k,v){if(v>0)o[k]=(o[k]||0)+v;}
 function healHP(k,h){const P=G.p,mx=(B?B.st:S()).maxhp,g=Math.max(0,Math.min(mx,P.hp+h)-P.hp);P.hp+=g;if(B&&B.rep)repAdd(B.rep.heal,k,g);return g;}
 function repTick(dt){const R=B.rep,f=Math.max(0,G.p.hp)/B.st.maxhp;R.low=Math.min(R.low,f);if(f<.25)R.under+=dt;R.ts-=dt;if(R.ts<=0){R.ts=.5;R.hp.push([B.t,f]);}}
