@@ -355,8 +355,8 @@ const BOARDS=[
 const CLASSES={
  warrior: {n:'Warrior', wpn:'Blade',    c:'#6fa8ff',d:'Balanced swordplay, 3-hit combo. Skill: Whirlwind hits all around you.',
    hp:1.1,mp:.9,str:1.1,mag:.8,def:1.1,spd:1,   atk:{type:'arc',reach:78,cos:.2,cd:.3,dmg:1,hits:3},     skill:{id:'whirl',n:'WHIRL',cd:6}},
- monk:    {n:'Monk',    wpn:'Gauntlets',c:'#ffb35c',d:'Very fast 5-hit fists at close range, quick on its feet. Skill: Chi Dash strikes through enemies.',
-   hp:1,mp:.8,str:1,mag:.7,def:.9,spd:1.15,     atk:{type:'arc',reach:62,cos:.1,cd:.17,dmg:.62,hits:5},  skill:{id:'chi',n:'CHI DASH',cd:5}},
+ monk:    {n:'Monk',    wpn:'Gauntlets',c:'#ffb35c',d:'Very fast 5-hit fists at close range, quick on its feet. Skill: Chi Prayer heals you and, for a few seconds, speeds up your fists and softens hits.',
+   hp:1,mp:.8,str:1,mag:.7,def:.9,spd:1.15,     atk:{type:'arc',reach:62,cos:.1,cd:.17,dmg:.62,hits:5},  skill:{id:'prayer',n:'CHI PRAYER',cd:6}},
  mage:    {n:'Mage',    wpn:'Staff',    c:'#c78bff',d:'Fragile. Fires magic bolts from range, big MP pool that slowly refills, spells cost it less MP. Skill: Meteor.',
    hp:.8,mp:1.6,str:.6,mag:1.35,def:.8,spd:1,   atk:{type:'shot',stat:'mag',cd:.42,dmg:1,sp:480},        skill:{id:'meteor',n:'METEOR',cd:10},spell:1.1,mpRegen:1,mpCost:.6},
  ranger:  {n:'Ranger',  wpn:'Bow',      c:'#8dffb0',d:'Fast arrows from a distance, light armour. Arrows lose power at point-blank range, so keep your distance. Skill: Volley fires a fan of seven arrows.',
@@ -989,6 +989,8 @@ function floater(x,y,txt,c,big){B.fl.push({x:x+rf(-8,8),y,txt,c,t:0.8,big});}
 function spark(x,y,c,n,sp){for(let i=0;i<n;i++){const a=rf(0,6.28),s=rf(.3,1)*sp;B.fx.push({k:'p',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rf(.25,.5),T:.5,c});}}
 // Pace of the big moves: class skill cooldowns are doubled and the Limit gauge fills at half speed (Fury and limit weapons still speed it up).
 const PACE={skill:2,limit:.5};
+// Monk's Chi Prayer: heals a share of max HP, then for t seconds fists swing faster (spd) and hits hurt less (take). The signature heals more and lasts longer.
+const PRAY={heal:.12,sigHeal:.2,t:5,sigT:8,spd:1.3,take:.8};
 function gainLimit(n){G.p.limit=Math.min(100,G.p.limit+n*B.st.limitRate*PACE.limit);}
 function nearest(){let best=null,bd=1e9;for(const e of B.en){if(e.hp<=0)continue;const d=Math.hypot(e.x-B.pl.x,e.y-B.pl.y)-e.r;if(d<bd){bd=d;best=e;}}return best;}
 
@@ -1013,7 +1015,7 @@ function hurtPlayer(raw,src,el,ranged){
     if(src&&src.hp>0){src.stag+=src.b.boss?25:45;if(st.cls.reflect)hitEnemy(src,raw*2+st.def,null,30,300,0,0);}return;}
   const rs=el&&st.res.includes(el);if(rs)d*=.5;
   if(p.guard){objEv('guard');d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0)hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);}
-  d=Math.max(1,Math.round(d*(B.takeMul||1)));
+  d=Math.max(1,Math.round(d*(B.takeMul||1)*(B.prayT>0?PRAY.take:1)));
   if(B.shield>0){const ab=Math.min(B.shield,d);B.shield-=ab;d-=ab;floater(p.x,p.y-46,'-'+ab+' shield','#7fe3ff');if(d<=0){p.inv=.18;return;}}
   if(st.thorns&&src&&src.hp>0&&!ranged)hitEnemy(src,raw*.35,null,6,0,0,0);
   SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;G.p.hp-=d;p.hurt=.2;p.inv=.18;B.shake=p.guard?3:8;
@@ -1033,15 +1035,15 @@ function skill(){
   if(!B||B.over)return;const p=B.pl,st=B.st,C=st.cls,id=C.skill.id;if(p.skCd>0||p.dodgeT>0||p.jumpT>0)return;
   const e=nearest();let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
   if(id==='whirl'){if(st.sig){for(const q of B.en){if(q.hp<=0||q.b.boss)continue;const ex=p.x-q.x,ey=p.y-q.y,dd=Math.hypot(ex,ey);if(dd<250&&dd>40){q.x+=ex*.6;q.y+=ey*.6;}}B.fx.push({k:'ring',x:p.x,y:p.y,r:250,t:.3,T:.3,c:'#ffd66d'});}B.fx.push({k:'ring',x:p.x,y:p.y,r:118,t:.3,T:.3,c:C.c});aoe(p.x,p.y,118,st.str*2.4,null,20,500);B.shake=6;}
-  else if(id==='chi'){p.dx=dx;p.dy=dy;p.dodgeT=.3;p.inv=.4;p.chi=new Set();p.atkT=0;p.lungeT=0;p.atkHit=true;}
+  else if(id==='prayer'){const h=Math.round(st.maxhp*(st.sig?PRAY.sigHeal:PRAY.heal));G.p.hp=Math.min(st.maxhp,G.p.hp+h);B.prayT=st.sig?PRAY.sigT:PRAY.t;
+    floater(p.x,p.y-30,'+'+h,'#8dffb0',true);floater(p.x,p.y-48,'CHI PRAYER','#ffd66d',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:70,t:.45,T:.45,c:'#ffd66d'});spark(p.x,p.y,'#ffd66d',18,160);}
   else if(id==='meteor'){if(!e)return;B.zn.push({x:e.x,y:e.y,r:120,t:.7,T:.7,dmg:st.mag*4.5,from:'p',el:'fire'});
     if(st.sig){const o=B.en.filter(q=>q.hp>0&&q!==e);for(let i=0;i<2;i++){const q=o[i],a=rf(0,6.28);B.zn.push({x:q?q.x:e.x+Math.cos(a)*120,y:q?q.y:e.y+Math.sin(a)*120,r:85,t:.9+i*.15,T:.9+i*.15,dmg:st.mag*2.6,from:'p',el:'fire'});}}}
   else if(id==='volley'){for(let i=-3;i<=3;i++){const a=Math.atan2(dy,dx)+i*.14;B.pr.push({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:6,from:'p',el:null,c:st.sig?'#ffd66d':C.c,dmg:st.str*.57,life:1.2,pierce:st.sig});}}
   else if(id==='jump'){p.jumpT=.7;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
   else if(id==='bash'){for(const q of B.en){const ex=q.x-p.x,ey=q.y-p.y,d=Math.hypot(ex,ey)||1;if(d<100+q.r&&(ex*dx+ey*dy)/d>0)hitEnemy(q,st.str*1.8,null,60,700,dx,dy);}
     B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(dy,dx),r:100,w:1.5,t:.2,T:.2,fin:true});const h=Math.round(st.maxhp*.08);G.p.hp=Math.min(st.maxhp,G.p.hp+h);floater(p.x,p.y-30,'+'+h,'#8dffb0');B.shake=6;if(st.sig){B.reflT=2;floater(p.x,p.y-48,'REFLECT','#ffe9a8',true);}}
-  if(st.sig&&id==='chi'&&!p.chain){p.chain=true;p.chainUntil=B.t+1.6;p.cdEnd=B.t+C.skill.cd*PACE.skill;p.skCd=.45;}
-  else if(p.chain){p.chain=false;p.skCd=Math.max(.45,p.cdEnd-B.t);}else p.skCd=C.skill.cd*PACE.skill;
+  p.skCd=C.skill.cd*PACE.skill;
   gainLimit(5);objEv('skill');p.skAnim=.4;
 }
 // MP a spell costs you: Spread adds 50%, the Mage pays only its class share (mpCost).
@@ -1104,7 +1106,7 @@ function upPlayer(dt){
   p.atkT-=dt;p.atkCd-=dt;p.comboT-=dt;p.skAnim=(p.skAnim||0)-dt;p.dodgeT-=dt;p.dodgeCd-=dt;p.inv-=dt;p.lungeT-=dt;p.hurt-=dt;p.gcd-=dt;p.skCd-=dt;
   for(const k in p.cds)p.cds[k]-=dt;
   if(st.cls.mpRegen)P.mp=Math.min(st.maxmp,P.mp+dt*st.cls.mpRegen); // only the Mage regains MP in a fight
-  if(B.reflT>0)B.reflT-=dt;if(p.chain&&B.t>p.chainUntil){p.chain=false;p.skCd=Math.max(p.skCd,p.cdEnd-B.t);}
+  if(B.reflT>0)B.reflT-=dt;if(B.prayT>0){B.prayT-=dt;if(Math.random()<.2)spark(p.x,p.y,'#ffd66d',1,70);}
   if(st.regen&&P.hp>0)P.hp=Math.min(st.maxhp,P.hp+st.maxhp*.004*dt);
   if(p.jumpT>0){ // Lancer's Jump: untouchable in the air, then crash down on the target
     p.jumpT-=dt;const k=Math.min(1,dt*6);p.x+=(p.jx-p.x)*k;p.y+=(p.jy-p.y)*k;inp.dodgeP=false;
@@ -1119,7 +1121,7 @@ function upPlayer(dt){
     if(e){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;if(shot||d<270){p.fx=dx/d;p.fy=dy/d;if(!shot&&d>e.r+A.reach-16)p.lungeT=Math.min(.16,(d-e.r-A.reach+26)/520);}}
     if(shot){const pb=A.close&&e&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+70; // point-blank: the bow can't be drawn fully
       B.pr.push({x:p.x+p.fx*14,y:p.y+p.fy*14,vx:p.fx*A.sp,vy:p.fy*A.sp,r:pb?5:6,from:'p',el:st.wEl,c:pb?'#9aa3c7':st.wEl?EL[st.wEl].c:st.cls.c,dmg:st[A.stat]*A.dmg*(pb?A.close:1)*rf(.9,1.1),life:1.3,basic:true});p.atkT=.12;p.atkHit=true;p.atkCd=A.cd;}
-    else{if(p.comboT<=0)p.combo=0;p.combo=p.combo%A.hits+1;p.atkT=.2;p.atkHit=false;p.atkCd=p.combo===A.hits?A.cd*1.6:A.cd;p.comboT=A.cd+.5;}
+    else{if(p.comboT<=0)p.combo=0;p.combo=p.combo%A.hits+1;p.atkT=.2;p.atkHit=false;p.atkCd=(p.combo===A.hits?A.cd*1.6:A.cd)/(B.prayT>0?PRAY.spd:1);p.comboT=A.cd+.5;}
   }
   if(!p.atkHit&&p.atkT<.12&&p.lungeT<=0){p.atkHit=true;swingHit();}
   let vx,vy;
@@ -1146,10 +1148,10 @@ function heroAI(e,dt,d,ux,uy,sp){const k=e.b.hero,p=B.pl,ranged=!HREACH[k],reach
   else{if(d>e.r+reach-10){e.x+=ux*s2;e.y+=uy*s2;}else{e.x+=-uy*s2*.35*e.sdir;e.y+=ux*s2*.35*e.sdir;}}
   if(e.gT>0)return;
   if(e.skT<=0){ // class skill
-    const go={warrior:d<150,monk:d<320,mage:true,ranger:d<480,lancer:d<420,guardian:d<120}[k];
+    const go={warrior:d<150,monk:e.hp<e.maxhp*.7,mage:true,ranger:d<480,lancer:d<420,guardian:d<120}[k];
     if(go){e.skT=rf(6.5,9)*DF().rec/.75;floater(e.x,e.y-e.r-26,CLASSES[k].skill.n,CLASSES[k].c,true);
       if(k==='warrior')windup(e,'slam',.85,135,1.9,1.1);
-      else if(k==='monk'){windup(e,'charge',.5,0,1.6,1);e.cx=ux;e.cy=uy;e.dsp=820;e.dur=.36;}
+      else if(k==='monk'){const h=Math.round(e.maxhp*PRAY.heal);e.hp=Math.min(e.maxhp,e.hp+h);floater(e.x,e.y-e.r-8,'+'+h,'#8dffb0');B.fx.push({k:'ring',x:e.x,y:e.y,r:60,t:.4,T:.4,c:'#ffd66d'});}
       else if(k==='mage'){B.zn.push({x:p.x,y:p.y,r:115,t:1.15,T:1.15,dmg:e.atk*2.2,from:'e',el:'fire'});e.st='rec';e.t=.9;}
       else if(k==='ranger')windup(e,'volley',.6,0,1,.8);
       else if(k==='lancer'){B.zn.push({x:p.x,y:p.y,r:105,t:.9,T:.9,dmg:e.atk*2,from:'e',el:null});e.jx=p.x;e.jy=p.y;e.airT=.88;e.st='rec';e.t=1.1;}
@@ -1173,7 +1175,7 @@ const TYRC={
   // Shop steel: it uses its heavy attacks (rain at range, charges, slams). Circuit-forged signature: it turns wary and keeps to the lighter ring.
   warrior:{rangeRain:1,hold:0,leapCd:1.8,pace:.4,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam','rain'],     // keep-away; leaps out of your combos
     sig:{rangeRain:0,hold:3,leapCd:2.5,pace:1,after:'ring',far:[],close:['ring','rain','rain']}},
-  monk:{rangeRain:1,hold:1,leapCd:4,leapSpd:560,pace:1.15,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam'], // keeps away, but leaps less and slower, so a Monk that gets close can stay close
+  monk:{rangeRain:1,hold:1,leapCd:4,leapSpd:560,pace:1.15,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam'], // keeps away, but leaps less and slower, so a Monk that gets close can stay close (Chi Prayer helps finish it)
     sig:{rangeRain:0,hold:3,leapCd:5,pace:1.25,after:'ring',far:[],close:['ring','ring','rain']}},
   lancer:{circle:1,rangeRain:1,hold:0,leapCd:1.8,pace:.7,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam','rain'], // circles hard, so thrusts need aim
     sig:{rangeRain:0,hold:2,leapCd:2.5,pace:1,after:'ring',far:[],close:['ring','rain','ring','rain']}},
@@ -1184,7 +1186,7 @@ const TYRC={
 };
 // Crystal Cataclysm: the round 30 Tyrant's ultimate, at 66% and 33% of its HP. Covers the whole arena; a dodge doesn't save you.
 // Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard (shop steel, about 5% left from full HP) or x sigGuard (signature, about 12% left). A guarded hit never kills. With a signature an unguarded hit leaves you on 1% instead of a KO.
-// Perfect guard: you're left on half health at most (ULT.perfect). Lancer's Jump and Monk's Chi Dash pass through it. Staggering it doesn't stop the countdown.
+// Perfect guard: you're left on half health at most (ULT.perfect). Lancer's Jump passes through it. Staggering it doesn't stop the countdown.
 // Aftershock: straight after, it presses with ULT.after (rain, charge, rain) and barely pauses, about 4s, before you can settle and heal.
 const ULT={perfect:.5,at:[.66,.33],after:['rain','charge','rain'],charge:3,mult:1.5,hard:1.6,guard:.9,sigGuard:.84,name:'Crystal Cataclysm'};
 function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
@@ -1192,7 +1194,7 @@ function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
   if(p.jumpT>0||(p.chi&&p.dodgeT>0)){floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
   if(p.guard&&B.t-p.gStart<.25){objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',16,220);gainLimit(8);p.inv=.25; // a perfect guard still leaves you on half health at most
     const pd=Math.max(0,Math.round(P.hp-st.maxhp*ULT.perfect));if(pd>0){SFX.hurt();B.taken=(B.taken||0)+pd;P.hp-=pd;p.hurt=.3;floater(p.x,p.y-14,pd,'#ff6b6b',true);}return;}
-  let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?(st.sig?ULT.sigGuard:ULT.guard):1)*(B.takeMul||1));
+  let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?(st.sig?ULT.sigGuard:ULT.guard):1)*(B.takeMul||1)*(B.prayT>0?PRAY.take:1));
   const floor=Math.ceil(st.maxhp*.01); // a survivable Cataclysm leaves you on 1% at worst
   if(p.guard){objEv('guard');d=Math.max(0,Math.min(d,P.hp-floor));floater(p.x,p.y-46,'GUARD','#9fd0ff',true);}
   else if(st.sig)d=Math.max(0,Math.min(d,P.hp-floor)); // Circuit-forged steel holds: unguarded, you're left on 1%
@@ -1699,7 +1701,7 @@ for(const k in CLASSES)MATS['ess_'+k]={n:CLASSES[k].n+' Essence',get ico(){retur
 const SIGSTAT={main:55,minor:33,crit:1,stag:1,limit:1,drain:0};
 const SIGS={
  warrior: {n:'Oathblade',       ico:'⚔️',d:'Whirlwind pulls nearby enemies in before it hits.',need:{ess_lancer:3,ess_monk:2,ess_guardian:1}},
- monk:    {n:'Tiger Prayer Fists',ico:'📿',d:'Chi Dash can be chained: dash a second time straight after the first.',need:{ess_ranger:3,ess_warrior:2,ess_lancer:1}},
+ monk:    {n:'Tiger Prayer Fists',ico:'📿',d:'Chi Prayer heals 20% instead of 12%, and its blessing lasts 8 seconds instead of 5.',need:{ess_ranger:3,ess_warrior:2,ess_lancer:1}},
  mage:    {n:'Starfall Staff',  ico:'📖',d:'Meteor splits: two smaller meteors fall on other enemies.',need:{ess_guardian:3,ess_ranger:2,ess_monk:1},atk:SIGSTAT.minor,mag:SIGSTAT.main},
  ranger:  {n:'Piercing Longbow',ico:'🏹',d:'Volley arrows pierce through every enemy in their path.',need:{ess_mage:3,ess_lancer:2,ess_warrior:1}},
  lancer:  {n:'Dragoon Lance',   ico:'🐉',d:'Jump lands with a wider shockwave that staggers what it hits.',need:{ess_monk:3,ess_mage:2,ess_ranger:1}},
