@@ -60,3 +60,8 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - Key knobs: `GEMS` mp/cd, `spellMp()`, `p.gcd=.5`, `PACE` {skill:2, limit:.5}, `MPKILL` .15, `PRAY`, `BULW`, `ULT.perfect` .5, `TYRC` per-class Tyrant profiles, Tyrant `noWeak`. Settings `SET.btn` / `SET.lay`, `applySet()`, `applyLayout()`, `ACT.layoutEdit()`.
 - Kris's play tests are the balance reference now; the bots underrate players under the no-MP rules. Warrior (2:03, ~2,500 taken) is the target feel; Mage and Monk are easiest.
 - **Known issues:** Guard Charm does nothing for a Guardian (both 90%). Bulwark not yet play-tested. Tyrant summons count as kills for MP on kill (Kris: fine). Hub news post is Kris's.
+
+## 8 Dec 2026 · 1.10.1 · Battle report
+- `B.rep` collects stats during a fight (`repAdd`, `healHP` for every heal, `repTick` samples health every 0.5s, `B.rsrc` tags the damage source: skill, spell id, limit, counter, reflect; projectiles and zones carry `rs`). `repKeep` saves it to `LASTREP` at `endBattle`; `ACT.repShow` draws the `#rep` overlay.
+- Button: `REPCARD` puts it on the first card after a fight (board Victory / Defeated); `renderTitle` adds it beside the back button on arena and story views and above cup / gauntlet rounds. Service worker cache `cc-v6`.
+- The report names the Crystal Cataclysm only if it happened in that fight.

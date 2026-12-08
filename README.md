@@ -25,6 +25,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.10.1 · 8 December 2026
+- **Battle report after every fight.** Damage dealt by source, damage taken by type, guards, perfect guards and dodges, shields, healing by source, items used, MP spent and regained, and a graph of your health through the fight (lowest health and time under 25%). It's on the result card after a board fight, and top right of the Colosseum, Story, Cups and Gauntlet screens.
+
 ### 1.10.0 · 8 December 2026
 - **Fights reworked.** Magic is a tool, not your main weapon: spells cost more MP (Fire and Blizzard 20, Thunder and Aero 25, Cure 30), each has its own cooldown, and there's a short gap between casts. Nothing refills MP during a fight except Ethers. The Mage slowly regains MP and pays less for spells.
 - **Spread** splits a spell into three smaller shots that seek different foes.
