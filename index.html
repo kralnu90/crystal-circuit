@@ -178,6 +178,8 @@ button.sm{padding:6px 10px;font-size:13px}
 .overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
 #cardIn{width:min(380px,100%);max-height:100%;overflow-y:auto;padding:18px;text-align:center;touch-action:pan-y}
 #cardIn h2{margin:0 0 8px;font-size:21px}
+#repBtn{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:12;padding:8px 14px;border-radius:999px;background:#141a52;border:1px solid #6FD3FF;color:#EEF1FF;font:700 13px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#rep{z-index:26}#repIn{width:min(420px,100%);max-height:100%;overflow-y:auto;padding:16px 16px 12px;touch-action:pan-y;text-align:left}#repIn h2{margin:0 0 2px;font-size:20px;text-align:center}#repIn .sub{text-align:center;opacity:.8;font-size:13px;margin-bottom:8px}#repIn h3{margin:12px 0 5px;font-size:14px;letter-spacing:.04em;display:flex;justify-content:space-between}#repIn h3 b{color:#ffd66d}.rr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;align-items:center;margin:3px 0}.rr i{grid-column:1/3;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.rr i u{display:block;height:100%;border-radius:3px}.rn{font-size:12px;opacity:.8;margin:4px 0}#repIn svg{width:100%;height:auto;display:block;background:rgba(0,0,0,.25);border-radius:10px}#repIn .btns{text-align:center;margin-top:12px}
 #cardIn p{margin:6px 0;line-height:1.4}
 #cardIn .btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .d12{width:92px;height:92px;margin:6px auto 10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#0b1040;background:linear-gradient(135deg,#fff,#9fd0ff);clip-path:polygon(50% 0,97% 35%,79% 92%,21% 92%,3% 35%);filter:drop-shadow(0 0 8px #6fd3ff)}
@@ -279,6 +281,8 @@ button.sm{padding:6px 10px;font-size:13px}
 </div>
 
 <div id="card" class="overlay hidden"><div class="win" id="cardIn"></div></div>
+<button id="repBtn" class="hidden" data-act="repShow">📊 Battle report</button>
+<div id="rep" class="overlay hidden"><div class="win" id="repIn"></div></div>
 <div id="menu" class="overlay hidden"><div class="win" id="menuIn"></div></div>
 
 <script>
@@ -965,14 +969,15 @@ function startBattle(spec,tile,buf){ULTKO=false;
   if(spec.final)B.en.forEach(e=>{if(e.type==='tyrant'){e.keepOff=1;e.prof=tyrProf(G.p.cls,B.st.sig);}}); // only the round 30 Tyrant (and its Shadow) fights at range; Story, Cup and practice Tyrants are unchanged
   {const fl=B.en.filter(e=>FLANKERS[e.type]);if(B.en.length>=2&&fl.length)(fl[1]||fl[0]).flank=true;} // one of them cuts you off instead of queueing behind the rest
   B.shield=buf.barrier?Math.round(B.st.maxhp*.3):0;if(buf.surge)G.p.limit=Math.max(G.p.limit,50);B.dmgMul=buf.berserk?1.3:1;B.takeMul=buf.berserk?1.2:1;if(buf.opening)B.en.forEach(e=>e.stag=50);
+  B.rep={dmg:{},heal:{},taken:{},shield:{},mpGain:{},items:{},casts:{},blocked:0,guards:0,perfect:0,dodges:0,crit:0,weak:0,stag:0,kills:0,skills:0,mpUse:0,hp:[],ev:[],low:1,under:0,ts:0,cata:[]};B.rsrc=null;$('repBtn').classList.add('hidden');
   B.cardFx=Object.keys(buf).filter(k=>buf[k]).map(k=>CARDS[k].n);
   setTimeout(applyLayout,0);$('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellMp(g,B.st)} MP</small></button>`).join('');
   $('bSkill').textContent=B.st.cls.skill.n;hc.lr=undefined;if(!G.p.tips){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, use magic. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
   inp.atk=inp.guard=inp.dodgeP=false;inp.joy=null;B.obj=null;$('obj').classList.add('hidden');storyBattle(spec);
   setScene('battle');toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
 }
-function endBattle(win){if(!B||B.over)return;if(win)objWin();B.over=true;B.win=win;(win?SFX.win:SFX.lose)();
-  setTimeout(()=>{const b=B;B=null;if(G.arena){arenaDone(b,win);return;}$('obj').classList.add('hidden');setScene('board');b.resolve({win,en:b.en});},(win?1100:1500)/SPD);}
+function endBattle(win){if(!B||B.over)return;if(win)objWin();B.over=true;B.win=win;(win?SFX.win:SFX.lose)();repKeep(win);
+  setTimeout(()=>{const b=B;B=null;$('repBtn').classList.remove('hidden');if(G.arena){arenaDone(b,win);return;}$('obj').classList.add('hidden');setScene('board');b.resolve({win,en:b.en});},(win?1100:1500)/SPD);}
 // Gauntlet objectives: one per fight, shown as a banner. Complete it and win to earn essence.
 const OBJ={first:{n:'Land the first strike'},nohit:{n:"Don't take any damage"},stagger:{n:'Stagger an opponent'},limit:{n:'Finish with a Limit Break'},
  noitem:{n:'Win without using items'},fast:{n:'Win in under 45 seconds'},skill:{n:'Use your class skill 3 times',need:3},weak:{n:'Hit a weakness 3 times',need:3},guard:{n:'Guard 3 attacks',need:3}};
@@ -1002,27 +1007,27 @@ function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (element
   if(e.hp<=0)return;let d=Math.max(1,raw-e.def*0.5);const st=B.st;let crit=false;
   if(e.b.hero){if(e.airT>0)return;if(e.dgT>0){floater(e.x,e.y-e.r-10,'MISS','#cfd6ff');return;}stag*=.55;if(e.gT>0&&e.stagT<=0){d*=.3;stag*=.35;e.t=Math.min(e.t,.15);floater(e.x,e.y-e.r-24,'GUARD','#9fd0ff');}}
   if(wep){if(st.crit&&Math.random()<.15){d*=2;crit=true;}stag*=st.stagB;}const weak=!!el&&el===e.weak,res=(!el||wep)&&!weak&&e.stagT<=0&&e.b.phys<1;
-  if(res){d*=e.b.phys;stag*=.6;}if(weak)stag*=wep?2.5:4;d*=Math.min(BONUSCAP,(weak?(wep?1.5:2):1)*(e.stagT>0?2:1));d=Math.round(d*(B.dmgMul||1));if(crit)floater(e.x,e.y-e.r-30,'CRIT','#ffd84a',true);if(wep&&st.drain&&G.p.hp>0){G.p.hp=Math.min(st.maxhp,G.p.hp+Math.max(1,Math.round(d*.06)));}if(G.m)G.m.dmg+=Math.min(d,e.hp);objEv('hit');if(weak)objEv('weak');e.hp-=d;e.hurt=.12;if(e.type==='lockwarden')wardenMash(e);
+  if(res){d*=e.b.phys;stag*=.6;}if(weak)stag*=wep?2.5:4;d*=Math.min(BONUSCAP,(weak?(wep?1.5:2):1)*(e.stagT>0?2:1));d=Math.round(d*(B.dmgMul||1));if(crit)floater(e.x,e.y-e.r-30,'CRIT','#ffd84a',true);if(wep&&st.drain&&G.p.hp>0)healHP('drain',Math.max(1,Math.round(d*.06)));if(G.m)G.m.dmg+=Math.min(d,e.hp);{const R=B.rep;repAdd(R.dmg,B.rsrc||'attack',Math.min(d,e.hp));if(crit)R.crit++;if(weak)R.weak++;}objEv('hit');if(weak)objEv('weak');e.hp-=d;e.hurt=.12;if(e.type==='lockwarden')wardenMash(e);
   if(kb&&!e.b.boss){const f=e.b.hero?.25:1;e.kx+=kx*kb*f;e.ky+=ky*kb*f;}
   SFX.hit(weak||crit);floater(e.x,e.y-e.r-10,d,weak?'#ffd84a':res?'#8a93b8':el?EL[el].c:'#fff',weak);spark(e.x,e.y,el?EL[el].c:'#fff',5,160);
-  if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);if(e.st!=='ult'){e.st='chase';e.t=1;}e.gT=0;objEv('stagger');floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
-  if(e.hp<=0){e.hp=0;e.dead=.4;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(st.maxmp*MPKILL);G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
+  if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);if(e.st!=='ult'){e.st='chase';e.t=1;}e.gT=0;objEv('stagger');B.rep.stag++;floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
+  if(e.hp<=0){e.hp=0;e.dead=.4;B.rep.kills++;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(st.maxmp*MPKILL);repAdd(B.rep.mpGain,'kill',Math.min(m,st.maxmp-G.p.mp));G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
 }
 function hurtPlayer(raw,src,el,ranged){
   el=el||(src&&src.el);
   const p=B.pl,st=B.st;if(B.over||p.inv>0||p.jumpT>0)return;
   let d=Math.max(1,raw-st.def*0.5);
   if(p.guard&&B.t-p.gStart<.25){ // PERFECT GUARD: tapped guard just before the hit
-    objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);p.inv=.25;
-    if(src&&src.hp>0){src.stag+=src.b.boss?25:45;if(st.cls.reflect)hitEnemy(src,raw*2+st.def,null,30,300,0,0);}return;}
+    objEv('guard');B.rep.perfect++;floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);p.inv=.25;
+    if(src&&src.hp>0){src.stag+=src.b.boss?25:45;if(st.cls.reflect){B.rsrc='counter';hitEnemy(src,raw*2+st.def,null,30,300,0,0);B.rsrc=null;}}return;}
   const rs=el&&st.res.includes(el);if(rs)d*=.5;
-  if(p.guard){objEv('guard');d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0)hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);}
+  if(p.guard){objEv('guard');B.rep.guards++;B.rep.blocked+=Math.round(d*(1-st.guard));d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0){B.rsrc='counter';hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);B.rsrc=null;}}
   d=Math.max(1,Math.round(d*(B.takeMul||1)*(B.prayT>0?PRAY.take:1)));
-  if(B.bulT>0){const h=Math.round(d*BULW.heal);if(h>0){G.p.hp=Math.min(st.maxhp,G.p.hp+h);floater(p.x+18,p.y-30,'+'+h,'#8dffb0');}
-    if(B.bulS>0){const ab=Math.min(B.bulS,d);B.bulS-=ab;d-=ab;floater(p.x,p.y-46,'-'+ab+' bulwark','#7fe3ff');if(d<=0){p.inv=.18;return;}}}
-  if(B.shield>0){const ab=Math.min(B.shield,d);B.shield-=ab;d-=ab;floater(p.x,p.y-46,'-'+ab+' shield','#7fe3ff');if(d<=0){p.inv=.18;return;}}
-  if(st.thorns&&src&&src.hp>0&&!ranged)hitEnemy(src,raw*.35,null,6,0,0,0);
-  SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;G.p.hp-=d;p.hurt=.2;p.inv=.18;B.shake=p.guard?3:8;
+  if(B.bulT>0){const h=Math.round(d*BULW.heal);if(h>0){healHP('bulwark',h);floater(p.x+18,p.y-30,'+'+h,'#8dffb0');}
+    if(B.bulS>0){const ab=Math.min(B.bulS,d);B.bulS-=ab;d-=ab;repAdd(B.rep.shield,'bulS',ab);floater(p.x,p.y-46,'-'+ab+' bulwark','#7fe3ff');if(d<=0){p.inv=.18;return;}}}
+  if(B.shield>0){const ab=Math.min(B.shield,d);B.shield-=ab;d-=ab;repAdd(B.rep.shield,'barrier',ab);floater(p.x,p.y-46,'-'+ab+' shield','#7fe3ff');if(d<=0){p.inv=.18;return;}}
+  if(st.thorns&&src&&src.hp>0&&!ranged){B.rsrc='counter';hitEnemy(src,raw*.35,null,6,0,0,0);B.rsrc=null;}
+  SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;repAdd(B.rep.taken,ranged?'shot':src?'close':'area',Math.min(d,G.p.hp));G.p.hp-=d;p.hurt=.2;p.inv=.18;B.shake=p.guard?3:8;
   floater(p.x,p.y-20,rs?d+' resist':d,rs?EL[el].c:'#ff7b7b');gainLimit(d/st.maxhp*90+(p.guard?4:0));
   if(G.p.hp<=0){G.p.hp=0;endBattle(false);}
 }
@@ -1038,15 +1043,16 @@ function aoe(x,y,r,dmg,el,stag,kb){for(const q of B.en){const dx=q.x-x,dy=q.y-y,
 function skill(){
   if(!B||B.over)return;const p=B.pl,st=B.st,C=st.cls,id=C.skill.id;if(p.skCd>0||p.dodgeT>0||p.jumpT>0)return;
   const e=nearest();let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
+  if(id==='meteor'&&!e)return;B.rsrc='skill';
   if(id==='whirl'){if(st.sig){for(const q of B.en){if(q.hp<=0||q.b.boss)continue;const ex=p.x-q.x,ey=p.y-q.y,dd=Math.hypot(ex,ey);if(dd<250&&dd>40){q.x+=ex*.6;q.y+=ey*.6;}}B.fx.push({k:'ring',x:p.x,y:p.y,r:250,t:.3,T:.3,c:'#ffd66d'});}B.fx.push({k:'ring',x:p.x,y:p.y,r:118,t:.3,T:.3,c:C.c});aoe(p.x,p.y,118,st.str*2.4,null,20,500);B.shake=6;}
-  else if(id==='prayer'){const h=Math.round(st.maxhp*(st.sig?PRAY.sigHeal:PRAY.heal));G.p.hp=Math.min(st.maxhp,G.p.hp+h);B.prayT=st.sig?PRAY.sigT:PRAY.t;
+  else if(id==='prayer'){const h=Math.round(st.maxhp*(st.sig?PRAY.sigHeal:PRAY.heal));healHP('prayer',h);B.prayT=st.sig?PRAY.sigT:PRAY.t;
     floater(p.x,p.y-30,'+'+h,'#8dffb0',true);floater(p.x,p.y-48,'CHI PRAYER','#ffd66d',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:70,t:.45,T:.45,c:'#ffd66d'});spark(p.x,p.y,'#ffd66d',18,160);}
-  else if(id==='meteor'){if(!e)return;B.zn.push({x:e.x,y:e.y,r:120,t:.7,T:.7,dmg:st.mag*4.5,from:'p',el:'fire'});
-    if(st.sig){const o=B.en.filter(q=>q.hp>0&&q!==e);for(let i=0;i<2;i++){const q=o[i],a=rf(0,6.28);B.zn.push({x:q?q.x:e.x+Math.cos(a)*120,y:q?q.y:e.y+Math.sin(a)*120,r:85,t:.9+i*.15,T:.9+i*.15,dmg:st.mag*2.6,from:'p',el:'fire'});}}}
-  else if(id==='volley'){for(let i=-3;i<=3;i++){const a=Math.atan2(dy,dx)+i*.14;B.pr.push({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:6,from:'p',el:null,c:st.sig?'#ffd66d':C.c,dmg:st.str*.57,life:1.2,pierce:st.sig});}}
+  else if(id==='meteor'){if(!e)return;B.zn.push({x:e.x,y:e.y,r:120,t:.7,T:.7,dmg:st.mag*4.5,from:'p',el:'fire',rs:'skill'});
+    if(st.sig){const o=B.en.filter(q=>q.hp>0&&q!==e);for(let i=0;i<2;i++){const q=o[i],a=rf(0,6.28);B.zn.push({x:q?q.x:e.x+Math.cos(a)*120,y:q?q.y:e.y+Math.sin(a)*120,r:85,t:.9+i*.15,T:.9+i*.15,dmg:st.mag*2.6,from:'p',el:'fire',rs:'skill'});}}}
+  else if(id==='volley'){for(let i=-3;i<=3;i++){const a=Math.atan2(dy,dx)+i*.14;B.pr.push({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:6,from:'p',el:null,c:st.sig?'#ffd66d':C.c,dmg:st.str*.57,life:1.2,pierce:st.sig,rs:'skill'});}}
   else if(id==='jump'){p.jumpT=.7;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
   else if(id==='bulwark'){B.bulS=Math.round(st.maxhp*BULW.shield);B.bulT=BULW.t;floater(p.x,p.y-48,'BULWARK','#7fe3ff',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:60,t:.45,T:.45,c:'#7fe3ff'});spark(p.x,p.y,'#7fe3ff',16,160);B.shake=4;if(st.sig){B.reflT=BULW.refl;floater(p.x,p.y-64,'REFLECT','#ffe9a8',true);}}
-  p.skCd=C.skill.cd*PACE.skill;
+  B.rsrc=null;B.rep.skills++;B.rep.ev.push([B.t,'skill']);p.skCd=C.skill.cd*PACE.skill;
   gainLimit(5);objEv('skill');p.skAnim=.4;
 }
 // MP a spell costs you: Spread adds 50%, the Mage pays only its class share (mpCost).
@@ -1055,20 +1061,20 @@ function cast(i){
   if(!B||B.over)return;const id=B.spells[i];if(!id)return;const g=GEMS[id],p=B.pl,st=B.st,P=G.p,pw=g.pow*(st.cls.spell||1)*1.6,spr=st.spread.includes(id),mp=spellMp(id,st);
   if(p.dodgeT>0||p.jumpT>0||p.gcd>0||(p.cds[id]||0)>0)return;if(P.mp<mp){toast('Not enough MP');return;}
   const e=nearest();
-  if(id==='cure'){if(P.hp>=st.maxhp)return;const h=Math.round((st.maxhp*.18+st.mag*2)*(spr?1.6:1));P.hp=Math.min(st.maxhp,P.hp+h);floater(p.x,p.y-30,'+'+h,'#8dffb0',true);spark(p.x,p.y,'#8dffb0',14,140);}
+  B.rsrc=id;if(id==='cure'){if(P.hp>=st.maxhp)return;const h=Math.round((st.maxhp*.18+st.mag*2)*(spr?1.6:1));healHP('cure',h);B.rep.ev.push([B.t,'heal']);floater(p.x,p.y-30,'+'+h,'#8dffb0',true);spark(p.x,p.y,'#8dffb0',14,140);}
   else if(id==='aero'){const ar=spr?210:135;B.fx.push({k:'ring',x:p.x,y:p.y,r:ar,t:.3,T:.3,c:EL.wind.c});aoe(p.x,p.y,ar,st.mag*pw,'wind',12,900);}
   else if(id==='thunder'){if(!e)return;B.fx.push({k:'bolt',x:e.x,y:e.y,t:.25,T:.25});B.shake=4;aoe(e.x,e.y,spr?150:70,st.mag*pw,'bolt',12,0);}
   else{let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
     const a0=Math.atan2(dy,dx),used=new Set([e]);for(const o of spr?[-.35,0,.35]:[0]){let tgt=e;if(spr&&o){tgt=B.en.filter(q=>q.hp>0&&!used.has(q)).sort((a,b)=>Math.abs(Math.atan2(a.y-p.y,a.x-p.x)-a0-o)-Math.abs(Math.atan2(b.y-p.y,b.x-p.x)-a0-o))[0]||e;used.add(tgt);}
-      B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard'});}}
-  P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
+      B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard',rs:id});}}
+  B.rsrc=null;B.rep.mpUse+=mp;repAdd(B.rep.casts,id,1);P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
 }
 function limitBreak(){
   if(!B||B.over||G.p.limit<100||B.pl.jumpT>0)return;const p=B.pl,st=B.st;G.p.limit=0;p.inv=.9;B.shake=14;
   B.fx.push({k:'ring',x:p.x,y:p.y,r:240,t:.5,T:.5,c:'#ffd66d'});floater(p.x,p.y-44,'CRYSTAL BURST','#ffd66d',true);
-  B.inLimit=true;aoe(p.x,p.y,240,Math.max(st.str,st.mag)*3.5,null,45,700);B.inLimit=false;
+  B.inLimit=true;B.rsrc='limit';aoe(p.x,p.y,240,Math.max(st.str,st.mag)*3.5,null,45,700);B.rsrc=null;B.inLimit=false;B.rep.ev.push([B.t,'limit']);
 }
-function useItem(k){const P0=G.p,cnt=()=>P0.potion+P0.ether+(P0.hipot||0)+(P0.elixir||0),c0=cnt();useItem0(k);if(B&&cnt()<c0)objEv('item');}
+function useItem(k){const P0=G.p,cnt=()=>P0.potion+P0.ether+(P0.hipot||0)+(P0.elixir||0),c0=cnt();useItem0(k);if(B&&cnt()<c0){objEv('item');if(B.rep){repAdd(B.rep.items,k,1);B.rep.ev.push([B.t,'heal']);}}}
 // Healing limit per fight: 4 Potions and 1 Hi-Potion. Between fights (menus, Cups) there's no limit.
 const HEALCAP={lo:4,hi:1};
 const healsLeft=(P,b)=>({lo:Math.min(P.potion,b?HEALCAP.lo-b.heals.lo:P.potion),hi:Math.min(P.hipot||0,b?HEALCAP.hi-b.heals.hi:(P.hipot||0))});
@@ -1079,10 +1085,10 @@ function useItem0(k){
     if(k==='hipot'&&L.hi<1){if(!b.capMsg&&(P.potion>0||P.hipot>0)){b.capMsg=1;floater(b.pl.x,b.pl.y-30,'No heals left this fight','#ffb3b3',true);}return;}
     if(P.hp>=st.maxhp||P.hp<=0)return;b.heals[k==='potion'?'lo':'hi']++;}
   if(k==='potion'&&P.potion<1&&(P.hipot||0)>0)k='hipot';
-  if(k==='hipot'){if((P.hipot||0)<1||P.hp>=st.maxhp||P.hp<=0)return;P.hipot--;const h=Math.round(st.maxhp*.7);P.hp=Math.min(st.maxhp,P.hp+h);if(B)floater(B.pl.x,B.pl.y-30,'+'+h,'#8dffb0',true);return;}
-  if(k==='elixir'){if((P.elixir||0)<1)return;P.elixir--;P.hp=st.maxhp;P.mp=st.maxmp;return;}
-  if(k==='potion'){if(P.potion<1||P.hp>=st.maxhp||P.hp<=0)return;P.potion--;const h=Math.max(40,Math.round(st.maxhp*.35));P.hp=Math.min(st.maxhp,P.hp+h);if(B)floater(B.pl.x,B.pl.y-30,'+'+h,'#8dffb0',true);}
-  else{if(P.ether<1||P.mp>=st.maxmp)return;P.ether--;const h=Math.max(15,Math.round(st.maxmp*.5));P.mp=Math.min(st.maxmp,P.mp+h);if(B)floater(B.pl.x,B.pl.y-30,'+'+h+' MP','#7fb8ff',true);}
+  if(k==='hipot'){if((P.hipot||0)<1||P.hp>=st.maxhp||P.hp<=0)return;P.hipot--;const h=Math.round(st.maxhp*.7);healHP('hipot',h);if(B)floater(B.pl.x,B.pl.y-30,'+'+h,'#8dffb0',true);return;}
+  if(k==='elixir'){if((P.elixir||0)<1)return;P.elixir--;if(B&&B.rep)repAdd(B.rep.mpGain,'elixir',st.maxmp-P.mp);healHP('elixir',st.maxhp);P.mp=st.maxmp;return;}
+  if(k==='potion'){if(P.potion<1||P.hp>=st.maxhp||P.hp<=0)return;P.potion--;const h=Math.max(40,Math.round(st.maxhp*.35));healHP('potion',h);if(B)floater(B.pl.x,B.pl.y-30,'+'+h,'#8dffb0',true);}
+  else{if(P.ether<1||P.mp>=st.maxmp)return;P.ether--;const h=Math.max(15,Math.round(st.maxmp*.5));if(B&&B.rep)repAdd(B.rep.mpGain,'ether',Math.min(h,st.maxmp-P.mp));P.mp=Math.min(st.maxmp,P.mp+h);if(B)floater(B.pl.x,B.pl.y-30,'+'+h+' MP','#7fb8ff',true);}
 }
 function readInput(){
   let mx=0,my=0;const k=inp.keys;
@@ -1092,10 +1098,10 @@ function readInput(){
 }
 function upBattle(dt){
   B.t+=dt;if(B.flash>0&&B.biome.id!=='storm')B.flash=Math.max(0,B.flash-dt*2);if(B.tq&&B.tq.length&&B.t>=B.tq[0][0])toast(B.tq.shift()[1],3800);if(B.obj&&B.obj.st==='live'&&B.obj.id==='fast'){if(B.t>45){B.obj.st='fail';objDraw();}else if(Math.floor(B.t)!==B.obj.ls){B.obj.ls=Math.floor(B.t);objDraw();}}B.shake=Math.max(0,B.shake-dt*30);ambient(dt);
-  if(!B.over){upPlayer(dt);upEnemies(dt);}
+  if(!B.over){B.rsrc=null;repTick(dt);upPlayer(dt);upEnemies(dt);}
   upProjectiles(dt);
   for(const z of B.zn){z.t-=dt;if(z.t<=0){B.fx.push({k:'ring',x:z.x,y:z.y,r:z.r,t:.25,T:.25,c:z.from==='p'?EL.fire.c:'#ff5a5a'});
-    if(z.from==='p'){aoe(z.x,z.y,z.r,z.dmg,z.el,30,300);B.shake=8;}else if(!B.over&&Math.hypot(B.pl.x-z.x,B.pl.y-z.y)<z.r+8)hurtPlayer(z.dmg,null,z.el);}}
+    if(z.from==='p'){B.rsrc=z.rs||null;aoe(z.x,z.y,z.r,z.dmg,z.el,30,300);B.rsrc=null;B.shake=8;}else if(!B.over&&Math.hypot(B.pl.x-z.x,B.pl.y-z.y)<z.r+8)hurtPlayer(z.dmg,null,z.el);}}
   B.zn=B.zn.filter(z=>z.t>0);
   for(const f of B.fx){f.t-=dt;if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;}}B.fx=B.fx.filter(f=>f.t>0);
   for(const f of B.fl){f.t-=dt;f.y-=dt*46;}B.fl=B.fl.filter(f=>f.t>0);
@@ -1108,17 +1114,17 @@ function upPlayer(dt){
   const ml=Math.hypot(inp.mx,inp.my),nx=ml>0?inp.mx/ml:0,ny=ml>0?inp.my/ml:0;
   p.atkT-=dt;p.atkCd-=dt;p.comboT-=dt;p.skAnim=(p.skAnim||0)-dt;p.dodgeT-=dt;p.dodgeCd-=dt;p.inv-=dt;p.lungeT-=dt;p.hurt-=dt;p.gcd-=dt;p.skCd-=dt;
   for(const k in p.cds)p.cds[k]-=dt;
-  if(st.cls.mpRegen)P.mp=Math.min(st.maxmp,P.mp+dt*st.cls.mpRegen); // only the Mage regains MP in a fight
+  if(st.cls.mpRegen&&P.mp<st.maxmp){const g=Math.min(st.maxmp-P.mp,dt*st.cls.mpRegen);repAdd(B.rep.mpGain,'regen',g);P.mp+=g;} // only the Mage regains MP in a fight
   if(B.reflT>0)B.reflT-=dt;if(B.prayT>0){B.prayT-=dt;if(Math.random()<.2)spark(p.x,p.y,'#ffd66d',1,70);}if(B.bulT>0){B.bulT-=dt;if(B.bulT<=0)B.bulS=0;else if(Math.random()<.12)B.fx.push({k:'ring',x:p.x,y:p.y,r:30+20*(B.bulS>0),t:.3,T:.3,c:'#7fe3ff'});}
   if(st.regen&&P.hp>0)P.hp=Math.min(st.maxhp,P.hp+st.maxhp*.004*dt);
   if(p.jumpT>0){ // Lancer's Jump: untouchable in the air, then crash down on the target
     p.jumpT-=dt;const k=Math.min(1,dt*6);p.x+=(p.jx-p.x)*k;p.y+=(p.jy-p.y)*k;inp.dodgeP=false;
-    if(p.jumpT<=0){p.x=p.jx;p.y=p.jy;const jr=st.sig?155:115;B.fx.push({k:'ring',x:p.x,y:p.y,r:jr,t:.3,T:.3,c:st.sig?'#ffd66d':st.cls.c});aoe(p.x,p.y,jr,st.str*3.6,null,st.sig?100:35,600);B.shake=10;p.inv=.3;}
+    if(p.jumpT<=0){p.x=p.jx;p.y=p.jy;const jr=st.sig?155:115;B.fx.push({k:'ring',x:p.x,y:p.y,r:jr,t:.3,T:.3,c:st.sig?'#ffd66d':st.cls.c});B.rsrc='skill';aoe(p.x,p.y,jr,st.str*3.6,null,st.sig?100:35,600);B.rsrc=null;B.shake=10;p.inv=.3;}
     return;
   }
   if(p.dodgeT<=0)p.chi=null;
   const wasG=p.guard;p.guard=inp.guard&&p.dodgeT<=0&&p.atkT<=0;if(p.guard&&!wasG)p.gStart=B.t;
-  if(inp.dodgeP){inp.dodgeP=false;if(p.dodgeCd<=0&&p.dodgeT<=0){p.dx=ml>.2?nx:p.fx;p.dy=ml>.2?ny:p.fy;p.dodgeT=.22;p.inv=Math.max(p.inv,.26);p.dodgeCd=1.1*st.dodgeB/st.cls.spd;p.atkT=0;p.lungeT=0;p.atkHit=true;p.guard=false;}}
+  if(inp.dodgeP){inp.dodgeP=false;if(p.dodgeCd<=0&&p.dodgeT<=0){p.dx=ml>.2?nx:p.fx;p.dy=ml>.2?ny:p.fy;p.dodgeT=.22;B.rep.dodges++;p.inv=Math.max(p.inv,.26);p.dodgeCd=1.1*st.dodgeB/st.cls.spd;p.atkT=0;p.lungeT=0;p.atkHit=true;p.guard=false;}}
   if(inp.atk&&p.atkCd<=0&&p.dodgeT<=0&&!p.guard){
     const e=nearest(),shot=A.type==='shot';
     if(e){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;if(shot||d<270){p.fx=dx/d;p.fy=dy/d;if(!shot&&d>e.r+A.reach-16)p.lungeT=Math.min(.16,(d-e.r-A.reach+26)/520);}}
@@ -1194,14 +1200,14 @@ const TYRC={
 const ULT={perfect:.5,at:[.66,.33],after:['rain','charge','rain'],charge:3,mult:1.5,hard:1.6,guard:.9,sigGuard:.84,name:'Crystal Cataclysm'};
 function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
   B.fx.push({k:'ring',x:e.x,y:e.y,r:B.R*1.3,t:.6,T:.6,c:'#ffffff'});B.shake=16;B.flash=1;spark(e.x,e.y,'#ff9fc4',40,600);
-  if(p.jumpT>0||(p.chi&&p.dodgeT>0)){floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
+  B.rep.ev.push([B.t,'cata']);if(p.jumpT>0||(p.chi&&p.dodgeT>0)){B.rep.cata.push(['Avoided',0]);floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
   if(p.guard&&B.t-p.gStart<.25){objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',16,220);gainLimit(8);p.inv=.25; // a perfect guard still leaves you on half health at most
-    const pd=Math.max(0,Math.round(P.hp-st.maxhp*ULT.perfect));if(pd>0){SFX.hurt();B.taken=(B.taken||0)+pd;P.hp-=pd;p.hurt=.3;floater(p.x,p.y-14,pd,'#ff6b6b',true);}return;}
+    const pd=Math.max(0,Math.round(P.hp-st.maxhp*ULT.perfect));B.rep.perfect++;B.rep.cata.push(['Perfect guard',Math.round(pd)]);repAdd(B.rep.taken,'cata',pd);if(pd>0){SFX.hurt();B.taken=(B.taken||0)+pd;P.hp-=pd;p.hurt=.3;floater(p.x,p.y-14,pd,'#ff6b6b',true);}return;}
   let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?(st.sig?ULT.sigGuard:ULT.guard):1)*(B.takeMul||1)*(B.prayT>0?PRAY.take:1));
   const floor=Math.ceil(st.maxhp*.01); // a survivable Cataclysm leaves you on 1% at worst
   if(p.guard){objEv('guard');d=Math.max(0,Math.min(d,P.hp-floor));floater(p.x,p.y-46,'GUARD','#9fd0ff',true);}
   else if(st.sig)d=Math.max(0,Math.min(d,P.hp-floor)); // Circuit-forged steel holds: unguarded, you're left on 1%
-  SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;P.hp-=d;p.hurt=.4;p.inv=.4;
+  B.rep.cata.push([p.guard?'Guarded':'Hit',Math.round(d)]);repAdd(B.rep.taken,'cata',Math.min(d,P.hp));SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;P.hp-=d;p.hurt=.4;p.inv=.4;
   floater(p.x,p.y-20,d,'#ff3b3b',true);gainLimit(d/st.maxhp*90);
   if(P.hp<=0){P.hp=0;B.ultKO=1;ULTKO=true;endBattle(false);}}
 const tyrProf=(cls,sig)=>{const c=TYRC[cls]||{};return Object.assign({},TYRC.base,c,sig?c.sig:{},{sig:undefined});};
@@ -1313,8 +1319,8 @@ function upProjectiles(dt){
     if(q.home&&q.home.hp>0){const dx=q.home.x-q.x,dy=q.home.y-q.y,d=Math.hypot(dx,dy)||1;q.vx+=(dx/d*440-q.vx)*Math.min(1,dt*7);q.vy+=(dy/d*440-q.vy)*Math.min(1,dt*7);}
     q.x+=q.vx*dt;q.y+=q.vy*dt;
     if(Math.hypot(q.x,q.y)>B.R+30)q.life=0;
-    if(q.from==='p'){for(const e of B.en){if(e.hp>0&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+q.r){if(q.pierce){const hs=q.hs||(q.hs=new Set());if(!hs.has(e)){hs.add(e);const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,7,120,q.vx/s,q.vy/s);}continue;}const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,q.basic?7:12,q.basic?120:200,q.vx/s,q.vy/s,q.basic);if(q.slow)e.slow=3;if(q.basic){gainLimit(2);}q.life=0;break;}}}
-    else if(B.reflT>0&&Math.hypot(p.x-q.x,p.y-q.y)<q.r+42){q.vx*=-1.3;q.vy*=-1.3;q.from='p';q.dmg*=1.5;q.home=null;q.c='#ffe9a8';q.life=2;spark(q.x,q.y,'#ffe9a8',6,160);}
+    if(q.from==='p'){B.rsrc=q.rs||null;for(const e of B.en){if(e.hp>0&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+q.r){if(q.pierce){const hs=q.hs||(q.hs=new Set());if(!hs.has(e)){hs.add(e);const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,7,120,q.vx/s,q.vy/s);}continue;}const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,q.basic?7:12,q.basic?120:200,q.vx/s,q.vy/s,q.basic);if(q.slow)e.slow=3;if(q.basic){gainLimit(2);}q.life=0;break;}}B.rsrc=null;}
+    else if(B.reflT>0&&Math.hypot(p.x-q.x,p.y-q.y)<q.r+42){q.vx*=-1.3;q.vy*=-1.3;q.from='p';q.rs='reflect';q.dmg*=1.5;q.home=null;q.c='#ffe9a8';q.life=2;spark(q.x,q.y,'#ffe9a8',6,160);}
     else if(!B.over&&Math.hypot(p.x-q.x,p.y-q.y)<q.r+12){if(p.inv<=0&&p.jumpT<=0){hurtPlayer(q.dmg,q.src,null,true);q.life=0;}}
   }
   B.pr=B.pr.filter(q=>q.life>0);
@@ -1974,6 +1980,37 @@ const STORY_ACT={
 Object.assign(ACT,STORY_ACT);
 
 /* input wiring */
+// Battle report: everything that happened in the last fight, opened from the "Battle report" button after any fight.
+let LASTREP=null;
+function repAdd(o,k,v){if(v>0)o[k]=(o[k]||0)+v;}
+function healHP(k,h){const P=G.p,mx=(B?B.st:S()).maxhp,g=Math.max(0,Math.min(mx,P.hp+h)-P.hp);P.hp+=g;if(B&&B.rep)repAdd(B.rep.heal,k,g);return g;}
+function repTick(dt){const R=B.rep,f=Math.max(0,G.p.hp)/B.st.maxhp;R.low=Math.min(R.low,f);if(f<.25)R.under+=dt;R.ts-=dt;if(R.ts<=0){R.ts=.5;R.hp.push([B.t,f]);}}
+function repKeep(win){const R=B.rep;R.hp.push([B.t,Math.max(0,G.p.hp)/B.st.maxhp]);R.low=Math.min(R.low,Math.max(0,G.p.hp)/B.st.maxhp);
+  LASTREP={R,win,t:B.t,n:String(B.spec.n).replace(/^Colosseum: /,''),cls:B.st.cls,sig:B.st.sig,lvl:G.p.lvl,maxhp:B.st.maxhp,maxmp:B.st.maxmp,potLeft:healsLeft(G.p,B),hpEnd:Math.max(0,G.p.hp)};}
+const REPN={attack:'Attacks',limit:'Crystal Burst',counter:'Counters',reflect:'Reflected shots',drain:'Weapon drain',prayer:'Chi Prayer',bulwark:'Bulwark heal-back',cure:'Cure',potion:'Potions',hipot:'Hi-Potion',elixir:'Elixir',
+  close:'Close hits',shot:'Shots',area:'Ground blasts',cata:ULT.name,barrier:'Barrier card',bulS:'Bulwark shield',ether:'Ethers',kill:'Defeating foes',regen:'Mage regen'};
+function repRows(o,c,skn){const ks=Object.keys(o).filter(k=>o[k]>=1).sort((a,b)=>o[b]-o[a]),tot=ks.reduce((t,k)=>t+Math.round(o[k]),0);if(!ks.length)return '<div class="rn">None</div>';
+  return ks.map(k=>{const n=k==='skill'?skn:(GEMS[k]&&!REPN[k]?GEMS[k].n:REPN[k]||k),v=Math.round(o[k]);return `<div class="rr"><span>${n}</span><b>${v.toLocaleString()} <small style="opacity:.6">${Math.round(v/tot*100)}%</small></b><i><u style="width:${Math.max(2,v/tot*100)}%;background:${c}"></u></i></div>`;}).join('');}
+function repGraph(L){const R=L.R,W=360,H=110,T=Math.max(1,L.t),x=t=>(t/T*W).toFixed(1),y=f=>(6+(1-f)*(H-12)).toFixed(1);
+  const pts=R.hp.map(([t,f])=>x(t)+','+y(f)).join(' '),col={skill:'#7fe3ff',heal:'#8dffb0',limit:'#ffd66d',cata:'#ff4d6d'};
+  const ev=R.ev.map(([t,k])=>k==='cata'?`<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H}" stroke="#ff4d6d" stroke-width="2" stroke-dasharray="4 3"/>`:`<circle cx="${x(t)}" cy="${H-4}" r="3.5" fill="${col[k]}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}"><rect x="0" y="${y(.25)}" width="${W}" height="${(H-6-+y(.25)).toFixed(1)}" fill="rgba(255,77,109,.12)"/><line x1="0" x2="${W}" y1="${y(.5)}" y2="${y(.5)}" stroke="rgba(255,255,255,.12)"/><polyline points="${pts}" fill="none" stroke="#8dffb0" stroke-width="2.2" stroke-linejoin="round"/>${ev}</svg>
+  <div class="rn"><span style="color:#7fe3ff">●</span> ${L.cls.skill.n} &nbsp;<span style="color:#8dffb0">●</span> Heal &nbsp;<span style="color:#ffd66d">●</span> Limit${R.cata.length?' &nbsp;<span style="color:#ff4d6d">┆</span> '+ULT.name:''} &nbsp;<span style="opacity:.7">red band: under 25%</span></div>`;}
+const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;const sumO=o=>Math.round(Object.values(o).reduce((a,b)=>a+b,0));
+ACT.repShow=()=>{const L=LASTREP;if(!L)return;const R=L.R,skn=L.cls.skill.n,dealt=sumO(R.dmg),taken=sumO(R.taken),healed=sumO(R.heal),soaked=sumO(R.shield),mpG=sumO(R.mpGain);
+  const it=Object.keys(R.items).map(k=>`${R.items[k]} ${({potion:'Potion',hipot:'Hi-Potion',ether:'Ether',elixir:'Elixir'})[k]||k}${R.items[k]>1&&k!=='hipot'?'s':''}`).join(', ')||'none';
+  const casts=Object.keys(R.casts).map(k=>`${GEMS[k].n} ×${R.casts[k]}`).join(', ');
+  let h=`<h2>${L.win?'Victory':'Defeated'} vs ${L.n}</h2><div class="sub">${L.cls.n} Lv ${L.lvl} · ${fmtT(L.t)} · ended on ${Math.round(L.hpEnd/L.maxhp*100)}% health</div>`;
+  h+=`<h3>Damage dealt <b>${dealt.toLocaleString()}</b></h3>${repRows(R.dmg,'#ffd66d',skn)}<div class="rn">${Math.round(dealt/Math.max(1,L.t))} per second · ${pl(R.crit,'crit')} · ${pl(R.weak,'weakness hit')} · ${pl(R.stag,'stagger')} · ${R.kills} defeated</div>`;
+  h+=`<h3>Damage taken <b>${taken.toLocaleString()}</b></h3>${repRows(R.taken,'#ff6b8a',skn)}<div class="rn">Guard blocked ${R.blocked.toLocaleString()} over ${pl(R.guards,'hit')} · ${pl(R.perfect,'perfect guard')} · ${pl(R.dodges,'dodge')}${soaked?` · shields soaked ${soaked.toLocaleString()}`:''}</div>`;
+  if(R.cata.length)h+=`<div class="rn">${ULT.name}: ${R.cata.map(c=>c[0]+(c[1]?` (${c[1].toLocaleString()})`:'')).join(', ')}</div>`;
+  if(soaked)h+=`<h3>Shields <b>${soaked.toLocaleString()}</b></h3>${repRows(R.shield,'#7fe3ff',skn)}`;
+  h+=`<h3>Healing <b>${healed.toLocaleString()}</b></h3>${repRows(R.heal,'#8dffb0',skn)}<div class="rn">Items used: ${it}</div>`;
+  h+=`<h3>Health over the fight</h3>${repGraph(L)}<div class="rn">Lowest ${Math.round(R.low*100)}% · ${Math.round(R.under)}s spent under 25%</div>`;
+  h+=`<h3>MP <b>${Math.round(R.mpUse)} spent</b></h3><div class="rn">${casts||'No spells cast'}</div>${mpG?repRows(R.mpGain,'#7fb8ff',skn):''}`;
+  h+=`<h3>Moves</h3><div class="rn">${skn} used ${R.skills} time${R.skills===1?'':'s'}${R.ev.some(e=>e[1]==='limit')?` · Crystal Burst ×${R.ev.filter(e=>e[1]==='limit').length}`:''}</div>`;
+  $('repIn').innerHTML=h+`<div class="btns"><button class="gold" data-act="repClose">Close</button></div>`;$('rep').classList.remove('hidden');$('repIn').scrollTop=0;};
+ACT.repClose=()=>{$('rep').classList.add('hidden');};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&!t.disabled&&ACT[t.dataset.act])ACT[t.dataset.act](t.dataset.arg);});
 function hold(id,down,up){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();down();});
   if(up)['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,up));}
