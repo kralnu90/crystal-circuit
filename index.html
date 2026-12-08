@@ -379,7 +379,7 @@ const BOSSR={
  10:{n:'The Gatekeeper',   d:'A giant of stone and iron bars the road. Every challenger must face it.',comp:['gatekeeper'],off:1,p:.7,cost:.3,c:'#ff9a4a'},
  20:{n:'The Storm Hexarch',d:'The sky splits. A sorcerer of the old circuit descends with its thralls.',comp:['dart','hexarch','dart'],off:2,p:.58,cost:.35,c:'#ff5a6e'},
  25:{n:'The Heartwarden',  d:'Near the heart of the circuit, an old guardian bars the road. It hits harder than anything you have met so far.',comp:['cinder','warden','cinder'],labels:[null,'Heartwarden',null],off:5,p:.55,cost:.35,c:'#ff7a3a',tough:1},
- 30:{n:'The Crystal Tyrant',d:'The heart of the circuit wakes. This is the final battle.',comp:['tyrant'],off:10,hpm:1,atkm:1,p:.48,cost:.4,c:'#ff3b6e',noLvl:1,rwLvl:40}};
+ 30:{n:'The Crystal Tyrant',d:'The heart of the circuit wakes. This is the final battle.',comp:['tyrant'],off:10,hpm:1,atkm:1.15,p:.48,cost:.4,c:'#ff3b6e',noLvl:1,rwLvl:40}};
 
 const ENEMY={
  gloop: {phys:1,n:'Gloop', hp:38, atk:8, def:1,spd:120, r:18,weak:'fire',c:'#59d98a',exp:10,gil:6},
@@ -948,14 +948,14 @@ function mkEnemy(type,lvl,x,y,biome){const b=ENEMY[type],k=lvl-1,D=DF(),gr=growt
     cx:0,cy:0,hit:false,fq:0,sums:0,stag:0,stagT:0,slow:0,hurt:0,kx:0,ky:0,sdir:Math.random()<.5?1:-1,dead:0};}
 function startBattle(spec,tile,buf){
   const lvl=Math.max(1,G.p.lvl+spec.off);fixVitals();
-  B={spec,biome:tile.biome,R:430,t:0,over:false,win:false,endT:0,lvl,st:S(),cam:{x:0,y:150},shake:0,
+  B={spec,biome:tile.biome,R:430,t:0,heals:{lo:0,hi:0},over:false,win:false,endT:0,lvl,st:S(),cam:{x:0,y:150},shake:0,
     pl:{x:0,y:150,fx:0,fy:-1,atkT:0,atkCd:0,combo:0,comboT:0,atkHit:true,dodgeT:0,dodgeCd:0,inv:0,dx:0,dy:0,lungeT:0,hurt:0,cds:{},gcd:0,guard:false,gStart:-9,skCd:0,jumpT:0,jx:0,jy:0,chi:null},
     en:[],pr:[],fx:[],fl:[],zn:[],spells:(spec.extra||[]).concat(G.p.ws,G.p.as).filter(g=>g&&GEMS[g].kind==='spell').slice(0,4)};
   spec.comp.forEach((type,i)=>{const a=-Math.PI/2+(i-(spec.comp.length-1)/2)*0.55;B.en.push(mkEnemy(type,lvl,Math.cos(a)*240,Math.sin(a)*240+30,tile.biome));});
   if(spec.hpm&&spec.hpm!==1)B.en.forEach(e=>{e.hp=e.maxhp=Math.round(e.maxhp*spec.hpm);});
   if(spec.atkm&&spec.atkm!==1)B.en.forEach(e=>{e.atk*=spec.atkm;});
   if(spec.labels)B.en.forEach((e,i)=>{e.label=spec.labels[i];e.react=spec.react||.3;});
-  if(spec.final)B.en.forEach(e=>{if(e.type==='tyrant')e.keepOff=1;}); // only the round 30 Tyrant (and its Shadow) fights at range; Story, Cup and practice Tyrants are unchanged
+  if(spec.final)B.en.forEach(e=>{if(e.type==='tyrant'){e.keepOff=1;e.prof=tyrProf(G.p.cls,B.st.sig);}}); // only the round 30 Tyrant (and its Shadow) fights at range; Story, Cup and practice Tyrants are unchanged
   {const fl=B.en.filter(e=>FLANKERS[e.type]);if(B.en.length>=2&&fl.length)(fl[1]||fl[0]).flank=true;} // one of them cuts you off instead of queueing behind the rest
   B.shield=buf.barrier?Math.round(B.st.maxhp*.3):0;if(buf.surge)G.p.limit=Math.max(G.p.limit,50);B.dmgMul=buf.berserk?1.3:1;B.takeMul=buf.berserk?1.2:1;if(buf.opening)B.en.forEach(e=>e.stag=50);
   B.cardFx=Object.keys(buf).filter(k=>buf[k]).map(k=>CARDS[k].n);
@@ -1052,8 +1052,15 @@ function limitBreak(){
   B.inLimit=true;aoe(p.x,p.y,240,Math.max(st.str,st.mag)*3.5,null,45,700);B.inLimit=false;
 }
 function useItem(k){const P0=G.p,cnt=()=>P0.potion+P0.ether+(P0.hipot||0)+(P0.elixir||0),c0=cnt();useItem0(k);if(B&&cnt()<c0)objEv('item');}
+// Healing limit per fight: 4 Potions and 1 Hi-Potion. Between fights (menus, Cups) there's no limit.
+const HEALCAP={lo:4,hi:1};
+const healsLeft=(P,b)=>({lo:Math.min(P.potion,b?HEALCAP.lo-b.heals.lo:P.potion),hi:Math.min(P.hipot||0,b?HEALCAP.hi-b.heals.hi:(P.hipot||0))});
 function useItem0(k){
-  const P=G.p,st=S();
+  const P=G.p,st=S(),b=B&&!B.over?B:null;
+  if(b&&(k==='potion'||k==='hipot')){const L=healsLeft(P,b);
+    if(k==='potion'&&L.lo<1)k='hipot';
+    if(k==='hipot'&&L.hi<1){if(!b.capMsg&&(P.potion>0||P.hipot>0)){b.capMsg=1;floater(b.pl.x,b.pl.y-30,'No heals left this fight','#ffb3b3',true);}return;}
+    if(P.hp>=st.maxhp||P.hp<=0)return;b.heals[k==='potion'?'lo':'hi']++;}
   if(k==='potion'&&P.potion<1&&(P.hipot||0)>0)k='hipot';
   if(k==='hipot'){if((P.hipot||0)<1||P.hp>=st.maxhp||P.hp<=0)return;P.hipot--;const h=Math.round(st.maxhp*.7);P.hp=Math.min(st.maxhp,P.hp+h);if(B)floater(B.pl.x,B.pl.y-30,'+'+h,'#8dffb0',true);return;}
   if(k==='elixir'){if((P.elixir||0)<1)return;P.elixir--;P.hp=st.maxhp;P.mp=st.maxmp;return;}
@@ -1145,7 +1152,25 @@ function heroAI(e,dt,d,ux,uy,sp){const k=e.b.hero,p=B.pl,ranged=!HREACH[k],reach
     else if(k==='lancer'){windup(e,'charge',.5,0,1.3,.9);e.cx=ux;e.cy=uy;e.dsp=560;e.dur=.3;}
     else windup(e,'slam',.7,84,1.35,1.1);}}
 const MULTI={shot:1,flurry:1,ring:1,volley:1},MULTIMIN=.55; // attacks that land more than one hit get at least this long to read
-const TYR={near:240,keep:380,close:['ring','rain','ring','rain'],hold:3,holdT:.6,leapCd:2.5,leapT:.42,leapSpd:700};
+// How the round 30 Tyrant (and its Shadow) fights each class. base = shared defaults; each class overrides them, and its sig block applies when you wield its signature.
+// near/keep = backs off inside near, circles out to keep (circle = strafe speed). close = extra moves when you're up close, far = extra moves at range. hold = idle picks at range (more = calmer), holdT = how long each lasts.
+// leapCd = seconds between leaps away when crowded. rangeRain = may rain on you at range. pace = stretches every gap between attacks (higher = calmer, easier).
+// mpPress = presses in while your MP is below this share. rush = rushes in from range every cd seconds at spd x, then recovers rec seconds longer. noRing = never fires the ring. noMelee = no slams or flurries (nothing to guard and reflect). after = its move straight after a leap. sums = how many times it may summon.
+const TYRC={
+  base:{near:240,keep:380,circle:.6,close:['ring','rain','ring','rain'],hold:3,holdT:.6,leapCd:2.5,leapT:.42,leapSpd:700,rangeRain:0,far:[],pace:1,mpPress:0,rush:null,noRing:0,noMelee:0,after:'ring',sums:2},
+  // Shop steel: it uses its heavy attacks (rain at range, charges, slams). Circuit-forged signature: it turns wary and keeps to the lighter ring.
+  warrior:{rangeRain:1,hold:0,leapCd:1.8,pace:.4,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam','rain'],     // keep-away; leaps out of your combos
+    sig:{rangeRain:0,hold:3,leapCd:2.5,pace:1,after:'ring',far:[],close:['ring','rain','rain']}},
+  monk:{rangeRain:1,hold:1,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam'],        // keep-away, rains on the gap: Chi Dash through it
+    sig:{rangeRain:0,hold:3,after:'ring',far:[],close:['ring','ring','rain']}},
+  lancer:{circle:1,rangeRain:1,hold:0,leapCd:1.8,pace:.7,after:'charge',far:['charge','rain','charge'],close:['rain','slam','slam','rain'], // circles hard, so thrusts need aim
+    sig:{rangeRain:0,hold:2,leapCd:2.5,pace:1,after:'ring',far:[],close:['ring','rain','ring','rain']}},
+  guardian:{hold:0,noMelee:1,sums:5,pace:.22,after:'rain',rangeRain:1,far:['rain','rain','charge'],close:['rain','rain','rain'], // zones you have to leave instead of guarding
+    sig:{noRing:1,pace:.35,after:'charge',far:['charge','charge','rain','rain'],close:['rain','rain','charge']}}, // ...charges instead of the ring vs Mirror Aegis
+  mage:{mpPress:.3,rangeRain:1,hold:6,sig:{rangeRain:0,hold:3}},                                              // holds back while you have MP, presses in when you run dry
+  ranger:{rush:{cd:6,spd:2.2,rec:1.6},rangeRain:1,hold:6,sig:{rangeRain:0,hold:5}} // rushes in for a burst, then a long recovery to punish
+};
+const tyrProf=(cls,sig)=>{const c=TYRC[cls]||{};return Object.assign({},TYRC.base,c,sig?c.sig:{},{sig:undefined});};
 const FLANKERS={gloop:1,brute:1,cinder:1,dart:1},HUNTERS={wisp:1,hexer:1,dart:1};
 const HUNT={far:320,after:1.2,spd:1.6}; // ranged foes hunt you down if you stay this far away for this long
 // Where a flanker heads: ahead of you, and round the side away from its packmates, so you get pinched instead of kiting a queue.
@@ -1182,33 +1207,41 @@ function upEnemies(dt){
             if(e.type==='cinder'){e.hp=0;e.dead=.4;spark(e.x,e.y,e.b.c,20,300);}
             if(m==='flurry'&&--e.fq>0){e.st='wind';e.t=e.T=MULTIMIN;}}
         }
-      }else if(e.st==='rec'){if(e.t<=0){e.st='chase';e.t=(e.b.boss?rf(.7,1.4):(e.type==='wisp'||e.type==='hexer')?rf(1.4,2.1):rf(.4,1))*DF().rec;}}
+      }else if(e.st==='rec'){if(e.t<=0){e.st='chase';e.t=(e.b.boss?rf(.7,1.4):(e.type==='wisp'||e.type==='hexer')?rf(1.4,2.1):rf(.4,1))*DF().rec;if(e.prof){e.t*=e.prof.pace;if(e.rushRec){e.t+=e.prof.rush.rec;e.rushRec=0;}}}}
       else if(e.b.hero)heroAI(e,dt,d,ux,uy,sp);
       else if(e.b.boss){
-        const ty=e.type==='tyrant'&&e.keepOff;
-        if(ty)e.leapCd=(e.leapCd||0)-dt;
-        if(ty&&e.leapT>0){e.leapT-=dt;e.x+=e.lx*TYR.leapSpd*dt;e.y+=e.ly*TYR.leapSpd*dt;} // mid-leap
-        else if(ty){ // the Tyrant keeps its distance: backs off when you crowd it, drifts round you at mid range, closes only from far away
-          if(d<TYR.near){e.x-=ux*sp*.9;e.y-=uy*sp*.9;e.x+=-uy*sp*.4*e.sdir;e.y+=ux*sp*.4*e.sdir;}
-          else if(d<TYR.keep){e.x+=-uy*sp*.6*e.sdir;e.y+=ux*sp*.6*e.sdir;}
+        const ty=e.type==='tyrant'&&e.keepOff,P=ty?e.prof:null;
+        if(ty){e.leapCd=(e.leapCd||0)-dt;e.rushCd=(e.rushCd==null?P.rush&&P.rush.cd*.5:e.rushCd)-dt;}
+        const press=ty&&P.mpPress&&G.p.mp<B.st.maxmp*P.mpPress; // you're low on MP: it presses in
+        if(ty&&e.leapT>0){e.leapT-=dt;e.x+=e.lx*P.leapSpd*dt;e.y+=e.ly*P.leapSpd*dt;} // mid-leap
+        else if(ty&&e.rushing){e.x+=ux*sp*P.rush.spd;e.y+=uy*sp*P.rush.spd;} // rushing in
+        else if(ty&&!press){ // the Tyrant keeps its distance: backs off when you crowd it, drifts round you at mid range, closes only from far away
+          if(d<P.near){e.x-=ux*sp*.9;e.y-=uy*sp*.9;e.x+=-uy*sp*.4*e.sdir;e.y+=ux*sp*.4*e.sdir;}
+          else if(d<P.keep){e.x+=-uy*sp*P.circle*e.sdir;e.y+=ux*sp*P.circle*e.sdir;}
           else{e.x+=ux*sp;e.y+=uy*sp;}
         }else if(d>e.r+60){e.x+=ux*sp;e.y+=uy*sp;}
         if(e.t<=0){
           const alive=B.en.filter(q=>q.hp>0).length;
-          let ok=e.b.moves.concat(e.type==='gatekeeper'||e.type==='tyrant'?['flurry']:[]).filter(m=>m==='slam'||m==='flurry'?d<e.r+100:m==='summon'?(alive<4&&e.sums<2):m==='charge'?d>120:true);
-          if(ty){if(d<e.r+130)ok.push(...TYR.close);else{ok=ok.filter(q=>q!=='rain');for(let i=0;i<TYR.hold;i++)ok.push('hold');}} // up close it reaches for ring and rain; at range it bides its time
+          let ok=e.b.moves.concat(e.type==='gatekeeper'||e.type==='tyrant'?['flurry']:[]).filter(m=>m==='slam'||m==='flurry'?d<e.r+100:m==='summon'?(alive<(e.prof?e.prof.sums+2:4)&&e.sums<(e.prof?e.prof.sums:2)):m==='charge'?d>120:true);
+          if(ty){if(P.noRing)ok=ok.filter(q=>q!=='ring');if(P.noMelee)ok=ok.filter(q=>q!=='slam'&&q!=='flurry');
+            if(d<e.r+130)ok.push(...P.close.filter(q=>!(P.noRing&&q==='ring')));
+            else{if(!P.rangeRain)ok=ok.filter(q=>q!=='rain');ok.push(...P.far);if(!press)for(let i=0;i<P.hold;i++)ok.push('hold');}} // up close it reaches for ring and rain; at range it bides its time
           let m=ok.length?pick(ok):null;
-          if(ty&&e.ringNext){m='ring';e.ringNext=0;}
+          if(ty&&e.rushing){if(d<e.r+100){m=P.noMelee?'rain':'flurry';e.rushing=0;e.rushRec=1;}else m='wait';}
+          else if(ty&&e.ringNext){m=P.noRing&&P.after==='ring'?'rain':P.after;e.ringNext=0;}
+          else if(ty&&P.rush&&e.rushCd<=0&&d>P.keep-60){m='rush';}
           else if(ty&&d<e.r+130&&e.leapCd<=0)m='leap'; // crowded: leap clear, then answer with a ring
           if(m==='slam')windup(e,'slam',e.type==='lockwarden'?1.35:1.0,155,e.type==='lockwarden'?1.3:1.6,1.1);
           else if(m==='flurry'){windup(e,'flurry',.7,125,.8,1.1);e.fq=4;}
           else if(m==='ring')windup(e,'ring',.7,0,1,.9);
           else if(m==='charge'){windup(e,'charge',.8,0,1.7,1.0);e.cx=ux;e.cy=uy;e.dsp=600;e.dur=.5;}
-          else if(m==='rain'){B.zn.push({x:p.x,y:p.y,r:78,t:1,T:1,dmg:e.atk*1.3,from:'e',el:e.el});for(let i=0;i<3;i++){const a=rf(0,6.28),r=rf(90,170);B.zn.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,r:78,t:1.1+i*.15,T:1.1+i*.15,dmg:e.atk*1.3,from:'e',el:e.el});}e.st='rec';e.t=1.2;}
-          else if(m==='leap'){e.leapCd=TYR.leapCd;e.leapT=TYR.leapT;const cx=-e.x/(Math.hypot(e.x,e.y)||1),cy=-e.y/(Math.hypot(e.x,e.y)||1),w=Math.hypot(e.x,e.y)/B.R,lx=-ux+cx*w*1.2,ly=-uy+cy*w*1.2,l=Math.hypot(lx,ly)||1;e.lx=lx/l;e.ly=ly/l;spark(e.x,e.y,e.b.c,12,260);e.ringNext=1;e.t=TYR.leapT+.05;}
-          else if(m==='hold')e.t=TYR.holdT;
-          else if(m==='summon'){e.sums++;for(const s of[-1,1])B.en.push(mkEnemy(pick(['gloop','dart','cinder']),Math.max(1,e.lvl-2),e.x+s*70,e.y+40,B.biome));floater(e.x,e.y-e.r-20,'SUMMON','#ff9df0',true);e.st='rec';e.t=1;}
-          else e.t=.3;
+          else if(m==='rain'){B.zn.push({x:p.x,y:p.y,r:78,t:1,T:1,dmg:e.atk*1.3,from:'e',el:e.el});for(let i=0;i<3;i++){const a=rf(0,6.28),r=rf(90,170);B.zn.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,r:78,t:1.1+i*.15,T:1.1+i*.15,dmg:e.atk*1.3,from:'e',el:e.el});}e.st='rec';e.t=1.2*(ty?P.pace:1);}
+          else if(m==='rush'){e.rushing=1;e.rushCd=P.rush.cd;spark(e.x,e.y,'#ff5a5a',14,300);floater(e.x,e.y-e.r-20,'!','#ff5a5a',true);e.t=.1;}
+          else if(m==='wait')e.t=.1;
+          else if(m==='leap'){e.leapCd=P.leapCd*P.pace;e.leapT=P.leapT;const cx=-e.x/(Math.hypot(e.x,e.y)||1),cy=-e.y/(Math.hypot(e.x,e.y)||1),w=Math.hypot(e.x,e.y)/B.R,lx=-ux+cx*w*1.2,ly=-uy+cy*w*1.2,l=Math.hypot(lx,ly)||1;e.lx=lx/l;e.ly=ly/l;spark(e.x,e.y,e.b.c,12,260);e.ringNext=1;e.t=P.leapT+.05;}
+          else if(m==='hold')e.t=P.holdT*P.pace;
+          else if(m==='summon'){e.sums++;for(const s of[-1,1])B.en.push(mkEnemy(pick(['gloop','dart','cinder']),Math.max(1,e.lvl-2),e.x+s*70,e.y+40,B.biome));floater(e.x,e.y-e.r-20,'SUMMON','#ff9df0',true);e.st='rec';e.t=ty?P.pace:1;}
+          else e.t=.3*(ty?P.pace:1);
         }
       }else if(HUNTERS[e.type]&&(e.farT=d>HUNT.far?(e.farT||0)+dt:Math.max(0,(e.farT||0)-dt*2))>HUNT.after&&d>(e.type==='dart'?230:260)){ // you've kept your distance too long: close in
         e.x+=ux*sp*HUNT.spd;e.y+=uy*sp*HUNT.spd;
@@ -1627,8 +1660,8 @@ function cupEnd(how){const C=G.cup,c=CUPS[C.id],p=G.p;let gil=C.gil,exp=C.exp;co
 const MATS={core:{n:'Boss Core',ico:'🔮',c:'#C23AFF',from:'Beat a boss round (10, 20, 25 or 30) on the board'},laurel_bronze:{n:'Bronze Laurel',ico:'🥉',c:'#d9925a',from:'Win the Bronze Cup'},
  laurel_silver:{n:'Silver Laurel',ico:'🥈',c:'#cfd6ff',from:'Win the Silver Cup'},laurel_crystal:{n:'Crystal Laurel',ico:'💎',c:'#6FD3FF',from:'Win the Crystal Cup'},seal:{n:'Gauntlet Seal',ico:'🏵️',c:'#FFC93D',from:'Clear all 10 Gauntlet fights'}};
 for(const k in CLASSES)MATS['ess_'+k]={n:CLASSES[k].n+' Essence',get ico(){return CLASS_GLYPH[k];},c:CLASSES[k].c,ess:1,from:`Complete the objective against a ${CLASSES[k].n} in the Gauntlet`};
-// Signature weapons: main stat / other stat (Mages swap them). Every one crits, staggers faster, fills Limit faster and heals from hits.
-const SIGSTAT={main:55,minor:33,crit:1,stag:1,limit:1,drain:1};
+// Signature weapons: main stat / other stat (Mages swap them). Every one crits, staggers faster and fills Limit faster.
+const SIGSTAT={main:55,minor:33,crit:1,stag:1,limit:1,drain:0};
 const SIGS={
  warrior: {n:'Oathblade',       ico:'⚔️',d:'Whirlwind pulls nearby enemies in before it hits.',need:{ess_lancer:3,ess_monk:2,ess_guardian:1}},
  monk:    {n:'Tiger Prayer Fists',ico:'📿',d:'Chi Dash can be chained: dash a second time straight after the first.',need:{ess_ranger:3,ess_warrior:2,ess_lancer:1}},
@@ -2434,7 +2467,7 @@ function updHud(){
   const low=p.hp/st.maxhp<.3;if(hc.low!==low){hc.low=low;$('hpB').classList.toggle('low',low);}
   const xp=p.lvl>=LVMAX?100:Math.round(clamp(p.exp/need(p.lvl),0,1)*100);if(hc.xp!==xp){hc.xp=xp;$('xpB').firstElementChild.style.width=xp+'%';}
   const lm=Math.round(p.limit);if(hc.lm!==lm){hc.lm=lm;const r=$('lmR');r.style.setProperty('--p',lm);r.classList.toggle('full',lm>=100);}
-  if(B){setT('nPot','x'+(p.potion||(p.hipot?p.hipot+' Hi':0)));setT('nEth','x'+p.ether);
+  if(B){{const L=healsLeft(p,B);setT('nPot',L.lo?L.lo+'/'+HEALCAP.lo+(L.hi?' +Hi':''):L.hi?'1 Hi':'—');}setT('nEth','x'+p.ether);
     const rdy=p.limit>=100,lb=$('bLimit');if(lb&&hc.lr!==rdy){hc.lr=rdy;lb.classList.toggle('rdy',rdy);lb.style.opacity=rdy?1:.35;}
     const sb=$('spells').children;for(let i=1;i<sb.length;i++){const id=B.spells[i-1];op(sb[i],(B.pl.cds[id]||0)<=0&&p.mp>=GEMS[id].mp*(st.spread.includes(id)?1.5:1),'.4');}
     op($('bDodge'),B.pl.dodgeCd<=0,'.45');op($('bSkill'),B.pl.skCd<=0,'.4');}
