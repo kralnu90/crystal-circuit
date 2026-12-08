@@ -1174,7 +1174,7 @@ const TYRC={
   ranger:{rush:{cd:6,spd:2.2,rec:1.6},rangeRain:1,hold:6,sig:{rangeRain:0,hold:5}} // rushes in for a burst, then a long recovery to punish
 };
 // Crystal Cataclysm: the round 30 Tyrant's ultimate, at 66% and 33% of its HP. Covers the whole arena; a dodge doesn't save you.
-// Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard (shop steel, about 5% left from full HP) or x sigGuard (signature, about 12% left). A guarded hit never kills.
+// Unguarded: max HP x (0.75 x mult - DEF/1000), about 105% of max HP = KO. Guarded: x guard (shop steel, about 5% left from full HP) or x sigGuard (signature, about 12% left). A guarded hit never kills. With a signature an unguarded hit leaves you on 1% instead of a KO.
 // Perfect guard negates it. Lancer's Jump and Monk's Chi Dash pass through it. Staggering it doesn't stop the countdown.
 const ULT={at:[.66,.33],charge:3,mult:1.5,hard:1.6,guard:.9,sigGuard:.84,name:'Crystal Cataclysm'};
 function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
@@ -1182,7 +1182,9 @@ function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
   if(p.jumpT>0||(p.chi&&p.dodgeT>0)){floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
   if(p.guard&&B.t-p.gStart<.25){objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',16,220);gainLimit(8);p.inv=.25;return;}
   let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?(st.sig?ULT.sigGuard:ULT.guard):1)*(B.takeMul||1));
-  if(p.guard){objEv('guard');d=Math.max(0,Math.min(d,P.hp-1));floater(p.x,p.y-46,'GUARD','#9fd0ff',true);}
+  const floor=Math.ceil(st.maxhp*.01); // a survivable Cataclysm leaves you on 1% at worst
+  if(p.guard){objEv('guard');d=Math.max(0,Math.min(d,P.hp-floor));floater(p.x,p.y-46,'GUARD','#9fd0ff',true);}
+  else if(st.sig)d=Math.max(0,Math.min(d,P.hp-floor)); // Circuit-forged steel holds: unguarded, you're left on 1%
   SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;P.hp-=d;p.hurt=.4;p.inv=.4;
   floater(p.x,p.y-20,d,'#ff3b3b',true);gainLimit(d/st.maxhp*90);
   if(P.hp<=0){P.hp=0;B.ultKO=1;ULTKO=true;endBattle(false);}}
