@@ -353,8 +353,8 @@ const CLASSES={
    hp:1.1,mp:.9,str:1.1,mag:.8,def:1.1,spd:1,   atk:{type:'arc',reach:78,cos:.2,cd:.3,dmg:1,hits:3},     skill:{id:'whirl',n:'WHIRL',cd:6}},
  monk:    {n:'Monk',    wpn:'Gauntlets',c:'#ffb35c',d:'Very fast 5-hit fists at close range, quick on its feet. Skill: Chi Dash strikes through enemies.',
    hp:1,mp:.8,str:1,mag:.7,def:.9,spd:1.15,     atk:{type:'arc',reach:62,cos:.1,cd:.17,dmg:.62,hits:5},  skill:{id:'chi',n:'CHI DASH',cd:5}},
- mage:    {n:'Mage',    wpn:'Staff',    c:'#c78bff',d:'Fragile. Fires magic bolts from range, big MP pool, slightly stronger spells. Skill: Meteor.',
-   hp:.8,mp:1.6,str:.6,mag:1.35,def:.8,spd:1,   atk:{type:'shot',stat:'mag',cd:.42,dmg:1,sp:480},        skill:{id:'meteor',n:'METEOR',cd:10},spell:1.1},
+ mage:    {n:'Mage',    wpn:'Staff',    c:'#c78bff',d:'Fragile. Fires magic bolts from range, big MP pool that slowly refills, spells cost it less MP. Skill: Meteor.',
+   hp:.8,mp:1.6,str:.6,mag:1.35,def:.8,spd:1,   atk:{type:'shot',stat:'mag',cd:.42,dmg:1,sp:480},        skill:{id:'meteor',n:'METEOR',cd:10},spell:1.1,mpRegen:1,mpCost:.6},
  ranger:  {n:'Ranger',  wpn:'Bow',      c:'#8dffb0',d:'Fast arrows from a distance, light armour. Arrows lose power at point-blank range, so keep your distance. Skill: Volley fires a fan of seven arrows.',
    hp:.9,mp:1,str:1.05,mag:.9,def:.85,spd:1.1,  atk:{type:'shot',stat:'str',cd:.36,dmg:.87,sp:800,close:.8},       skill:{id:'volley',n:'VOLLEY',cd:6}},
  lancer:  {n:'Lancer',  wpn:'Lance',    c:'#7fe3e3',d:'Long, narrow thrusts that need good aim. Skill: Jump leaps untouchable, then crashes down.',
@@ -962,7 +962,7 @@ function startBattle(spec,tile,buf){ULTKO=false;
   {const fl=B.en.filter(e=>FLANKERS[e.type]);if(B.en.length>=2&&fl.length)(fl[1]||fl[0]).flank=true;} // one of them cuts you off instead of queueing behind the rest
   B.shield=buf.barrier?Math.round(B.st.maxhp*.3):0;if(buf.surge)G.p.limit=Math.max(G.p.limit,50);B.dmgMul=buf.berserk?1.3:1;B.takeMul=buf.berserk?1.2:1;if(buf.opening)B.en.forEach(e=>e.stag=50);
   B.cardFx=Object.keys(buf).filter(k=>buf[k]).map(k=>CARDS[k].n);
-  $('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${Math.round(GEMS[g].mp*(B.st.spread.includes(g)?1.5:1))} MP</small></button>`).join('');
+  $('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellMp(g,B.st)} MP</small></button>`).join('');
   $('bSkill').textContent=B.st.cls.skill.n;hc.lr=undefined;if(!G.p.tips){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, use magic. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
   inp.atk=inp.guard=inp.dodgeP=false;inp.joy=null;B.obj=null;$('obj').classList.add('hidden');storyBattle(spec);
   setScene('battle');toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
@@ -1040,8 +1040,10 @@ function skill(){
   else if(p.chain){p.chain=false;p.skCd=Math.max(.45,p.cdEnd-B.t);}else p.skCd=C.skill.cd*PACE.skill;
   gainLimit(5);objEv('skill');p.skAnim=.4;
 }
+// MP a spell costs you: Spread adds 50%, the Mage pays only its class share (mpCost).
+const spellMp=(id,st)=>Math.round(GEMS[id].mp*(st.spread.includes(id)?1.5:1)*(st.cls.mpCost||1));
 function cast(i){
-  if(!B||B.over)return;const id=B.spells[i];if(!id)return;const g=GEMS[id],p=B.pl,st=B.st,P=G.p,pw=g.pow*(st.cls.spell||1)*1.6,spr=st.spread.includes(id),mp=Math.round(g.mp*(spr?1.5:1));
+  if(!B||B.over)return;const id=B.spells[i];if(!id)return;const g=GEMS[id],p=B.pl,st=B.st,P=G.p,pw=g.pow*(st.cls.spell||1)*1.6,spr=st.spread.includes(id),mp=spellMp(id,st);
   if(p.dodgeT>0||p.jumpT>0||p.gcd>0||(p.cds[id]||0)>0)return;if(P.mp<mp){toast('Not enough MP');return;}
   const e=nearest();
   if(id==='cure'){if(P.hp>=st.maxhp)return;const h=Math.round((st.maxhp*.18+st.mag*2)*(spr?1.6:1));P.hp=Math.min(st.maxhp,P.hp+h);floater(p.x,p.y-30,'+'+h,'#8dffb0',true);spark(p.x,p.y,'#8dffb0',14,140);}
@@ -1097,6 +1099,7 @@ function upPlayer(dt){
   const ml=Math.hypot(inp.mx,inp.my),nx=ml>0?inp.mx/ml:0,ny=ml>0?inp.my/ml:0;
   p.atkT-=dt;p.atkCd-=dt;p.comboT-=dt;p.skAnim=(p.skAnim||0)-dt;p.dodgeT-=dt;p.dodgeCd-=dt;p.inv-=dt;p.lungeT-=dt;p.hurt-=dt;p.gcd-=dt;p.skCd-=dt;
   for(const k in p.cds)p.cds[k]-=dt;
+  if(st.cls.mpRegen)P.mp=Math.min(st.maxmp,P.mp+dt*st.cls.mpRegen); // only the Mage regains MP in a fight
   if(B.reflT>0)B.reflT-=dt;if(p.chain&&B.t>p.chainUntil){p.chain=false;p.skCd=Math.max(p.skCd,p.cdEnd-B.t);}
   if(st.regen&&P.hp>0)P.hp=Math.min(st.maxhp,P.hp+st.maxhp*.004*dt);
   if(p.jumpT>0){ // Lancer's Jump: untouchable in the air, then crash down on the target
@@ -1172,7 +1175,7 @@ const TYRC={
     sig:{rangeRain:0,hold:2,leapCd:2.5,pace:1,after:'ring',far:[],close:['ring','rain','ring','rain']}},
   guardian:{hold:0,noMelee:1,sums:5,pace:.22,after:'rain',rangeRain:1,far:['rain','rain','charge'],close:['rain','rain','rain'], // zones you have to leave instead of guarding
     sig:{noRing:1,pace:.35,after:'charge',far:['charge','charge','rain','rain'],close:['rain','rain','charge']}}, // ...charges instead of the ring vs Mirror Aegis
-  mage:{mpPress:.3,rangeRain:1,hold:6,sig:{rangeRain:0,hold:3}},                                              // holds back while you have MP, presses in when you run dry
+  mage:{mpPress:.5,rangeRain:1,hold:1,pace:.65,rush:{cd:3.5,spd:2.6,rec:1},far:['rain','charge','rain'],sig:{rangeRain:1,hold:2,pace:.75}}, // rushes in, rains and charges at range; presses hardest when your MP is low
   ranger:{rush:{cd:3.5,spd:2.6,rec:1},rangeRain:1,hold:2,pace:.75,far:['rain','charge','rain'],sig:{rangeRain:1,hold:3,pace:.85}} // rushes in often, rains and charges at range: no safe distance
 };
 // Crystal Cataclysm: the round 30 Tyrant's ultimate, at 66% and 33% of its HP. Covers the whole arena; a dodge doesn't save you.
@@ -2505,7 +2508,7 @@ function updHud(){
   if(B){{const u=B.en.some(e=>e.hp>0&&e.st==='ult');if(hc.ult!==u){hc.ult=u;$('bGuard').classList.toggle('ult',u);}}
     {const L=healsLeft(p,B);setT('nPot',L.lo?L.lo+'/'+HEALCAP.lo+(L.hi?' +Hi':''):L.hi?'1 Hi':'—');}setT('nEth','x'+p.ether);
     const rdy=p.limit>=100,lb=$('bLimit');if(lb&&hc.lr!==rdy){hc.lr=rdy;lb.classList.toggle('rdy',rdy);lb.style.opacity=rdy?1:.35;}
-    const sb=$('spells').children;for(let i=1;i<sb.length;i++){const id=B.spells[i-1];op(sb[i],(B.pl.cds[id]||0)<=0&&p.mp>=GEMS[id].mp*(st.spread.includes(id)?1.5:1),'.4');}
+    const sb=$('spells').children;for(let i=1;i<sb.length;i++){const id=B.spells[i-1];op(sb[i],(B.pl.cds[id]||0)<=0&&p.mp>=spellMp(id,st),'.4');}
     op($('bDodge'),B.pl.dodgeCd<=0,'.45');op($('bSkill'),B.pl.skCd<=0,'.4');}
 }
 let last=0;
