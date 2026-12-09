@@ -25,6 +25,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.11.0 · 9 December 2026
+- **Achievements.** Twelve to unlock, tracked across all your heroes: First Blood, Boss Breaker, Tyrant Slayer, Cup Winner, Gauntlet Champion, Maxed Out, Signature Forged, Card Shark, Rival's Bane, Podium Finish, Circuit Complete and Treasure Hunter. New Achievements tile on the main menu shows every one, locked or unlocked, with progress where it counts up.
+- **Titles.** Every achievement earns a title. Pick one per hero (from the Achievements screen, or Heroes → Title) and it shows on the hero card.
+- A short banner pops up when you unlock one; it never stops play. Older saves get anything they've already earned the first time they load.
+
 ### 1.10.2 · 9 December 2026
 - **Cure** costs 30 MP on every class (45 with Spread); the Mage's discount still applies to its other spells.
 - **Guard Charm:** a Guardian's Bulwark shield is 35% of max HP instead of 25%. Other classes still get a 90% guard.
