@@ -178,7 +178,7 @@ button.sm{padding:6px 10px;font-size:13px}
 .overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
 #cardIn{width:min(380px,100%);max-height:100%;overflow-y:auto;padding:18px;text-align:center;touch-action:pan-y}
 #cardIn h2{margin:0 0 8px;font-size:21px}
-.repIn{background:#141a52!important;border:1px solid #6FD3FF!important;color:#EEF1FF!important;font-weight:700}#cardIn .repIn{display:block;margin:0 auto 10px}
+.repIn{background:#141a52!important;border:1px solid #6FD3FF!important;color:#EEF1FF!important;font-weight:700}#cardIn .repIn{display:block;margin:0 auto 10px}#menuIn .repIn{display:block;margin:8px auto}
 #rep{z-index:26}#repIn{width:min(420px,100%);max-height:100%;overflow-y:auto;padding:16px 16px 12px;touch-action:pan-y;text-align:left}#repIn h2{margin:0 0 2px;font-size:20px;text-align:center}#repIn .sub{text-align:center;opacity:.8;font-size:13px;margin-bottom:8px}#repIn h3{margin:12px 0 5px;font-size:14px;letter-spacing:.04em;display:flex;justify-content:space-between}#repIn h3 b{color:#ffd66d}.rr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;align-items:center;margin:3px 0}.rr i{grid-column:1/3;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.rr i u{display:block;height:100%;border-radius:3px}.rn{font-size:12px;opacity:.8;margin:4px 0}#repIn svg{width:100%;height:auto;display:block;background:rgba(0,0,0,.25);border-radius:10px}#repIn .btns{text-align:center;margin-top:12px}
 #cardIn p{margin:6px 0;line-height:1.4}
 #cardIn .btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
@@ -481,7 +481,7 @@ const ACC={
  band:  {n:'Power Band', d:'+4 Strength',str:4,price:220},
  ring:  {n:'Mage Ring',  d:'+4 Magic, +10 MP',mag:4,mp:10,price:220},
  boots: {n:'Swift Boots',d:'+15% move speed',spd:1.15,price:260},
- charm: {n:'Guard Charm',d:'Guard blocks 90%',guard:0.1,price:300}};
+ charm: {n:'Guard Charm',d:'Guard blocks 90%. A Guardian\'s Bulwark shield is 35% instead of 25%',guard:0.1,price:300}};
 // ---- CARDS ----  k = how it works. Rarity: C common, R rare, E epic, L legendary.
 const CARDS={
  haste:     {n:'Haste',        r:'C',k:'move', v:3, d:'+3 to your next roll.'},
@@ -575,7 +575,7 @@ function S(){ // derived stats
   let maxhp=Math.round((100+18*L)*C.hp)+a.hp+au*6; if(has('vigor'))maxhp=Math.round(maxhp*1.2);
   let mag=Math.round((8+2*L)*C.mag)+w.mag+wu+(c.mag||0); if(has('focus'))mag=Math.round(mag*1.2);
   return{cls:C,maxhp,maxmp:Math.round((20+4*L)*C.mp)+(c.mp||0)+(a.mp||0),str:Math.round((8+2*L)*C.str)+w.atk+2*wu+(c.str||0),mag,
-    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1.5:1)*(w.limit?1.3:1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:w.crit,mpkill:w.mpkill,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p)};
+    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1.5:1)*(w.limit?1.3:1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:w.crit,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p)};
 }
 function fixVitals(){const st=S(),p=G.p;p.hp=clamp(p.hp,0,st.maxhp);p.mp=clamp(p.mp,0,st.maxmp);const fit=(arr,n)=>{arr.length=Math.max(arr.length,0);while(arr.length>n)arr.pop();};fit(p.ws,slotsOf(p.weapon));fit(p.as,aSlotsOf(p.armour));}
 function heal(fh,fm){const st=S(),p=G.p;p.hp=Math.min(st.maxhp,p.hp+Math.round(st.maxhp*fh));p.mp=Math.min(st.maxmp,p.mp+Math.round(st.maxmp*(fm==null?fh:fm)));}
@@ -996,7 +996,7 @@ function spark(x,y,c,n,sp){for(let i=0;i<n;i++){const a=rf(0,6.28),s=rf(.3,1)*sp
 const PACE={skill:2,limit:.5};
 // Monk's Chi Prayer: heals a share of max HP, then for t seconds fists swing faster (spd) and hits hurt less (take). The signature heals more and lasts longer.
 // Guardian's Bulwark: a shield worth shield x max HP for t seconds; while it's up, heal turns that share of every hit's damage into health. The signature also bounces shots back for refl seconds.
-const BULW={shield:.25,t:8,heal:.25,refl:3};
+const BULW={shield:.25,charm:.35,t:8,heal:.25,refl:3}; // charm: shield size with the Guard Charm equipped
 const PRAY={heal:.12,sigHeal:.2,t:5,sigT:8,spd:1.3,take:.8};
 function gainLimit(n){G.p.limit=Math.min(100,G.p.limit+n*B.st.limitRate*PACE.limit);}
 function nearest(){let best=null,bd=1e9;for(const e of B.en){if(e.hp<=0)continue;const d=Math.hypot(e.x-B.pl.x,e.y-B.pl.y)-e.r;if(d<bd){bd=d;best=e;}}return best;}
@@ -1011,7 +1011,7 @@ function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (element
   if(kb&&!e.b.boss){const f=e.b.hero?.25:1;e.kx+=kx*kb*f;e.ky+=ky*kb*f;}
   SFX.hit(weak||crit);floater(e.x,e.y-e.r-10,d,weak?'#ffd84a':res?'#8a93b8':el?EL[el].c:'#fff',weak);spark(e.x,e.y,el?EL[el].c:'#fff',5,160);
   if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);if(e.st!=='ult'){e.st='chase';e.t=1;}e.gT=0;objEv('stagger');B.rep.stag++;floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
-  if(e.hp<=0){e.hp=0;e.dead=.4;B.rep.kills++;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(st.maxmp*MPKILL);repAdd(B.rep.mpGain,'kill',Math.min(m,st.maxmp-G.p.mp));G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
+  if(e.hp<=0){e.hp=0;e.dead=.4;B.rep.kills++;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(Math.min(st.maxmp*MPKILL,st.maxmp-G.p.mp));repAdd(B.rep.mpGain,'kill',m);G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
 }
 function hurtPlayer(raw,src,el,ranged){
   el=el||(src&&src.el);
@@ -1051,19 +1051,19 @@ function skill(){
     if(st.sig){const o=B.en.filter(q=>q.hp>0&&q!==e);for(let i=0;i<2;i++){const q=o[i],a=rf(0,6.28);B.zn.push({x:q?q.x:e.x+Math.cos(a)*120,y:q?q.y:e.y+Math.sin(a)*120,r:85,t:.9+i*.15,T:.9+i*.15,dmg:st.mag*2.6,from:'p',el:'fire',rs:'skill'});}}}
   else if(id==='volley'){for(let i=-3;i<=3;i++){const a=Math.atan2(dy,dx)+i*.14;B.pr.push({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:6,from:'p',el:null,c:st.sig?'#ffd66d':C.c,dmg:st.str*.57,life:1.2,pierce:st.sig,rs:'skill'});}}
   else if(id==='jump'){p.jumpT=.7;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
-  else if(id==='bulwark'){B.bulS=Math.round(st.maxhp*BULW.shield);B.bulT=BULW.t;floater(p.x,p.y-48,'BULWARK','#7fe3ff',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:60,t:.45,T:.45,c:'#7fe3ff'});spark(p.x,p.y,'#7fe3ff',16,160);B.shake=4;if(st.sig){B.reflT=BULW.refl;floater(p.x,p.y-64,'REFLECT','#ffe9a8',true);}}
+  else if(id==='bulwark'){B.bulS=Math.round(st.maxhp*(st.acc==='charm'?BULW.charm:BULW.shield));B.bulT=BULW.t;floater(p.x,p.y-48,'BULWARK','#7fe3ff',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:60,t:.45,T:.45,c:'#7fe3ff'});spark(p.x,p.y,'#7fe3ff',16,160);B.shake=4;if(st.sig){B.reflT=BULW.refl;floater(p.x,p.y-64,'REFLECT','#ffe9a8',true);}}
   B.rsrc=null;B.rep.skills++;B.rep.ev.push([B.t,'skill']);p.skCd=C.skill.cd*PACE.skill;
   gainLimit(5);objEv('skill');p.skAnim=.4;
 }
-// MP a spell costs you: Spread adds 50%, the Mage pays only its class share (mpCost).
-const spellMp=(id,st)=>Math.round(GEMS[id].mp*(st.spread.includes(id)?1.5:1)*(st.cls.mpCost||1));
+// MP a spell costs you: Spread adds 50%, the Mage pays only its class share (mpCost), except for Cure.
+const spellMp=(id,st)=>Math.round(GEMS[id].mp*(st.spread.includes(id)?1.5:1)*(id==='cure'?1:(st.cls.mpCost||1))); // Cure is full price on every class
 function cast(i){
   if(!B||B.over)return;const id=B.spells[i];if(!id)return;const g=GEMS[id],p=B.pl,st=B.st,P=G.p,pw=g.pow*(st.cls.spell||1)*1.6,spr=st.spread.includes(id),mp=spellMp(id,st);
   if(p.dodgeT>0||p.jumpT>0||p.gcd>0||(p.cds[id]||0)>0)return;if(P.mp<mp){toast('Not enough MP');return;}
   const e=nearest();
-  B.rsrc=id;if(id==='cure'){if(P.hp>=st.maxhp)return;const h=Math.round((st.maxhp*.18+st.mag*2)*(spr?1.6:1));healHP('cure',h);B.rep.ev.push([B.t,'heal']);floater(p.x,p.y-30,'+'+h,'#8dffb0',true);spark(p.x,p.y,'#8dffb0',14,140);}
+  B.rsrc=id;if(id==='cure'){if(P.hp>=st.maxhp){B.rsrc=null;return;}const h=Math.round((st.maxhp*.18+st.mag*2)*(spr?1.6:1));healHP('cure',h);B.rep.ev.push([B.t,'heal']);floater(p.x,p.y-30,'+'+h,'#8dffb0',true);spark(p.x,p.y,'#8dffb0',14,140);}
   else if(id==='aero'){const ar=spr?210:135;B.fx.push({k:'ring',x:p.x,y:p.y,r:ar,t:.3,T:.3,c:EL.wind.c});aoe(p.x,p.y,ar,st.mag*pw,'wind',12,900);}
-  else if(id==='thunder'){if(!e)return;B.fx.push({k:'bolt',x:e.x,y:e.y,t:.25,T:.25});B.shake=4;aoe(e.x,e.y,spr?150:70,st.mag*pw,'bolt',12,0);}
+  else if(id==='thunder'){if(!e){B.rsrc=null;return;}B.fx.push({k:'bolt',x:e.x,y:e.y,t:.25,T:.25});B.shake=4;aoe(e.x,e.y,spr?150:70,st.mag*pw,'bolt',12,0);}
   else{let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
     const a0=Math.atan2(dy,dx),used=new Set([e]);for(const o of spr?[-.35,0,.35]:[0]){let tgt=e;if(spr&&o){tgt=B.en.filter(q=>q.hp>0&&!used.has(q)).sort((a,b)=>Math.abs(Math.atan2(a.y-p.y,a.x-p.x)-a0-o)-Math.abs(Math.atan2(b.y-p.y,b.x-p.x)-a0-o))[0]||e;used.add(tgt);}
       B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard',rs:id});}}
@@ -1074,7 +1074,7 @@ function limitBreak(){
   B.fx.push({k:'ring',x:p.x,y:p.y,r:240,t:.5,T:.5,c:'#ffd66d'});floater(p.x,p.y-44,'CRYSTAL BURST','#ffd66d',true);
   B.inLimit=true;B.rsrc='limit';aoe(p.x,p.y,240,Math.max(st.str,st.mag)*3.5,null,45,700);B.rsrc=null;B.inLimit=false;B.rep.ev.push([B.t,'limit']);
 }
-function useItem(k){const P0=G.p,cnt=()=>P0.potion+P0.ether+(P0.hipot||0)+(P0.elixir||0),c0=cnt();useItem0(k);if(B&&cnt()<c0){objEv('item');if(B.rep){repAdd(B.rep.items,k,1);B.rep.ev.push([B.t,'heal']);}}}
+function useItem(k){const P0=G.p,IT=['potion','hipot','ether','elixir'],was=IT.map(i=>P0[i]||0),c0=was.reduce((a,b)=>a+b,0);useItem0(k);const now=IT.map(i=>P0[i]||0);if(B&&now.reduce((a,b)=>a+b,0)<c0){objEv('item');if(B.rep){const u=IT.find((i,j)=>now[j]<was[j])||k;repAdd(B.rep.items,u,1);B.rep.ev.push([B.t,'heal']);}}} // logs the item actually used (Potion falls back to Hi-Potion)
 // Healing limit per fight: 4 Potions and 1 Hi-Potion. Between fights (menus, Cups) there's no limit.
 const HEALCAP={lo:4,hi:1};
 const healsLeft=(P,b)=>({lo:Math.min(P.potion,b?HEALCAP.lo-b.heals.lo:P.potion),hi:Math.min(P.hipot||0,b?HEALCAP.hi-b.heals.hi:(P.hipot||0))});
@@ -1353,7 +1353,7 @@ function renderMenu(){
   const T=G.menuTab,up=id=>p.up[id]?' +'+p.up[id]:'';
   if(T==='hub'){
     const used=p.ws.concat(p.as).filter(Boolean).length,shopT=G.shop?menuTile('tab','shop','🛒','Shop',{g:'#FFC93D',sub:`${p.gil} Kb`})+menuTile('tab','forge','⚒️','Forge',{g:'#FF8A5C',sub:'Temper and bore'}):'';
-    h+=`<div class="herocard"><div class="pg" style="--cc:${st.cls.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${st.cls.n}</b><small>${m.def.n} · round ${m.round} of ${RND(m)} · ${Math.ceil(p.hp)}/${st.maxhp} HP</small></div></div>`;
+    h+=`<div class="herocard"><div class="pg" style="--cc:${st.cls.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${st.cls.n}</b><small>${m.def.n} · round ${m.round} of ${RND(m)} · ${Math.ceil(p.hp)}/${st.maxhp} HP</small></div></div>`;if(LASTREP)h+='<button class="sm repIn" data-act="repShow">📊 Battle report</button>'; // the board's way back to the last report once the result card is closed
     h+='<div class="tiles">'+shopT+menuTile('tab','status','📜','Status',{g:st.cls.c})+menuTile('tab','cards','🃏','Cards',{g:'#B06BFF',badge:m.ps.hand.length})+menuTile('tab','rivals','👥','Rivals',{g:'#FF8A5C'})
       +menuTile('tab','equip','🗡️','Equip',{g:'#CFD6FF'})+menuTile('tab','gems','💎','Gems',{g:'#6FD3FF',badge:used})+menuTile('tab','craft','🔨','Crafting',{g:'#FFC93D',badge:p.sig?'✓':p.craftHint?'NEW':null,cls:p.craftHint?'glow':''})+menuTile('tab','settings','⚙️','Settings',{g:'#1FB5C9'})
       +menuTile('howto',null,'❓','How to play',{g:'#22D39A'})+(G.shop?'':menuTile('toTitle',null,'🏠','Save & quit',{g:'#FF3D5A'}))+'</div>';
