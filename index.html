@@ -242,6 +242,7 @@ button.sm{padding:6px 10px;font-size:13px}
 #cardIn .jlist h4{margin:14px 0 2px;font-family:Cinzel,Georgia,serif;text-align:left;font-size:14px}
 #tbox .jhead{display:flex;gap:12px;align-items:center;padding:10px 12px;margin:6px 0;border-radius:14px;background:linear-gradient(180deg,rgba(246,235,207,.16),rgba(232,213,168,.08));border:1px solid rgba(244,217,160,.45)}
 #tbox .jhead>span{font-size:30px}#tbox .jhead b{font-family:Cinzel,Georgia,serif;font-size:18px;display:block}#tbox .jhead small{opacity:.8}
+#tbox button.dailyb{border-color:rgba(111,211,255,.75)}#tbox .brdp{width:46px;flex:0 0 46px}#tbox .brdp+div{flex:1}
 #tbox button.storyb{border-color:rgba(244,217,160,.7)}
 </style>
 </head>
@@ -306,7 +307,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.11.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.12.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -649,6 +650,61 @@ function achNext(){const ids=ACHQ.shift(),el=document.getElementById('achT');if(
 const titleOf=p=>p&&p.title&&achGot(p.title)?ACHBY[p.title].t:'';
 const titleTag=p=>{const t=titleOf(p);return t?`<em class="htitle">${t}</em>`:'';};
 
+/* ---------------- DAILY CIRCUIT (1.12.0) ----------------
+   10 rounds, Normal, boss on round 10 only (BOSSR[10]; rounds past 10 never happen). Seeded by the UK date (Europe/London):
+   board (rotates through BOARDS in order), rivals (names, classes, decks), Fate Die rolls, the enemy group behind a fight roll and
+   merchant stock. seeded(key) swaps Math.random for a date-seeded generator around one synchronous call only; fights stay random.
+   Fate and merchant seeds are keyed by round + tile, so everyone landing on the same tile in the same round gets the same roll.
+   The run lives in G.m with m.daily={date,seed,code,keep,keepV,t}; a circuit in progress is parked in keep (like Story) and comes back after.
+   Best results: localStorage 'cc-daily' {date:{t,rounds,dmg,race,might,cls,lvl}}, last 30 days. No shared leaderboard (no backend in this repo). */
+const DROUNDS=10,DKEY='cc-daily';
+function dailyDate(){try{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value);if(o.year&&o.month&&o.day)return `${o.year}-${o.month}-${o.day}`;}catch(e){}
+  const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19;}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^h>>>16)>>>0;}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seededBy(seed,fn){const o=Math.random;Math.random=mulberry(hashStr(seed));try{return fn();}finally{Math.random=o;}}
+function seeded(key,fn){const d=G.m&&G.m.daily;return d?seededBy(d.seed+'|'+key,fn):fn();}
+function dailyInfo(date){date=date||dailyDate();const day=Math.round(Date.UTC(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8,10))/864e5),bi=((day%BOARDS.length)+BOARDS.length)%BOARDS.length,seed='cc-daily-'+date;
+  const riv=seededBy(seed+'|rivals',()=>{const names=shuffle(RIVALS),cls=shuffle(Object.keys(CLASSES)),ar=shuffle(Object.keys(RDECKS));return[0,1,2].map(i=>({n:names[i],cls:cls[i],arch:ar[i]}));});
+  return{date,seed,bi,board:BOARDS[bi],riv,code:'CC-'+date.replace(/-/g,'')+'-'+hashStr(seed+'|code').toString(36).toUpperCase().padStart(4,'0').slice(-4)};}
+const dailyNice=date=>{try{return new Date(Date.UTC(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8,10))).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});}catch(e){return date;}};
+function dailyRecs(){try{const r=JSON.parse(localStorage.getItem(DKEY));return r&&typeof r==='object'?r:{};}catch(e){return{};}}
+const dailyBest=date=>dailyRecs()[date||dailyDate()]||null;
+// Ranking: fastest boss kill, then fewest rounds, then most damage. A run that didn't beat the boss ranks below any that did.
+function dailyBetter(a,b){if(!b)return true;const ta=a.t==null?1e9:a.t,tb=b.t==null?1e9:b.t;if(ta!==tb)return ta<tb;if(a.rounds!==b.rounds)return a.rounds<b.rounds;return a.dmg>b.dmg;}
+function dailyRecord(rec){const all=dailyRecs(),old=all[rec.date]||null,nb=dailyBetter(rec,old);if(nb){all[rec.date]=rec;const ks=Object.keys(all).sort();while(ks.length>30)delete all[ks.shift()];try{localStorage.setItem(DKEY,JSON.stringify(all));}catch(e){}}return{nb,old};}
+const dailyT=t=>t==null?'Boss not beaten':`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}.${Math.floor(t*10)%10}`;
+const ordN=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
+const dailyLine=r=>r?`${r.t==null?'Boss not beaten':'Boss in '+dailyT(r.t)} · ${fmt(r.dmg)} dmg · Race ${ordN(r.race)}, Might ${ordN(r.might)}`:'No result yet';
+function dailySetup(m,d){const D=dailyInfo(d.date);m.daily={date:D.date,seed:D.seed,code:D.code,keep:d.keep||null,keepV:d.keepV||null,t:null};m.rounds=DROUNDS;m.diff='normal';m.agg='normal';
+  m.riv.forEach((r,i)=>{r.n=D.riv[i].n;r.cls=D.riv[i].cls;r.arch=D.riv[i].arch;});}
+async function dailyStart(){const p=G.p,D=dailyInfo();if(p.deck.length!==DECK){toast(`Your deck needs exactly ${DECK} cards`);openDeck();return;}
+  const cur=G.m;if(cur&&(cur.daily||cur.story)){const r=await card(cur.daily?'Restart the daily?':'Leave your chapter?',cur.daily?'<p>Your daily run in progress is dropped. Your best result for today is kept.</p>':`<p>Chapter ${cur.story.ch+1} (${STORY[cur.story.ch].t}) is in progress. Starting the daily abandons it.</p>`,[['Start','go','gold'],['Back','no']]);if(r!=='go')return;}
+  const keep=cur?(cur.daily?cur.daily.keep:cur.story?cur.story.keep:cur):null,keepV=cur?(cur.daily?cur.daily.keepV:cur.story?cur.story.keepV:{hp:p.hp,mp:p.mp,limit:p.limit}):null;
+  G.m=null;newMatch(D.board,null,{date:D.date,keep,keepV});}
+function dailyLeave(d){const p=G.p,st=S();G.m=d.keep||null;
+  if(d.keep&&d.keepV){p.hp=clamp(d.keepV.hp,1,st.maxhp);p.mp=clamp(d.keepV.mp,0,st.maxmp);p.limit=d.keepV.limit||0;}else{p.hp=st.maxhp;p.mp=st.maxmp;p.limit=0;}
+  G.busy=false;save();G.retView='daily';setScene('title');document.getElementById('title').scrollTop=0;}
+async function dailyEnd(){const m=G.m,d=m.daily,p=G.p,race=standings('dist'),dmg=standings('dmg'),k=(1+p.lvl*.05)*DROUNDS/ROUNDS;let gil=0; // podium K-Buks pro-rated: 10 of 30 rounds
+  const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb';if(e.me)gil+=g;}return `<div class="${e.me?'me':''}"><span>${i+1}. ${e.n} <small>(${fmt(e.v)} ${unit})</small></span><span>${pr}</span></div>`;}).join('')+'</div>';
+  const rp=race.findIndex(e=>e.me)+1,mp=dmg.findIndex(e=>e.me)+1;p.gil+=gil;if(rp<=3||mp<=3)achUnlock('podium');
+  await card('The Daily Circuit Ends',`<p><b>Race</b> - furthest travelled</p>${pod(race,'tiles')}<p><b>Might</b> - most damage dealt</p>${pod(dmg,'dmg')}<p>Your winnings: <b class="gilc">${gil} Kb</b></p>`,[['Continue','ok','gold']]);
+  const rec={date:d.date,t:d.t,rounds:m.round,dmg:Math.round(m.dmg),race:rp,might:mp,cls:p.cls,lvl:p.lvl},{nb,old}=dailyRecord(rec);
+  await card(nb?(old?'New daily best!':'Daily result saved'):'Daily result',`<div class="rw"><span>Boss kill time</span><b>${dailyT(rec.t)}</b><span>Rounds</span><b>${rec.rounds}</b><span>Damage</span><b>${fmt(rec.dmg)}</b><span>Podium</span><b>Race ${ordN(rp)} · Might ${ordN(mp)}</b></div>`
+    +`<p>${nb?(old?`Beats your best for ${dailyNice(d.date)}: <small>${dailyLine(old)}</small>`:`Your first result for ${dailyNice(d.date)}.`):`Your best for ${dailyNice(d.date)} stays: <small>${dailyLine(old)}</small>`}</p><p class="note">Daily code <b>${d.code}</b>: friends with the same code played the same circuit.</p>`,[['Continue','ok','gold']]);
+  dailyLeave(d);}
+function dailyHTML(p){const D=dailyInfo(),best=dailyBest(D.date),cur=G.m,run=cur&&cur.daily;
+  let h=`<h3>📅 Daily Circuit · ${dailyNice(D.date)}</h3><p class="note">The same circuit for every player today (UK date): same board, rivals, Fate Die and merchant stock. ${DROUNDS} rounds on Normal, with a boss on round ${DROUNDS}. Podium prizes pay K-Buks at a third of a full circuit's rate.</p>`;
+  h+=`<div class="ac-row"><div class="brdp">${boardSVG(D.board.path)}</div><div><b>${D.board.n}</b><small>${parsePath(D.board.path).pts.length} tiles · Boss on round ${DROUNDS}: ${BOSSR[DROUNDS].n}</small></div></div>`;
+  h+='<h3>Rivals</h3>'+D.riv.map(r=>`<div class="ac-row"><div><b>${r.n} the ${CLASSES[r.cls].n}</b><small>${RDECKS[r.arch].n} deck · ${RDECKS[r.arch].pers}</small></div></div>`).join('');
+  h+=`<h3>Your best today</h3><div class="ares ${best?'w':''}"><b>${dailyLine(best)}</b></div><p class="note">Play the daily as many times as you like today: only your best result counts. Best = fastest boss kill, then fewest rounds, then most damage.</p><p class="note">Daily code <b>${D.code}</b>: compare results with friends who have the same code.</p>`;
+  if(run)h+=`<button class="gold big" data-act="cont">Continue the daily<small>Round ${cur.round} of ${DROUNDS} · ${cur.def.n}${run.date!==D.date?` · from ${dailyNice(run.date)}`:''}</small></button>`;
+  else if(cur&&cur.story)h+=`<p class="warn">Chapter ${cur.story.ch+1} (${STORY[cur.story.ch].t}) is in progress. Starting the daily abandons it.</p>`;
+  else if(cur)h+=`<p class="note">Your circuit in progress (round ${cur.round} on ${cur.def.n}) is kept safe and comes back when the daily ends.</p>`;
+  h+=`<button class="${run?'':'gold '}big" data-act="dailyGo">${run?'Restart today\'s daily':'Start the daily'}<small>${D.board.n} · ${DROUNDS} rounds · Normal</small></button>`;
+  if(run)h+=`<button class="big" data-act="dailyQuit">Give up this run<small>No result is saved${run.keep?'. Your circuit in progress comes back':''}</small></button>`;
+  return h;}
+
 /* ---------------- 3. BOARD & MATCH FLOW ---------------- */
 function parsePath(str){
   const dirs={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};let x=0,y=0;const pts=[[0,0]];const re=/([RLUD])\s*(\d+)/gi;let m,any=false;
@@ -667,14 +723,15 @@ function buildBoard(def){
   const xs=tiles.map(t=>t.x),ys=tiles.map(t=>t.y);const minx=Math.min(...xs),miny=Math.min(...ys);
   return{def,tiles,n,minx,miny,cols:Math.max(...xs)-minx+1,rows:Math.max(...ys)-miny+1};
 }
-function newMatch(def,story){
+function newMatch(def,story,daily){
   const b=buildBoard(def);if(!b){toast('That board path is not valid');return;}
   if(!story&&G.p.deck.length!==DECK){toast(`Your deck needs exactly ${DECK} cards`);openDeck();return;}
   const names=RIVALS.slice().sort(()=>Math.random()-.5),cls=Object.keys(CLASSES).sort(()=>Math.random()-.5);
   G.m={def,diff:G.p.diff||'normal',agg:G.p.agg||'normal',round:1,pos:0,dist:0,dmg:0,traps:[],log:[],
     riv:[0,1,2].map(i=>({n:names[i],cls:cls[i],col:RCOL[i],lvl:G.p.lvl,exp:0,hpf:1,pos:0,dist:0,dmg:0,wins:0}))};
+  if(daily)dailySetup(G.m,daily);
   if(story)storySetup(G.m,story);
-  initCards(G.m);
+  seeded('cards',()=>initCards(G.m));
   if(story)storyCards(G.m);
   const st=S();G.p.hp=st.maxhp;G.p.mp=st.maxmp;G.p.limit=0; // fresh at the start of a match only
   enterMatch(b);
@@ -683,7 +740,7 @@ function enterMatch(b){
   G.board=b||buildBoard(G.m.def);G.busy=false;G.doubles=false;fixVitals();
   if(!G.m.ps)initCards(G.m);G.m.ps.plays=0;G.m.ps.discUsed=false;drawUp(G.m.ps);
   G.toks=[0,1,2,3].map(i=>{const t=G.board.tiles[posOf(i)];return{x:t.x,y:t.y};});
-  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:`Round ${G.m.round} of ${ROUNDS} - your turn`);
+  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:`${G.m.daily?'Daily Circuit · ':''}Round ${G.m.round} of ${RND(G.m)} - your turn`);
 }
 const posOf=i=>i===0?G.m.pos:G.m.riv[i-1].pos;
 const DIE=n=>String.fromCharCode(9855+n);
@@ -739,7 +796,7 @@ async function restOfRound(){
   const fx=activeFx(m.ps).filter(x=>/Reversed|Slowed/.test(x));toast(`Round ${m.round} of ${RND(m)} - your turn${fx.length?' ('+fx.join(', ')+')':''}`);
 }
 function standings(key){const m=G.m;return[{n:'You',me:true,v:m[key]},...m.riv.filter(r=>!r.out).map(r=>({n:r.n,r,v:r[key]}))].sort((a,b)=>b.v-a.v);}
-async function finishMatch(){if(G.m.story)return storyEnd(null);
+async function finishMatch(){if(G.m.story)return storyEnd(null);if(G.m.daily)return dailyEnd();
   const p=G.p,race=standings('dist'),dmg=standings('dmg'),k=1+p.lvl*.05;let gil=0,extra=[];
   const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb'+(i===0?' + treasure':'');if(e.me){gil+=g;if(i===0){extra.push(giveRare(),giveCard(true));p.golds++;}else if(Math.random()<.5)extra.push(giveCard(false));}}
     return `<div class="${e.me?'me':''}"><span>${i+1}. ${e.n} <small>(${fmt(e.v)} ${unit})</small></span><span>${pr}</span></div>`;}).join('')+'</div>';
@@ -769,7 +826,7 @@ const BEYOND='That foe was beyond your steel. Something forged from the Circuit 
 const CATAHINT="The Tyrant's light broke over you. Those who stood their ground still stand.";let ULTKO=false; // shown after the Crystal Cataclysm kills you
 async function playerFight(spec,tile,mult){
   const p=G.p,ps=G.m&&G.m.ps,buf=ps?ps.buf:{};if(ps)ps.buf={};if(buf.bounty)mult*=2;
-  const res=await battle(spec,tile,buf);
+  const res=await battle(spec,tile,buf);if(res.win&&spec.drops==='bossround'&&G.m&&G.m.daily)G.m.daily.t=Math.round(res.t*10)/10; // daily ranking: boss kill time
   if(res.win){
     let exp=0,gil=0;res.en.forEach(e=>{const lv=Math.min(e.lvl,spec.rwLvl||e.lvl),k=1+0.3*(lv-1);exp+=Math.round(e.b.exp*k);gil+=Math.round(e.b.gil*(1+.12*(lv-1))*rf(.8,1.2));});exp=Math.round(exp*mult*DF().rw);gil=Math.round(gil*mult*DF().rw);
     const drops=rollDrops(spec.drops),cd=cardDrop(spec.drops);if(spec.drops==='bossround'){addMat(p,'core');drops.push('🔮 Boss Core');}if(cd)drops.push('New '+cd);p.gil+=gil;p.wins++;if(G.m&&G.m.story){G.m.story.wins++;if(spec.script)G.m.story.done=true;}if(spec.final){p.crowns++;achUnlock('tyrant');}if(spec.drops==='bossround'&&G.m&&!G.m.story&&[10,20,30].includes(G.m.round))achUnlock('boss');const ups=gainExp(exp);achHero(p);
@@ -848,11 +905,11 @@ async function bossRound(bs){
 async function fate(tile){
   $('cardIn').innerHTML=`<h2>Fate Die</h2><div class="d12" id="d12">?</div><p>${tile.biome.n}</p>`;$('card').classList.remove('hidden');
   for(let i=0;i<11;i++){$('d12').textContent=rnd(1,12);await sleep(60);}
-  const fr=fateRoll(G.m.ps),n=fr.n;
+  const fr=seeded('fate|'+G.m.round+'|'+G.m.pos,()=>fateRoll(G.m.ps)),n=fr.n;
   const f=storyF(n)||FATE[n],p=G.p,m=G.m,st=S();const die=`<div class="d12 ${f.t==='fight'?'fight':''}">${n}</div>${fr.notes.length?`<p><small>${fr.notes.join(' · ')}</small></p>`:''}`;
   if(f.t==='fight'){
     let tier=f.tier,cursed='';if(m.ps.curse){tier=TIERUP[tier];m.ps.curse=false;cursed='<p><b style="color:#ff5a6e">Cursed! This fight is one tier harder.</b></p>';}
-    const T=storyTier(tier)||(m.story?Object.assign({},TIERS[tier],{off:TIERS[tier].soff,hpm:1}):TIERS[tier]),gs=m.story?0:st.gs,ramp=!m.story&&m.round>=RAMP.from&&m.round<=RAMP.to?RAMP.off:0,lvl=Math.max(1,p.lvl+T.off+gs+ramp),comp=pick(T.comps),bk=m.ps.hand.find(c=>c.id==='buck');
+    const T=storyTier(tier)||(m.story?Object.assign({},TIERS[tier],{off:TIERS[tier].soff,hpm:1}):TIERS[tier]),gs=m.story?0:st.gs,ramp=!m.story&&m.round>=RAMP.from&&m.round<=RAMP.to?RAMP.off:0,lvl=Math.max(1,p.lvl+T.off+gs+ramp),comp=seeded('comp|'+m.round+'|'+m.pos,()=>pick(T.comps)),bk=m.ps.hand.find(c=>c.id==='buck');
     if(m.story&&await storyPreview(T,lvl,comp,die))return;
     const btns=[['Fight!','ok','gold']];if(bk&&m.ps.plays<PLAYMAX)btns.push(['Pass the Buck','buck']);
     const c=await card('Encounter!',`${die}${cursed}<p><span class="tag" style="background:${T.c}">${T.n}</span> &nbsp;Enemy Lv ${lvl}${gs?` <small>(+${gs} for your gear)</small>`:''}</p>${ramp?'<p><span class="tag" style="background:#c8203f;color:#fff">💀 Tougher than you</span> <small>+${ramp} levels: the heart of the circuit is close</small></p>':''}<p><small>${foeNames(comp)}</small></p><p><small>Attacks: ${[...new Set(comp.map(k=>ENEMY[k].el||tile.biome.el))].map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(', ')}</small></p>`,btns);
@@ -1034,7 +1091,7 @@ function startBattle(spec,tile,buf){ULTKO=false;
   setScene('battle');toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
 }
 function endBattle(win){if(!B||B.over)return;if(win){objWin();achUnlock('first');if(B.en.some(e=>e.b.hero))achUnlock('rival');}B.over=true;B.win=win;(win?SFX.win:SFX.lose)();repKeep(win);
-  setTimeout(()=>{const b=B;B=null;REPCARD=true;if(G.arena){arenaDone(b,win);return;}$('obj').classList.add('hidden');setScene('board');b.resolve({win,en:b.en});},(win?1100:1500)/SPD);}
+  setTimeout(()=>{const b=B;B=null;REPCARD=true;if(G.arena){arenaDone(b,win);return;}$('obj').classList.add('hidden');setScene('board');b.resolve({win,en:b.en,t:b.t});},(win?1100:1500)/SPD);}
 // Gauntlet objectives: one per fight, shown as a banner. Complete it and win to earn essence.
 const OBJ={first:{n:'Land the first strike'},nohit:{n:"Don't take any damage"},stagger:{n:'Stagger an opponent'},limit:{n:'Finish with a Limit Break'},
  noitem:{n:'Win without using items'},fast:{n:'Win in under 45 seconds'},skill:{n:'Use your class skill 3 times',need:3},weak:{n:'Hit a weakness 3 times',need:3},guard:{n:'Guard 3 attacks',need:3}};
@@ -1392,7 +1449,7 @@ function gearStock(tbl,owned,n){ // shop gear rolls from your level band, favour
 function rollStock(){const p=G.p;return{cards:vendorStock().slice(0,4),weapons:gearStock(WEAPONS,p.weapons,4),armour:gearStock(ARMOUR,p.armours,4),
   gems:shuffle(Object.keys(GEMS).filter(k=>!p.gems.includes(k))).slice(0,3),accs:shuffle(Object.keys(ACC).filter(k=>!p.accs.includes(k))).slice(0,2),
   items:['potion','ether',...shuffle(['hipot','elixir']).slice(0,1+(Math.random()<.5))]};}
-function shopVisit(){G.stock=rollStock();G.shop=true;openMenu('hub');return new Promise(r=>{menuClose=r;});}
+function shopVisit(){G.stock=seeded('shop|'+(G.m?G.m.round+'|'+G.m.pos:''),rollStock);G.shop=true;openMenu('hub');return new Promise(r=>{menuClose=r;});}
 function openMenu(tab){G.menuTab=tab||'hub';renderMenu();$('menu').classList.remove('hidden');}
 function closeMenu(){$('menu').classList.add('hidden');G.shop=false;fixVitals();save();if(menuClose){const r=menuClose;menuClose=null;r();}}
 const btn=(label,act,arg,dis,cls)=>`<button class="sm ${cls||''}" data-act="${act}" data-arg="${arg}" ${dis?'disabled':''}>${label}</button>`;
@@ -1525,6 +1582,8 @@ const ACT={
   cont(){const s=load();if(s&&s.m){G.p=s.p;G.m=s.m;enterMatch();}},
   hero(i){const a=loadAll();if(!a.slots[+i])return;a.cur=+i;storeAll(a);G.slot=+i;G.p=a.slots[+i].p;G.m=a.slots[+i].m;G.picking=false;renderTitle();toast(`Lv ${G.p.lvl} ${CLASSES[G.p.cls].n} selected`);},
   newhero(){G.picking=true;renderTitle();},
+  dailyGo(){dailyStart();},
+  async dailyQuit(){const m=G.m;if(!m||!m.daily)return;if(await card('Give up this run?','<p>No result is saved for this run. Your best for today is kept.</p>',[['Give up','go'],['Keep playing','no','gold']])!=='go')return;dailyLeave(m.daily);},
   achTitle(id){const a=loadAll(),s=a.slots[a.cur];if(!s||(id&&!achGot(id)))return;if(id)s.p.title=id;else delete s.p.title;storeAll(a);if(G.p&&G.slot===a.cur){if(id)G.p.title=id;else delete G.p.title;}
     const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;toast(id?`Title set: ${ACHBY[id].t}`:'Title removed');},
   ac(arg){const a=G.ac,[k,v]=arg.split(':'),lim={lvl:[1,LVMAX],elvl:[1,LVMAX],up:[0,MAXUP],pot:[0,9],hipot:[0,9],eth:[0,9]};
@@ -1577,6 +1636,7 @@ const ACT={
   howto(){card('How to play',`<div class="help">
 <p><b>New here?</b> Play <b>Story · Felix's Journal</b> from the main menu. Eight short chapters teach everything below, one piece at a time.</p>
 <p><b>The goal.</b> A circuit is ${ROUNDS} rounds against three AI rivals. At the end, prizes go to the top three for <b>distance travelled</b> and for <b>damage dealt</b>. Bosses arrive on rounds 10, 20 and 30.</p>
+<p><b>Daily Circuit.</b> A 10-round circuit that is the same for everyone each day, with one boss on round 10. Replay it as often as you like: your best result for the day is kept.</p>
 <p><b>Your turn.</b> Play up to 2 cards from your hand, then roll 2d6 and move. Doubles roll again. Land on a normal tile and the 12-sided Fate Die decides what happens: 1, 4, 8 and 12 are fights (1 easiest, 12 hardest). Enemies match your level and your gear, so better kit keeps fights fair rather than easy.</p>
 <p><b>Fights.</b> Drag anywhere to move. Attack, Guard, Dodge, your class Skill and spells are on the right; you can resize and move them in Settings. Tap Guard just before a hit for a PERFECT guard. Red shapes show where an enemy attack will land: a circle, a line or a lane fills up, and the hit comes when it's full. Grey damage numbers mean the enemy resists your weapon: use magic, or hit its weakness (the coloured dot by its health bar).</p>
 <p><b>Healing and MP.</b> Each fight you can drink up to 4 Potions and 1 Hi-Potion. Spells cost MP, and nothing refills it during a fight except Ethers, so save some for Cure. The Mage slowly regains MP and pays less for spells.</p>
@@ -1611,7 +1671,7 @@ function drawReview(){
   $('card').classList.remove('hidden');
 }
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.11.0','Achievements! Twelve to unlock, from your first win to finishing a full circuit, tracked across all your heroes. Find them on the new Achievements tile on the main menu. Every achievement earns a title you can show on a hero\'s card: pick one per hero from the Achievements screen. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
+const CHANGES=[['1.12.0','Daily Circuit: a 10-round circuit that is the same for every player each day, with the same board, rivals, Fate Die and merchant stock. One boss on round 10, then the podium. Play it as often as you like: your best result for the day is kept, ranked by fastest boss kill, then fewest rounds, then most damage. Share the daily code to compare with friends'],['1.11.0','Achievements! Twelve to unlock, from your first win to finishing a full circuit, tracked across all your heroes. Find them on the new Achievements tile on the main menu. Every achievement earns a title you can show on a hero\'s card: pick one per hero from the Achievements screen. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
 const menuTile=(act,arg,ico,label,o={})=>`<button class="tile${o.on?' on':''}${o.cls?' '+o.cls:''}" ${act?`data-act="${act}"`:''} ${arg!=null?`data-arg="${arg}"`:''} ${o.attr||''} style="--g:${o.g||'#6FD3FF'}"><span class="ti">${ico}</span><span class="tl">${label}</span>${o.badge!=null?`<span class="tb">${o.badge}</span>`:''}${o.sub?`<small>${o.sub}</small>`:''}</button>`;
 function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1,c=Math.min(46/w,46/h),n=r.pts.length,cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
   return `<svg viewBox="0 0 48 48" width="44" height="44">${r.pts.map((p,i)=>`<rect x="${(1+(p[0]-mx)*c+(46-w*c)/2).toFixed(1)}" y="${(1+(p[1]-my)*c+(46-h*c)/2).toFixed(1)}" width="${(c*.82).toFixed(1)}" height="${(c*.82).toFixed(1)}" rx="${(c*.2).toFixed(1)}" fill="${i===0?'#F4F7FF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
@@ -1632,8 +1692,9 @@ function renderTitle(){
     if(!G.cup&&!G.gaunt&&!G.hallR){G.p=s.p;G.m=s.m;}const p=(G.cup||G.gaunt||G.hallR)?G.p:s.p,C=CLASSES[p.cls];
     if(v==='main'){
       h+=`<div class="herocard"><div class="pg" style="--cc:${C.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${C.n}</b>${titleTag(p)}<small>${p.gil} Kb · ${p.golds} podium golds · ${p.crowns} Tyrants slain</small></div></div>`;
-      if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
+      if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:s.m.daily?`Daily Circuit · Round ${s.m.round} of ${DROUNDS} · ${s.m.def.n}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
       h+=`<button class="${s.m?'':'gold '}big" data-act="view" data-arg="circuit">${s.m?'New circuit':'Start a circuit'}<small>${ROUNDS} rounds against three rivals</small></button>`;
+      {const D=dailyInfo(),db=dailyBest(D.date);h+=`<button class="big dailyb" data-act="view" data-arg="daily">📅 Daily Circuit · ${dailyNice(D.date)}<small>${D.board.n} · ${db?'Best today: '+dailyLine(db):`${DROUNDS} rounds · the same for everyone today`}</small></button>`;}
       h+=`<button class="big storyb" data-act="view" data-arg="story">📖 Story · Felix's Journal<small>${(p.story||0)>=STORY.length?'Prologue complete · reread or replay':`Prologue · Chapter ${(p.story||0)+1} of ${STORY.length}: ${STORY[p.story||0].t}`}</small></button>`;
       h+=`<button class="big" data-act="view" data-arg="arena">Colosseum<small>Practice fights and cup tournaments</small></button>`;
       h+='<div class="tiles">'+menuTile('view','heroes','🛡️','Heroes',{g:C.c,badge:a.slots.length})+menuTile('deck',null,'🃏','Deck',{g:'#B06BFF',badge:p.deck.length!==DECK?'!':null})+menuTile('howto',null,'❓','How to play',{g:'#1FB5C9'})+menuTile('view','ach','🏆','Achievements',{g:'#FFC93D',badge:`${achN()}/${ACH.length}`})
@@ -1641,7 +1702,7 @@ function renderTitle(){
         +menuTile('',null,'🔄','Get the latest',{g:'#22D39A',attr:'data-get-latest type="button"'})+menuTile('',null,'📲','Install',{g:'#3D7BFF',attr:'data-install type="button"'})
         +`<a class="tile" href="${KOFI}" target="_blank" rel="noopener" style="--g:#FF8A5C"><span class="ti">☕</span><span class="tl">Ko-fi</span></a>`+menuTile('credits',null,'✨','Credits',{g:'#F4F7FF'})+'</div>';
     }else if(v==='circuit'){
-      h+=back();if(s.m)h+=`<p class="warn">Starting a new circuit abandons the one in progress (round ${s.m.round} on ${s.m.def.n}).</p>`;
+      h+=back();if(s.m)h+=`<p class="warn">${s.m.daily?`Starting a new circuit abandons your daily run${s.m.daily.keep?` and the circuit it is keeping safe (round ${s.m.daily.keep.round} on ${s.m.daily.keep.def.n})`:''}.`:`Starting a new circuit abandons the one in progress (round ${s.m.round} on ${s.m.def.n}).`}</p>`;
       const cd=p.diff||'normal';
       h+='<h3>Difficulty</h3><div class="tiles">'+[['story','🌙','#8dffb0'],['normal','⚔️','#FFC93D'],['hard','💀','#FF3D5A']].map(([k,ic,g])=>menuTile('diff',k,ic,DIFF[k].n,{g,on:k===cd})).join('')+`</div><p class="note">${DIFF[cd].d}</p>`;
       const ca=p.agg||'normal';h+='<h3>Rivals</h3><div class="tiles">'+Object.keys(AGG).map(k=>menuTile('agg',k,AGG[k].ico,AGG[k].n,{g:AGG[k].c,on:k===ca})).join('')+`</div><p class="note">${AGG[ca].d}</p>`;
@@ -1661,6 +1722,7 @@ function renderTitle(){
     }else if(v==='cup'){h+=(LASTREP?`<div class="backrow"><span></span>${repB}</div>`:'')+cupRoundHTML(p);
     }else if(v==='story'){h+=backR()+storyHTML(p);
     }else if(v==='ach'){h+=back()+achHTML(p);
+    }else if(v==='daily'){h+=backR()+dailyHTML(p);
     }else if(v==='news'){
       h+=back()+"<h3>What's new</h3>"+CHANGES.map(([vv,t])=>`<div class="news"><b>v${vv}</b><span>${t}</span></div>`).join('');
     }
@@ -2708,7 +2770,7 @@ html:not(.kg-can-install) [data-install]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.11.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.12.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
