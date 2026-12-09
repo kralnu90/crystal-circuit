@@ -65,3 +65,8 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - `B.rep` collects stats during a fight (`repAdd`, `healHP` for every heal, `repTick` samples health every 0.5s, `B.rsrc` tags the damage source: skill, spell id, limit, counter, reflect; projectiles and zones carry `rs`). `repKeep` saves it to `LASTREP` at `endBattle`; `ACT.repShow` draws the `#rep` overlay.
 - Button: `REPCARD` puts it on the first card after a fight (board Victory / Defeated); `renderTitle` adds it beside the back button on arena and story views and above cup / gauntlet rounds. Service worker cache `cc-v6`.
 - The report names the Crystal Cataclysm only if it happened in that fight.
+
+## 9 Dec 2026 · 1.10.2 · Gemini review fixes
+- From the Three-AI fix brief: board Menu hub shows the report button while `LASTREP` exists; Guard Charm sets a Guardian's Bulwark shield to `BULW.charm` (.35), with `st.acc` carried through `S()`; `spellMp()` skips the class `mpCost` for Cure; `cast()` clears `B.rsrc` on the full-HP Cure and no-target Thunder returns; MP-on-kill floater shows the real gain; `useItem()` logs the item actually used.
+- Version 1.10.2, service worker cache `cc-v7`.
+- Not checked by play: Mage on the Shadow with full-price Cure (bots can't judge balance). The Colosseum has no accessory slot, so the Guard Charm change shows only on a real hero.

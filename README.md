@@ -25,6 +25,12 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.10.2 · 9 December 2026
+- **Cure** costs 30 MP on every class (45 with Spread); the Mage's discount still applies to its other spells.
+- **Guard Charm:** a Guardian's Bulwark shield is 35% of max HP instead of 25%. Other classes still get a 90% guard.
+- **Battle report:** after a board fight, open the last report any time from the Menu.
+- Fixes: the MP-on-kill number shows the MP you actually gained; the battle report logs a Hi-Potion when the Potion button uses one.
+
 ### 1.10.1 · 8 December 2026
 - **Battle report after every fight.** Damage dealt by source, damage taken by type, guards, perfect guards and dodges, shields, healing by source, items used, MP spent and regained, and a graph of your health through the fight (lowest health and time under 25%). It's on the result card after a board fight, and top right of the Colosseum, Story, Cups and Gauntlet screens.
 
