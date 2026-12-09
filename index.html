@@ -654,7 +654,7 @@ const titleTag=p=>{const t=titleOf(p);return t?`<em class="htitle">${t}</em>`:''
    10 rounds, Normal, boss on round 10 only (BOSSR[10]; rounds past 10 never happen). Seeded by the UK date (Europe/London):
    board (rotates through BOARDS in order), rivals (names, classes, decks), Fate Die rolls, the enemy group behind a fight roll and
    merchant stock. seeded(key) swaps Math.random for a date-seeded generator around one synchronous call only; fights stay random.
-   Fate and merchant seeds are keyed by round + tile, so everyone landing on the same tile in the same round gets the same roll.
+   Fate (player and rivals) and merchant seeds are keyed by round + tile, so anyone landing on the same tile in the same round gets the same roll.
    The run lives in G.m with m.daily={date,seed,code,keep,keepV,t}; a circuit in progress is parked in keep (like Story) and comes back after.
    Best results: localStorage 'cc-daily' {date:{t,rounds,dmg,race,might,cls,lvl}}, last 30 days. No shared leaderboard (no backend in this repo). */
 const DROUNDS=10,DKEY='cc-daily';
@@ -878,7 +878,7 @@ async function aiLand(r,k){
     return `${am.owner==='me'?'Your Ambush catches':'An ambush hits'} ${r.n}! ${w?'They survive it':`They're beaten - back to the Sanctuary, -${r.lost} tiles`}`;}
   if(tile.kind==='start'){up(.5);return `${r.n} rests at the Sanctuary`;}
   if(tile.kind==='shop'){up(.3);return `${r.n} stocks up at the merchant`;}
-  const n=fateRoll(ps).n,f=FATE[n];
+  const n=seeded('fate|'+G.m.round+'|'+r.pos,()=>fateRoll(ps)).n,f=FATE[n]; // daily: same roll as anyone landing on this tile this round
   if(f.t==='fight'){
     let tier=f.tier,cursed='';if(ps.curse){tier=TIERUP[tier];ps.curse=false;cursed=' (cursed!)';}
     const T=TIERS[tier],comp=pick(T.comps),bk=ps.hand.find(c=>c.id==='buck');

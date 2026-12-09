@@ -25,6 +25,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.12.0 · 9 December 2026
+- **Daily Circuit.** A 10-round circuit that is the same for every player each day (UK date): same board, rivals, Fate Die and merchant stock. One boss on round 10, then the podium for distance and damage. Normal difficulty only.
+- Replay it as often as you like: your best result for the day is kept, ranked by fastest boss kill, then fewest rounds, then most damage. Each day has a daily code to compare with friends.
+- Podium prizes pay K-Buks at a third of a full circuit's rate. A circuit in progress is kept safe while you play the daily.
+
 ### 1.11.0 · 9 December 2026
 - **Achievements.** Twelve to unlock, tracked across all your heroes: First Blood, Boss Breaker, Tyrant Slayer, Cup Winner, Gauntlet Champion, Maxed Out, Signature Forged, Card Shark, Rival's Bane, Podium Finish, Circuit Complete and Treasure Hunter. New Achievements tile on the main menu shows every one, locked or unlocked, with progress where it counts up.
 - **Titles.** Every achievement earns a title. Pick one per hero (from the Achievements screen, or Heroes → Title) and it shows on the hero card.
