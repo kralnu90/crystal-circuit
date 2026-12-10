@@ -25,6 +25,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.13.0 · 10 December 2026
+- **Circuit+.** Beat the Tyrant at level 30 and that hero can start again at Circuit+1, keeping their level, gear, signature weapon, gems and deck. Each tier: enemies +2 levels and +10% HP, fight and podium K-Buks +25%. Up to Circuit+5, with a "Circuit+N Champion" title for each tier beaten. Pick the tier when starting a new circuit; Normal is always there.
+- **Hall of Heroes.** Retiring no longer deletes a hero: they go to the new Hall tab in the Colosseum for good, where you can look over their build.
+- **Hero Souls.** A hero retired at level 30 leaves a soul of their class. Give it to another hero for a second skill button with that class's skill at double the cooldown. One soul per hero; each soul can be given once.
+
 ### 1.12.0 · 9 December 2026
 - **Daily Circuit.** A 10-round circuit that is the same for every player each day (UK date): same board, rivals, Fate Die and merchant stock. One boss on round 10, then the podium for distance and damage. Normal difficulty only.
 - Replay it as often as you like: your best result for the day is kept, ranked by fastest boss kill, then fewest rounds, then most damage. Each day has a daily code to compare with friends.

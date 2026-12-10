@@ -221,6 +221,7 @@ button.sm{padding:6px 10px;font-size:13px}
 #bGuard.ult{animation:ultglow .6s ease-in-out infinite;border-color:#cfe8ff}
 #bGuard{right:calc(24px*var(--bs,1));bottom:calc(124px*var(--bs,1) + env(safe-area-inset-bottom));width:calc(62px*var(--bs,1));height:calc(62px*var(--bs,1))}
 #bSkill{right:calc(100px*var(--bs,1));bottom:calc(94px*var(--bs,1) + env(safe-area-inset-bottom));width:calc(64px*var(--bs,1));height:calc(64px*var(--bs,1));background:radial-gradient(circle at 35% 30%,#b98affcc,#44208acc)!important}
+#bSoul{right:calc(172px*var(--bs,1));bottom:calc(96px*var(--bs,1) + env(safe-area-inset-bottom));width:calc(56px*var(--bs,1));height:calc(56px*var(--bs,1));font-size:calc(10.5px*var(--bs,1))!important;background:radial-gradient(circle at 35% 30%,#ffe9a8cc,#7a4a10cc)!important;border-color:#ffd66d!important}
 #bLimit{background:radial-gradient(circle at 35% 30%,#ffe28acc,#b3560fcc)!important;color:#1a1200!important}
 #bLimit.rdy{animation:pulse .7s infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 22px 6px #ffc24d}}
@@ -283,11 +284,12 @@ button.sm{padding:6px 10px;font-size:13px}
   <div id="spells"></div>
   <button class="cb" id="bGuard">GUARD</button>
   <button class="cb" id="bSkill">SKILL</button>
+  <button class="cb hidden" id="bSoul">SOUL</button>
   <button class="cb" id="bDodge">DODGE</button>
   <button class="cb" id="bAtk">ATTACK</button>
   <button id="bYield" class="hidden" data-act="yieldFight">✕ Leave</button>
   <div id="obj" class="hidden"></div>
-  <div id="khelp">WASD move · J attack · K guard · L dodge · F skill · 1-4 spells · Q potion · E ether · Space limit</div>
+  <div id="khelp">WASD move · J attack · K guard · L dodge · F skill · G soul skill · 1-4 spells · Q potion · E ether · Space limit</div>
 </div>
 
 <div id="card" class="overlay hidden"><div class="win" id="cardIn"></div></div>
@@ -307,7 +309,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.12.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.13.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -574,7 +576,7 @@ function linkFx(where){ // what each linked pair does
     if(sup==='elemental'&&sp.el){if(where==='w')out.el=sp.el;else out.res.push(sp.el);}
     if(sup==='spread')out.spread.push(e[1]);
   }return out;}
-function migrate(p){if(!p.deck){p.deck=STARTER.slice();p.coll=counts(STARTER);delete p.cards;}if(!p.ws){p.ws=(p.slotted||[]).slice();p.as=[];delete p.slotted;}if(!p.gems.includes('elemental'))p.gems.push('elemental');if(p.sig&&!p.weapons.includes('sig'))p.weapons.push('sig');return p;}
+function migrate(p){if(!p.deck){p.deck=STARTER.slice();p.coll=counts(STARTER);delete p.cards;}if(!p.ws){p.ws=(p.slotted||[]).slice();p.as=[];delete p.slotted;}if(!p.gems.includes('elemental'))p.gems.push('elemental');if(p.sig&&!p.weapons.includes('sig'))p.weapons.push('sig');if(p.cpWon==null&&p.crowns>0&&p.lvl>=LVMAX)p.cpWon=0;return p;}
 // Gear score: extra enemy levels for the kit you carry, so a forged Crystal blade doesn't flatten the same fights as a rusty one.
 // (weapon tier + armour tier) / 3, using their shop levels, + forge levels across both pieces / 4.
 function gearScore(p){const w=WEAPONS[p.weapon],a=ARMOUR[p.armour],wu=p.up[p.weapon]||0,au=p.up[p.armour]||0;return Math.min(GSMAX,Math.floor((w.lvl+a.lvl)/3)+Math.floor((wu+au)/4));}
@@ -585,7 +587,7 @@ function S(){ // derived stats
   let maxhp=Math.round((100+18*L)*C.hp)+a.hp+au*6; if(has('vigor'))maxhp=Math.round(maxhp*1.2);
   let mag=Math.round((8+2*L)*C.mag)+w.mag+wu+(c.mag||0); if(has('focus'))mag=Math.round(mag*1.2);
   return{cls:C,maxhp,maxmp:Math.round((20+4*L)*C.mp)+(c.mp||0)+(a.mp||0),str:Math.round((8+2*L)*C.str)+w.atk+2*wu+(c.str||0),mag,
-    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1.5:1)*(w.limit?1.3:1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:w.crit,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p)};
+    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1.5:1)*(w.limit?1.3:1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:w.crit,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p),soul:p.soul&&CLASSES[p.soul]?p.soul:null};
 }
 function fixVitals(){const st=S(),p=G.p;p.hp=clamp(p.hp,0,st.maxhp);p.mp=clamp(p.mp,0,st.maxmp);const fit=(arr,n)=>{arr.length=Math.max(arr.length,0);while(arr.length>n)arr.pop();};fit(p.ws,slotsOf(p.weapon));fit(p.as,aSlotsOf(p.armour));}
 function heal(fh,fm){const st=S(),p=G.p;p.hp=Math.min(st.maxhp,p.hp+Math.round(st.maxhp*fh));p.mp=Math.min(st.maxmp,p.mp+Math.round(st.maxmp*(fm==null?fh:fm)));}
@@ -647,7 +649,7 @@ function achNext(){const ids=ACHQ.shift(),el=document.getElementById('achT');if(
   else el.innerHTML=`<i>🏆</i><div><small>${ids.length} achievements unlocked</small><b>${ids.map(id=>ACHBY[id].n).join(' · ')}</b><span>New titles in Achievements</span></div>`;
   el.classList.add('on');[784,988,1319].forEach((f,i)=>tone(f,.1,'triangle',.035,i*.08));
   setTimeout(()=>{el.classList.remove('on');setTimeout(achNext,450);},ids.length>1?4200:3200);}
-const titleOf=p=>p&&p.title&&achGot(p.title)?ACHBY[p.title].t:'';
+const titleOf=p=>!p||!p.title?'':p.title==='cp'?(p.cpWon>=1?`Circuit+${p.cpWon} Champion`:''):achGot(p.title)?ACHBY[p.title].t:'';
 const titleTag=p=>{const t=titleOf(p);return t?`<em class="htitle">${t}</em>`:'';};
 
 /* ---------------- DAILY CIRCUIT (1.12.0) ----------------
@@ -705,6 +707,45 @@ function dailyHTML(p){const D=dailyInfo(),best=dailyBest(D.date),cur=G.m,run=cur
   if(run)h+=`<button class="big" data-act="dailyQuit">Give up this run<small>No result is saved${run.keep?'. Your circuit in progress comes back':''}</small></button>`;
   return h;}
 
+/* ---------------- CIRCUIT+, HALL OF HEROES, HERO SOULS (1.13.0) ----------------
+   Circuit+: m.cp = tier 1..5 on a normal 30-round circuit (never Story or Daily). Each tier: enemies +2 Lv and +10% HP, fight and podium K-Buks +25%.
+   Applied once, in playerFight (every board fight goes through it), so the round 30 Tyrant keeps its own +10 rule with the Circuit+ levels on top.
+   p.cpWon = highest tier whose Tyrant the hero beat while already Lv 30 (0 = a normal circuit). Next tier = cpWon+1, capped at CPMAX.
+   Title 'cp' = "Circuit+N Champion" (N = cpWon), offered alongside achievement titles.
+   Hall: localStorage 'cc-hall' {heroes:[{id,p,date,soul}], souls:[{id,cls,from,date,to}]}. Retiring moves the hero there for good (read-only).
+   A Lv 30 retirement also crystallises one Hero Soul of the hero's class. Assigning sets p.soul (one per hero, the soul is used up).
+   Soul skill = that class's skill as a second button: double cooldown (class skills cost no MP), no signature bonus (skill(true)). */
+const CPMAX=5,CP={lv:2,hp:.1,kb:.25},SOULX=2,HALLKEY='cc-hall';
+const cpOf=()=>(G.m&&!G.m.story&&!G.m.daily&&G.m.cp)||0;
+const cpNext=p=>p&&p.cpWon!=null?Math.min(CPMAX,p.cpWon+1):0; // highest tier this hero may start
+const cpSel=p=>Math.min(p.cpSel||0,cpNext(p));
+const cpDesc=t=>`Enemies +${CP.lv*t} Lv and +${Math.round(CP.hp*t*100)}% HP · +${Math.round(CP.kb*t*100)}% K-Buks`;
+function cpWin(p,lv0,cp){if(lv0<LVMAX)return '';const prev=p.cpWon==null?-1:p.cpWon;if(cp<=prev)return '';p.cpWon=cp;
+  if(cp>=1){p.title='cp';return `<p><b style="color:#ffd66d">Circuit+${cp} Champion!</b>${cp<CPMAX?` Circuit+${cp+1} is open.`:' The highest tier.'}</p>`;}
+  return `<p><b style="color:#ffd66d">Circuit+1 is open!</b> Start it from a new circuit: tougher enemies, better pay, and you keep everything.</p>`;}
+function hallLoad(){let d=null;try{d=JSON.parse(localStorage.getItem(HALLKEY));}catch(e){}if(!d||typeof d!=='object')d={};if(!Array.isArray(d.heroes))d.heroes=[];if(!Array.isArray(d.souls))d.souls=[];return d;}
+function hallStore(d){try{localStorage.setItem(HALLKEY,JSON.stringify(d));}catch(e){}}
+const heroLabel=p=>`Lv ${p.lvl} ${CLASSES[p.cls].n}`;
+const dateNice=t=>{try{return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(e){return '';}};
+const soulName=k=>`${CLASSES[k].n} Soul`;
+const soulSkill=k=>CLASSES[k].skill.n.charAt(0)+CLASSES[k].skill.n.slice(1).toLowerCase();
+function hallHTML(p){const d=hallLoad(),a=loadAll(),free=d.souls.filter(x=>!x.to);
+  let h=`<p class="note">Retired heroes rest here for good. Retire a hero from the Heroes screen. A hero retired at Lv 30 leaves a <b>Hero Soul</b>: give it to another hero to grant a second skill.</p>`;
+  h+=`<h3>Hero Souls · ${free.length} unused</h3>`;
+  if(!d.souls.length)h+='<p class="note">No souls yet. Retire a Lv 30 hero to crystallise one.</p>';
+  h+=d.souls.map(x=>{const C=CLASSES[x.cls];return `<div class="ac-row"><div><b>${CLASS_GLYPH[x.cls]} ${soulName(x.cls)}</b><small>Grants ${soulSkill(x.cls)} · from ${x.from}${x.to?` · given to ${x.to}`:''}</small></div>${x.to?'<span class="tag" style="background:#5a6290">Used</span>':`<button class="sm gold" data-act="soulGive" data-arg="${x.id}">Give</button>`}</div>`;}).join('');
+  if(free.length)h+=`<p class="note">A soul skill sits beside the hero's own skill, with double the cooldown. Each soul can be given once, and each hero can hold one soul.</p>`;
+  h+=`<h3>Hall of Heroes · ${d.heroes.length}</h3>`;
+  if(!d.heroes.length)h+='<p class="note">Nobody has retired yet.</p>';
+  h+='<div class="tiles two">'+d.heroes.slice().reverse().map(x=>{const q=x.p,C=CLASSES[q.cls];return menuTile('hallView',x.id,CLASS_GLYPH[q.cls],heroLabel(q),{g:C.c,cls:'wide',sub:`${titleOf(q)?titleOf(q)+' · ':''}Retired ${dateNice(x.date)}${x.soul?' · 💠 Soul':''}`});}).join('')+'</div>';
+  return h;}
+function heroBuild(q){const C=CLASSES[q.cls],wn=q.weapon==='sig'?SIGS[q.cls].n:(WEAPONS[q.weapon]?WEAPONS[q.weapon].pre+' '+C.wpn:q.weapon),an=ARMOUR[q.armour]?ARMOUR[q.armour].n:q.armour,
+    gem=g=>g&&GEMS[g]?GEMS[g].n:'empty',deck={};(q.deck||[]).forEach(id=>deck[id]=(deck[id]||0)+1);
+  return `<div class="rw"><span>Class</span><b>${C.n}</b><span>Level</span><b>${q.lvl}</b>${titleOf(q)?`<span>Title</span><b>${titleOf(q)}</b>`:''}<span>Weapon</span><b>${wn}${q.up&&q.up[q.weapon]?' +'+q.up[q.weapon]:''}</b><span>Armour</span><b>${an}${q.up&&q.up[q.armour]?' +'+q.up[q.armour]:''}</b><span>Accessory</span><b>${q.acc&&ACC[q.acc]?ACC[q.acc].n:'None'}</b>${q.soul&&CLASSES[q.soul]?`<span>Hero Soul</span><b>${soulName(q.soul)}</b>`:''}</div>`
+   +`<p><b>Weapon gems:</b> ${(q.ws||[]).map(gem).join(', ')||'none'}<br><b>Armour gems:</b> ${(q.as||[]).map(gem).join(', ')||'none'}<br><b>All gems:</b> ${(q.gems||[]).map(g=>GEMS[g]?GEMS[g].n:g).join(', ')||'none'}</p>`
+   +`<p><b>Deck:</b> ${Object.entries(deck).map(([id,n])=>(CARDS[id]?CARDS[id].n:id)+(n>1?' ×'+n:'')).join(', ')||'none'}</p>`
+   +`<p><small>${q.wins||0} fights won · ${q.matches||0} circuits · ${q.golds||0} podium golds · ${q.crowns||0} Tyrants slain${q.cpWon>=1?` · best Circuit+${q.cpWon}`:''}</small></p>`;}
+
 /* ---------------- 3. BOARD & MATCH FLOW ---------------- */
 function parsePath(str){
   const dirs={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};let x=0,y=0;const pts=[[0,0]];const re=/([RLUD])\s*(\d+)/gi;let m,any=false;
@@ -730,6 +771,7 @@ function newMatch(def,story,daily){
   G.m={def,diff:G.p.diff||'normal',agg:G.p.agg||'normal',round:1,pos:0,dist:0,dmg:0,traps:[],log:[],
     riv:[0,1,2].map(i=>({n:names[i],cls:cls[i],col:RCOL[i],lvl:G.p.lvl,exp:0,hpf:1,pos:0,dist:0,dmg:0,wins:0}))};
   if(daily)dailySetup(G.m,daily);
+  if(!story&&!daily&&cpSel(G.p))G.m.cp=cpSel(G.p);
   if(story)storySetup(G.m,story);
   seeded('cards',()=>initCards(G.m));
   if(story)storyCards(G.m);
@@ -740,7 +782,7 @@ function enterMatch(b){
   G.board=b||buildBoard(G.m.def);G.busy=false;G.doubles=false;fixVitals();
   if(!G.m.ps)initCards(G.m);G.m.ps.plays=0;G.m.ps.discUsed=false;drawUp(G.m.ps);
   G.toks=[0,1,2,3].map(i=>{const t=G.board.tiles[posOf(i)];return{x:t.x,y:t.y};});
-  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:`${G.m.daily?'Daily Circuit · ':''}Round ${G.m.round} of ${RND(G.m)} - your turn`);
+  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn`);
 }
 const posOf=i=>i===0?G.m.pos:G.m.riv[i-1].pos;
 const DIE=n=>String.fromCharCode(9855+n);
@@ -797,7 +839,7 @@ async function restOfRound(){
 }
 function standings(key){const m=G.m;return[{n:'You',me:true,v:m[key]},...m.riv.filter(r=>!r.out).map(r=>({n:r.n,r,v:r[key]}))].sort((a,b)=>b.v-a.v);}
 async function finishMatch(){if(G.m.story)return storyEnd(null);if(G.m.daily)return dailyEnd();
-  const p=G.p,race=standings('dist'),dmg=standings('dmg'),k=1+p.lvl*.05;let gil=0,extra=[];
+  const p=G.p,race=standings('dist'),dmg=standings('dmg'),k=(1+p.lvl*.05)*(1+CP.kb*cpOf());let gil=0,extra=[];
   const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb'+(i===0?' + treasure':'');if(e.me){gil+=g;if(i===0){extra.push(giveRare(),giveCard(true));p.golds++;}else if(Math.random()<.5)extra.push(giveCard(false));}}
     return `<div class="${e.me?'me':''}"><span>${i+1}. ${e.n} <small>(${fmt(e.v)} ${unit})</small></span><span>${pr}</span></div>`;}).join('')+'</div>';
   const h=`<p><b>Race</b> - furthest travelled</p>${pod(race,'tiles')}<p><b>Might</b> - most damage dealt</p>${pod(dmg,'dmg')}`;
@@ -825,12 +867,13 @@ const foeNames=comp=>comp.map(k=>ENEMY[k].n).join(', ');
 const BEYOND='That foe was beyond your steel. Something forged from the Circuit might fare better…';
 const CATAHINT="The Tyrant's light broke over you. Those who stood their ground still stand.";let ULTKO=false; // shown after the Crystal Cataclysm kills you
 async function playerFight(spec,tile,mult){
+  const cp=cpOf(),lv0=G.p.lvl;if(cp)spec=Object.assign({},spec,{off:(spec.off||0)+CP.lv*cp,hpm:(spec.hpm||1)*(1+CP.hp*cp)}); // Circuit+
   const p=G.p,ps=G.m&&G.m.ps,buf=ps?ps.buf:{};if(ps)ps.buf={};if(buf.bounty)mult*=2;
   const res=await battle(spec,tile,buf);if(res.win&&spec.drops==='bossround'&&G.m&&G.m.daily)G.m.daily.t=Math.round(res.t*10)/10; // daily ranking: boss kill time
   if(res.win){
-    let exp=0,gil=0;res.en.forEach(e=>{const lv=Math.min(e.lvl,spec.rwLvl||e.lvl),k=1+0.3*(lv-1);exp+=Math.round(e.b.exp*k);gil+=Math.round(e.b.gil*(1+.12*(lv-1))*rf(.8,1.2));});exp=Math.round(exp*mult*DF().rw);gil=Math.round(gil*mult*DF().rw);
-    const drops=rollDrops(spec.drops),cd=cardDrop(spec.drops);if(spec.drops==='bossround'){addMat(p,'core');drops.push('🔮 Boss Core');}if(cd)drops.push('New '+cd);p.gil+=gil;p.wins++;if(G.m&&G.m.story){G.m.story.wins++;if(spec.script)G.m.story.done=true;}if(spec.final){p.crowns++;achUnlock('tyrant');}if(spec.drops==='bossround'&&G.m&&!G.m.story&&[10,20,30].includes(G.m.round))achUnlock('boss');const ups=gainExp(exp);achHero(p);
-    await card(spec.final?'The Tyrant Falls!':'Victory!',`<div class="rw"><span>EXP${mult>1?' (x2)':''}</span><b>+${exp}</b><span>K-Buks${mult>1?' (x2)':''}</span><b class="gilc">+${gil}</b>${drops.map(d=>`<span>Found</span><b>${d}</b>`).join('')}</div>${ups?`<p><b style="color:#ffd66d">Level up! Now Lv ${p.lvl}</b></p>`:''}${craftNews(p)}`,OK);
+    let exp=0,gil=0;res.en.forEach(e=>{const lv=Math.min(e.lvl,spec.rwLvl||e.lvl),k=1+0.3*(lv-1);exp+=Math.round(e.b.exp*k);gil+=Math.round(e.b.gil*(1+.12*(lv-1))*rf(.8,1.2));});exp=Math.round(exp*mult*DF().rw);gil=Math.round(gil*mult*DF().rw*(1+CP.kb*cp));
+    const drops=rollDrops(spec.drops),cd=cardDrop(spec.drops);if(spec.drops==='bossround'){addMat(p,'core');drops.push('🔮 Boss Core');}if(cd)drops.push('New '+cd);p.gil+=gil;p.wins++;if(G.m&&G.m.story){G.m.story.wins++;if(spec.script)G.m.story.done=true;}let cpLine='';if(spec.final){p.crowns++;achUnlock('tyrant');cpLine=cpWin(p,lv0,cp);}if(spec.drops==='bossround'&&G.m&&!G.m.story&&[10,20,30].includes(G.m.round))achUnlock('boss');const ups=gainExp(exp);achHero(p);
+    await card(spec.final?'The Tyrant Falls!':'Victory!',`<div class="rw"><span>EXP${mult>1?' (x2)':''}</span><b>+${exp}</b><span>K-Buks${mult>1?' (x2)':''}</span><b class="gilc">+${gil}</b>${drops.map(d=>`<span>Found</span><b>${d}</b>`).join('')}</div>${ups?`<p><b style="color:#ffd66d">Level up! Now Lv ${p.lvl}</b></p>`:''}${cpLine}${craftNews(p)}`,OK);
   }else{
     const lost=G.m.story?0:Math.floor(p.gil*0.25);p.gil-=lost;const st=S();p.hp=Math.round(st.maxhp*.5);p.mp=Math.max(p.mp,Math.round(st.maxmp*.25));G.m.pos=0;G.doubles=false;const lt=wipeDist(G.m);
     const hint=(ULTKO?`<p><i>${CATAHINT}</i></p>`:'')+(spec.final&&!st.sig?`<p><i>${BEYOND}</i></p>`:'');
@@ -897,7 +940,7 @@ async function aiLand(r,k){
 }
 async function bossRound(bs){
   const m=G.m,p=G.p,final=m.round>=ROUNDS,off=bs.off+(m.story?0:S().gs);
-  await card(`Round ${m.round}: ${bs.n}`,`<p>${bs.d}</p><p><span class="tag" style="background:${bs.c}">Boss</span>${bs.tough?' <span class="tag" style="background:#c8203f;color:#fff">💀 Tougher than you</span>':''}${bs.noLvl?'':` &nbsp;Enemy Lv ${Math.max(1,p.lvl+off)}${off>bs.off?` <small>(+${off-bs.off} for your gear)</small>`:''}`}</p>`,[['Fight!','ok','gold']]);
+  await card(`Round ${m.round}: ${bs.n}`,`<p>${bs.d}</p><p><span class="tag" style="background:${bs.c}">Boss</span>${bs.tough?' <span class="tag" style="background:#c8203f;color:#fff">💀 Tougher than you</span>':''}${bs.noLvl?'':` &nbsp;Enemy Lv ${Math.max(1,p.lvl+off+CP.lv*cpOf())}${off>bs.off?` <small>(+${off-bs.off} for your gear)</small>`:''}${cpOf()?` <small>(+${CP.lv*cpOf()} Circuit+${cpOf()})</small>`:''}`}</p>`,[['Fight!','ok','gold']]);
   await playerFight({n:bs.n,comp:bs.comp,labels:bs.labels,rwLvl:bs.rwLvl,hpm:bs.hpm,atkm:bs.atkm,off,drops:'bossround',c:bs.c,final},G.board.tiles[m.pos],1);
   let h='';for(const r of m.riv){const w=simFight(r,bs.comp,bs.off,bs.p,bs.cost,1);r.sent=false;h+=`<div><span>${r.n}</span><span>${w?'<b style="color:#8dffb0">Victory</b>':`<b style="color:#ff7b7b">Defeated, -${r.lost} tiles</b>`}</span></div>`;}
   await card(`Rivals vs ${bs.n}`,`<div class="pod">${h}</div>`,OK);
@@ -909,10 +952,10 @@ async function fate(tile){
   const f=storyF(n)||FATE[n],p=G.p,m=G.m,st=S();const die=`<div class="d12 ${f.t==='fight'?'fight':''}">${n}</div>${fr.notes.length?`<p><small>${fr.notes.join(' · ')}</small></p>`:''}`;
   if(f.t==='fight'){
     let tier=f.tier,cursed='';if(m.ps.curse){tier=TIERUP[tier];m.ps.curse=false;cursed='<p><b style="color:#ff5a6e">Cursed! This fight is one tier harder.</b></p>';}
-    const T=storyTier(tier)||(m.story?Object.assign({},TIERS[tier],{off:TIERS[tier].soff,hpm:1}):TIERS[tier]),gs=m.story?0:st.gs,ramp=!m.story&&m.round>=RAMP.from&&m.round<=RAMP.to?RAMP.off:0,lvl=Math.max(1,p.lvl+T.off+gs+ramp),comp=seeded('comp|'+m.round+'|'+m.pos,()=>pick(T.comps)),bk=m.ps.hand.find(c=>c.id==='buck');
+    const T=storyTier(tier)||(m.story?Object.assign({},TIERS[tier],{off:TIERS[tier].soff,hpm:1}):TIERS[tier]),gs=m.story?0:st.gs,ramp=!m.story&&m.round>=RAMP.from&&m.round<=RAMP.to?RAMP.off:0,lvl=Math.max(1,p.lvl+T.off+gs+ramp+CP.lv*cpOf()),comp=seeded('comp|'+m.round+'|'+m.pos,()=>pick(T.comps)),bk=m.ps.hand.find(c=>c.id==='buck');
     if(m.story&&await storyPreview(T,lvl,comp,die))return;
     const btns=[['Fight!','ok','gold']];if(bk&&m.ps.plays<PLAYMAX)btns.push(['Pass the Buck','buck']);
-    const c=await card('Encounter!',`${die}${cursed}<p><span class="tag" style="background:${T.c}">${T.n}</span> &nbsp;Enemy Lv ${lvl}${gs?` <small>(+${gs} for your gear)</small>`:''}</p>${ramp?'<p><span class="tag" style="background:#c8203f;color:#fff">💀 Tougher than you</span> <small>+${ramp} levels: the heart of the circuit is close</small></p>':''}<p><small>${foeNames(comp)}</small></p><p><small>Attacks: ${[...new Set(comp.map(k=>ENEMY[k].el||tile.biome.el))].map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(', ')}</small></p>`,btns);
+    const c=await card('Encounter!',`${die}${cursed}<p><span class="tag" style="background:${T.c}">${T.n}</span> &nbsp;Enemy Lv ${lvl}${gs?` <small>(+${gs} for your gear)</small>`:''}${cpOf()?` <small>(+${CP.lv*cpOf()} Circuit+${cpOf()})</small>`:''}</p>${ramp?'<p><span class="tag" style="background:#c8203f;color:#fff">💀 Tougher than you</span> <small>+${ramp} levels: the heart of the circuit is close</small></p>':''}<p><small>${foeNames(comp)}</small></p><p><small>Attacks: ${[...new Set(comp.map(k=>ENEMY[k].el||tile.biome.el))].map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(', ')}</small></p>`,btns);
     let passed=false;
     if(c==='buck'){
       const w=await card('Pass the Buck','<p>Who gets this fight? They earn double rewards if they win. Wary rivals can\'t be targeted this round.</p>',[...m.riv.map((r,i)=>[`${r.n} (${Math.round(r.hpf*100)}% HP)${r.ps.wary===m.round?' - wary':''}`,''+i]).filter((x,i)=>m.riv[i].ps.wary!==m.round&&!m.riv[i].out),['Keep it','x']]);
@@ -1074,7 +1117,7 @@ function mkEnemy(type,lvl,x,y,biome){const b=ENEMY[type],k=lvl-1,D=DF(),gr=growt
 function startBattle(spec,tile,buf){ULTKO=false;
   const lvl=Math.max(1,G.p.lvl+spec.off);fixVitals();
   B={spec,biome:tile.biome,R:430,t:0,heals:{lo:0,hi:0},over:false,win:false,endT:0,lvl,st:S(),cam:{x:0,y:150},shake:0,
-    pl:{x:0,y:150,fx:0,fy:-1,atkT:0,atkCd:0,combo:0,comboT:0,atkHit:true,dodgeT:0,dodgeCd:0,inv:0,dx:0,dy:0,lungeT:0,hurt:0,cds:{},gcd:0,guard:false,gStart:-9,skCd:0,jumpT:0,jx:0,jy:0,chi:null},
+    pl:{x:0,y:150,fx:0,fy:-1,atkT:0,atkCd:0,combo:0,comboT:0,atkHit:true,dodgeT:0,dodgeCd:0,inv:0,dx:0,dy:0,lungeT:0,hurt:0,cds:{},gcd:0,guard:false,gStart:-9,skCd:0,soCd:0,jumpT:0,jx:0,jy:0,chi:null},
     en:[],pr:[],fx:[],fl:[],zn:[],spells:(spec.extra||[]).concat(G.p.ws,G.p.as).filter(g=>g&&GEMS[g].kind==='spell').slice(0,4)};
   spec.comp.forEach((type,i)=>{const a=-Math.PI/2+(i-(spec.comp.length-1)/2)*0.55;B.en.push(mkEnemy(type,lvl,Math.cos(a)*240,Math.sin(a)*240+30,tile.biome));});
   if(spec.hpm&&spec.hpm!==1)B.en.forEach(e=>{e.hp=e.maxhp=Math.round(e.maxhp*spec.hpm);});
@@ -1086,7 +1129,7 @@ function startBattle(spec,tile,buf){ULTKO=false;
   B.rep={dmg:{},heal:{},taken:{},shield:{},mpGain:{},items:{},casts:{},blocked:0,guards:0,perfect:0,dodges:0,crit:0,weak:0,stag:0,kills:0,skills:0,mpUse:0,hp:[],ev:[],low:1,under:0,ts:0,cata:[]};B.rsrc=null;REPCARD=false;
   B.cardFx=Object.keys(buf).filter(k=>buf[k]).map(k=>CARDS[k].n);
   setTimeout(applyLayout,0);$('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellMp(g,B.st)} MP</small></button>`).join('');
-  $('bSkill').textContent=B.st.cls.skill.n;hc.lr=undefined;if(!G.p.tips){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, use magic. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
+  $('bSkill').textContent=B.st.cls.skill.n;{const so=B.st.soul,b=$('bSoul');b.classList.toggle('hidden',!so);if(so)b.innerHTML=`${CLASSES[so].skill.n}<small>soul</small>`;}hc.lr=undefined;if(!G.p.tips){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, use magic. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
   inp.atk=inp.guard=inp.dodgeP=false;inp.joy=null;B.obj=null;$('obj').classList.add('hidden');storyBattle(spec);
   setScene('battle');toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
 }
@@ -1154,19 +1197,19 @@ function swingHit(){
   B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(p.fy,p.fx),r:reach,w:Math.acos(clamp(cosA,-1,1)),t:.16,T:.16,fin,c:st.wEl?EL[st.wEl].c:null});
 }
 function aoe(x,y,r,dmg,el,stag,kb){for(const q of B.en){const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy)||1;if(d<r+q.r)hitEnemy(q,dmg,el,stag,kb,dx/d,dy/d);}}
-function skill(){
-  if(!B||B.over)return;const p=B.pl,st=B.st,C=st.cls,id=C.skill.id;if(p.skCd>0||p.dodgeT>0||p.jumpT>0)return;
+function skill(soul){ // soul = the Hero Soul skill (1.13.0): another class's skill, double cooldown, never boosted by your own signature weapon
+  if(!B||B.over)return;const p=B.pl,st=B.st,C=soul?(st.soul&&CLASSES[st.soul]):st.cls;if(!C)return;const id=C.skill.id,sig=!soul&&st.sig;if((soul?p.soCd:p.skCd)>0||p.dodgeT>0||p.jumpT>0)return;
   const e=nearest();let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
   if(id==='meteor'&&!e)return;B.rsrc='skill';
-  if(id==='whirl'){if(st.sig){for(const q of B.en){if(q.hp<=0||q.b.boss)continue;const ex=p.x-q.x,ey=p.y-q.y,dd=Math.hypot(ex,ey);if(dd<250&&dd>40){q.x+=ex*.6;q.y+=ey*.6;}}B.fx.push({k:'ring',x:p.x,y:p.y,r:250,t:.3,T:.3,c:'#ffd66d'});}B.fx.push({k:'ring',x:p.x,y:p.y,r:118,t:.3,T:.3,c:C.c});aoe(p.x,p.y,118,st.str*2.4,null,20,500);B.shake=6;}
-  else if(id==='prayer'){const h=Math.round(st.maxhp*(st.sig?PRAY.sigHeal:PRAY.heal));healHP('prayer',h);B.prayT=st.sig?PRAY.sigT:PRAY.t;
+  if(id==='whirl'){if(sig){for(const q of B.en){if(q.hp<=0||q.b.boss)continue;const ex=p.x-q.x,ey=p.y-q.y,dd=Math.hypot(ex,ey);if(dd<250&&dd>40){q.x+=ex*.6;q.y+=ey*.6;}}B.fx.push({k:'ring',x:p.x,y:p.y,r:250,t:.3,T:.3,c:'#ffd66d'});}B.fx.push({k:'ring',x:p.x,y:p.y,r:118,t:.3,T:.3,c:C.c});aoe(p.x,p.y,118,st.str*2.4,null,20,500);B.shake=6;}
+  else if(id==='prayer'){const h=Math.round(st.maxhp*(sig?PRAY.sigHeal:PRAY.heal));healHP('prayer',h);B.prayT=sig?PRAY.sigT:PRAY.t;
     floater(p.x,p.y-30,'+'+h,'#8dffb0',true);floater(p.x,p.y-48,'CHI PRAYER','#ffd66d',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:70,t:.45,T:.45,c:'#ffd66d'});spark(p.x,p.y,'#ffd66d',18,160);}
   else if(id==='meteor'){if(!e)return;B.zn.push({x:e.x,y:e.y,r:120,t:.7,T:.7,dmg:st.mag*4.5,from:'p',el:'fire',rs:'skill'});
-    if(st.sig){const o=B.en.filter(q=>q.hp>0&&q!==e);for(let i=0;i<2;i++){const q=o[i],a=rf(0,6.28);B.zn.push({x:q?q.x:e.x+Math.cos(a)*120,y:q?q.y:e.y+Math.sin(a)*120,r:85,t:.9+i*.15,T:.9+i*.15,dmg:st.mag*2.6,from:'p',el:'fire',rs:'skill'});}}}
-  else if(id==='volley'){for(let i=-3;i<=3;i++){const a=Math.atan2(dy,dx)+i*.14;B.pr.push({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:6,from:'p',el:null,c:st.sig?'#ffd66d':C.c,dmg:st.str*.57,life:1.2,pierce:st.sig,rs:'skill'});}}
-  else if(id==='jump'){p.jumpT=.7;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
-  else if(id==='bulwark'){B.bulS=Math.round(st.maxhp*(st.acc==='charm'?BULW.charm:BULW.shield));B.bulT=BULW.t;floater(p.x,p.y-48,'BULWARK','#7fe3ff',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:60,t:.45,T:.45,c:'#7fe3ff'});spark(p.x,p.y,'#7fe3ff',16,160);B.shake=4;if(st.sig){B.reflT=BULW.refl;floater(p.x,p.y-64,'REFLECT','#ffe9a8',true);}}
-  B.rsrc=null;B.rep.skills++;B.rep.ev.push([B.t,'skill']);p.skCd=C.skill.cd*PACE.skill;
+    if(sig){const o=B.en.filter(q=>q.hp>0&&q!==e);for(let i=0;i<2;i++){const q=o[i],a=rf(0,6.28);B.zn.push({x:q?q.x:e.x+Math.cos(a)*120,y:q?q.y:e.y+Math.sin(a)*120,r:85,t:.9+i*.15,T:.9+i*.15,dmg:st.mag*2.6,from:'p',el:'fire',rs:'skill'});}}}
+  else if(id==='volley'){for(let i=-3;i<=3;i++){const a=Math.atan2(dy,dx)+i*.14;B.pr.push({x:p.x,y:p.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,r:6,from:'p',el:null,c:sig?'#ffd66d':C.c,dmg:st.str*.57,life:1.2,pierce:sig,rs:'skill'});}}
+  else if(id==='jump'){p.jumpT=.7;p.jSig=sig;p.jC=C.c;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
+  else if(id==='bulwark'){B.bulS=Math.round(st.maxhp*(st.acc==='charm'?BULW.charm:BULW.shield));B.bulT=BULW.t;floater(p.x,p.y-48,'BULWARK','#7fe3ff',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:60,t:.45,T:.45,c:'#7fe3ff'});spark(p.x,p.y,'#7fe3ff',16,160);B.shake=4;if(sig){B.reflT=BULW.refl;floater(p.x,p.y-64,'REFLECT','#ffe9a8',true);}}
+  B.rsrc=null;B.rep.skills++;B.rep.ev.push([B.t,'skill']);if(soul){p.soCd=C.skill.cd*PACE.skill*SOULX;gainLimit(5);p.skAnim=.4;return;}p.skCd=C.skill.cd*PACE.skill;
   gainLimit(5);objEv('skill');p.skAnim=.4;
 }
 // MP a spell costs you: Spread adds 50%, the Mage pays only its class share (mpCost), except for Cure.
@@ -1226,14 +1269,14 @@ function upBattle(dt){
 function upPlayer(dt){
   const p=B.pl,st=B.st,P=G.p,A=st.cls.atk;readInput();
   const ml=Math.hypot(inp.mx,inp.my),nx=ml>0?inp.mx/ml:0,ny=ml>0?inp.my/ml:0;
-  p.atkT-=dt;p.atkCd-=dt;p.comboT-=dt;p.skAnim=(p.skAnim||0)-dt;p.dodgeT-=dt;p.dodgeCd-=dt;p.inv-=dt;p.lungeT-=dt;p.hurt-=dt;p.gcd-=dt;p.skCd-=dt;
+  p.atkT-=dt;p.atkCd-=dt;p.comboT-=dt;p.skAnim=(p.skAnim||0)-dt;p.dodgeT-=dt;p.dodgeCd-=dt;p.inv-=dt;p.lungeT-=dt;p.hurt-=dt;p.gcd-=dt;p.skCd-=dt;p.soCd-=dt;
   for(const k in p.cds)p.cds[k]-=dt;
   if(st.cls.mpRegen&&P.mp<st.maxmp){const g=Math.min(st.maxmp-P.mp,dt*st.cls.mpRegen);repAdd(B.rep.mpGain,'regen',g);P.mp+=g;} // only the Mage regains MP in a fight
   if(B.reflT>0)B.reflT-=dt;if(B.prayT>0){B.prayT-=dt;if(Math.random()<.2)spark(p.x,p.y,'#ffd66d',1,70);}if(B.bulT>0){B.bulT-=dt;if(B.bulT<=0)B.bulS=0;else if(Math.random()<.12)B.fx.push({k:'ring',x:p.x,y:p.y,r:30+20*(B.bulS>0),t:.3,T:.3,c:'#7fe3ff'});}
   if(st.regen&&P.hp>0)P.hp=Math.min(st.maxhp,P.hp+st.maxhp*.004*dt);
   if(p.jumpT>0){ // Lancer's Jump: untouchable in the air, then crash down on the target
     p.jumpT-=dt;const k=Math.min(1,dt*6);p.x+=(p.jx-p.x)*k;p.y+=(p.jy-p.y)*k;inp.dodgeP=false;
-    if(p.jumpT<=0){p.x=p.jx;p.y=p.jy;const jr=st.sig?155:115;B.fx.push({k:'ring',x:p.x,y:p.y,r:jr,t:.3,T:.3,c:st.sig?'#ffd66d':st.cls.c});B.rsrc='skill';aoe(p.x,p.y,jr,st.str*3.6,null,st.sig?100:35,600);B.rsrc=null;B.shake=10;p.inv=.3;}
+    if(p.jumpT<=0){p.x=p.jx;p.y=p.jy;const js=p.jSig,jr=js?155:115;B.fx.push({k:'ring',x:p.x,y:p.y,r:jr,t:.3,T:.3,c:js?'#ffd66d':(p.jC||st.cls.c)});B.rsrc='skill';aoe(p.x,p.y,jr,st.str*3.6,null,js?100:35,600);B.rsrc=null;B.shake=10;p.inv=.3;}
     return;
   }
   if(p.dodgeT<=0)p.chi=null;
@@ -1584,8 +1627,8 @@ const ACT={
   newhero(){G.picking=true;renderTitle();},
   dailyGo(){dailyStart();},
   async dailyQuit(){const m=G.m;if(!m||!m.daily)return;if(await card('Give up this run?','<p>No result is saved for this run. Your best for today is kept.</p>',[['Give up','go'],['Keep playing','no','gold']])!=='go')return;dailyLeave(m.daily);},
-  achTitle(id){const a=loadAll(),s=a.slots[a.cur];if(!s||(id&&!achGot(id)))return;if(id)s.p.title=id;else delete s.p.title;storeAll(a);if(G.p&&G.slot===a.cur){if(id)G.p.title=id;else delete G.p.title;}
-    const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;toast(id?`Title set: ${ACHBY[id].t}`:'Title removed');},
+  achTitle(id){const a=loadAll(),s=a.slots[a.cur];if(!s||(id&&!(id==='cp'?s.p.cpWon>=1:achGot(id))))return;if(id)s.p.title=id;else delete s.p.title;storeAll(a);if(G.p&&G.slot===a.cur){if(id)G.p.title=id;else delete G.p.title;}
+    const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;toast(id?`Title set: ${titleOf(s.p)}`:'Title removed');},
   ac(arg){const a=G.ac,[k,v]=arg.split(':'),lim={lvl:[1,LVMAX],elvl:[1,LVMAX],up:[0,MAXUP],pot:[0,9],hipot:[0,9],eth:[0,9]};
     if(lim[k]){const old=a[k];a[k]=clamp(a[k]+(+v),lim[k][0],lim[k][1]);if(k==='lvl'&&a.elvl===old)a.elvl=a[k];}
     else if(k==='ws'||k==='as'){}else if(/^(ws|as)\d+$/.test(k)){a[k.slice(0,2)][+k.slice(2)]=v||null;}
@@ -1627,7 +1670,21 @@ const ACT={
   view(v){G.view=v;G.picking=false;renderTitle();document.getElementById('title').scrollTop=0;},
   setTog(k){if(k==='sound')SET.sound=!SET.sound;else if(k==='shake')SET.shake=!SET.shake;else if(k==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else SET.speed=SET.speed==='fast'?'normal':'fast';applySet();if(!$('menu').classList.contains('hidden'))renderMenu();else renderTitle();},
   cancelpick(){G.picking=false;G.view='heroes';renderTitle();},
-  async retire(){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const C=CLASSES[s.p.cls];if(await card('Retire this hero?',`<p>Lv ${s.p.lvl} ${C.n} and everything they own (gear, gems, cards, any circuit in progress) will be gone for good.</p>`,[['Keep them','x','gold'],['Retire','yes']])!=='yes')return;a.slots.splice(a.cur,1);a.cur=0;storeAll(a);G.p=null;G.m=null;G.slot=null;renderTitle();toast('Hero retired');},
+  async retire(){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const q=s.p,soul=q.lvl>=LVMAX;
+    if(await card('Retire this hero?',`<p>${heroLabel(q)} goes to the <b>Hall of Heroes</b> in the Colosseum for good. They can't come back to the circuit${s.m?', and their circuit in progress ends':''}.</p>${soul?`<p>A Lv ${LVMAX} hero leaves a <b>Hero Soul</b> behind: give it to another hero to grant them ${soulSkill(q.cls)} as a second skill.</p>`:`<p>Only a Lv ${LVMAX} hero leaves a Hero Soul. This hero won't.</p>`}`,[['Keep them','x','gold'],['Retire','yes']])!=='yes')return;
+    const a2=loadAll(),s2=a2.slots[a2.cur];if(!s2)return;const d=hallLoad(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),now=Date.now(),snap=JSON.parse(JSON.stringify(s2.p));
+    d.heroes.push({id,p:snap,date:now,soul});if(soul)d.souls.push({id:'s'+id,cls:snap.cls,from:`${heroLabel(snap)} (retired ${dateNice(now)})`,hero:id,date:now,to:null});hallStore(d);
+    a2.slots.splice(a2.cur,1);a2.cur=0;storeAll(a2);G.p=null;G.m=null;G.slot=null;renderTitle();toast(soul?`Retired to the Hall. A ${soulName(snap.cls)} crystallises`:'Retired to the Hall of Heroes');},
+  cpPick(t){const p=G.p;if(!p)return;t=+t;if(t>cpNext(p))return;p.cpSel=t;save();const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;},
+  hallView(id){const x=hallLoad().heroes.find(h=>h.id===id);if(!x)return;card(`🏛️ ${heroLabel(x.p)}`,`<p class="note">Retired ${dateNice(x.date)}${x.soul?' · left a Hero Soul':''}. In the Hall for good.</p>`+heroBuild(x.p),[['Close','ok']]);},
+  async soulGive(id){const d=hallLoad(),so=d.souls.find(x=>x.id===id);if(!so||so.to)return;const a=loadAll(),ok=a.slots.map((x,i)=>[x,i]).filter(([x])=>!(x.p.soul&&CLASSES[x.p.soul]));
+    if(!ok.length){card(soulName(so.cls),'<p>Every hero already holds a soul. Each hero can hold one.</p>',[['OK','ok']]);return;}
+    const pick=await card(`Give the ${soulName(so.cls)}?`,`<p>Grants <b>${soulSkill(so.cls)}</b> as a second skill, beside the hero's own. It has double the usual cooldown.</p><p>Choose a hero:</p>`,[...ok.map(([x,i])=>[`${heroLabel(x.p)}${titleOf(x.p)?' · '+titleOf(x.p):''}`,'h'+i]),['Cancel','x']]);if(!pick||pick==='x')return;
+    const i=+pick.slice(1),t=a.slots[i];if(!t)return;
+    if(await card('This is for good',`<p>The ${soulName(so.cls)} is used up, and ${heroLabel(t.p)} can't hold another soul.</p>`,[[`Give it to ${heroLabel(t.p)}`,'go','gold'],['Back','x']])!=='go')return;
+    const d2=hallLoad(),s2=d2.souls.find(x=>x.id===id),a2=loadAll(),t2=a2.slots[i];if(!s2||s2.to||!t2||(t2.p.soul&&CLASSES[t2.p.soul]))return;
+    t2.p.soul=s2.cls;s2.to=heroLabel(t2.p);hallStore(d2);storeAll(a2);if(G.p&&G.slot===i)G.p.soul=s2.cls;SFX.win();
+    const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;toast(`${heroLabel(t2.p)} can now use ${soulSkill(s2.cls)}`);},
   cls(k){G.p=newPlayer(k);G.m=null;G.slot=loadAll().slots.length;const st=S();G.p.hp=st.maxhp;G.p.mp=st.maxmp;save();G.picking=false;G.view=loadAll().slots.length===1?'story':'main';renderTitle();toast('A new '+CLASSES[k].n+' joins your roster');},
   board(i){newMatch(BOARDS[+i]);},
   custom(){const v=$('cpath').value.trim(),r=parsePath(v);if(r.error){toast(r.error);return;}newMatch({id:'custom',n:'Custom Board',path:v});},
@@ -1636,6 +1693,8 @@ const ACT={
   howto(){card('How to play',`<div class="help">
 <p><b>New here?</b> Play <b>Story · Felix's Journal</b> from the main menu. Eight short chapters teach everything below, one piece at a time.</p>
 <p><b>The goal.</b> A circuit is ${ROUNDS} rounds against three AI rivals. At the end, prizes go to the top three for <b>distance travelled</b> and for <b>damage dealt</b>. Bosses arrive on rounds 10, 20 and 30.</p>
+<p><b>Circuit+.</b> Beat the Tyrant at level 30 to open Circuit+1 for that hero: tougher enemies, better pay, and you keep everything. It goes up to Circuit+5.</p>
+<p><b>Hall of Heroes.</b> Retired heroes go to the Hall in the Colosseum. A hero retired at level 30 leaves a Hero Soul you can give to another hero: a second skill button, with double the cooldown.</p>
 <p><b>Daily Circuit.</b> A 10-round circuit that is the same for everyone each day, with one boss on round 10. Replay it as often as you like: your best result for the day is kept.</p>
 <p><b>Your turn.</b> Play up to 2 cards from your hand, then roll 2d6 and move. Doubles roll again. Land on a normal tile and the 12-sided Fate Die decides what happens: 1, 4, 8 and 12 are fights (1 easiest, 12 hardest). Enemies match your level and your gear, so better kit keeps fights fair rather than easy.</p>
 <p><b>Fights.</b> Drag anywhere to move. Attack, Guard, Dodge, your class Skill and spells are on the right; you can resize and move them in Settings. Tap Guard just before a hit for a PERFECT guard. Red shapes show where an enemy attack will land: a circle, a line or a lane fills up, and the hit comes when it's full. Grey damage numbers mean the enemy resists your weapon: use magic, or hit its weakness (the coloured dot by its health bar).</p>
@@ -1671,13 +1730,13 @@ function drawReview(){
   $('card').classList.remove('hidden');
 }
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.12.0','Daily Circuit: a 10-round circuit that is the same for every player each day, with the same board, rivals, Fate Die and merchant stock. One boss on round 10, then the podium. Play it as often as you like: your best result for the day is kept, ranked by fastest boss kill, then fewest rounds, then most damage. Share the daily code to compare with friends'],['1.11.0','Achievements! Twelve to unlock, from your first win to finishing a full circuit, tracked across all your heroes. Find them on the new Achievements tile on the main menu. Every achievement earns a title you can show on a hero\'s card: pick one per hero from the Achievements screen. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
+const CHANGES=[['1.13.0','Circuit+: beat the Tyrant at level 30 and that hero can start again at Circuit+1, keeping everything. Each tier gives enemies +2 levels and +10% HP and pays +25% K-Buks, up to Circuit+5, with a Champion title for each. Retired heroes now go to the Hall of Heroes in the Colosseum instead of vanishing. A hero retired at level 30 leaves a Hero Soul: give it to another hero for a second skill (their class skill, with double the cooldown)'],['1.12.0','Daily Circuit: a 10-round circuit that is the same for every player each day, with the same board, rivals, Fate Die and merchant stock. One boss on round 10, then the podium. Play it as often as you like: your best result for the day is kept, ranked by fastest boss kill, then fewest rounds, then most damage. Share the daily code to compare with friends'],['1.11.0','Achievements! Twelve to unlock, from your first win to finishing a full circuit, tracked across all your heroes. Find them on the new Achievements tile on the main menu. Every achievement earns a title you can show on a hero\'s card: pick one per hero from the Achievements screen. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
 const menuTile=(act,arg,ico,label,o={})=>`<button class="tile${o.on?' on':''}${o.cls?' '+o.cls:''}" ${act?`data-act="${act}"`:''} ${arg!=null?`data-arg="${arg}"`:''} ${o.attr||''} style="--g:${o.g||'#6FD3FF'}"><span class="ti">${ico}</span><span class="tl">${label}</span>${o.badge!=null?`<span class="tb">${o.badge}</span>`:''}${o.sub?`<small>${o.sub}</small>`:''}</button>`;
 function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1,c=Math.min(46/w,46/h),n=r.pts.length,cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
   return `<svg viewBox="0 0 48 48" width="44" height="44">${r.pts.map((p,i)=>`<rect x="${(1+(p[0]-mx)*c+(46-w*c)/2).toFixed(1)}" y="${(1+(p[1]-my)*c+(46-h*c)/2).toFixed(1)}" width="${(c*.82).toFixed(1)}" height="${(c*.82).toFixed(1)}" rx="${(c*.2).toFixed(1)}" fill="${i===0?'#F4F7FF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
-function achHTML(p){const C=CLASSES[p.cls],earned=ACH.filter(A=>achGot(A.id)),cur=achGot(p.title)?p.title:'';
+function achHTML(p){const C=CLASSES[p.cls],earned=ACH.filter(A=>achGot(A.id)),cpT=p.cpWon>=1,cur=titleOf(p)?p.title:'';
   let h=`<h3>Achievements · ${earned.length} of ${ACH.length}</h3><p class="note">Achievements count across all your heroes. Each one earns a title: pick one to show on a hero's card.</p>`;
-  h+=`<h3>Title for Lv ${p.lvl} ${C.n}</h3>`+(earned.length?`<div class="tpick"><button class="sm${cur?'':' on'}" data-act="achTitle" data-arg="">No title</button>${earned.map(A=>`<button class="sm${cur===A.id?' on':''}" data-act="achTitle" data-arg="${A.id}">${A.t}</button>`).join('')}</div><p class="note">Switch heroes on the Heroes screen to set their titles.</p>`:'<p class="note">No titles yet. Unlock an achievement to earn one.</p>');
+  h+=`<h3>Title for Lv ${p.lvl} ${C.n}</h3>`+(earned.length||cpT?`<div class="tpick"><button class="sm${cur?'':' on'}" data-act="achTitle" data-arg="">No title</button>${cpT?`<button class="sm${cur==='cp'?' on':''}" data-act="achTitle" data-arg="cp">Circuit+${p.cpWon} Champion</button>`:''}${earned.map(A=>`<button class="sm${cur===A.id?' on':''}" data-act="achTitle" data-arg="${A.id}">${A.t}</button>`).join('')}</div><p class="note">Switch heroes on the Heroes screen to set their titles.</p>`:'<p class="note">No titles yet. Unlock an achievement to earn one.</p>');
   h+=ACH.map(A=>{const got=achGot(A.id),pr=A.goal&&!got?achProg(A):0;
     return `<div class="ach ${got?'got':'lk'}"><i>${got?A.ico:'🔒'}</i><div><b>${A.n}</b><small>${A.d}</small><em>Title: ${A.t}${got?' · Unlocked':A.goal?` · ${pr}/${A.goal}`:''}</em>${A.goal&&!got?`<div class="bar"><s style="width:${Math.round(pr/A.goal*100)}%"></s></div>`:''}</div></div>`;}).join('');
   return h;}
@@ -1692,8 +1751,8 @@ function renderTitle(){
     if(!G.cup&&!G.gaunt&&!G.hallR){G.p=s.p;G.m=s.m;}const p=(G.cup||G.gaunt||G.hallR)?G.p:s.p,C=CLASSES[p.cls];
     if(v==='main'){
       h+=`<div class="herocard"><div class="pg" style="--cc:${C.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${C.n}</b>${titleTag(p)}<small>${p.gil} Kb · ${p.golds} podium golds · ${p.crowns} Tyrants slain</small></div></div>`;
-      if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:s.m.daily?`Daily Circuit · Round ${s.m.round} of ${DROUNDS} · ${s.m.def.n}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
-      h+=`<button class="${s.m?'':'gold '}big" data-act="view" data-arg="circuit">${s.m?'New circuit':'Start a circuit'}<small>${ROUNDS} rounds against three rivals</small></button>`;
+      if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:s.m.daily?`Daily Circuit · Round ${s.m.round} of ${DROUNDS} · ${s.m.def.n}`:s.m.cp?`Circuit+${s.m.cp} · Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
+      h+=`<button class="${s.m?'':'gold '}big" data-act="view" data-arg="circuit">${s.m?'New circuit':'Start a circuit'}<small>${ROUNDS} rounds against three rivals${cpNext(p)?` · Circuit+${cpNext(p)} open`:''}</small></button>`;
       {const D=dailyInfo(),db=dailyBest(D.date);h+=`<button class="big dailyb" data-act="view" data-arg="daily">📅 Daily Circuit · ${dailyNice(D.date)}<small>${D.board.n} · ${db?'Best today: '+dailyLine(db):`${DROUNDS} rounds · the same for everyone today`}</small></button>`;}
       h+=`<button class="big storyb" data-act="view" data-arg="story">📖 Story · Felix's Journal<small>${(p.story||0)>=STORY.length?'Prologue complete · reread or replay':`Prologue · Chapter ${(p.story||0)+1} of ${STORY.length}: ${STORY[p.story||0].t}`}</small></button>`;
       h+=`<button class="big" data-act="view" data-arg="arena">Colosseum<small>Practice fights and cup tournaments</small></button>`;
@@ -1705,18 +1764,19 @@ function renderTitle(){
       h+=back();if(s.m)h+=`<p class="warn">${s.m.daily?`Starting a new circuit abandons your daily run${s.m.daily.keep?` and the circuit it is keeping safe (round ${s.m.daily.keep.round} on ${s.m.daily.keep.def.n})`:''}.`:`Starting a new circuit abandons the one in progress (round ${s.m.round} on ${s.m.def.n}).`}</p>`;
       const cd=p.diff||'normal';
       h+='<h3>Difficulty</h3><div class="tiles">'+[['story','🌙','#8dffb0'],['normal','⚔️','#FFC93D'],['hard','💀','#FF3D5A']].map(([k,ic,g])=>menuTile('diff',k,ic,DIFF[k].n,{g,on:k===cd})).join('')+`</div><p class="note">${DIFF[cd].d}</p>`;
+      {const cn=cpNext(p);if(cn){const cs=cpSel(p);h+='<h3>Circuit+</h3><div class="tiles">'+menuTile('cpPick',0,'🏁','Normal',{g:'#6FD3FF',on:!cs,sub:'No bonus'})+Array.from({length:cn},(_,i)=>i+1).map(t=>menuTile('cpPick',t,'➕',`Circuit+${t}`,{g:t===cn?'#FFC93D':'#FF8A5C',on:t===cs,sub:t===cn&&!(p.cpWon>=t)?'New':`+${CP.lv*t} Lv`})).join('')+`</div><p class="note">${cs?`<b>Circuit+${cs}:</b> ${cpDesc(cs)}. You keep your level, gear, gems and deck. Beat the Tyrant at Lv 30 to earn Circuit+${cs} Champion${cs<CPMAX?` and open Circuit+${cs+1}`:''}.`:`A normal circuit, no bonus. Circuit+ goes up to +${CPMAX}.`}</p>`;}}
       const ca=p.agg||'normal';h+='<h3>Rivals</h3><div class="tiles">'+Object.keys(AGG).map(k=>menuTile('agg',k,AGG[k].ico,AGG[k].n,{g:AGG[k].c,on:k===ca})).join('')+`</div><p class="note">${AGG[ca].d}</p>`;
       h+='<h3>Choose a board</h3><div class="tiles two">'+BOARDS.map((b,i)=>{const n=parsePath(b.path).pts.length;return menuTile('board',i,boardSVG(b.path),b.n,{g:'#6FD3FF',sub:`${n} tiles${n>=48?' · long':''}`,cls:'brd'});}).join('')
         +menuTile('view','custom','✏️','Custom board',{g:'#B06BFF',sub:'Draw your own path',cls:'brd'})+'</div>';
     }else if(v==='custom'){
       h+=back('circuit','Boards')+`<h3>Custom board</h3><p class="note">Type a path with R, L, U or D and a tile count. End where you began. 12 to 120 tiles.</p><input id="cpath" value="${G.cpath||'R6 D3 R4 D8 L10 U11'}" autocomplete="off" spellcheck="false"><div class="cprev" id="cprev">${boardSVG(G.cpath||'R6 D3 R4 D8 L10 U11')}</div><button class="gold big" data-act="custom">Play this board</button>`;
     }else if(v==='heroes'){
-      h+=back()+'<h3>Your heroes</h3><div class="tiles two">'+a.slots.map((x,i)=>{const c=CLASSES[x.p.cls];return menuTile('hero',i,CLASS_GLYPH[x.p.cls],`Lv ${x.p.lvl} ${c.n}`,{g:c.c,on:i===a.cur,sub:`${titleOf(x.p)?titleOf(x.p)+' · ':''}${x.p.gil} Kb${x.m?' · mid-circuit':''}`,cls:'wide'});}).join('')
+      h+=back()+'<h3>Your heroes</h3><div class="tiles two">'+a.slots.map((x,i)=>{const c=CLASSES[x.p.cls];return menuTile('hero',i,CLASS_GLYPH[x.p.cls],`Lv ${x.p.lvl} ${c.n}`,{g:c.c,on:i===a.cur,sub:`${titleOf(x.p)?titleOf(x.p)+' · ':''}${x.p.gil} Kb${x.p.soul&&CLASSES[x.p.soul]?' · 💠 '+soulSkill(x.p.soul):''}${x.m?' · mid-circuit':''}`,cls:'wide'});}).join('')
         +menuTile('newhero',null,'＋','New hero',{g:'#22D39A',sub:'Any class',cls:'wide'})+'</div>'
-        +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('view','ach','🎖️','Title',{g:'#FFC93D',sub:titleOf(p)||'None'})}${menuTile('retire',null,'🕯️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n}`})}</div>`;
+        +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('view','ach','🎖️','Title',{g:'#FFC93D',sub:titleOf(p)||'None'})}${menuTile('retire',null,'🏛️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n} · to the Hall`})}</div>`;
     }else if(v==='settings'){
       h+=back()+'<h3>Settings</h3><div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+menuTile('layoutEdit','','✋','Button layout',{g:'#6FD3FF',on:!!Object.keys(SET.lay||{}).length,sub:Object.keys(SET.lay||{}).length?'Custom':'Default'})+'</div>';
-    }else if(v==='arena'){h+=backR()+`<div class="tiles">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):arenaHTML(p));
+    }else if(v==='arena'){h+=backR()+`<div class="tiles">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt'&&G.aTab!=='hall',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}${menuTile('aTab','hall','🏛️','Hall',{g:'#F4D9A0',on:G.aTab==='hall',sub:'Retired heroes'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):G.aTab==='hall'?hallHTML(p):arenaHTML(p));
     }else if(v==='gaunt'){h+=(LASTREP?`<div class="backrow"><span></span>${repB}</div>`:'')+gauntRoundHTML(p);
     }else if(v==='craft'){h+=back(G.craftBack||'main',G.craftBack==='arena'?'Colosseum':'Main menu')+'<h3>Crafting</h3>'+craftHTML(p);
     }else if(v==='cup'){h+=(LASTREP?`<div class="backrow"><span></span>${repB}</div>`:'')+cupRoundHTML(p);
@@ -2147,17 +2207,18 @@ hold('bAtk',()=>inp.atk=true,()=>inp.atk=false);
 hold('bGuard',()=>inp.guard=true,()=>inp.guard=false);
 hold('bDodge',()=>inp.dodgeP=true);
 hold('bSkill',skill);
+hold('bSoul',()=>skill(true));
 hold('bPot',()=>useItem('potion'));
 hold('bEth',()=>useItem('ether'));
 $('spells').addEventListener('pointerdown',e=>{const t=e.target.closest('button');if(!t)return;e.preventDefault();if(t.dataset.lim)limitBreak();else cast(+t.dataset.sp);});
 // Custom fight button layout (Settings > Button layout). SET.lay[id] = [x, y] as shares of the screen for the centre of that button or row.
-const LAYIDS=['bAtk','bGuard','bDodge','bSkill','spells','items'];let LAYED=null;
+const LAYIDS=['bAtk','bGuard','bDodge','bSkill','bSoul','spells','items'];let LAYED=null;
 function applyLayout(){const L=SET.lay||{};for(const id of LAYIDS){const el=$(id);if(!el)continue;const v=L[id];
   if(!v){el.style.left=el.style.top=el.style.right=el.style.bottom='';continue;}
   el.style.right='auto';el.style.bottom='auto';const r=el.getBoundingClientRect(),w=r.width||60,h=r.height||60;
   el.style.left=clamp(v[0]*innerWidth-w/2,4,innerWidth-w-4)+'px';el.style.top=clamp(v[1]*innerHeight-h/2,4,innerHeight-h-4)+'px';}}
 function layoutDone(save){if(!LAYED)return;const ch=$('chud');ch.classList.remove('edit');if(LAYED.hid)ch.classList.add('hidden');
-  if(LAYED.demo)$('spells').innerHTML='';$('layEd').remove();$('layBar').remove();document.removeEventListener('pointerdown',LAYED.down,true);
+  if(LAYED.demo)$('spells').innerHTML='';if(LAYED.soulHid)$('bSoul').classList.add('hidden');$('layEd').remove();$('layBar').remove();document.removeEventListener('pointerdown',LAYED.down,true);
   document.removeEventListener('pointermove',LAYED.move,true);document.removeEventListener('pointerup',LAYED.up,true);
   if(!save){SET.lay=LAYED.old;}applySet();applyLayout();LAYED=null;if(!$('menu').classList.contains('hidden'))renderMenu();else renderTitle();}
 ACT.layoutEdit=()=>{if(LAYED||G.scene==='battle')return;const ch=$('chud');
@@ -2165,6 +2226,7 @@ ACT.layoutEdit=()=>{if(LAYED||G.scene==='battle')return;const ch=$('chud');
   if(LAYED.demo)$('spells').innerHTML='<button class="cb" id="bLimit">LIMIT</button>'+['Fire','Cure','Thunder'].map(n=>`<button class="cb">${n}<small>MP</small></button>`).join('');
   const bg=document.createElement('div');bg.id='layEd';document.body.appendChild(bg);
   const bar=document.createElement('div');bar.id='layBar';bar.innerHTML='<span>Drag the fight buttons where you want them.</span><button class="sm" id="layReset">Reset</button><button class="sm" id="layCancel">Cancel</button><button class="sm gold" id="layOk">Done</button>';document.body.appendChild(bar);
+  LAYED.soulHid=$('bSoul').classList.contains('hidden');$('bSoul').classList.remove('hidden');if(LAYED.soulHid)$('bSoul').innerHTML='SOUL<small>if you have one</small>';
   ch.classList.remove('hidden');ch.classList.add('edit');applyLayout();
   LAYED.down=e=>{if(e.target.closest('#layBar')){const id=e.target.id;if(id==='layReset'){SET.lay={};applyLayout();}else if(id==='layCancel')layoutDone(false);else if(id==='layOk')layoutDone(true);e.preventDefault();e.stopPropagation();return;}
     const t=LAYIDS.map(i=>$(i)).find(el=>el&&el.contains(e.target));e.preventDefault();e.stopPropagation();if(!t)return;
@@ -2180,7 +2242,7 @@ cv.addEventListener('pointermove',e=>{if(inp.joy&&inp.joy.id===e.pointerId){inp.
 ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,e=>{if(inp.joy&&inp.joy.id===e.pointerId)inp.joy=null;}));
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();inp.keys[k]=true;
-  if(G.scene==='battle'){if(k==='j')inp.atk=true;else if(k==='k')inp.guard=true;else if(k==='l'||k==='shift')inp.dodgeP=true;else if(k==='f')skill();
+  if(G.scene==='battle'){if(k==='j')inp.atk=true;else if(k==='k')inp.guard=true;else if(k==='l'||k==='shift')inp.dodgeP=true;else if(k==='f')skill();else if(k==='g')skill(true);
     else if(k>='1'&&k<='4')cast(+k-1);else if(k==='q')useItem('potion');else if(k==='e')useItem('ether');else if(k===' ')limitBreak();
     if(k===' '||k.startsWith('arrow'))e.preventDefault();}
   else if(G.scene==='board'&&(k===' '||k==='enter')&&$('card').classList.contains('hidden')&&$('menu').classList.contains('hidden')){e.preventDefault();doRoll();}
@@ -2603,7 +2665,7 @@ function drawBoard(dt){
   drawBfx(dt);
   const nextBoss=Object.keys(BOSSR).map(Number).find(r=>r>=m.round)||ROUNDS;
   const L=leaderKey(),chip=(col,n,d,g,k)=>`<span class="${k===L?'lead':''}" style="--oc:${col}"><b>${n}</b><em style="font-style:normal;opacity:.85">${d}t · ${fmt(g)}</em></span>`;
-  const html=`${b.def.n} · Round ${m.round}/${RND(m)} · ${m.story?storyGoal(m):'boss on '+nextBoss} · ${cur.kind==='start'?'Sanctuary':cur.kind==='shop'?"Merchant's Rest":cur.biome.n}<div class="sb">${chip('#EEF1FF','You',m.dist,m.dmg,'me')}${m.riv.map((r,k)=>r.out?'':chip(r.col,r.n,r.dist,r.dmg,k)).join('')}</div>`;
+  const html=`${b.def.n}${m.cp?` · Circuit+${m.cp}`:''} · Round ${m.round}/${RND(m)} · ${m.story?storyGoal(m):'boss on '+nextBoss} · ${cur.kind==='start'?'Sanctuary':cur.kind==='shop'?"Merchant's Rest":cur.biome.n}<div class="sb">${chip('#EEF1FF','You',m.dist,m.dmg,'me')}${m.riv.map((r,k)=>r.out?'':chip(r.col,r.n,r.dist,r.dmg,k)).join('')}</div>`;
   if(hc.info!==html){hc.info=html;$('info').innerHTML=html;}
   const ps=m.ps,fx=activeFx(ps),pl=ps.hand.map(c=>c.id+(c.t?'*':'')).join()+'|'+ps.plays+ps.discUsed+ps.deck.length+'|'+fx.join()+'|'+G.sel+'|'+!!G.targeting;
   if(hc.pl!==pl){hc.pl=pl;const prev=G.lastHand||[],off=ps.plays>=PLAYMAX;G.lastHand=ps.hand.slice();
@@ -2707,7 +2769,7 @@ function updHud(){
     {const L=healsLeft(p,B);setT('nPot',L.lo?L.lo+'/'+HEALCAP.lo+(L.hi?' +Hi':''):L.hi?'1 Hi':'—');}setT('nEth','x'+p.ether);
     const rdy=p.limit>=100,lb=$('bLimit');if(lb&&hc.lr!==rdy){hc.lr=rdy;lb.classList.toggle('rdy',rdy);lb.style.opacity=rdy?1:.35;}
     const sb=$('spells').children;for(let i=1;i<sb.length;i++){const id=B.spells[i-1];op(sb[i],(B.pl.cds[id]||0)<=0&&p.mp>=spellMp(id,st),'.4');}
-    op($('bDodge'),B.pl.dodgeCd<=0,'.45');op($('bSkill'),B.pl.skCd<=0,'.4');}
+    op($('bDodge'),B.pl.dodgeCd<=0,'.45');op($('bSkill'),B.pl.skCd<=0,'.4');if(B.st.soul)op($('bSoul'),B.pl.soCd<=0,'.4');}
 }
 let last=0;
 function frame(t){
@@ -2770,7 +2832,7 @@ html:not(.kg-can-install) [data-install]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.12.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.13.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
