@@ -51,6 +51,23 @@ button.sm{padding:6px 10px;font-size:13px}
 #menuIn .row.locked{opacity:.6}
 #tbox .note{font-size:12px;opacity:.75}
 #tbox .warn{font-size:12.5px;color:#FFC93D;margin:0}
+#achT{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-180%);opacity:0;min-width:240px;max-width:92%;padding:10px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(60,40,10,.92),rgba(30,20,70,.92));border:1px solid rgba(255,201,61,.75);box-shadow:0 0 18px rgba(255,201,61,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center;pointer-events:none;z-index:60;transition:transform .35s ease,opacity .35s}
+#achT.on{transform:translate(-50%,0);opacity:1}
+#achT b{display:block;font-size:13.5px;color:#FFE08A}
+#achT small{display:block;font-size:11.5px;opacity:.85;margin-top:2px}
+#tbox .herocard em.ttl{display:block;font-style:normal;font-size:11.5px;color:#FFC93D;letter-spacing:.4px;margin:1px 0 2px}
+#tbox .ttlpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#tbox .ttlpick .sm.on{border-color:#FFC93D;box-shadow:0 0 8px rgba(255,201,61,.5);color:#FFE08A}
+#tbox .achl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#tbox .ach{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(18,14,58,.45);opacity:.62}
+#tbox .ach.on{opacity:1;border-color:rgba(255,201,61,.55);background:rgba(60,44,14,.35)}
+#tbox .ach .ai{font-size:22px;line-height:1;width:28px;text-align:center}
+#tbox .ach b{display:block;font-size:14px}
+#tbox .ach small{display:block;font-size:12px;opacity:.85}
+#tbox .ach small.at{color:#FFC93D;opacity:.9}
+#tbox .ach .apb{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
+#tbox .ach .apb i{display:block;height:100%;background:linear-gradient(90deg,#FFC93D,#FF8A5C)}
+#tbox .ach em{font-style:normal;font-size:11px;opacity:.8}
 #tbox .news{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.4}
 #tbox .news b{color:#FFC93D;min-width:44px}
 #tbox .cprev{display:flex;justify-content:center;padding:8px}
@@ -257,6 +274,7 @@ button.sm{padding:6px 10px;font-size:13px}
 </div>
 <div id="info" class="hidden"></div>
 <div id="toast" class="win"></div>
+<div id="achT" aria-live="polite"></div>
 
 <div id="plays" class="hidden"></div>
 <div id="bottom" class="glass hidden">
@@ -297,7 +315,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.10.2';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.11.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -589,8 +607,58 @@ function loadAll(){
   a.slots=(a.slots||[]).filter(x=>x&&x.p&&x.p.cls);a.slots.forEach(x=>migrate(x.p));if(!(a.cur<a.slots.length))a.cur=0;return a;
 }
 function storeAll(a){try{localStorage.setItem(HSAVE,JSON.stringify(a));}catch(e){}}
-function save(){if(!G.p||G.arena===true||G.arena==='story')return;const a=loadAll();if(G.slot==null||G.slot>a.slots.length)G.slot=a.slots.length;a.slots[G.slot]={p:G.p,m:G.m};a.cur=G.slot;storeAll(a);}
+function save(){if(!G.p||G.arena===true||G.arena==='story')return;const a=loadAll();if(G.slot==null||G.slot>a.slots.length)G.slot=a.slots.length;a.slots[G.slot]={p:G.p,m:G.m};a.cur=G.slot;if(ACHD)a.ach=ACHD;storeAll(a);achHero(G.p,a);}
 function load(){const a=loadAll(),s=a.slots[a.cur];G.slot=s?a.cur:null;return s||null;}
+// ---- Achievements (1.11.0): account-wide, kept in the roster save as a.ach = {u:{id:time unlocked}, n:{cards, treas}}.
+// Each one grants a title; a hero shows one earned title (p.title = achievement id). Colosseum practice never counts (no rewards there).
+const ACH=[
+ {id:'first', n:'First Blood',      t:'Novice',           ico:'🩸',d:'Win your first fight'},
+ {id:'boss',  n:'Boss Breaker',     t:'Boss Breaker',     ico:'🗿',d:'Beat a boss round on a circuit (rounds 10, 20, 25 or 30)'},
+ {id:'tyrant',n:'Tyrant Slayer',    t:'Tyrant Slayer',    ico:'💎',d:'Beat the Crystal Tyrant on round 30'},
+ {id:'cup',   n:'Cup Winner',       t:'Cup Winner',       ico:'🏆',d:'Win a Bronze, Silver or Crystal Cup'},
+ {id:'gaunt', n:'Gauntlet Champion',t:'Gauntlet Champion',ico:'⚔️',d:'Clear all ten Gauntlet fights'},
+ {id:'max',   n:'Maxed Out',        t:'Maxed Out',        ico:'⭐',d:'Reach level 30 with any hero',goal:30,prog:a=>Math.max(0,...a.slots.map(x=>x.p.lvl))},
+ {id:'sig',   n:'Signature Forged', t:'Signature Forged', ico:'🔨',d:'Craft a signature weapon'},
+ {id:'cards', n:'Card Shark',       t:'Card Shark',       ico:'🃏',d:'Play 25 cards across all your circuits',goal:25,cnt:'cards'},
+ {id:'rival', n:"Rival's Bane",     t:"Rival's Bane",     ico:'🤺',d:'Beat a rival hero in a fight (Gauntlet duels and Story challengers)'},
+ {id:'podium',n:'Podium Finish',    t:'Podium Finish',    ico:'🥇',d:'Finish a circuit in the top three of the Race or Might podium'},
+ {id:'circ',  n:'Circuit Complete', t:'Circuit Complete', ico:'🏁',d:'Finish a full 30-round circuit'},
+ {id:'treas', n:'Treasure Hunter',  t:'Treasure Hunter',  ico:'💰',d:'Find 10 treasures or merchants on Fate tiles across all your circuits',goal:10,cnt:'treas'},
+ // a few extras beyond the brief's twelve
+ {id:'journal',n:'Journal Keeper',  t:'Journal Keeper',   ico:'📖',d:"Finish the Prologue in Story: Felix's Journal"},
+ {id:'crystal',n:'Crystal Champion',t:'Crystal Champion', ico:'🔷',d:'Win the Crystal Cup'},
+ {id:'faces', n:'Many Faces',       t:'Many Faces',       ico:'🎭',d:'Have a hero of every class on your roster',goal:6,prog:a=>new Set(a.slots.map(x=>x.p.cls)).size}];
+const ACHI=Object.fromEntries(ACH.map(x=>[x.id,x]));
+let ACHD=null,achQ=[],achBusy=false,achT=0;
+function achGet(){if(!ACHD){const a=loadAll();ACHD=a.ach||{};}ACHD.u=ACHD.u||{};ACHD.n=ACHD.n||{};return ACHD;}
+function achStore(){const a=loadAll();a.ach=achGet();storeAll(a);}
+const achOK=()=>!!G.p&&G.arena!==true; // practice fights give no rewards, achievements included
+function achGive(id,quiet){if(!ACHI[id])return false;const d=achGet();if(d.u[id])return false;d.u[id]=Date.now();achStore();if(!quiet){achQ.push(id);achShow();}return true;}
+function achAdd(k,n){if(!achOK())return;const d=achGet();d.n[k]=(d.n[k]||0)+(n||1);const A=ACH.find(x=>x.cnt===k);if(A&&d.n[k]>=A.goal&&!d.u[A.id])achGive(A.id);else achStore();}
+// Grants anything the hero (and roster) already qualifies for. Runs on load (old saves) and on every save.
+function achHero(p,a,quiet){if(!p)return[];const got=[],g=id=>{if(achGive(id,quiet))got.push(id);},m=p.mats||{};
+  if(p.wins>0)g('first');if(p.crowns>0||m.core>0||p.sig)g('boss');if(p.crowns>0)g('tyrant');
+  const cups=p.cups||{};if(Object.values(cups).some(n=>n>0))g('cup');if(cups.crystal>0)g('crystal');
+  if(m.seal>0||p.sig)g('gaunt');if(p.lvl>=LVMAX)g('max');if(p.sig)g('sig');if(p.golds>0)g('podium');if(p.matches>0)g('circ');
+  if((p.story||0)>=STORY.length){g('journal');g('rival');}
+  if(a&&new Set(a.slots.map(x=>x.p.cls)).size>=Object.keys(CLASSES).length)g('faces');
+  return got;}
+function achSweep(){const a=loadAll(),got=[];a.slots.forEach(x=>got.push(...achHero(x.p,a,true)));
+  if(got.length===1){achQ.push(got[0]);achShow();}else if(got.length>1){achQ.push({many:got.length});achShow();}}
+function achShow(){if(achBusy||!achQ.length)return;achBusy=true;const id=achQ.shift(),el=$('achT');
+  if(id.many)el.innerHTML=`<b>🏆 ${id.many} achievements unlocked</b><small>Earned on your past adventures · see Achievements</small>`;
+  else{const A=ACHI[id];el.innerHTML=`<b>${A.ico} Achievement unlocked — ${A.n}</b><small>Title earned: ${A.t}</small>`;}
+  el.classList.add('on');clearTimeout(achT);achT=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achBusy=false;achShow();},400);},3200);}
+function achTitle(p){const A=p&&p.title&&ACHI[p.title];return A&&achGet().u[A.id]?A.t:'';}
+function achHTML(p){const d=achGet(),a=loadAll(),n=ACH.filter(x=>d.u[x.id]).length,cur=p.title&&d.u[p.title]?p.title:null,C=CLASSES[p.cls];
+  let h=`<h3>Achievements · ${n} / ${ACH.length}</h3>`;
+  const earned=ACH.filter(x=>d.u[x.id]);
+  h+=`<div class="ac-row"><div><b>Title for your Lv ${p.lvl} ${C.n}</b><small>${cur?ACHI[cur].t:'No title'} · each hero shows one title of their own</small></div></div>`;
+  h+=earned.length?'<div class="ttlpick">'+[`<button class="sm${cur?'':' on'}" data-act="achTitle" data-arg="">None</button>`].concat(earned.map(x=>`<button class="sm${x.id===cur?' on':''}" data-act="achTitle" data-arg="${x.id}">${x.t}</button>`)).join('')+'</div>':'<p class="note">Unlock an achievement to earn your first title.</p>';
+  h+='<div class="achl">'+ACH.map(x=>{const on=!!d.u[x.id];let pr='';
+    if(x.goal&&!on){const v=Math.min(x.goal,x.cnt?(d.n[x.cnt]||0):x.prog(a));pr=`<div class="apb"><i style="width:${Math.round(v/x.goal*100)}%"></i></div><em>${v} / ${x.goal}</em>`;}
+    return `<div class="ach${on?' on':''}"><span class="ai">${on?x.ico:'🔒'}</span><div><b>${x.n}</b><small>${x.d}</small><small class="at">Title: ${x.t}</small>${pr}</div></div>`;}).join('')+'</div>';
+  return h;}
 
 /* ---------------- 3. BOARD & MATCH FLOW ---------------- */
 function parsePath(str){
@@ -683,11 +751,11 @@ async function restOfRound(){
 }
 function standings(key){const m=G.m;return[{n:'You',me:true,v:m[key]},...m.riv.filter(r=>!r.out).map(r=>({n:r.n,r,v:r[key]}))].sort((a,b)=>b.v-a.v);}
 async function finishMatch(){if(G.m.story)return storyEnd(null);
-  const p=G.p,race=standings('dist'),dmg=standings('dmg'),k=1+p.lvl*.05;let gil=0,extra=[];
-  const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb'+(i===0?' + treasure':'');if(e.me){gil+=g;if(i===0){extra.push(giveRare(),giveCard(true));p.golds++;}else if(Math.random()<.5)extra.push(giveCard(false));}}
+  const p=G.p,race=standings('dist'),dmg=standings('dmg'),k=1+p.lvl*.05;let gil=0,extra=[],podium=false;
+  const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb'+(i===0?' + treasure':'');if(e.me){gil+=g;podium=true;if(i===0){extra.push(giveRare(),giveCard(true));p.golds++;}else if(Math.random()<.5)extra.push(giveCard(false));}}
     return `<div class="${e.me?'me':''}"><span>${i+1}. ${e.n} <small>(${fmt(e.v)} ${unit})</small></span><span>${pr}</span></div>`;}).join('')+'</div>';
   const h=`<p><b>Race</b> - furthest travelled</p>${pod(race,'tiles')}<p><b>Might</b> - most damage dealt</p>${pod(dmg,'dmg')}`;
-  p.gil+=gil;p.matches++;const tx0=p.tix==null?1:p.tix,earn=1+(race[0].me||dmg[0].me?1:0);p.tix=Math.min(TIXMAX,tx0+earn);const txg=p.tix-tx0;
+  if(podium)achGive('podium');p.gil+=gil;p.matches++;const tx0=p.tix==null?1:p.tix,earn=1+(race[0].me||dmg[0].me?1:0);p.tix=Math.min(TIXMAX,tx0+earn);const txg=p.tix-tx0;
   await card('The Circuit Ends',h+`<p>Your winnings: <b class="gilc">${gil} Kb</b>${extra.length?' + '+extra.join(', '):''}</p>${txg?`<p>🎟️ +${txg} Colosseum ticket${txg>1?'s':''} (${p.tix}/${TIXMAX})</p>`:`<p>🎟️ Colosseum tickets full (${TIXMAX}/${TIXMAX})</p>`}`,[['Continue','ok','gold']]);
   if(race[0].me||dmg[0].me){ // Triple Triad nod: beat them and take one of their cards
     const offer=shuffle([...new Set(G.m.riv.flatMap(r=>RDECKS[r.arch].cards))]).slice(0,3);
@@ -717,6 +785,7 @@ async function playerFight(spec,tile,mult){
     let exp=0,gil=0;res.en.forEach(e=>{const lv=Math.min(e.lvl,spec.rwLvl||e.lvl),k=1+0.3*(lv-1);exp+=Math.round(e.b.exp*k);gil+=Math.round(e.b.gil*(1+.12*(lv-1))*rf(.8,1.2));});exp=Math.round(exp*mult*DF().rw);gil=Math.round(gil*mult*DF().rw);
     const drops=rollDrops(spec.drops),cd=cardDrop(spec.drops);if(spec.drops==='bossround'){addMat(p,'core');drops.push('🔮 Boss Core');}if(cd)drops.push('New '+cd);p.gil+=gil;p.wins++;if(G.m&&G.m.story){G.m.story.wins++;if(spec.script)G.m.story.done=true;}if(spec.final)p.crowns++;const ups=gainExp(exp);
     await card(spec.final?'The Tyrant Falls!':'Victory!',`<div class="rw"><span>EXP${mult>1?' (x2)':''}</span><b>+${exp}</b><span>K-Buks${mult>1?' (x2)':''}</span><b class="gilc">+${gil}</b>${drops.map(d=>`<span>Found</span><b>${d}</b>`).join('')}</div>${ups?`<p><b style="color:#ffd66d">Level up! Now Lv ${p.lvl}</b></p>`:''}${craftNews(p)}`,OK);
+    if(achOK()){achGive('first');if(spec.drops==='bossround'&&G.m&&!G.m.story){achGive('boss');if(spec.final)achGive('tyrant');}}
   }else{
     const lost=G.m.story?0:Math.floor(p.gil*0.25);p.gil-=lost;const st=S();p.hp=Math.round(st.maxhp*.5);p.mp=Math.max(p.mp,Math.round(st.maxmp*.25));G.m.pos=0;G.doubles=false;const lt=wipeDist(G.m);
     const hint=(ULTKO?`<p><i>${CATAHINT}</i></p>`:'')+(spec.final&&!st.sig?`<p><i>${BEYOND}</i></p>`:'');
@@ -805,14 +874,14 @@ async function fate(tile){
       if(w!=='x'){m.ps.hand.splice(m.ps.hand.indexOf(bk),1);if(!bk.t)m.ps.disc.push(bk);m.ps.plays++;passed=true;await passBuck('me',+w,comp,T,tile);}
     }
     if(!passed)await playerFight({n:T.n,comp,off:T.off+gs+ramp,hpm:T.hpm,drops:tier,c:T.c},tile,1);
-  }else if(f.t==='gil'){const g=rnd(15,35)+p.lvl*5;p.gil+=g;await card('Lucky Find',`${die}<p>A pouch in the dust: <b class="gilc">+${g} Kb</b>.</p>`,OK);}
+  }else if(f.t==='gil'){achAdd('treas');const g=rnd(15,35)+p.lvl*5;p.gil+=g;await card('Lucky Find',`${die}<p>A pouch in the dust: <b class="gilc">+${g} Kb</b>.</p>`,OK);}
   else if(f.t==='card'){const id=pick(vendorStock());m.ps.hand.push({id,t:true});await card('A Trick Up Your Sleeve',`${die}<p>You find a card: <b>${CARDS[id].n}</b> (temporary, added to your hand).</p><p><small>${CARDS[id].d}</small></p>`,OK);}
   else if(f.t==='item'){const e=Math.random()<.35;if(e)p.ether++;else p.potion++;await card('Supplies',`${die}<p>You find ${e?'an <b>Ether</b>':'a <b>Potion</b>'}.</p>`,OK);}
   else if(f.t==='spring'){heal(.25);await card('Healing Spring',`${die}<p>Cool water restores 25% HP and MP.</p>`,OK);}
   else if(f.t==='trap'){const d=Math.min(p.hp-1,Math.round(st.maxhp*.15));p.hp-=d;await card('Trap!',`${die}<p>A hidden snare bites for <b style="color:#ff7b7b">${d} damage</b>.</p>`,OK);}
-  else if(f.t==='merchant'){if(await card('Wandering Merchant',`${die}<p>A pedlar waves you over.</p>`,[['Shop & Forge','shop','gold'],['Leave','ok']])==='shop')await shopVisit();}
+  else if(f.t==='merchant'){achAdd('treas');if(await card('Wandering Merchant',`${die}<p>A pedlar waves you over.</p>`,[['Shop & Forge','shop','gold'],['Leave','ok']])==='shop')await shopVisit();}
   else if(f.t==='exp'){const x=Math.round(need(p.lvl)*.25),ups=gainExp(x);await card("Hero's Echo",`${die}<p>A memory of an old battle: <b>+${x} EXP</b>.</p>${ups?`<p><b style="color:#ffd66d">Level up! Now Lv ${p.lvl}</b></p>`:''}`,OK);}
-  else if(f.t==='rare'){const g=giveRare();await card('Hidden Cache',`${die}<p>Behind a loose stone: <b>${g}</b>.</p>`,OK);}
+  else if(f.t==='rare'){achAdd('treas');const g=giveRare();await card('Hidden Cache',`${die}<p>Behind a loose stone: <b>${g}</b>.</p>`,OK);}
   if(m.story)storyLesson(f.t);
 }
 function giveGem(){const un=Object.keys(GEMS).filter(k=>!G.p.gems.includes(k));if(!un.length)return null;const k=pick(un);G.p.gems.push(k);return GEMS[k].n+' Gem';}
@@ -880,7 +949,7 @@ function hostile(src,tgt,id,label){
 }
 async function playCard(key,c,tgt,choice){
   const m=G.m,A=AG(key),ps=A.ps,C=CARDS[c.id],me=key==='me',who=me?'You':A.n,ply=me?'play':'plays';
-  const i=ps.hand.indexOf(c);if(i<0)return;if(me)SFX.card();ps.hand.splice(i,1);if(!c.t)ps.disc.push(c);ps.plays++; // temporary cards are spent for good
+  const i=ps.hand.indexOf(c);if(i<0)return;if(me){SFX.card();achAdd('cards');}ps.hand.splice(i,1);if(!c.t)ps.disc.push(c);ps.plays++; // temporary cards are spent for good
   let msg='',atMe=false;
   if(C.k==='move'){ps.mod+=C.v;msg=`${who} ${ply} ${C.n}: +${C.v} to the next roll`;}
   else if(C.k==='pace'){ps.mod+=choice;msg=`${who} ${ply} Pace: ${choice>0?'+':''}${choice} to the next roll`;}
@@ -1425,6 +1494,7 @@ function renderMenu(){
   $('menuIn').innerHTML=h+'</div>';
 }
 const ACT={
+  achTitle(id){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const p=G.p&&G.slot===a.cur?G.p:s.p;p.title=id&&achGet().u[id]?id:null;if(p!==s.p)s.p.title=p.title;G.p=p;save();renderTitle();},
   roll:doRoll,
   menu(){if(!G.busy)openMenu('hub');},
   closeMenu(){closeMenu();if(G.scene==='title')renderTitle();},
@@ -1524,7 +1594,8 @@ const ACT={
 <p><b>Losing a fight</b> sends you back to the Sanctuary with 25% less K-Buks and 20% less distance.</p>
 <p><b>Cards.</b> Your hand refills to 5 for the cards you used. Hostile cards hit a rival and make them Wary for the round. Traps are hidden. Rivals hold grudges against whoever hurts them.</p>
 <p><b>Gear.</b> Merchants change their stock every visit. Weapons and armour have gem sockets: link Elemental with an element spell to add it to your strikes, or to resist it on armour. Link Spread with a spell to split it into three smaller shots that seek different foes, or to widen a blast or a Cure.</p>
-<p><b>Heroes.</b> Make as many heroes as you like, one of each class or several. Each keeps their own level, gear and deck.</p></div>`,[['Got it','ok','gold']]);},
+<p><b>Heroes.</b> Make as many heroes as you like, one of each class or several. Each keeps their own level, gear and deck.</p>
+<p><b>Achievements.</b> Unlock them anywhere except Colosseum practice. Each one earns a title: choose which one each hero wears from the Achievements tile.</p></div>`,[['Got it','ok','gold']]);},
   settings(){const r=()=>card('Settings',`<div class="help"><p>Sound effects: <b>${SET.sound?'On':'Off'}</b></p><p>Screen shake in fights: <b>${SET.shake?'On':'Off'}</b></p><p>Board speed: <b>${SET.speed==='fast'?'Fast':'Normal'}</b></p><p>Button size: <b>${BTNSZ[SET.btn].n}</b></p></div>`,[['Sound','sound'],['Shake','shake'],['Speed','speed'],['Buttons','btn'],['Done','ok','gold']]).then(a=>{if(a==='sound')SET.sound=!SET.sound;else if(a==='shake')SET.shake=!SET.shake;else if(a==='speed')SET.speed=SET.speed==='fast'?'normal':'fast';else if(a==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else return;applySet();r();});r();},
   credits(){card('Credits',`<p><b>Crystal Circuit</b><br>A Kralnu Games game · v${GAME_VERSION}</p><p>Ideas, design and testing by Kris.<br>Built with Claude, an AI by Anthropic.</p><p><small>Free to play, no ads. If you enjoy it, a coffee on Ko-fi keeps the games coming.</small></p>`,[['Thanks!','ok','gold']]);},
   review(){RV={rating:0,sent:false};drawReview();},
@@ -1552,7 +1623,7 @@ function drawReview(){
   $('card').classList.remove('hidden');
 }
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
+const CHANGES=[['1.11.0','Achievements! Fifteen to unlock across circuits, Story, Cups and the Gauntlet, each with a title you can show on your hero card. Pick a title for each hero from the new Achievements tile on the main menu, or from Your heroes. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
 const menuTile=(act,arg,ico,label,o={})=>`<button class="tile${o.on?' on':''}${o.cls?' '+o.cls:''}" ${act?`data-act="${act}"`:''} ${arg!=null?`data-arg="${arg}"`:''} ${o.attr||''} style="--g:${o.g||'#6FD3FF'}"><span class="ti">${ico}</span><span class="tl">${label}</span>${o.badge!=null?`<span class="tb">${o.badge}</span>`:''}${o.sub?`<small>${o.sub}</small>`:''}</button>`;
 function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1,c=Math.min(46/w,46/h),n=r.pts.length,cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
   return `<svg viewBox="0 0 48 48" width="44" height="44">${r.pts.map((p,i)=>`<rect x="${(1+(p[0]-mx)*c+(46-w*c)/2).toFixed(1)}" y="${(1+(p[1]-my)*c+(46-h*c)/2).toFixed(1)}" width="${(c*.82).toFixed(1)}" height="${(c*.82).toFixed(1)}" rx="${(c*.2).toFixed(1)}" fill="${i===0?'#F4F7FF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
@@ -1566,12 +1637,12 @@ function renderTitle(){
   }else{
     if(!G.cup&&!G.gaunt&&!G.hallR){G.p=s.p;G.m=s.m;}const p=(G.cup||G.gaunt||G.hallR)?G.p:s.p,C=CLASSES[p.cls];
     if(v==='main'){
-      h+=`<div class="herocard"><div class="pg" style="--cc:${C.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${C.n}</b><small>${p.gil} Kb · ${p.golds} podium golds · ${p.crowns} Tyrants slain</small></div></div>`;
+      h+=`<div class="herocard"><div class="pg" style="--cc:${C.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${C.n}</b>${achTitle(p)?`<em class="ttl">${achTitle(p)}</em>`:''}<small>${p.gil} Kb · ${p.golds} podium golds · ${p.crowns} Tyrants slain</small></div></div>`;
       if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
       h+=`<button class="${s.m?'':'gold '}big" data-act="view" data-arg="circuit">${s.m?'New circuit':'Start a circuit'}<small>${ROUNDS} rounds against three rivals</small></button>`;
       h+=`<button class="big storyb" data-act="view" data-arg="story">📖 Story · Felix's Journal<small>${(p.story||0)>=STORY.length?'Prologue complete · reread or replay':`Prologue · Chapter ${(p.story||0)+1} of ${STORY.length}: ${STORY[p.story||0].t}`}</small></button>`;
       h+=`<button class="big" data-act="view" data-arg="arena">Colosseum<small>Practice fights and cup tournaments</small></button>`;
-      h+='<div class="tiles">'+menuTile('view','heroes','🛡️','Heroes',{g:C.c,badge:a.slots.length})+menuTile('deck',null,'🃏','Deck',{g:'#B06BFF',badge:p.deck.length!==DECK?'!':null})+menuTile('howto',null,'❓','How to play',{g:'#1FB5C9'})
+      h+='<div class="tiles">'+menuTile('view','heroes','🛡️','Heroes',{g:C.c,badge:a.slots.length})+menuTile('deck',null,'🃏','Deck',{g:'#B06BFF',badge:p.deck.length!==DECK?'!':null})+menuTile('howto',null,'❓','How to play',{g:'#1FB5C9'})+menuTile('view','ach','🏆','Achievements',{g:'#FFC93D',badge:`${ACH.filter(x=>achGet().u[x.id]).length}/${ACH.length}`})
         +menuTile('craftOpen','main','🔨','Crafting',{g:'#FFC93D',badge:p.sig?'✓':p.craftHint?'NEW':null,cls:p.craftHint?'glow':''})+menuTile('view','settings','⚙️','Settings',{g:'#CFD6FF'})+menuTile('view','news',"📰","What's new",{g:'#FFC93D'})+menuTile('review',null,'⭐','Review',{g:'#FFC93D'})
         +menuTile('',null,'🔄','Get the latest',{g:'#22D39A',attr:'data-get-latest type="button"'})+menuTile('',null,'📲','Install',{g:'#3D7BFF',attr:'data-install type="button"'})
         +`<a class="tile" href="${KOFI}" target="_blank" rel="noopener" style="--g:#FF8A5C"><span class="ti">☕</span><span class="tl">Ko-fi</span></a>`+menuTile('credits',null,'✨','Credits',{g:'#F4F7FF'})+'</div>';
@@ -1585,9 +1656,9 @@ function renderTitle(){
     }else if(v==='custom'){
       h+=back('circuit','Boards')+`<h3>Custom board</h3><p class="note">Type a path with R, L, U or D and a tile count. End where you began. 12 to 120 tiles.</p><input id="cpath" value="${G.cpath||'R6 D3 R4 D8 L10 U11'}" autocomplete="off" spellcheck="false"><div class="cprev" id="cprev">${boardSVG(G.cpath||'R6 D3 R4 D8 L10 U11')}</div><button class="gold big" data-act="custom">Play this board</button>`;
     }else if(v==='heroes'){
-      h+=back()+'<h3>Your heroes</h3><div class="tiles two">'+a.slots.map((x,i)=>{const c=CLASSES[x.p.cls];return menuTile('hero',i,CLASS_GLYPH[x.p.cls],`Lv ${x.p.lvl} ${c.n}`,{g:c.c,on:i===a.cur,sub:`${x.p.gil} Kb${x.m?' · mid-circuit':''}`,cls:'wide'});}).join('')
+      h+=back()+'<h3>Your heroes</h3><div class="tiles two">'+a.slots.map((x,i)=>{const c=CLASSES[x.p.cls];return menuTile('hero',i,CLASS_GLYPH[x.p.cls],`Lv ${x.p.lvl} ${c.n}`,{g:c.c,on:i===a.cur,sub:`${achTitle(x.p)?achTitle(x.p)+' · ':''}${x.p.gil} Kb${x.m?' · mid-circuit':''}`,cls:'wide'});}).join('')
         +menuTile('newhero',null,'＋','New hero',{g:'#22D39A',sub:'Any class',cls:'wide'})+'</div>'
-        +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('retire',null,'🕯️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n}`})}</div>`;
+        +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}${menuTile('retire',null,'🕯️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n}`})}</div>`;
     }else if(v==='settings'){
       h+=back()+'<h3>Settings</h3><div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+menuTile('layoutEdit','','✋','Button layout',{g:'#6FD3FF',on:!!Object.keys(SET.lay||{}).length,sub:Object.keys(SET.lay||{}).length?'Custom':'Default'})+'</div>';
     }else if(v==='arena'){h+=backR()+`<div class="tiles">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):arenaHTML(p));
@@ -1595,6 +1666,7 @@ function renderTitle(){
     }else if(v==='craft'){h+=back(G.craftBack||'main',G.craftBack==='arena'?'Colosseum':'Main menu')+'<h3>Crafting</h3>'+craftHTML(p);
     }else if(v==='cup'){h+=(LASTREP?`<div class="backrow"><span></span>${repB}</div>`:'')+cupRoundHTML(p);
     }else if(v==='story'){h+=backR()+storyHTML(p);
+    }else if(v==='ach'){h+=back()+achHTML(p);
     }else if(v==='news'){
       h+=back()+"<h3>What's new</h3>"+CHANGES.map(([vv,t])=>`<div class="news"><b>v${vv}</b><span>${t}</span></div>`).join('');
     }
@@ -1684,7 +1756,7 @@ function cupRoundHTML(p){const C=G.cup,c=CUPS[C.id],st=S(),n=c.rounds.length,nx=
   else h+=`<button class="big" data-act="cupCash">Walk away<small>The ${c.fee} Kb entry fee is not refunded</small></button>`;
   return h;}
 function cupFought(b,win){const C=G.cup,c=CUPS[C.id],p=G.p,st=S();$('bYield').classList.add('hidden');$('top').classList.remove('arena');
-  if(win){let exp=0,gil=0;b.en.forEach(e=>{exp+=Math.round(e.b.exp*(1+.3*(e.lvl-1)));gil+=Math.round(e.b.gil*(1+.12*(e.lvl-1)));});
+  if(win){achGive('first');let exp=0,gil=0;b.en.forEach(e=>{exp+=Math.round(e.b.exp*(1+.3*(e.lvl-1)));gil+=Math.round(e.b.gil*(1+.12*(e.lvl-1)));});
     C.exp=Math.min(C.xmax,C.exp+Math.round(exp*c.pay*.4*DF().rw));C.gil+=Math.round(gil*c.pay*DF().rw);C.round++;
     if(C.round>=c.rounds.length){cupEnd('won');return;}
     p.hp=Math.min(st.maxhp,p.hp+st.maxhp*c.heal);p.mp=Math.min(st.maxmp,p.mp+st.maxmp*c.heal);
@@ -1755,6 +1827,7 @@ function gauntRoundHTML(p){const R=G.gaunt,st=S(),f=R.fights[R.round];
   return h;}
 function gauntFought(b,win){const R=G.gaunt,p=G.p,st=S(),f=R.fights[R.round];$('bYield').classList.add('hidden');$('obj').classList.add('hidden');$('top').classList.remove('arena');
   if(!win){gauntEnd('fall');return;}
+  achGive('first');achGive('rival');
   const done=b.obj&&b.obj.st==='done';if(done)f.cls.forEach(k=>R.bank['ess_'+k]=(R.bank['ess_'+k]||0)+1);
   R.round++;if(R.round>=R.fights.length){gauntEnd('clear');return;}
   p.hp=Math.min(st.maxhp,p.hp+st.maxhp*GHEAL);p.mp=Math.min(st.maxmp,p.mp+st.maxmp*GHEAL);
@@ -1939,6 +2012,7 @@ async function storyBout(b,win){const R=G.hallR,p=G.p,k=R.cls[R.round];$('obj').
   G.retView='story';setScene('title');
   if(!win){const r=await card('Knocked down','<p>The examiners scribble in their ledgers. You can take that bout again.</p>',[['Try again','go','gold'],['Leave the Hall','no']]);
     if(r==='go'){const st=S();p.hp=st.maxhp;p.mp=st.maxmp;hallFight();}else hallEnd(false);return;}
+  achGive('first');achGive('rival');
   const done=b.obj&&b.obj.st==='done';if(done)R.bank['ess_'+k]=(R.bank['ess_'+k]||0)+1;
   R.round++;if(R.round>=R.cls.length){hallEnd(true);return;}
   await card(`Bout ${R.round} won`,`<p>${done?`Objective complete: <b>${MATS['ess_'+k].n}</b> earned.`:'You won, but missed the objective, so no essence this time.'}</p><p class="note">The examiners heal you for the next bout.</p>`,[['Next bout','ok','gold']]);
@@ -2590,7 +2664,7 @@ function frame(t){
   else drawTitle();
   updHud();requestAnimationFrame(frame);
 }
-applySet();$('tver').textContent=GAME_VERSION;setScene('title');requestAnimationFrame(frame);
+applySet();$('tver').textContent=GAME_VERSION;setScene('title');try{achSweep();}catch(e){}requestAnimationFrame(frame);
 </script>
 <!-- Kralnu Games install kit: Install button, Android/desktop prompt and iPhone instructions -->
 <style id="kg-install-style">
@@ -2642,7 +2716,7 @@ html:not(.kg-can-install) [data-install]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.10.2",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.11.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}

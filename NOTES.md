@@ -70,3 +70,13 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - From the Three-AI fix brief: board Menu hub shows the report button while `LASTREP` exists; Guard Charm sets a Guardian's Bulwark shield to `BULW.charm` (.35), with `st.acc` carried through `S()`; `spellMp()` skips the class `mpCost` for Cure; `cast()` clears `B.rsrc` on the full-HP Cure and no-target Thunder returns; MP-on-kill floater shows the real gain; `useItem()` logs the item actually used.
 - Version 1.10.2, service worker cache `cc-v7`.
 - Not checked by play: Mage on the Shadow with full-price Cure (bots can't judge balance). The Colosseum has no accessory slot, so the Guard Charm change shows only on a real hero.
+
+## 11 Dec 2026 · 1.11.0 · Achievements (Phase 1 of the 9 Dec plan)
+- Module sits right after `load()`: `ACH` (list), `achGet()` (in-memory `ACHD`), `achGive(id,quiet)`, `achAdd(counter)`, `achHero(p,a)` (grants from hero state), `achSweep()` (startup, old saves), `achShow()` (queued banner `#achT`), `achTitle(p)`, `achHTML(p)`, `ACT.achTitle(id)`. View `ach` in `renderTitle`.
+- Storage: account-wide in the roster save, `a.ach = {u:{id:time}, n:{cards, treas}}`. `save()` writes `ACHD` into the roster and then runs `achHero(G.p,a)`, so state-based ones (level 30, signature, cups, Gauntlet Seal, crowns, golds, matches, Prologue, every class) unlock on the next save. Retiring a hero keeps achievements. Hero title: `p.title` (achievement id).
+- Event hooks: `playerFight` win (First Blood, Boss Breaker on board boss rounds incl. 25, Tyrant Slayer), `cupFought` / `gauntFought` / `storyBout` wins, `playCard('me')` (Card Shark), `fate()` on Lucky Find / Merchant / Hidden Cache (Treasure Hunter), `finishMatch` top three on either podium (Podium Finish).
+- Colosseum practice (`G.arena===true`) never counts: `achOK()`, and `save()` already skips it.
+- Rival's Bane: the player never fights the board rivals directly (their fights are `simFight`), so it counts wins against rival heroes: Gauntlet duels and the Story hall challengers.
+- Old saves can't know past card plays or treasure finds, so those two counters start at 0. A save that has crafted its signature also gets Boss Breaker and Gauntlet Champion (the recipe needs a Boss Core and the Seal).
+- Tested headless (Playwright): fresh save, practice fight (no grants), 25 cards, 10 treasure tiles, boss rounds 10 and 30, circuit finish, Bronze Cup run, full Gauntlet, Story hall, signature craft, level 30, title equip + reload, old roster save (13/15 granted). No console errors. Battle code not touched. Not play-tested by hand.
+

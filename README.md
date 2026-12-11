@@ -25,6 +25,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.11.0 · 11 December 2026
+- **Achievements:** 15 to unlock (the brief's 12 plus Journal Keeper, Crystal Champion and Many Faces), shown on a new Achievements screen from the main menu, with progress bars where they count up.
+- **Titles:** every achievement earns a title. Each hero wears one, chosen from Achievements or Your heroes, and it shows on the hero card.
+- A banner slides in when one unlocks and doesn't stop play. Older saves get anything they already qualify for on first load. Colosseum practice never counts.
+
 ### 1.10.2 · 9 December 2026
 - **Cure** costs 30 MP on every class (45 with Spread); the Mage's discount still applies to its other spells.
 - **Guard Charm:** a Guardian's Bulwark shield is 35% of max HP instead of 25%. Other classes still get a 90% guard.
