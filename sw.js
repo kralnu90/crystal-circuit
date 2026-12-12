@@ -1,7 +1,8 @@
 // Crystal Circuit offline support (the game, its icons and the Google Fonts it uses).
 // The game page is fetched fresh whenever there's signal, so updates show up on their own;
 // the saved copy is only used offline. Bump VERSION if icons or the manifest change.
-const VERSION='cc-v10';
+const VERSION='cc-v11';
+const AUDIO='ccaud-1'; // sound kit cache: kept across game updates so the sounds are only ever downloaded once
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('cc-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -10,6 +11,9 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   // version.json is the update check: always ask the network, never keep a copy.
   if(url.pathname.endsWith('/version.json'))return;
+  // Sound kit: from the phone's cache when we have it, otherwise fetched once and kept.
+  // Long music plays through <audio>, which asks for byte ranges, so those are cut from the cached file.
+  if(url.origin===location.origin&&url.pathname.includes('/audio/')){e.respondWith(audio(req));return;}
   if(req.mode==='navigate'||url.pathname.endsWith('/index.html')){
     e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>{const copy=r.clone();caches.open(VERSION).then(c=>c.put('index.html',copy));return r}).catch(()=>caches.match('index.html')));
     return;
@@ -18,3 +22,14 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(r=>{const copy=r.clone();caches.open(VERSION).then(c=>c.put(req,copy));return r})));
   }
 });
+async function audio(req){
+  const c=await caches.open(AUDIO),key=req.url.split('#')[0];
+  let r=await c.match(key);
+  if(!r){try{r=await fetch(key);if(r.ok&&r.status===200)await c.put(key,r.clone());}catch(err){return new Response('',{status:504});}}
+  const range=req.headers.get('range');
+  if(!range||r.status!==200)return r;
+  const b=await r.blob(),m=/bytes=(\d*)-(\d*)/.exec(range),size=b.size;
+  let s=m&&m[1]?+m[1]:0,end=m&&m[2]?+m[2]:size-1;if(m&&!m[1]&&m[2]){s=Math.max(0,size-+m[2]);end=size-1;}
+  end=Math.min(end,size-1);if(s>end)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+size}});
+  return new Response(b.slice(s,end+1),{status:206,headers:{'Content-Type':r.headers.get('Content-Type')||b.type,'Content-Range':`bytes ${s}-${end}/${size}`,'Content-Length':''+(end-s+1),'Accept-Ranges':'bytes'}});
+}

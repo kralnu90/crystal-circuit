@@ -31,7 +31,9 @@ button.sm{padding:6px 10px;font-size:13px}
 #title h1{margin:0;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:34px;letter-spacing:3px;text-align:center;text-shadow:0 0 18px #6fd3ff,0 2px 0 #000}
 #title .sub{opacity:.8;font-size:13px;text-align:center;margin-top:-6px}
 #tbox{width:min(420px,100%);padding:14px;display:flex;flex-direction:column;gap:8px}
-#tbox .tiles,#menuIn .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#tbox .tiles,#menuIn .audBox,.audBox{display:grid;gap:6px;margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.aud{display:grid;grid-template-columns:7.5em 1fr 3em;align-items:center;gap:8px;font-size:14px;text-align:left}.aud b{text-align:right;font-size:13px}.aud input{width:100%;accent-color:#1FB5C9;height:28px}
+#menuIn .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #tbox .tiles.two,#menuIn .tiles.two{grid-template-columns:repeat(2,1fr)}
 #tbox .tile,#menuIn .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;padding:10px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#EEF1FF;font:600 12.5px/1.15 Inter,system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .12s,border-color .2s}
 #tbox .tile:active,#menuIn .tile:active{transform:scale(.96)}
@@ -319,7 +321,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.12.1';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.13.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -340,18 +342,90 @@ const THEME = {
   ms: { tap: 100, hop: 180, select: 220, play: 450, draw: 350, flip: 300, glint: [6000, 10000], sweep: 8000, sigilTurn: 90000 }
 };
 let SPD=1,TS=1; // SPD speeds up board waits (Settings > Board speed); TS is a test hook for battle time
-const SET=(()=>{try{return Object.assign({sound:true,shake:true,speed:'normal',btn:'normal',lay:{}},JSON.parse(localStorage.getItem('cc-settings'))||{});}catch(e){return{sound:true,shake:true,speed:'normal'};}})();
+const SET=(()=>{try{return Object.assign({sound:true,mv:.6,sv:.8,shake:true,speed:'normal',btn:'normal',lay:{}},JSON.parse(localStorage.getItem('cc-settings'))||{});}catch(e){return{sound:true,mv:.6,sv:.8,shake:true,speed:'normal',btn:'normal',lay:{}};}})();
 // Fight button sizes (Settings > Button size)
 const BTNSZ={small:{n:'Small',v:.85},normal:{n:'Normal',v:1},large:{n:'Large',v:1.2},xl:{n:'Extra large',v:1.4}},BTNORD=['small','normal','large','xl'];
-function applySet(){SPD=SET.speed==='fast'?2.2:1;if(!BTNSZ[SET.btn])SET.btn='normal';try{document.documentElement.style.setProperty('--bs',BTNSZ[SET.btn].v);}catch(e){}try{localStorage.setItem('cc-settings',JSON.stringify(SET));}catch(e){}}
+function applySet(){try{AUD.vol();}catch(e){}SPD=SET.speed==='fast'?2.2:1;if(!BTNSZ[SET.btn])SET.btn='normal';try{document.documentElement.style.setProperty('--bs',BTNSZ[SET.btn].v);}catch(e){}try{localStorage.setItem('cc-settings',JSON.stringify(SET));}catch(e){}}
 applySet();
 let AC=null,lastHit=0;
-function tone(f,d,type,v,when){if(!SET.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+// Old synth beeps: only used if a sound file hasn't loaded (or failed to).
+function tone(f,d,type,v,when){if(!SET.sound||!AC||AC.state!=='running')return;try{
   const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(when||0);o.type=type||'square';o.frequency.setValueAtTime(f,t);
-  g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
-const SFX={hit:big=>{const n=performance.now();if(n-lastHit<45)return;lastHit=n;tone(big?620:340,.06,'square',.045);tone(120,.09,'triangle',.05);},
-  hurt:()=>tone(150,.13,'sawtooth',.04),dice:()=>{tone(900,.03,'square',.03);tone(700,.03,'square',.03,.05);},card:()=>[520,780].forEach((f,i)=>tone(f,.08,'triangle',.04,i*.06)),
-  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.13,'square',.04,i*.09)),lose:()=>[392,311,247].forEach((f,i)=>tone(f,.18,'triangle',.05,i*.12)),trap:()=>tone(90,.25,'sawtooth',.06)};
+  g.gain.setValueAtTime((v||.05)*SET.sv,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
+/* ---------------- AUDIO (sound kit) ----------------
+   No streaming: every sound effect is downloaded once while the menu is up, decoded into memory when the
+   player first taps, and played from memory after that, so there's no delay mid-game. Files are cached on
+   the phone (cache 'ccaud-1', kept across game updates), so after the first visit nothing is downloaded again.
+   Each browser gets one format: .ogg (Chrome, Firefox, Android) or .m4a (Safari, iPhone).
+   AUD_HAVE lists the files in audio/. Music tracks not listed simply stay silent until they're added. */
+// Only the free (CC0) sounds are in the public repo for now. The paid Humble sounds are encoded and ready but held back
+// (see NOTES.md, 1.13.0): to add them, put their files in audio/ and add their names here. Anything not listed falls back to the old beeps or stays silent.
+const AUD_HAVE=['enemy_hurt','enemy_die','enemy_roar','essence_drop','gem_socket'];
+// Music: buf = short loop decoded into memory (gapless); long tracks play through an <audio> element instead,
+// so a 4-minute track doesn't sit in the phone's memory. Missing: cosmic_theme, board_calm, board_tense, battle, boss_battle, gauntlet, colosseum_crowd_loop (over the Drive download limit).
+const MUSIC={title:{f:'cosmic_theme'},jingle:{f:'main_menu',buf:1,once:1},calm:{f:'board_calm'},tense:{f:'board_tense'},battle:{f:'battle'},boss:{f:'boss_battle'},
+  colo:{f:'colosseum',buf:1},crowd:{f:'colosseum_crowd_loop',amb:1},gaunt:{f:'gauntlet'},shop:{f:'shop',buf:1}};
+const AUD={ext:'ogg',raw:{},buf:{},voices:{},last:{},cur:null,amb:null,tr:{},ready:false,
+  init(){try{const a=document.createElement('audio');this.ext=a.canPlayType('audio/ogg; codecs="vorbis"')?'ogg':'m4a';}catch(e){this.ext='m4a';}
+    // fetch every sound effect now (from the phone's cache after the first visit); decoding waits for the first tap
+    const sfx=AUD_HAVE.filter(n=>!Object.values(MUSIC).some(m=>m.f===n&&!m.buf));
+    sfx.forEach(n=>{this.raw[n]=fetch(this.url(n)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);});
+    const unlock=()=>{this.unlock();};['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+    document.addEventListener('visibilitychange',()=>{if(!AC)return;try{document.hidden?AC.suspend():AC.resume();}catch(e){}});
+    setInterval(()=>this.auto(),400);},
+  url(n){return 'audio/'+n+'.'+this.ext;},
+  unlock(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();this.out=AC.createGain();this.out.connect(AC.destination);
+      this.sfxG=AC.createGain();this.musG=AC.createGain();this.sfxG.connect(this.out);this.musG.connect(this.out);this.vol();
+      const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0); // iPhone: a silent sound inside the tap opens the audio
+      for(const n in this.raw)this.decode(n);}
+    if(AC.state!=='running'&&!document.hidden)AC.resume();}catch(e){}},
+  decode(n){if(this.buf[n]!==undefined||!AC)return;const p=this.raw[n]||(this.raw[n]=fetch(this.url(n)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));this.buf[n]=0;
+    p.then(ab=>{if(!ab){this.buf[n]=null;return;}return new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no)).then(b=>{this.buf[n]=b;},()=>{this.buf[n]=null;});});},
+  vol(){if(!AC)return;const t=AC.currentTime;this.out.gain.setTargetAtTime(SET.sound?1:0,t,.05);this.sfxG.gain.setTargetAtTime(SET.sv,t,.05);this.musG.gain.setTargetAtTime(SET.mv*.7,t,.05);},
+  // play(name,{v:volume,r:rate,gap:min ms between repeats,max:voices at once}); returns false if it couldn't (then the caller can beep)
+  play(n,o){o=o||{};if(!SET.sound||!AC||AC.state!=='running')return true;const b=this.buf[n];if(!b)return false;
+    const now=performance.now();if(o.gap&&now-(this.last[n]||0)<o.gap)return true;this.last[n]=now;
+    const vs=(this.voices[n]=(this.voices[n]||[]).filter(s=>!s.done));if(vs.length>=(o.max||4)){try{vs[0].stop();}catch(e){}}
+    try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=(o.r||1)*(o.jit?1+(Math.random()-.5)*o.jit:1);g.gain.value=o.v==null?1:o.v;
+      s.connect(g).connect(this.sfxG);s.onended=()=>{s.done=true;};s.start(AC.currentTime+(o.d||0));vs.push(s);}catch(e){}return true;},
+  // music: crossfades to the named track ('' = silence)
+  music(k){if(this.cur===k)return;const old=this.tr[this.cur];this.cur=k;if(old)this.fade(old,0,.6,true);if(!k)return;const M=MUSIC[k];if(!M||!AUD_HAVE.includes(M.f))return;this.start(k,M);},
+  ambient(k){if(this.amb===k)return;const old=this.tr['a:'+this.amb];if(old)this.fade(old,0,.8,true);this.amb=k;if(!k)return;const M=MUSIC[k];if(M&&AUD_HAVE.includes(M.f))this.start('a:'+k,M);},
+  start(key,M){if(!AC)return;const g=AC.createGain();g.gain.value=0;g.connect(this.musG);const T={g};this.tr[key]=T;
+    if(M.buf){this.decode(M.f);const go=()=>{if(this.tr[key]!==T)return;const b=this.buf[M.f];if(b===0){setTimeout(go,150);return;}if(!b)return;
+        const s=AC.createBufferSource();s.buffer=b;s.loop=!M.once;s.connect(g);s.start();T.s=s;this.fade(T,1,.5);if(M.once)s.onended=()=>{if(this.tr[key]===T){delete this.tr[key];this.cur=null;}};};go();}
+    else{const a=new Audio();a.src=this.url(M.f);a.loop=true;a.preload='auto';try{AC.createMediaElementSource(a).connect(g);}catch(e){}T.a=a;a.play().then(()=>this.fade(T,1,.8)).catch(()=>{});}},
+  fade(T,to,sec,kill){try{const t=AC.currentTime;T.g.gain.cancelScheduledValues(t);T.g.gain.setValueAtTime(T.g.gain.value,t);T.g.gain.linearRampToValueAtTime(to,t+sec);}catch(e){}
+    if(kill){for(const k in this.tr)if(this.tr[k]===T)delete this.tr[k];setTimeout(()=>{try{T.s&&T.s.stop();}catch(e){}if(T.a){T.a.pause();T.a.src='';}try{T.g.disconnect();}catch(e){}},sec*1000+80);}},
+  // which music fits what's on screen right now (checked a few times a second, so no screen needs its own hook)
+  want(){if(G.scene==='title'){const v=G.view;return (v==='arena'||v==='cup'||v==='gaunt')?'colo':(this.jingled?'title':'jingle');}
+    if(G.scene==='battle'&&B){if(G.arena==='gaunt')return 'gaunt';if(G.arena==='cup'||G.arena===true)return 'colo';return B.en.some(e=>e.b.boss)?'boss':'battle';}
+    if(G.shop)return 'shop';if(G.m)return G.m.round>=21?'tense':'calm';return 'title';},
+  auto(){if(!AC||AC.state!=='running')return;let k=this.want();
+    if(G.scene==='battle'&&B&&B.over)k=''; // a fight just ended: the victory/defeat sting plays over silence
+    if(this.cur==='jingle'&&this.tr.jingle&&k==='title')return; // let the menu jingle finish first
+    if(k==='jingle')this.jingled=1;
+    this.music(k);this.ambient(G.scene==='battle'&&B&&!B.over&&G.arena==='cup'?'crowd':'');},
+  // cache every file for this browser's format in the background, so the whole kit works offline
+  cacheAll(){try{if(!('caches' in window))return;const go=()=>caches.open('ccaud-1').then(c=>Promise.all(AUD_HAVE.map(n=>{const u=this.url(n);return c.match(u).then(h=>h||c.add(u).catch(()=>{}));})));
+    ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:8000}):setTimeout(go,4000);}catch(e){}}
+};
+// Sound effects used around the game. Each falls back to the old beep if its file is missing.
+const SFX={hit:big=>{const n=performance.now();if(n-lastHit<45)return;lastHit=n;if(!AUD.play('hit_impact',{v:big?1:.75,jit:.12,max:3})){tone(big?620:340,.06,'square',.045);tone(120,.09,'triangle',.05);}if(big)AUD.play('enemy_hurt',{v:.6,gap:120,jit:.1});},
+  hurt:()=>{if(!AUD.play('hit_impact',{r:.72,v:.9,gap:60}))tone(150,.13,'sawtooth',.04);},
+  dice:()=>{if(!AUD.play('dice_roll',{jit:.08})){tone(900,.03,'square',.03);tone(700,.03,'square',.03,.05);}},
+  card:()=>{if(!AUD.play('card_play'))[520,780].forEach((f,i)=>tone(f,.08,'triangle',.04,i*.06));},
+  win:()=>{if(!AUD.play('victory'))[523,659,784,1047].forEach((f,i)=>tone(f,.13,'square',.04,i*.09));},
+  lose:()=>{if(!AUD.play('player_wipe'))[392,311,247].forEach((f,i)=>tone(f,.18,'triangle',.05,i*.12));},
+  trap:()=>{if(!AUD.play('trap_sprung'))tone(90,.25,'sawtooth',.06);},
+  play:(n,o)=>AUD.play(n,o)};
+const SND=(n,o)=>AUD.play(n,o);
+// Sounds for pop-up cards, picked by title (a card's title says what just happened)
+const CARDSND=[[/^Encounter!/,'encounter_alert'],[/^(Trap!|Ambush!)/,'trap_sprung'],[/^(Lucky Find|Hidden Cache)/,'chest_open',.8],[/^Supplies/,'essence_drop'],
+  [/^(Healing Spring|Sanctuary)/,'heal_spell',.7],[/^Hero's Echo/,'gem_fill_up',.8],[/^A Trick Up Your Sleeve/,'card_draw'],[/^(Wandering Merchant|Merchant's Rest)/,'shop_buy',.8],
+  [/^The Circuit Ends|^Prologue complete|^Chapter \d+ complete/,'board_finish_fanfare'],[/^Round \d+: /,'boss_warning_loop'],[/^Skipped!/,'skip_play'],[/^Pass the Buck/,'pass_the_buck'],
+  [/^Claim a Rival Card/,'rare_card_drop',.8],[/ plays .+!$/,'card_cosmic_slam']];
+function cardSnd(title){for(const [re,n,v] of CARDSND)if(re.test(title)){SND(n,{v:v||1});if(n==='boss_warning_loop')SND(n,{d:1.95});return;}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms/SPD));
 const fmt=n=>n>=10000?(n/1000).toFixed(0)+'k':n>=1000?(n/1000).toFixed(1)+'k':''+Math.round(n);
 
@@ -755,7 +829,7 @@ function achHero(p,a,quiet){if(!p)return[];const got=[],g=id=>{if(achGive(id,qui
   return got;}
 function achSweep(){const a=loadAll(),got=[];a.slots.forEach(x=>got.push(...achHero(x.p,a,true)));
   if(got.length===1){achQ.push(got[0]);achShow();}else if(got.length>1){achQ.push({many:got.length});achShow();}}
-function achShow(){if(achBusy||!achQ.length)return;achBusy=true;const id=achQ.shift(),el=$('achT');
+function achShow(){if(achBusy||!achQ.length)return;achBusy=true;SND('rare_card_drop',{v:.6});const id=achQ.shift(),el=$('achT');
   if(id.many)el.innerHTML=`<b>🏆 ${id.many} achievements unlocked</b><small>Earned on your past adventures · see Achievements</small>`;
   else{const A=ACHI[id];el.innerHTML=`<b>${A.ico} Achievement unlocked — ${A.n}</b><small>Title earned: ${A.t}</small>`;}
   el.classList.add('on');clearTimeout(achT);achT=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{achBusy=false;achShow();},400);},3200);}
@@ -814,10 +888,11 @@ async function moveTok(i,steps,dir,delay,warp){
   if(warp){G.beam[i]=1;delay=45;}
   try{
   for(let k=0;k<steps;k++){
-    who.pos=(who.pos+dir+n)%n;who.dist+=dir;G.hops[i]=1;if(dir>0&&who.pos===0)lapBonus(i);await sleep(delay);
+    who.pos=(who.pos+dir+n)%n;who.dist+=dir;G.hops[i]=1;SND('pawn_move',{v:i===0?.8:.35,jit:.15,max:2});if(dir>0&&who.pos===0)lapBonus(i);await sleep(delay);
     const ti=m.traps.findIndex(t=>t.pos===who.pos&&t.owner!==key&&t.id!=='ambush');
     if(ti>=0){const t=m.traps.splice(ti,1)[0];await trapHit(t,key,i);if(t.id==='sticky')return t;}
   }
+  if(i===0)SND('pawn_land_crystal',{v:.8});
   return null;
   }finally{if(warp){G.beam[i]=0;const p=G.tokPos[i];if(p)burst(p[0],p[1],THEME.gem.amethyst.core,18);}setTimeout(()=>{if(G.dir[i]===dir)G.dir[i]=1;},700);}
 }
@@ -883,7 +958,7 @@ let cardRes=null;
 function card(title,html,btns){
   const rb=REPCARD&&LASTREP?'<button class="sm repIn" data-act="repShow">📊 Battle report</button>':'';REPCARD=false;
   $('cardIn').innerHTML=`<h2>${title}</h2>${rb}${html}<div class="btns">${btns.map(b=>`<button class="${b[2]||''}" data-act="card" data-arg="${b[1]}">${b[0]}</button>`).join('')}</div>`;
-  $('card').classList.remove('hidden');
+  $('card').classList.remove('hidden');cardSnd(title);
   return new Promise(r=>{cardRes=r;});
 }
 const OK=[['Continue','ok']];
@@ -930,7 +1005,7 @@ async function aiTurn(r){
   await aiCards(r,k);
   let again=true,g=0;
   while(again&&g++<3){
-    const a=rnd(1,6),b=rnd(1,6);again=a===b;$('d1').textContent=DIE(a);$('d2').textContent=DIE(b);
+    const a=rnd(1,6),b=rnd(1,6);again=a===b;$('d1').textContent=DIE(a);$('d2').textContent=DIE(b);SND('dice_roll_single',{v:.45,jit:.1});
     let steps=a+b,dir=1,note='';const warp=ps.warp;
     if(ps.warp){steps=toShop(r.pos);note=' - WARP';}
     else{if(ps.mod>0)note+=` +${ps.mod}`;if(ps.slow)note+=` (slowed -${ps.slow})`;steps=Math.max(1,steps+ps.mod-ps.slow);if(ps.rev){dir=-1;note+=' - REVERSED';}}
@@ -974,7 +1049,7 @@ async function bossRound(bs){
   await card(`Rivals vs ${bs.n}`,`<div class="pod">${h}</div>${tq}`,OK);
 }
 async function fate(tile){
-  $('cardIn').innerHTML=`<h2>Fate Die</h2><div class="d12" id="d12">?</div><p>${tile.biome.n}</p>`;$('card').classList.remove('hidden');
+  $('cardIn').innerHTML=`<h2>Fate Die</h2><div class="d12" id="d12">?</div><p>${tile.biome.n}</p>`;$('card').classList.remove('hidden');SND('tile_reveal_shimmer',{v:.7});
   for(let i=0;i<11;i++){$('d12').textContent=rnd(1,12);await sleep(60);}
   const fr=fateRoll(G.m.ps),n=fr.n;
   const f=storyF(n)||FATE[n],p=G.p,m=G.m,st=S();const die=`<div class="d12 ${f.t==='fight'?'fight':''}">${n}</div>${fr.notes.length?`<p><small>${fr.notes.join(' · ')}</small></p>`:''}`;
@@ -1020,7 +1095,7 @@ function initCards(m){
   const ar=shuffle(Object.keys(RDECKS));
   m.riv.forEach((r,i)=>{if(!r.arch)r.arch=ar[i%ar.length];if(!r.ps){r.ps=newPS(RDECKS[r.arch].cards);drawUp(r.ps);}});
 }
-function drawUp(ps){while(ps.hand.length<HAND){if(!ps.deck.length){if(!ps.disc.length)break;ps.deck=shuffle(ps.disc);ps.disc=[];}ps.hand.push(ps.deck.pop());}}
+function drawUp(ps){while(ps.hand.length<HAND){if(!ps.deck.length){if(!ps.disc.length)break;ps.deck=shuffle(ps.disc);ps.disc=[];if(G.m&&ps===G.m.ps)SND('deck_reshuffle');}ps.hand.push(ps.deck.pop());}}
 function discardDraw(ps,c){const i=ps.hand.indexOf(c);if(i<0)return null;ps.hand.splice(i,1);ps.disc.push(c);ps.discUsed=true;
   if(!ps.deck.length&&ps.disc.length>1){const keep=ps.disc.pop();ps.deck=shuffle(ps.disc);ps.disc=[keep];}
   const n=ps.deck.pop();if(n)ps.hand.push(n);return n;}
@@ -1066,7 +1141,7 @@ function hostile(src,tgt,id,label){
 }
 async function playCard(key,c,tgt,choice){
   const m=G.m,A=AG(key),ps=A.ps,C=CARDS[c.id],me=key==='me',who=me?'You':A.n,ply=me?'play':'plays';
-  const i=ps.hand.indexOf(c);if(i<0)return;if(me){SFX.card();achAdd('cards');}ps.hand.splice(i,1);if(!c.t)ps.disc.push(c);ps.plays++; // temporary cards are spent for good
+  const i=ps.hand.indexOf(c);if(i<0)return;if(me){achAdd('cards');SND(c.id==='reverse'?'reverse_play':c.id==='skip'?'skip_play':(C.k==='hostile'||C.k==='hostile-all')?'card_cosmic_slam':C.k==='trap'?'card_discard':'card_play');}ps.hand.splice(i,1);if(!c.t)ps.disc.push(c);ps.plays++; // temporary cards are spent for good
   let msg='',atMe=false;
   if(C.k==='move'){ps.mod+=C.v;msg=`${who} ${ply} ${C.n}: +${C.v} to the next roll`;}
   else if(C.k==='pace'){ps.mod+=choice;msg=`${who} ${ply} Pace: ${choice>0?'+':''}${choice} to the next roll`;}
@@ -1076,7 +1151,7 @@ async function playCard(key,c,tgt,choice){
   else if(C.k==='buff'){ps.buf[c.id]=true;msg=`${who} ${ply} ${C.n} for the next fight`;}
   else if(C.k==='def'){ps[c.id]=true;msg=`${who} ${ply} ${C.n}`;}
   else if(C.k==='trap'){m.traps.push({pos:me?m.pos:A.r.pos,id:c.id,owner:key,round:m.round});msg=me?`${C.n} hidden on this tile`:'';} // rivals' traps are secret
-  else if(C.k==='hostile'){msg=hostile(key,tgt,c.id);atMe=tgt==='me';}
+  else if(C.k==='hostile'){msg=hostile(key,tgt,c.id);atMe=tgt==='me';if((me||atMe)&&(HOSTRES.blocked||HOSTRES.bounced))SND('card_counter',{d:.35});}
   else if(C.k==='hostile-all'){const ts=['me',0,1,2].filter(t=>t!==key&&AG(t).ps.wary!==m.round&&(t==='me'||!m.riv[t].out));atMe=ts.includes('me');msg=`${who} ${ply} TIME STOP! `+ts.map(t=>hostile(key,t,'skip','Time Stop')).join(' ');}
   let q='';if(!me&&chatOn()&&!m.story){const r=A.r,arch=r.arch,k=+key;
     if(C.k==='hostile'&&(HOSTRES.blocked||HOSTRES.bounced)){const L=LINES[arch]&&LINES[arch].countered;if(atMe)q=rquote(r,line(r.n+':'+arch,L));else rivSay(k,'countered',null,L);}
@@ -1110,7 +1185,7 @@ async function trapHit(t,key,i){ // someone ran into a hidden trap
   if(t.id==='snare'){if(V.me){const st=S();G.p.hp=Math.max(1,G.p.hp-Math.round(st.maxhp*.2));}else V.r.hpf=Math.max(.05,V.r.hpf-.2);}
   const what=t.id==='sticky'?'stopped dead':t.id==='snare'?'cut for 20% HP':'ambushed';
   const tq=V.me&&O.r&&O.r.arch==='trapper'&&chatOn()&&!m.story?rquote(O.r,line(O.n+':trapper',LINES.trapper.trapSprung,{target:heroCall()})):'';if(!V.me)trapTalk(t.owner,key);
-  if(V.me){SFX.trap();}if(V.me)await card('Trap!',`${tq}<p>You're ${what} by a hidden ${C.n}!</p>`,[['Ouch','ok']]);
+  if(V.me)await card('Trap!',`${tq}<p>You're ${what} by a hidden ${C.n}!</p>`,[['Ouch','ok']]);
   else{toast(t.owner==='me'?`Your ${C.n} catches ${V.n}!`:`${V.n} is ${what} by a hidden trap!`);await sleep(900);}
 }
 function trapTalk(owner,vk){ // a rival is caught: the victim complains, or a Trapper owner gloats
@@ -1176,9 +1251,9 @@ function startBattle(spec,tile,buf){ULTKO=false;
   setTimeout(applyLayout,0);$('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellMp(g,B.st)} MP</small></button>`).join('');
   $('bSkill').textContent=B.st.cls.skill.n;hc.lr=undefined;if(!G.p.tips){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, use magic. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
   inp.atk=inp.guard=inp.dodgeP=false;inp.joy=null;B.obj=null;$('obj').classList.add('hidden');storyBattle(spec);
-  setScene('battle');toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
+  setScene('battle');if(G.arena)SND('fight_bell',{v:.6});if(B.en.some(e=>e.b.boss))SND('enemy_roar',{d:.25});toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
 }
-function endBattle(win){if(!B||B.over)return;if(!win){const v=B.en.find(e=>e.b.hero&&e.hp>0);if(v){v.bark=null;bark(v,'victory');}}if(win)objWin();B.over=true;B.win=win;(win?SFX.win:SFX.lose)();repKeep(win);
+function endBattle(win){if(!B||B.over)return;if(!win){const v=B.en.find(e=>e.b.hero&&e.hp>0);if(v){v.bark=null;bark(v,'victory');}}if(win)objWin();B.over=true;B.win=win;(win?SFX.win:SFX.lose)();if(G.arena==='cup'||G.arena===true)SND(win?'colosseum_cheer':'colosseum_boo',{v:.5});repKeep(win);
   setTimeout(()=>{const b=B;B=null;REPCARD=true;if(G.arena){arenaDone(b,win);return;}$('obj').classList.add('hidden');setScene('board');b.resolve({win,en:b.en});},(win?1100:1500)/SPD);}
 // Gauntlet objectives: one per fight, shown as a banner. Complete it and win to earn essence.
 const OBJ={first:{n:'Land the first strike'},nohit:{n:"Don't take any damage"},stagger:{n:'Stagger an opponent'},limit:{n:'Finish with a Limit Break'},
@@ -1187,7 +1262,7 @@ function objEv(ev){const o=B&&B.obj;if(!o||o.st!=='live'||B.over)return;const id
   if(id==='first'){if(ev==='hit')o.st='done';else if(ev==='hurt')o.st='fail';}
   else if(id==='nohit'&&ev==='hurt')o.st='fail';else if(id==='noitem'&&ev==='item')o.st='fail';else if(id==='stagger'&&ev==='stagger')o.st='done';
   else if((id==='skill'&&ev==='skill')||(id==='weak'&&ev==='weak')||(id==='guard'&&ev==='guard')){if(++o.n>=OBJ[id].need)o.st='done';}
-  else return;objDraw();if(o.st==='done'){SFX.win();floater(B.pl.x,B.pl.y-60,'OBJECTIVE!','#22D39A',true);}}
+  else return;objDraw();if(o.st==='done'){SND('gauntlet_objective',{v:.8});floater(B.pl.x,B.pl.y-60,'OBJECTIVE!','#22D39A',true);}}
 function objWin(){const o=B.obj;if(!o||o.st!=='live')return;const id=o.id;
   if(id==='nohit'||id==='noitem'||(id==='fast'&&B.t<=45)||(id==='limit'&&B.limKill))o.st='done';else o.st='fail';objDraw();}
 function objDraw(){const o=B&&B.obj,el=$('obj');if(!o){el.classList.add('hidden');return;}el.classList.remove('hidden');const O=OBJ[o.id];
@@ -1214,23 +1289,23 @@ function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (element
   SFX.hit(weak||crit);floater(e.x,e.y-e.r-10,d,weak?'#ffd84a':res?'#8a93b8':el?EL[el].c:'#fff',weak);spark(e.x,e.y,el?EL[el].c:'#fff',5,160);
   if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);if(e.st!=='ult'){e.st='chase';e.t=1;}e.gT=0;objEv('stagger');B.rep.stag++;floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
   if(e.hp>0&&e.b.hero)bark(e,'hurt',.2);
-  if(e.hp<=0){e.hp=0;e.dead=.4;if(e.b.hero){e.bark=null;bark(e,'defeat');}B.rep.kills++;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(Math.min(st.maxmp*MPKILL,st.maxmp-G.p.mp));repAdd(B.rep.mpGain,'kill',m);G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
+  if(e.hp<=0){e.hp=0;e.dead=.4;SND('enemy_die',{v:.8,jit:.1});if(e.b.hero){e.bark=null;bark(e,'defeat');}B.rep.kills++;B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(Math.min(st.maxmp*MPKILL,st.maxmp-G.p.mp));repAdd(B.rep.mpGain,'kill',m);G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
 }
 function hurtPlayer(raw,src,el,ranged){
   el=el||(src&&src.el);
   const p=B.pl,st=B.st;if(B.over||p.inv>0||p.jumpT>0)return;
   let d=Math.max(1,raw-st.def*0.5);
   if(p.guard&&B.t-p.gStart<.25){ // PERFECT GUARD: tapped guard just before the hit
-    objEv('guard');B.rep.perfect++;floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);p.inv=.25;
+    objEv('guard');B.rep.perfect++;SND('guard_block',{r:1.3});floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);p.inv=.25;
     if(src&&src.hp>0){src.stag+=src.b.boss?25:45;if(st.cls.reflect){B.rsrc='counter';hitEnemy(src,raw*2+st.def,null,30,300,0,0);B.rsrc=null;}}return;}
   const rs=el&&st.res.includes(el);if(rs)d*=.5;
-  if(p.guard){objEv('guard');B.rep.guards++;B.rep.blocked+=Math.round(d*(1-st.guard));d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0){B.rsrc='counter';hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);B.rsrc=null;}}
+  if(p.guard){objEv('guard');B.rep.guards++;SND('guard_block',{v:.8,gap:80});B.rep.blocked+=Math.round(d*(1-st.guard));d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0){B.rsrc='counter';hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);B.rsrc=null;}}
   d=Math.max(1,Math.round(d*(B.takeMul||1)*(B.prayT>0?PRAY.take:1)));
   if(B.bulT>0){const h=Math.round(d*BULW.heal);if(h>0){healHP('bulwark',h);floater(p.x+18,p.y-30,'+'+h,'#8dffb0');}
     if(B.bulS>0){const ab=Math.min(B.bulS,d);B.bulS-=ab;d-=ab;repAdd(B.rep.shield,'bulS',ab);floater(p.x,p.y-46,'-'+ab+' bulwark','#7fe3ff');if(d<=0){p.inv=.18;return;}}}
   if(B.shield>0){const ab=Math.min(B.shield,d);B.shield-=ab;d-=ab;repAdd(B.rep.shield,'barrier',ab);floater(p.x,p.y-46,'-'+ab+' shield','#7fe3ff');if(d<=0){p.inv=.18;return;}}
   if(st.thorns&&src&&src.hp>0&&!ranged){B.rsrc='counter';hitEnemy(src,raw*.35,null,6,0,0,0);B.rsrc=null;}
-  SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;repAdd(B.rep.taken,ranged?'shot':src?'close':'area',Math.min(d,G.p.hp));G.p.hp-=d;p.hurt=.2;p.inv=.18;B.shake=p.guard?3:8;
+  if(!p.guard)SFX.hurt();objEv('hurt');B.taken=(B.taken||0)+d;repAdd(B.rep.taken,ranged?'shot':src?'close':'area',Math.min(d,G.p.hp));G.p.hp-=d;p.hurt=.2;p.inv=.18;B.shake=p.guard?3:8;
   floater(p.x,p.y-20,rs?d+' resist':d,rs?EL[el].c:'#ff7b7b');gainLimit(d/st.maxhp*90+(p.guard?4:0));
   if(G.p.hp<=0){G.p.hp=0;endBattle(false);}
 }
@@ -1239,7 +1314,7 @@ function swingHit(){
   for(const e of B.en){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>reach+e.r)continue;
     const dot=d<e.r?1:(dx*p.fx+dy*p.fy)/d;if(dot<cosA)continue;
     hitEnemy(e,st.str*A.dmg*(fin?1.7:1)*rf(.9,1.1),st.wEl,fin?16:8*A.dmg,fin?600:250,p.fx,p.fy,true);any=true;}
-  if(any){gainLimit(fin?6:3*A.dmg);if(fin)B.shake=5;}
+  if(any){gainLimit(fin?6:3*A.dmg);if(fin)B.shake=5;SND(fin?'sword_slash':'sword_strike',{v:.75,jit:.1,max:2});}else SND('whoosh',{v:.45,jit:.15,max:2});
   B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(p.fy,p.fx),r:reach,w:Math.acos(clamp(cosA,-1,1)),t:.16,T:.16,fin,c:st.wEl?EL[st.wEl].c:null});
 }
 function aoe(x,y,r,dmg,el,stag,kb){for(const q of B.en){const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy)||1;if(d<r+q.r)hitEnemy(q,dmg,el,stag,kb,dx/d,dy/d);}}
@@ -1256,7 +1331,7 @@ function skill(){
   else if(id==='jump'){p.jumpT=.7;p.jx=e?e.x:p.x;p.jy=e?e.y:p.y;p.atkT=0;p.lungeT=0;p.atkHit=true;}
   else if(id==='bulwark'){B.bulS=Math.round(st.maxhp*(st.acc==='charm'?BULW.charm:BULW.shield));B.bulT=BULW.t;floater(p.x,p.y-48,'BULWARK','#7fe3ff',true);B.fx.push({k:'ring',x:p.x,y:p.y,r:60,t:.45,T:.45,c:'#7fe3ff'});spark(p.x,p.y,'#7fe3ff',16,160);B.shake=4;if(st.sig){B.reflT=BULW.refl;floater(p.x,p.y-64,'REFLECT','#ffe9a8',true);}}
   B.rsrc=null;B.rep.skills++;B.rep.ev.push([B.t,'skill']);p.skCd=C.skill.cd*PACE.skill;
-  gainLimit(5);objEv('skill');p.skAnim=.4;
+  SND(id==='prayer'?'heal_spell':id==='bulwark'?'gem_link':id==='jump'?'whoosh':'charged_special',{v:.9});gainLimit(5);objEv('skill');p.skAnim=.4;
 }
 // MP a spell costs you: Spread adds 50%, the Mage pays only its class share (mpCost), except for Cure.
 const spellMp=(id,st)=>Math.round(GEMS[id].mp*(st.spread.includes(id)?1.5:1)*(id==='cure'?1:(st.cls.mpCost||1))); // Cure is full price on every class
@@ -1270,14 +1345,14 @@ function cast(i){
   else{let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
     const a0=Math.atan2(dy,dx),used=new Set([e]);for(const o of spr?[-.35,0,.35]:[0]){let tgt=e;if(spr&&o){tgt=B.en.filter(q=>q.hp>0&&!used.has(q)).sort((a,b)=>Math.abs(Math.atan2(a.y-p.y,a.x-p.x)-a0-o)-Math.abs(Math.atan2(b.y-p.y,b.x-p.x)-a0-o))[0]||e;used.add(tgt);}
       B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard',rs:id});}}
-  B.rsrc=null;B.rep.mpUse+=mp;repAdd(B.rep.casts,id,1);P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
+  SND(id==='cure'?'heal_spell':g.el==='fire'?'fire_spell':g.el==='ice'?'ice_beam':g.el==='bolt'?'lightning_spell':g.el==='wind'?'whoosh':'spell_cast',{v:.85});B.rsrc=null;B.rep.mpUse+=mp;repAdd(B.rep.casts,id,1);P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
 }
 function limitBreak(){
-  if(!B||B.over||G.p.limit<100||B.pl.jumpT>0)return;const p=B.pl,st=B.st;G.p.limit=0;p.inv=.9;B.shake=14;
+  if(!B||B.over||G.p.limit<100||B.pl.jumpT>0)return;const p=B.pl,st=B.st;G.p.limit=0;p.inv=.9;B.shake=14;SND('card_cosmic_slam');SND('charged_special',{r:.8});
   B.fx.push({k:'ring',x:p.x,y:p.y,r:240,t:.5,T:.5,c:'#ffd66d'});floater(p.x,p.y-44,'CRYSTAL BURST','#ffd66d',true);
   B.inLimit=true;B.rsrc='limit';aoe(p.x,p.y,240,Math.max(st.str,st.mag)*3.5,null,45,700);B.rsrc=null;B.inLimit=false;B.rep.ev.push([B.t,'limit']);
 }
-function useItem(k){const P0=G.p,IT=['potion','hipot','ether','elixir'],was=IT.map(i=>P0[i]||0),c0=was.reduce((a,b)=>a+b,0);useItem0(k);const now=IT.map(i=>P0[i]||0);if(B&&now.reduce((a,b)=>a+b,0)<c0){objEv('item');if(B.rep){const u=IT.find((i,j)=>now[j]<was[j])||k;repAdd(B.rep.items,u,1);B.rep.ev.push([B.t,'heal']);}}} // logs the item actually used (Potion falls back to Hi-Potion)
+function useItem(k){const P0=G.p,IT=['potion','hipot','ether','elixir'],was=IT.map(i=>P0[i]||0),c0=was.reduce((a,b)=>a+b,0);useItem0(k);const now=IT.map(i=>P0[i]||0);if(now.reduce((a,b)=>a+b,0)<c0)SND('heal_spell',{v:.6,r:1.2});if(B&&now.reduce((a,b)=>a+b,0)<c0){objEv('item');if(B.rep){const u=IT.find((i,j)=>now[j]<was[j])||k;repAdd(B.rep.items,u,1);B.rep.ev.push([B.t,'heal']);}}} // logs the item actually used (Potion falls back to Hi-Potion)
 // Healing limit per fight: 4 Potions and 1 Hi-Potion. Between fights (menus, Cups) there's no limit.
 const HEALCAP={lo:4,hi:1};
 const healsLeft=(P,b)=>({lo:Math.min(P.potion,b?HEALCAP.lo-b.heals.lo:P.potion),hi:Math.min(P.hipot||0,b?HEALCAP.hi-b.heals.hi:(P.hipot||0))});
@@ -1322,17 +1397,17 @@ function upPlayer(dt){
   if(st.regen&&P.hp>0)P.hp=Math.min(st.maxhp,P.hp+st.maxhp*.004*dt);
   if(p.jumpT>0){ // Lancer's Jump: untouchable in the air, then crash down on the target
     p.jumpT-=dt;const k=Math.min(1,dt*6);p.x+=(p.jx-p.x)*k;p.y+=(p.jy-p.y)*k;inp.dodgeP=false;
-    if(p.jumpT<=0){p.x=p.jx;p.y=p.jy;const jr=st.sig?155:115;B.fx.push({k:'ring',x:p.x,y:p.y,r:jr,t:.3,T:.3,c:st.sig?'#ffd66d':st.cls.c});B.rsrc='skill';aoe(p.x,p.y,jr,st.str*3.6,null,st.sig?100:35,600);B.rsrc=null;B.shake=10;p.inv=.3;}
+    if(p.jumpT<=0){p.x=p.jx;p.y=p.jy;const jr=st.sig?155:115;B.fx.push({k:'ring',x:p.x,y:p.y,r:jr,t:.3,T:.3,c:st.sig?'#ffd66d':st.cls.c});B.rsrc='skill';aoe(p.x,p.y,jr,st.str*3.6,null,st.sig?100:35,600);B.rsrc=null;B.shake=10;SND('jump_land');p.inv=.3;}
     return;
   }
   if(p.dodgeT<=0)p.chi=null;
   const wasG=p.guard;p.guard=inp.guard&&p.dodgeT<=0&&p.atkT<=0;if(p.guard&&!wasG)p.gStart=B.t;
-  if(inp.dodgeP){inp.dodgeP=false;if(p.dodgeCd<=0&&p.dodgeT<=0){p.dx=ml>.2?nx:p.fx;p.dy=ml>.2?ny:p.fy;p.dodgeT=.22;B.rep.dodges++;p.inv=Math.max(p.inv,.26);p.dodgeCd=1.1*st.dodgeB/st.cls.spd;p.atkT=0;p.lungeT=0;p.atkHit=true;p.guard=false;}}
+  if(inp.dodgeP){inp.dodgeP=false;if(p.dodgeCd<=0&&p.dodgeT<=0){p.dx=ml>.2?nx:p.fx;p.dy=ml>.2?ny:p.fy;p.dodgeT=.22;B.rep.dodges++;SND('dodge',{v:.7});p.inv=Math.max(p.inv,.26);p.dodgeCd=1.1*st.dodgeB/st.cls.spd;p.atkT=0;p.lungeT=0;p.atkHit=true;p.guard=false;}}
   if(inp.atk&&p.atkCd<=0&&p.dodgeT<=0&&!p.guard){
     const e=nearest(),shot=A.type==='shot';
     if(e){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;if(shot||d<270){p.fx=dx/d;p.fy=dy/d;if(!shot&&d>e.r+A.reach-16)p.lungeT=Math.min(.16,(d-e.r-A.reach+26)/520);}}
     if(shot){const pb=A.close&&e&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+70; // point-blank: the bow can't be drawn fully
-      B.pr.push({x:p.x+p.fx*14,y:p.y+p.fy*14,vx:p.fx*A.sp,vy:p.fy*A.sp,r:pb?5:6,from:'p',el:st.wEl,c:pb?'#9aa3c7':st.wEl?EL[st.wEl].c:st.cls.c,dmg:st[A.stat]*A.dmg*(pb?A.close:1)*rf(.9,1.1),life:1.3,basic:true});p.atkT=.12;p.atkHit=true;p.atkCd=A.cd;}
+      B.pr.push({x:p.x+p.fx*14,y:p.y+p.fy*14,vx:p.fx*A.sp,vy:p.fy*A.sp,r:pb?5:6,from:'p',el:st.wEl,c:pb?'#9aa3c7':st.wEl?EL[st.wEl].c:st.cls.c,dmg:st[A.stat]*A.dmg*(pb?A.close:1)*rf(.9,1.1),life:1.3,basic:true});SND('bow_draw',{r:1.5,v:.5,max:2,jit:.1});p.atkT=.12;p.atkHit=true;p.atkCd=A.cd;}
     else{if(p.comboT<=0)p.combo=0;p.combo=p.combo%A.hits+1;p.atkT=.2;p.atkHit=false;p.atkCd=(p.combo===A.hits?A.cd*1.6:A.cd)/(B.prayT>0?PRAY.spd:1);p.comboT=A.cd+.5;}
   }
   if(!p.atkHit&&p.atkT<.12&&p.lungeT<=0){p.atkHit=true;swingHit();}
@@ -1562,7 +1637,7 @@ function renderMenu(){
       +menuTile('howto',null,'❓','How to play',{g:'#22D39A'})+(G.shop?'':menuTile('toTitle',null,'🏠','Save & quit',{g:'#FF3D5A'}))+'</div>';
   }else if(T==='craft'){h+=craftHTML(p);
   }else if(T==='settings'){
-    h+='<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('layoutEdit','','✋','Button layout',{g:'#6FD3FF',on:!!Object.keys(SET.lay||{}).length,sub:Object.keys(SET.lay||{}).length?'Custom':'Default'})+'</div>';
+    h+=audHTML()+'<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('layoutEdit','','✋','Button layout',{g:'#6FD3FF',on:!!Object.keys(SET.lay||{}).length,sub:Object.keys(SET.lay||{}).length?'Custom':'Default'})+'</div>';
   }else if(T==='status'){
     h+=`<h3>${st.cls.n} - Level ${p.lvl}</h3><div class="sg"><div>HP<b>${Math.ceil(p.hp)} / ${st.maxhp}</b></div><div>MP<b>${Math.floor(p.mp)} / ${st.maxmp}</b></div><div>Strength<b>${st.str}</b></div><div>Magic<b>${st.mag}</b></div><div>Defence<b>${st.def}</b></div><div>Next level<b>${p.lvl>=LVMAX?'Max level':need(p.lvl)-p.exp+' EXP'}</b></div><div>Battles won<b>${p.wins}</b></div><div>Circuits played<b>${p.matches}</b></div><div>Podium golds<b>${p.golds}</b></div><div>Tyrants slain<b>${p.crowns}</b></div></div>`;
     h+=`<p style="font-size:12.5px;opacity:.8;margin:8px 0 0">${st.cls.d}</p>`;
@@ -1681,7 +1756,7 @@ const ACT={
     $('top').classList.add('arena');battle({n:'Colosseum: '+f.n,comp,off:arenaOff(a),hpm:f.shadow?BOSSR[30].hpm:T?T.hpm:1,atkm:f.shadow?BOSSR[30].atkm:1,labels:f.labels,final:f.shadow?1:0},{biome},{});$('bYield').classList.remove('hidden');},
   aTab(t){G.aTab=t;ACT.view('arena');},
   craftOpen(from){G.craftBack=from;if(G.p){G.p.craftSeen=true;G.p.craftHint=false;save();}ACT.view('craft');},
-  craft(){const p=G.p,sg=SIGS[p.cls];if(p.sig)return;if(!Object.entries(sg.need).every(([k,n])=>matN(p,k)>=n))return;for(const [k,n] of Object.entries(sg.need))p.mats[k]-=n;p.sig=true;if(!p.weapons.includes('sig'))p.weapons.push('sig');save();SFX.win();toast(sg.n+' crafted!'+(p.lvl<WEAPONS.sig.lvl?` Equip it at Lv ${WEAPONS.sig.lvl}.`:''));ACT.reCraft();},
+  craft(){const p=G.p,sg=SIGS[p.cls];if(p.sig)return;if(!Object.entries(sg.need).every(([k,n])=>matN(p,k)>=n))return;for(const [k,n] of Object.entries(sg.need))p.mats[k]-=n;p.sig=true;if(!p.weapons.includes('sig'))p.weapons.push('sig');save();SND('crafting_success');toast(sg.n+' crafted!'+(p.lvl<WEAPONS.sig.lvl?` Equip it at Lv ${WEAPONS.sig.lvl}.`:''));ACT.reCraft();},
   sigEquip(){const p=G.p;if(!p.weapons.includes('sig')||p.lvl<WEAPONS.sig.lvl)return;p.weapon='sig';fixVitals();save();toast(SIGS[p.cls].n+' equipped');ACT.reCraft();},
   reCraft(){if(!$('menu').classList.contains('hidden'))renderMenu();else{const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;}},
   gauntLocked(){toast('Win the Silver Cup to unlock the Gauntlet');},
@@ -1730,8 +1805,8 @@ const ACT={
 <p><b>Gear.</b> Merchants change their stock every visit. Weapons and armour have gem sockets: link Elemental with an element spell to add it to your strikes, or to resist it on armour. Link Spread with a spell to split it into three smaller shots that seek different foes, or to widen a blast or a Cure.</p>
 <p><b>Heroes.</b> Make as many heroes as you like, one of each class or several. Each keeps their own level, gear and deck.</p>
 <p><b>Achievements.</b> Unlock them anywhere except Colosseum practice. Each one earns a title: choose which one each hero wears from the Achievements tile.</p></div>`,[['Got it','ok','gold']]);},
-  settings(){const r=()=>card('Settings',`<div class="help"><p>Sound effects: <b>${SET.sound?'On':'Off'}</b></p><p>Screen shake in fights: <b>${SET.shake?'On':'Off'}</b></p><p>Board speed: <b>${SET.speed==='fast'?'Fast':'Normal'}</b></p><p>Button size: <b>${BTNSZ[SET.btn].n}</b></p></div>`,[['Sound','sound'],['Shake','shake'],['Speed','speed'],['Buttons','btn'],['Done','ok','gold']]).then(a=>{if(a==='sound')SET.sound=!SET.sound;else if(a==='shake')SET.shake=!SET.shake;else if(a==='speed')SET.speed=SET.speed==='fast'?'normal':'fast';else if(a==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else return;applySet();r();});r();},
-  credits(){card('Credits',`<p><b>Crystal Circuit</b><br>A Kralnu Games game · v${GAME_VERSION}</p><p>Ideas, design and testing by Kris.<br>Built with Claude, an AI by Anthropic.</p><p><small>Free to play, no ads. If you enjoy it, a coffee on Ko-fi keeps the games coming.</small></p>`,[['Thanks!','ok','gold']]);},
+  settings(){const r=()=>card('Settings',`<div class="help"><p>Sound: <b>${SET.sound?'On':'Off'}</b> (music ${Math.round(SET.mv*100)}%, effects ${Math.round(SET.sv*100)}%)</p><p>Screen shake in fights: <b>${SET.shake?'On':'Off'}</b></p><p>Board speed: <b>${SET.speed==='fast'?'Fast':'Normal'}</b></p><p>Button size: <b>${BTNSZ[SET.btn].n}</b></p></div>`,[['Sound','sound'],['Shake','shake'],['Speed','speed'],['Buttons','btn'],['Done','ok','gold']]).then(a=>{if(a==='sound')SET.sound=!SET.sound;else if(a==='shake')SET.shake=!SET.shake;else if(a==='speed')SET.speed=SET.speed==='fast'?'normal':'fast';else if(a==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else return;applySet();r();});r();},
+  credits(){card('Credits',`<p><b>Crystal Circuit</b><br>A Kralnu Games game · v${GAME_VERSION}</p><p>Ideas, design and testing by Kris.<br>Built with Claude, an AI by Anthropic.</p><p><small>Free to play, no ads. If you enjoy it, a coffee on Ko-fi keeps the games coming.</small></p><p><b>Sound</b><br><small>80 CC0 RPG SFX and Kenney RPG Sounds (CC0).</small></p><p><small>kralnugames.com · hello@kralnugames.com</small></p>`,[['Thanks!','ok','gold']]);},
   review(){RV={rating:0,sent:false};drawReview();},
   rvStar(n){RV.rating=+n;keepReview();drawReview();},
   async rvSend(){keepReview();if(!RV.rating){toast('Tap a star rating first');return;}RV.sending=true;drawReview();
@@ -1757,7 +1832,7 @@ function drawReview(){
   $('card').classList.remove('hidden');
 }
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.12.1','Rivals now taunt each other too: when a rival plays a card on another rival, their deck has something to say about it'],['1.12.0','Your rivals talk! Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board: they gloat when they take the lead, grumble when they fall behind, and let you know when you have become their top grudge. Their decks have lines when their cards land, and class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. Boss rounds, the circuit podium and the Gauntlet get lines too. Turn it off with Rival chatter in Settings'],['1.11.0','Achievements! Fifteen to unlock across circuits, Story, Cups and the Gauntlet, each with a title you can show on your hero card. Pick a title for each hero from the new Achievements tile on the main menu, or from Your heroes. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
+const CHANGES=[['1.13.0','New sound system: sounds load while you\'re on the menu and play from your phone\'s memory, so there\'s no lag mid-fight, and they\'re saved for offline play. First real sounds for enemy hits, defeats and roars, essence drops and gem sockets. Music and Effects volume sliders in Settings'],['1.12.1','Rivals now taunt each other too: when a rival plays a card on another rival, their deck has something to say about it'],['1.12.0','Your rivals talk! Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board: they gloat when they take the lead, grumble when they fall behind, and let you know when you have become their top grudge. Their decks have lines when their cards land, and class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. Boss rounds, the circuit podium and the Gauntlet get lines too. Turn it off with Rival chatter in Settings'],['1.11.0','Achievements! Fifteen to unlock across circuits, Story, Cups and the Gauntlet, each with a title you can show on your hero card. Pick a title for each hero from the new Achievements tile on the main menu, or from Your heroes. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
 const menuTile=(act,arg,ico,label,o={})=>`<button class="tile${o.on?' on':''}${o.cls?' '+o.cls:''}" ${act?`data-act="${act}"`:''} ${arg!=null?`data-arg="${arg}"`:''} ${o.attr||''} style="--g:${o.g||'#6FD3FF'}"><span class="ti">${ico}</span><span class="tl">${label}</span>${o.badge!=null?`<span class="tb">${o.badge}</span>`:''}${o.sub?`<small>${o.sub}</small>`:''}</button>`;
 function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1,c=Math.min(46/w,46/h),n=r.pts.length,cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
   return `<svg viewBox="0 0 48 48" width="44" height="44">${r.pts.map((p,i)=>`<rect x="${(1+(p[0]-mx)*c+(46-w*c)/2).toFixed(1)}" y="${(1+(p[1]-my)*c+(46-h*c)/2).toFixed(1)}" width="${(c*.82).toFixed(1)}" height="${(c*.82).toFixed(1)}" rx="${(c*.2).toFixed(1)}" fill="${i===0?'#F4F7FF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
@@ -1794,7 +1869,7 @@ function renderTitle(){
         +menuTile('newhero',null,'＋','New hero',{g:'#22D39A',sub:'Any class',cls:'wide'})+'</div>'
         +`<div class="tiles" style="margin-top:12px">${menuTile('deck',null,'🃏','Deck editor',{g:'#B06BFF',sub:`${p.deck.length}/${DECK}`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}${menuTile('retire',null,'🕯️','Retire hero',{g:'#FF3D5A',sub:`Lv ${p.lvl} ${C.n}`})}</div>`;
     }else if(v==='settings'){
-      h+=back()+'<h3>Settings</h3><div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('layoutEdit','','✋','Button layout',{g:'#6FD3FF',on:!!Object.keys(SET.lay||{}).length,sub:Object.keys(SET.lay||{}).length?'Custom':'Default'})+'</div>';
+      h+=back()+'<h3>Settings</h3>'+audHTML()+'<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','btn','🔘','Button size',{g:'#B98AFF',on:SET.btn!=='normal',sub:BTNSZ[SET.btn].n})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('layoutEdit','','✋','Button layout',{g:'#6FD3FF',on:!!Object.keys(SET.lay||{}).length,sub:Object.keys(SET.lay||{}).length?'Custom':'Default'})+'</div>';
     }else if(v==='arena'){h+=backR()+`<div class="tiles">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):arenaHTML(p));
     }else if(v==='gaunt'){h+=(LASTREP?`<div class="backrow"><span></span>${repB}</div>`:'')+gauntRoundHTML(p);
     }else if(v==='craft'){h+=back(G.craftBack||'main',G.craftBack==='arena'?'Colosseum':'Main menu')+'<h3>Crafting</h3>'+craftHTML(p);
@@ -1908,7 +1983,7 @@ function cupEnd(how){const C=G.cup,c=CUPS[C.id],p=G.p;let gil=C.gil,exp=C.exp;co
   const st=S(),k=C.keep;p.hp=clamp(k.hp+(ups?st.maxhp-k.maxhp:0),1,st.maxhp);p.mp=clamp(k.mp,0,st.maxmp);p.limit=k.limit;
   G.cupLast={win:how==='won',title:how==='won'?`${c.ico} ${c.n} champion!`:how==='lost'?`Knocked out in round ${C.round+1} of the ${c.n}`:`Left the ${c.n} after ${C.round} round${C.round===1?'':'s'}`,lines:lines.length?lines:['No winnings']};
   G.m=C.m;G.arena=false;G.cup=null;save();G.aTab='cups';G.retView='arena';setScene('title');document.getElementById('title').scrollTop=0;
-  if(how==='won')SFX.win();}
+  SND(how==='won'?'tournament_cup':how==='lost'?'gauntlet_fall':'gauntlet_cash_out');}
 
 /* ---------------- CRAFTING: materials and class signature items ---------------- */
 const MATS={core:{n:'Boss Core',ico:'🔮',c:'#C23AFF',from:'Beat a boss round (10, 20, 25 or 30) on the board'},laurel_bronze:{n:'Bronze Laurel',ico:'🥉',c:'#d9925a',from:'Win the Bronze Cup'},
@@ -1964,7 +2039,7 @@ function gauntRoundHTML(p){const R=G.gaunt,st=S(),f=R.fights[R.round];
 function gauntFought(b,win){const R=G.gaunt,p=G.p,st=S(),f=R.fights[R.round];$('bYield').classList.add('hidden');$('obj').classList.add('hidden');$('top').classList.remove('arena');
   if(!win){gauntEnd('fall');return;}
   achGive('first');achGive('rival');
-  const done=b.obj&&b.obj.st==='done';if(done)f.cls.forEach(k=>R.bank['ess_'+k]=(R.bank['ess_'+k]||0)+1);
+  const done=b.obj&&b.obj.st==='done';if(done){f.cls.forEach(k=>R.bank['ess_'+k]=(R.bank['ess_'+k]||0)+1);SND('essence_drop');}
   R.round++;if(R.round>=R.fights.length){gauntEnd('clear');return;}gauntSay(R);
   p.hp=Math.min(st.maxhp,p.hp+st.maxhp*GHEAL);p.mp=Math.min(st.maxmp,p.mp+st.maxmp*GHEAL);
   G.retView='gaunt';setScene('title');toast(done?`Objective complete! ${f.cls.map(k=>CLASSES[k].n+' Essence').join(' + ')} banked`:`Fight won, but the objective was missed`);}
@@ -1972,7 +2047,7 @@ function gauntEnd(how){const R=G.gaunt,p=G.p,lines=[];
   if(how!=='fall'){for(const k in R.bank){addMat(p,k,R.bank[k]);lines.push(`${MATS[k].ico} ${R.bank[k]}× ${MATS[k].n}`);}if(how==='clear'){addMat(p,'seal');lines.push('🏵️ Gauntlet Seal');}if(p.craftNew){p.craftNew=false;lines.push('🔨 Crafting has something new for you');}}
   const st=S(),k=R.keep;p.hp=clamp(k.hp,1,st.maxhp);p.mp=clamp(k.mp,0,st.maxmp);p.limit=k.limit;
   G.gauntLast={win:how==='clear',title:how==='clear'?'Gauntlet cleared!':how==='fall'?`Fell in fight ${R.round+1}. Everything banked is lost`:`Cashed out after ${R.round} fight${R.round===1?'':'s'}`,lines:lines.length?lines:['Nothing kept'],q:how==='fall'?line('herald',LINES.gauntFall):null};
-  G.m=R.m;G.arena=false;G.gaunt=null;save();G.aTab='gaunt';G.retView='arena';setScene('title');document.getElementById('title').scrollTop=0;if(how==='clear')SFX.win();}
+  G.m=R.m;G.arena=false;G.gaunt=null;save();G.aTab='gaunt';G.retView='arena';setScene('title');document.getElementById('title').scrollTop=0;SND(how==='clear'?'tournament_cup':how==='fall'?'gauntlet_fall':'gauntlet_cash_out');}
 
 /* ---------------- STORY MODE: the Prologue, "Felix's Journal" ----------------
    Eight short chapters that teach one system each, framed by Felix Galloway's journal.
@@ -2222,6 +2297,22 @@ ACT.repShow=()=>{const L=LASTREP;if(!L)return;const R=L.R,skn=L.cls.skill.n,deal
   h+=`<h3>Moves</h3><div class="rn">${skn} used ${R.skills} time${R.skills===1?'':'s'}${R.ev.some(e=>e[1]==='limit')?` · Crystal Burst ×${R.ev.filter(e=>e[1]==='limit').length}`:''}</div>`;
   $('repIn').innerHTML=h+`<div class="btns"><button class="gold" data-act="repClose">Close</button></div>`;$('rep').classList.remove('hidden');$('repIn').scrollTop=0;};
 ACT.repClose=()=>{$('rep').classList.add('hidden');};
+/* ---------------- AUDIO HOOKS (menus, shop, forge, crafting) ---------------- */
+function audHTML(){const r=(k,ico,n)=>`<label class="aud"><span>${ico} ${n}</span><input type="range" min="0" max="100" step="5" value="${Math.round(SET[k]*100)}" oninput="audSet('${k}',this)"><b>${Math.round(SET[k]*100)}%</b></label>`;
+  return `<div class="audBox">${r('mv','🎵','Music')}${r('sv','🔔','Effects')}</div>`;}
+function audSet(k,el){SET[k]=(+el.value)/100;el.nextElementSibling.textContent=el.value+'%';if(SET[k]>0&&!SET.sound)SET.sound=true;applySet();if(k==='sv')SND('card_draw',{gap:120});}
+(()=>{const W=(name,f)=>{const o=ACT[name];if(o)ACT[name]=function(a){return f.call(this,o,a);};};
+  W('buy',function(o,a){const g=G.p&&G.p.gil,r=o.call(this,a);if(G.p&&G.p.gil<g)SND('shop_buy');return r;});
+  W('forge',function(o,k){const g=G.p&&G.p.gil,r=o.call(this,k);if(G.p&&G.p.gil<g)SND(k==='bore'?'gem_link':'equip_weapon');return r;});
+  W('equip',function(o,a){const p=G.p,b=p&&[p.weapon,p.armour,p.acc].join(),r=o.call(this,a);if(p&&[p.weapon,p.armour,p.acc].join()!==b)SND(a.startsWith('weapon')?'equip_weapon':'equip_armour');return r;});
+  W('place',function(o,g){const had=!!G.sel,r=o.call(this,g);if(had&&!G.sel)SND('gem_socket');return r;});
+  W('unsock',function(o,a){const had=!!G.sel,r=o.call(this,a);if(had)SND('card_discard',{v:.7});return r;});
+  W('cardDisc',function(o,a){const ps=G.m&&G.m.ps,u=ps&&ps.discUsed,r=o.call(this,a);if(ps&&ps.discUsed&&!u)SND('card_discard');return r;});
+  W('hand',function(o,i){const s0=G.sel,r=o.call(this,i);if(G.sel!==s0&&G.sel!=null)SND('card_draw',{v:.6,gap:60});return r;});
+  W('craft',function(o,a){const p=G.p,had=p&&p.sig,r=o.call(this,a);if(p&&!had&&!p.sig)SND('crafting_fail');return r;});
+  const nm=newMatch;newMatch=function(...a){const r=nm.apply(this,a);if(G.m)SND('card_shuffle',{v:.8});return r;};
+  const ge=gainExp;gainExp=function(n){const u=ge(n);if(u)SND('gem_fill_up',{v:.7,d:.2});return u;};
+  AUD.init();AUD.cacheAll();})();
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&!t.disabled&&ACT[t.dataset.act])ACT[t.dataset.act](t.dataset.arg);});
 function hold(id,down,up){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();down();});
   if(up)['pointerup','pointercancel','pointerleave'].forEach(n=>el.addEventListener(n,up));}
@@ -2854,7 +2945,7 @@ html:not(.kg-can-install) [data-install]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.12.1",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.13.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
