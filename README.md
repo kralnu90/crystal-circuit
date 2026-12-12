@@ -25,6 +25,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.13.2 · 12 December 2026
+- Background music everywhere: title screen, board (darker from round 21), fights, boss fights, Gauntlet, and a crowd under Cup fights. Long tracks download the first time they play, then come from the phone's cache.
+
 ### 1.13.1 · 12 December 2026
 - The full sound kit is in: 57 sound effects plus menu, shop and Colosseum music and the victory fanfare. Packs and licences are listed in [CREDITS.md](CREDITS.md) and in-game under Credits.
 

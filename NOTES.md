@@ -112,3 +112,8 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 ## 12 Dec 2026 · 1.13.1 · Full sound kit
 - Kris (12 Dec): licences are fine, add everything. All 61 kit files are in `audio/` (ogg + m4a) and `AUD_HAVE`; per-sound packs and licences in `CREDITS.md`, packs listed in the in-game Credits. SW cache `cc-v12` (the sound cache `ccaud-1` is unchanged; new files are added to it on the next visit).
 - Still missing (over Drive's 10 MB connector limit): `cosmic_theme`, `board_calm`, `board_tense`, `battle`, `boss_battle`, `gauntlet`, `colosseum_crowd_loop`. Not in CREDITS.md until they're added (cosmic_theme, board_calm, board_tense and gauntlet are Andrey Sitkov music).
+
+## 12 Dec 2026 · 1.13.2 · Stand-in music
+- The 7 big Crystal Circuit tracks are still missing, so `MUSIC` points at stand-ins from kralnu-vault: title `main_theme` (Starter Kit), board `adventure_loop` (Starter Kit), rounds 21+ `dark_rising` (Starter Kit), fights `battle_fantasy_loop` (Starter Kit), bosses `boss_battle_loop` (30 Times to Remember's boss_battle), Gauntlet `heroic_fantasy_loop` (Starter Kit), Cup crowd `crowd_cheer_loop` (Fairway Tales). All in CREDITS.md.
+- Kris will export the real tracks (cosmic_theme, board_calm, board_tense, battle, boss_battle, gauntlet, colosseum_crowd_loop) as OGG from his laptop. To swap: encode into `audio/`, add to `AUD_HAVE`, point `MUSIC` back at them, update CREDITS.md (four are Andrey Sitkov music), and remove stand-ins nobody uses.
+- Long tracks are no longer pre-cached by `cacheAll()` (it skipped ~10 MB of music on the first visit); the service worker caches each one the first time it plays.
