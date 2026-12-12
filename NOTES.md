@@ -80,3 +80,19 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - Old saves can't know past card plays or treasure finds, so those two counters start at 0. A save that has crafted its signature also gets Boss Breaker and Gauntlet Champion (the recipe needs a Boss Core and the Seal).
 - Tested headless (Playwright): fresh save, practice fight (no grants), 25 cards, 10 treasure tiles, boss rounds 10 and 30, circuit finish, Bronze Cup run, full Gauntlet, Story hall, signature craft, level 30, title equip + reload, old roster save (13/15 granted). No console errors. Battle code not touched. Not play-tested by hand.
 
+
+## 12 Dec 2026 · 1.12.0 · Rival & class dialogue
+- Lines come from the Drive doc "Crystal Circuit – Rival & Class Dialogue Scripts" (12 Dec). All in one `LINES` object right after `PRIZE` in DATA: eight rival voices (by name), seven class bark sets (incl. **Cleric**, ready for that phase; `{skill}` fills from `CLASSES.cleric.skill.n`), three deck sets (`play` / `onPlayer` map card ids to lines), Gauntlet herald lines and boss-round lines.
+- Engine: `rivSay(k,trigger,vars,arr)` = board speech bubble over a rival's pawn (`drawSay`, drawn at the end of `drawBoard`). `quote(name,col,txt,key)` = the same line inside a card (used whenever a card is already on screen: cards played on you, traps you spring, passed fights, your defeat, boss rounds, podium). `bark(e,trigger,chance)` = fight bubbles over hero-class foes (`drawBarks`, screen space so it never runs off the edge).
+- Doc rules kept: one rival line per turn on the board (`turnKey` + `SAID`; a rare line can replace a frequent one), `FREQ` chances (doubles and cardPlay 30%, takeLead and fallBehind 40%, everything else always), no speaker repeats their last line (`SAYLAST`).
+- Hooks: `standCheck` (lead / last place), `grudgeCheck` (first time you're a rival's top grudge, needs grudge ≥ 3), `wipeCheck` (`r.wipeNew` set in `simFight`; boss-round wipes are cleared, they have their own lines), `trapTalk` (victim complains or a Trapper owner gloats), `HOSTRES` (Ward / Mirror blocks → countered). Gauntlet: `gauntSay(R)` picks the next opponent's intro and the herald's cash-out line, the fall line rides on `G.gauntLast.q`. Battle `spec.names` gives foes a speaker name (Gauntlet rivals, Proving Hall's Wren / Corvin / Hask).
+- Settings: **Rival chatter** On/Off (`SET.chat`, on by default). Story chapters stay silent (their rivals aren't the eight).
+- Heroes have no names yet, so `{player}` becomes the class name ("Oi, Warrior."). A hero-name field would fix that.
+- Not voiced: the player's own avatar (the doc says optional). Rival-vs-rival hostile cards have no lines (the doc only covers cards aimed at you).
+- Tested headless (Playwright): a full 30-round circuit with auto-play, round 30 Tyrant + podium, Gauntlet fight 1 (intro, fightStart, defeat bark, herald cash-out line). No console errors. Not play-tested by hand.
+
+### Character portraits (planned, Kris 12 Dec)
+- Every speech spot already has a round portrait slot: board bubbles, fight barks and card quotes. Until art exists it shows the speaker's initial on their colour.
+- To add art: put square images in a `portraits/` folder (pixel art, e.g. 64×64 PNG, face centred, it's cropped to a circle) and list them in `PORTRAITS`, e.g. `Brann:'portraits/brann.png'`. They appear everywhere at once. Add the files to `CORE` in `sw.js` and bump its `VERSION` so they work offline.
+- Keys needed: Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin, Vessa; Wren, Corvin, Hask (Proving Hall); `herald` (Gauntlet Herald). Class keys (warrior … cleric) are the fallback for any nameless class hero.
+- Kralnu originals live in the private kralnu-originals repo; copy finished portraits across (or embed as data URIs if keeping the game a single file matters more).

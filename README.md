@@ -25,6 +25,12 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.12.0 · 12 December 2026
+- Your rivals talk. Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board (taking the lead, falling behind, grudges, wipes, traps, Pass the Buck, the podium), their decks have lines when cards land on you, and boss rounds get a word from the pack.
+- Class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. The Gauntlet has opponent intros and a herald.
+- Speech bubbles have a portrait slot ready for character portraits.
+- New setting: Rival chatter (On/Off).
+
 ### 1.11.0 · 11 December 2026
 - **Achievements:** 15 to unlock (the brief's 12 plus Journal Keeper, Crystal Champion and Many Faces), shown on a new Achievements screen from the main menu, with progress bars where they count up.
 - **Titles:** every achievement earns a title. Each hero wears one, chosen from Achievements or Your heroes, and it shows on the hero card.
