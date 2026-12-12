@@ -25,6 +25,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.12.1 · 12 December 2026
+- Rivals taunt each other: when a rival plays a card on another rival (or passes them the buck), their deck line is aimed at that rival.
+
 ### 1.12.0 · 12 December 2026
 - Your rivals talk. Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board (taking the lead, falling behind, grudges, wipes, traps, Pass the Buck, the podium), their decks have lines when cards land on you, and boss rounds get a word from the pack.
 - Class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. The Gauntlet has opponent intros and a herald.

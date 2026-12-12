@@ -88,7 +88,8 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - Hooks: `standCheck` (lead / last place), `grudgeCheck` (first time you're a rival's top grudge, needs grudge ≥ 3), `wipeCheck` (`r.wipeNew` set in `simFight`; boss-round wipes are cleared, they have their own lines), `trapTalk` (victim complains or a Trapper owner gloats), `HOSTRES` (Ward / Mirror blocks → countered). Gauntlet: `gauntSay(R)` picks the next opponent's intro and the herald's cash-out line, the fall line rides on `G.gauntLast.q`. Battle `spec.names` gives foes a speaker name (Gauntlet rivals, Proving Hall's Wren / Corvin / Hask).
 - Settings: **Rival chatter** On/Off (`SET.chat`, on by default). Story chapters stay silent (their rivals aren't the eight).
 - Heroes have no names yet, so `{player}` becomes the class name ("Oi, Warrior."). A hero-name field would fix that.
-- Not voiced: the player's own avatar (the doc says optional). Rival-vs-rival hostile cards have no lines (the doc only covers cards aimed at you).
+- Not voiced: the player's own avatar (the doc says optional).
+- 1.12.1: rival-vs-rival cards reuse the attacker's deck `onPlayer` lines with `{player}` set to the target rival (`cardOnRival`, 50%); a rival-to-rival Pass the Buck falls back to the Speedster taunt if the receiver doesn't speak.
 - Tested headless (Playwright): a full 30-round circuit with auto-play, round 30 Tyrant + podium, Gauntlet fight 1 (intro, fightStart, defeat bark, herald cash-out line). No console errors. Not play-tested by hand.
 
 ### Character portraits (planned, Kris 12 Dec)
