@@ -25,6 +25,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.13.1 · 12 December 2026
+- The full sound kit is in: 57 sound effects plus menu, shop and Colosseum music and the victory fanfare. Packs and licences are listed in [CREDITS.md](CREDITS.md) and in-game under Credits.
+
 ### 1.13.0 · 12 December 2026
 - New sound system: effects are downloaded while the menu is up, decoded on your first tap and played from memory, so nothing lags mid-fight. Sounds are cached on the device (separate from game updates) and work offline.
 - First real sounds (free CC0 packs): enemy hits, enemy defeats, boss roars, essence drops and gem sockets. Everything else keeps the old beeps for now.

@@ -108,3 +108,7 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - **Missing (over Drive's 10 MB download limit for the connector):** `cosmic_theme` (title loop), `board_calm`, `board_tense` (rounds 21+), `battle`, `boss_battle`, `gauntlet`, `colosseum_crowd_loop` (cup fights). The code already plays them once they're encoded into `audio/` and added to `AUD_HAVE`. Until then those moments are silent (the menu plays the `main_menu` jingle once).
 - **Not used yet:** `countdown`, `dice_shake`. Ice and heal spells are stand-ins (per the kit's sound list).
 - **Licences:** `boss_warning_loop` (SFX Loops) and `gem_link` (RPG Sound Pack) are marked "free (check source)" in the kit list; check before a public release.
+
+## 12 Dec 2026 · 1.13.1 · Full sound kit
+- Kris (12 Dec): licences are fine, add everything. All 61 kit files are in `audio/` (ogg + m4a) and `AUD_HAVE`; per-sound packs and licences in `CREDITS.md`, packs listed in the in-game Credits. SW cache `cc-v12` (the sound cache `ccaud-1` is unchanged; new files are added to it on the next visit).
+- Still missing (over Drive's 10 MB connector limit): `cosmic_theme`, `board_calm`, `board_tense`, `battle`, `boss_battle`, `gauntlet`, `colosseum_crowd_loop`. Not in CREDITS.md until they're added (cosmic_theme, board_calm, board_tense and gauntlet are Andrey Sitkov music).
