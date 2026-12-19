@@ -147,3 +147,9 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - 18 portraits (64×64 PNG, made with Gemini) in `portraits/`, listed in `PORTRAITS` and in `CORE` in `sw.js` (cache `cc-v15`). Loaded at start-up so the first speech bubble doesn't flash an initial.
 - **No Cleric portrait on purpose**: held back until the class arrives in Phase 5. Add the `cleric` key, the file and the `CORE` entry then.
 - AIs on this project, for the credits: Claude (build), Gemini (art and imagery), Muse (producer).
+
+## 19 Dec 2026 · 1.14.2 · Key art
+- Made with Gemini, resized for the game, in `art/`: `lineup.webp` (title screen, `#tartHero`), `board.webp` (behind every other menu, `#tartBoard`), one `<class>.webp` per class (class picker, `menuTile` option `art`), `lineup-pixel.webp` (What's new). All in `CORE` (cache `cc-v16`).
+- `art/share.jpg` is the social preview (`og:image`) only, so it is **not** in `CORE`.
+- Never caption the line-up as "all classes": it gets rebuilt when the roster grows.
+- The full-size originals and the promo reel cover are not in this repo.
