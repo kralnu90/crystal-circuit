@@ -92,7 +92,7 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - 1.12.1: rival-vs-rival cards reuse the attacker's deck `onPlayer` lines with `{player}` set to the target rival (`cardOnRival`, 50%); a rival-to-rival Pass the Buck falls back to the Speedster taunt if the receiver doesn't speak.
 - Tested headless (Playwright): a full 30-round circuit with auto-play, round 30 Tyrant + podium, Gauntlet fight 1 (intro, fightStart, defeat bark, herald cash-out line). No console errors. Not play-tested by hand.
 
-### Character portraits (planned, Kris 12 Dec)
+### Character portraits (planned, Kris 12 Dec; added in 1.14.1)
 - Every speech spot already has a round portrait slot: board bubbles, fight barks and card quotes. Until art exists it shows the speaker's initial on their colour.
 - To add art: put square images in a `portraits/` folder (pixel art, e.g. 64×64 PNG, face centred, it's cropped to a circle) and list them in `PORTRAITS`, e.g. `Brann:'portraits/brann.png'`. They appear everywhere at once. Add the files to `CORE` in `sw.js` and bump its `VERSION` so they work offline.
 - Keys needed: Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin, Vessa; Wren, Corvin, Hask (Proving Hall); `herald` (Gauntlet Herald). Class keys (warrior … cleric) are the fallback for any nameless class hero.
@@ -142,3 +142,8 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - Retire (`ACT.retire`) now moves a snapshot to `cc-hall` (localStorage) and removes the hero from the roster; any circuit in progress ends. Lv 30 → one soul `{cls, from, to}`. Hall = Colosseum tab `aTab 'hall'`, read-only build view (`heroBuild`).
 - Souls: `ACT.soulGive` → pick a hero without a soul → confirm → `p.soul = cls`, soul `to` set. `S().soul` → `#bSoul` button (also in the button-layout editor, key G). `skill(true)` runs that class's skill with `sig` forced off (Kris: no signature bonus on soul skills) and its own cooldown `p.soCd` = cd × PACE × 2. Class skills cost no MP, so "MP ×2" is 0 (Kris: double cooldown only). Soul use doesn't count for the Gauntlet "use your class skill" objective. A Jump soul keeps Jump's Cataclysm escape for any class (Kris: keep). Chi Prayer doesn't carry the Monk's chi-dodge escape; that's a Monk dodge, not the skill.
 - Skill names in code: WHIRL (Whirlwind in descriptions), CHI PRAYER, METEOR, VOLLEY, JUMP, BULWARK. Soul text uses the code names.
+
+## 19 Dec 2026 · 1.14.1 · Character portraits
+- 18 portraits (64×64 PNG, made with Gemini) in `portraits/`, listed in `PORTRAITS` and in `CORE` in `sw.js` (cache `cc-v15`). Loaded at start-up so the first speech bubble doesn't flash an initial.
+- **No Cleric portrait on purpose**: held back until the class arrives in Phase 5. Add the `cleric` key, the file and the `CORE` entry then.
+- AIs on this project, for the credits: Claude (build), Gemini (art and imagery), Muse (producer).

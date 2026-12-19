@@ -1,7 +1,7 @@
 # Crystal Circuit – Credits
 
 **Crystal Circuit** is a Kralnu Games game.
-Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
+Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art and imagery with Gemini, an AI by Google. Produced with Muse, an AI by Meta.
 kralnugames.com · hello@kralnugames.com
 
 ## Sound and music

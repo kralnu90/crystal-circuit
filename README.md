@@ -21,9 +21,12 @@ This is an early build. Things will change, and saves may reset between versions
 
 ☕ [Support on Ko-fi](https://ko-fi.com/kralnu90) · ✉️ hello@kralnugames.com
 
-Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
+Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art and imagery with Gemini, an AI by Google. Produced with Muse, an AI by Meta.
 
 ## Changelog
+
+### 1.14.1 · 19 December 2026
+- **Portraits.** All eight rivals, the Gauntlet Herald, the Proving Hall challengers and every class hero now show their face when they speak.
 
 ### 1.14.0 · 19 December 2026
 - **Daily Circuit.** A 10-round circuit that is the same for every player each day (UK date): same board, rivals, Fate Die and merchant stock, with one boss on round 10. Find it under Start a circuit. Replay it as often as you like: your best result for the day is kept, ranked by fastest boss kill, then fewest rounds, then most damage. Podium K-Buks pay a third of a full circuit's rate, and a circuit in progress is kept safe.
