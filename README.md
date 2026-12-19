@@ -25,6 +25,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.14.3 · 19 December 2026
+- **Matching class art.** All six class portraits redrawn to match their paintings, with new Lancer and Ranger paintings.
+
 ### 1.14.2 · 19 December 2026
 - **Key art.** A hero line-up on the title screen, a painting for each class when you pick a hero, and a floating crystal board behind the menus.
 

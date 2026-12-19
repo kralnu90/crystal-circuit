@@ -153,3 +153,6 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 - `art/share.jpg` is the social preview (`og:image`) only, so it is **not** in `CORE`.
 - Never caption the line-up as "all classes": it gets rebuilt when the roster grows.
 - The full-size originals and the promo reel cover are not in this repo.
+
+## 19 Dec 2026 · 1.14.3 · Matching class art
+- Six class portraits and the Lancer and Ranger paintings replaced (same filenames, cache `cc-v17`). Lancer and Ranger are now women in both, matching the line-up.
