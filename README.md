@@ -25,6 +25,12 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic.
 
 ## Changelog
 
+### 1.14.0 · 19 December 2026
+- **Daily Circuit.** A 10-round circuit that is the same for every player each day (UK date): same board, rivals, Fate Die and merchant stock, with one boss on round 10. Find it under Start a circuit. Replay it as often as you like: your best result for the day is kept, ranked by fastest boss kill, then fewest rounds, then most damage. Podium K-Buks pay a third of a full circuit's rate, and a circuit in progress is kept safe.
+- **Circuit+.** Beat the Tyrant at level 30 and that hero can start again at Circuit+1, keeping everything. Each tier: enemies +2 levels and +10% HP, fight and podium K-Buks +25%. Up to Circuit+5, with a "Circuit+N Champion" title.
+- **Hall of Heroes and Hero Souls.** Retired heroes go to the new Hall tab in the Colosseum. A level 30 hero leaves a Hero Soul that gives another hero a second skill at double the cooldown. Below level 30 there is no soul, but 25% of the EXP they earned goes to the next new hero.
+- **Fixed:** main menu tiles are three across again, the Roll button works when you start a circuit straight after finishing one, and the late-round enemy warning shows its number.
+
 ### 1.13.2 · 12 December 2026
 - Background music everywhere: title screen, board (darker from round 21), fights, boss fights, Gauntlet, and a crowd under Cup fights. Long tracks download the first time they play, then come from the phone's cache.
 
