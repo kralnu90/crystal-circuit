@@ -197,3 +197,12 @@ How it works:
 - **Names:** Forge (merchant: temper, reinforce, bore) and Crafting (signature weapons) are two different things and keep their own names. How to Play explains both.
 - **Not built:** a save code. The brief mentions one, but the game has never had one.
 - Permanent cards can't be bought (merchant cards are temporary), so the empty storage line only says to win them.
+
+## 20 Dec 2026 · 1.17.0 · Polish bucket 2 (brief by Muse, rule by Kris)
+- **The rule:** one way to equip, one way to socket, everywhere. Never add a dropdown or list for gear or gems: call `openGear({p,tab,back,free,done})` (section 6c). `p` is a stand-in hero that owns whatever may be chosen. It becomes `G.p` until the player goes back, then `done(p)` gets it. `save()` does nothing while `G.gs` is set, so a stand-in can never overwrite a real hero.
+- **Shared parts:** `dollHTML`, `statGrid` (Equip and Forge), `miniGear`, `gearPanel`, `gemList`, `bar`, `face`, `matIco`.
+- **Practice:** `arenaComp()` picks the group when the screen is shown and the fight uses that same group; a new one is picked after. Foes are monsters with no paintings or gear, so `foePreview()` draws them with the battle's own `drawEnemy()` by borrowing `ctx` and `B` for a moment. A gem can only be in one socket, like on a real hero (the old dropdowns allowed copies), so the default armour gems changed.
+- **Crafting:** fill = ingredients owned / needed, counted per ingredient up to its need. `SIGY` holds where each painting starts and ends in its frame. New signature art needs new numbers there.
+- **Custom board:** `customCheck()` does the friendly checks; `parsePath()` is unchanged so boards already in progress still load. Being one tile from the start counts as closed.
+- **How to Play** is data in `HOW()`: five tabs (the brief's four, plus Modes for Circuit+, Hall, Daily, Heroes and Achievements).
+- Not touched: Shop and battle report.

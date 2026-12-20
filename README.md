@@ -25,6 +25,14 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.17.0 · 20 December 2026
+- **One way to equip, one way to socket.** Colosseum Practice and the Forge now use the same Equip and Enhance screens as your hero. No more dropdowns.
+- **Practice** shows your hero against the exact foes you're about to fight, and now lets you pick an accessory.
+- **Crafting.** Your signature weapon is a dark outline that fills from the bottom as you gather ingredients. Tap an ingredient to see where it comes from.
+- **Pictures instead of lists** for Cards, Rivals, Status, Heroes and the Daily. The class picker compares all six classes.
+- **Achievements** are grouped with their own icons, **How to Play** has tabs, **Story** shows your path through the chapters, and **Custom board** has examples and says what to fix.
+- **Fixed:** a custom board that didn't end at the start could still be played.
+
 ### 1.16.2 · 20 December 2026
 - **Readable panels.** The bright streak behind the menus is gone and panels are more solid. The background art still shows round the edges.
 - **Empty screens** now show ghost cards, plaques or a bracket, with a line on how to fill them.
