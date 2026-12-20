@@ -25,6 +25,12 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.15.0 · 20 December 2026
+- **Main circuit duels.** Each rival has a duel gauge, the red ring round their face. Hostile cards (+20), Pickpocket and Pass the Buck (+25), your traps catching them (+10) and blocking or bouncing their cards (+10) fill it. At 100 they challenge you at the start of your next turn. Win for 300 Kb, a normal fight's EXP and the tiles from their last move; lose and they take yours. The loser goes back to the start tile. Declining costs 200 Kb. Works on full circuits, Circuit+, the Daily and Story.
+- **Hall fights.** Duel any retired hero, who fights with the level, gear, gems, Hero Soul and habits they retired with.
+- **Retired Heroes Tournament.** Four or eight heroes, knockout. Enter as yourself, as one of your retired heroes, or just watch (with fast-forward and skip). Needs four retired heroes.
+- **Prizes.** A ticket makes it a prize fight: 500 Kb for a duel, 2,000 Kb and the Hall Champion title for a tournament. Without one it's just for fun.
+
 ### 1.14.3 · 19 December 2026
 - **Matching class art.** All six class portraits redrawn to match their paintings, with new Lancer and Ranger paintings.
 

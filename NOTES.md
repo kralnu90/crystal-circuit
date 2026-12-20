@@ -156,3 +156,19 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 
 ## 19 Dec 2026 · 1.14.3 · Matching class art
 - Six class portraits and the Lancer and Ranger paintings replaced (same filenames, cache `cc-v17`). Lancer and Ranger are now women in both, matching the line-up.
+
+## 20 Dec 2026 · 1.15.0 · Main circuit duels and the Retired Heroes Tournament (Phase 4)
+Built from Muse's Phase 4 brief, with Kris's changes (20 Dec):
+- **No tile ownership in this game**, so the brief's "rival's tile" rules became: Pickpocket or Pass the Buck +25, any other hostile card +20, your trap catching them +10, Ward/Mirror on their card +10 (`DUEL`, `duelAdd`).
+- **"Tiles gained that turn"** is always 0 at the start of a turn, so it's the tiles from the loser's last move (`d0` on `G.m` and each rival). The normal 20% defeat loss and 25% K-Buks loss do not apply.
+- **Prize fights cost a ticket**, only between circuits, and only against heroes no more than 5 levels below you (`prizeWhy`), so they can't be farmed.
+- **Duels are in the Daily and Story too.** Under 200 Kb you can't decline. Retired heroes keep their deck in the snapshot, but it does nothing in fights.
+
+How it works:
+- `r.duel` (0-100) is separate from `ps.grudge`, which still only decides who rivals aim cards at. `duelCheck()` runs in `restOfRound` after the round ticks over, one challenge per turn. `G.duel` is on during the fight: Gauntlet enemy rates (`growth()`), no save, no card buffs, and HP, MP, Limit and Might damage are put back afterwards. Circuit+ bonuses don't apply.
+- Hall section: `HALL`, `TEND`, `applyBuild` (Gauntlet hero foe scaled by the hero's real stats against plain shop gear for their level), `heroCast` (their spells, from their own MP), `G.hd` (duel), `G.trn` (tournament), `hallPark`/`hallBack` (the live hero is parked; saving is off, `G.arena='hall'`).
+- `p.last5` records [share of foes' health dealt, share of own health lost] for the last five real fights. `tendOf`: ratio over .6 aggressive, under .25 defensive, else balanced. Heroes retired before 1.15.0 have none, so they fight balanced.
+- Two retired heroes fight each other with `e.foe` set on both (`B.duo`). Skipping runs the same fight silently (`QUIET`, `simDuo`). `HALL.even` is per-class damage tuning **for those fights only**, set by simulation so no class always wins (about 43-57% each). It never touches a fight you play.
+- Not carried over in hero-v-hero: thorns, dodge and Limit perks, stagger, accessories beyond their stats. Crit and life drain only count when two retired heroes fight each other.
+- Player-facing numbers (gauge, 300/200/500/2,000 Kb) are from the brief. Kris has **not play-tested** this: duel difficulty (`DUEL.react`), how often duels come up, and retired-hero difficulty are the things to check.
+- Rival's Bane now also counts circuit duels. Service worker `cc-v18`. Next: Phase 5 Cleric, then Phase 6 grudge update and team-ups.
