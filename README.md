@@ -25,6 +25,13 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.16.2 · 20 December 2026
+- **Readable panels.** The bright streak behind the menus is gone and panels are more solid. The background art still shows round the edges.
+- **Empty screens** now show ghost cards, plaques or a bracket, with a line on how to fill them.
+- **One look everywhere.** Drawn sockets instead of [o=o], locked things dimmed with a padlock, ← on full screens and ✕ on pop-ups, Escape to go back, and one Settings screen with Credits, Review and Contact.
+- **Main menu** keeps six game tiles up front, with everything else in a small row below.
+- **Fixed:** How to Play opened behind the in-circuit menu, and the Daily's Status and Rivals pages talked about 30 rounds.
+
 ### 1.16.1 · 20 December 2026
 - **Loading splash.** The game opens on the hero line-up and waits for the menu music, so the two start together. Where the browser needs a tap before playing sound it says "Tap to enter". With no connection, a slow one (5 seconds) or sound off, it goes straight to the menu.
 - **No more jingle** before the menu music.

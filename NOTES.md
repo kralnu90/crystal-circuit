@@ -188,3 +188,12 @@ How it works:
 - `SPL.max` 5000ms only applies while loading. Once the track is ready the splash waits for the tap. Muted or music at 0: no wait, no tap. A small inline script removes the splash after 9s if the main script never started.
 - Safari (.m4a) downloads the whole track before it counts as ready, because iPhones won't buffer an `<audio>` element before a tap. Others wait for `canplaythrough`.
 - The jingle was `main_menu` (played once per visit before `main_theme`). No longer loaded or cached; the two files are still in `audio/`, unused.
+
+## 20 Dec 2026 · 1.16.2 · Polish bucket 1 (menu audit by Muse)
+- **Glare:** it was the animated crystal in `drawTitle()`, drawn on the canvas behind every title sub-menu. It now only draws on the title screen (`#title.home`).
+- **Settings:** `settingsHTML()` is the only Settings screen; both menus print it. The old pop-up version (`ACT.settings`) was unused and is gone.
+- **Closing:** `card(title,html,btns,x)`: give `x` (the answer to return) and the pop-up gets a ✕ and closes on Escape. Only use it where dismissing is harmless. `#card` now sits above `#menu`. Sub-screens of the in-circuit menu have a labelled ← only; the menu itself has ✕ only.
+- **Sockets:** `sockTxt(layout)` returns drawn pips (HTML), not text.
+- **Names:** Forge (merchant: temper, reinforce, bore) and Crafting (signature weapons) are two different things and keep their own names. How to Play explains both.
+- **Not built:** a save code. The brief mentions one, but the game has never had one.
+- Permanent cards can't be bought (merchant cards are temporary), so the empty storage line only says to win them.
