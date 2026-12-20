@@ -25,6 +25,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.16.1 · 20 December 2026
+- **Loading splash.** The game opens on the hero line-up and waits for the menu music, so the two start together. Where the browser needs a tap before playing sound it says "Tap to enter". With no connection, a slow one (5 seconds) or sound off, it goes straight to the menu.
+- **No more jingle** before the menu music.
+
 ### 1.16.0 · 20 December 2026
 - **Deck editor.** Spare cards scroll along the top and your playing deck is fanned below. Drag cards between them, or tap a card and then where it goes. Decks can now be 15 to 20 cards (was exactly 15). A deck under 15 is never saved over your last good one.
 - **Equip.** Your hero with a slot each for weapon, armour and accessory, painted icons, and a preview of every stat change before you swap. Weapons change colour with each tier.

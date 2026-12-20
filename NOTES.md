@@ -182,3 +182,9 @@ How it works:
 - **Icons:** `gear/*.webp`, cut from the supplied PNGs (backgrounds removed). File names come from item names (`slug`), so renaming an item means renaming its file. Weapon tiers are one painting per class tinted by `TIERW`.
 - **Accessories:** `pendant` hpm .12, `luck` crit .1 (adds to a weapon's `CRIT` .15), `bell` limit 1.25, `glove` kb .2. The glove covers fights on the board only: cups, the Gauntlet and the flat duel prize are untouched. Not play-tested for balance.
 - `S().crit` is now a chance (0, .1, .15, .25), not a flag.
+
+## 20 Dec 2026 · 1.16.1 · Loading splash, menu music in sync
+- `#splash` is the first thing in `<body>`, so it paints before the script runs. Flow: `splStart` → `AUD.preload('main_theme')` → `splAuto` (sound already allowed?) → `splGo`, or `splAsk` ("Tap to enter") → `splGo` on tap. `splEnd` lifts it. `AUD.auto()` does nothing while `SPL.on`.
+- `SPL.max` 5000ms only applies while loading. Once the track is ready the splash waits for the tap. Muted or music at 0: no wait, no tap. A small inline script removes the splash after 9s if the main script never started.
+- Safari (.m4a) downloads the whole track before it counts as ready, because iPhones won't buffer an `<audio>` element before a tap. Others wait for `canplaythrough`.
+- The jingle was `main_menu` (played once per visit before `main_theme`). No longer loaded or cached; the two files are still in `audio/`, unused.
