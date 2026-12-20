@@ -21,7 +21,7 @@ Single-file game: everything lives in `index.html` (plain JS + canvas, no build 
 
 ## Design rules agreed so far
 - Defeat: back to the Sanctuary, −25% gil, −20% distance. No auto-revive items.
-- Cards: 15-card owned deck, hand of 5, refill only what you used, 2 plays + 1 discard a turn. Vendor cards are temporary for the circuit. Traps are hidden; owners are immune. Dice cards are locked in before the roll.
+- Cards: 15 to 20 card owned deck (rivals stay at 15), hand of 5, refill only what you used, 2 plays + 1 discard a turn. Vendor cards are temporary for the circuit. Traps are hidden; owners are immune. Dice cards are locked in before the roll.
 - Rivals target by personality (Wildcard, Opportunist, Vengeful) using grudges; Wary limits hostile cards to one per target per round.
 
 ## 26 Nov 2026 · 1.7.1
@@ -172,3 +172,13 @@ How it works:
 - Not carried over in hero-v-hero: thorns, dodge and Limit perks, stagger, accessories beyond their stats. Crit and life drain only count when two retired heroes fight each other.
 - Player-facing numbers (gauge, 300/200/500/2,000 Kb) are from the brief. Kris has **not play-tested** this: duel difficulty (`DUEL.react`), how often duels come up, and retired-hero difficulty are the things to check.
 - Rival's Bane now also counts circuit duels. Service worker `cc-v18`. Next: Phase 5 Cleric, then Phase 6 grudge update and team-ups.
+
+## 20 Dec 2026 · 1.16.0 · Menu overhaul (brief by Kris and Muse)
+- **Code:** section 6b (`deckMount`, `equipMount`, `skyMount`). `renderMenu()` still draws the header, then hands the body to these for tabs `deck`, `equip` and `gems` (titled Enhance). `#menu.fs` = full screen. They measure themselves, so the menu must be visible first.
+- **Dragging:** one shared pointer drag (`DG`, `dragStart`). Nothing is rebuilt while `DG` is set. Storage uses `touch-action:pan-x`: a sideways swipe goes to the browser (pointercancel), a vertical move or a 260ms hold lifts the card.
+- **Deck:** `DECKMIN` 15, `DECKMAX` 20, `deckShort(p)` is the one check (empty string = fine). While the deck on screen is short, `G.dkO` holds the last good deck and `save()` writes that instead. Rival decks unchanged at 15.
+- **Equip preview:** `statsWith(slot,id)` works on a copy of the hero, including gems that would pop out.
+- **Enhance:** stars have fixed homes per gem (`SKY.home`), sockets run round the piece (`SKY.so`), snap radius 62px.
+- **Icons:** `gear/*.webp`, cut from the supplied PNGs (backgrounds removed). File names come from item names (`slug`), so renaming an item means renaming its file. Weapon tiers are one painting per class tinted by `TIERW`.
+- **Accessories:** `pendant` hpm .12, `luck` crit .1 (adds to a weapon's `CRIT` .15), `bell` limit 1.25, `glove` kb .2. The glove covers fights on the board only: cups, the Gauntlet and the flat duel prize are untouched. Not play-tested for balance.
+- `S().crit` is now a chance (0, .1, .15, .25), not a flag.

@@ -108,3 +108,5 @@ The sound files in `audio/` are compressed game-ready copies (.ogg and .m4a) mad
 | boss_battle_loop (boss fights) | Fantasy Ultimate Music Collection | GameDev Market |
 | heroic_fantasy_loop (Gauntlet) | Fantasy Ultimate Music Collection | GameDev Market |
 | crowd_cheer_loop (Cup fights) | Card & Board Games SFX & Music | GameDev Market |
+
+Gear and menu icons (`gear/`, 45 files): painted with Gemini, cropped by Muse, backgrounds removed by Claude.

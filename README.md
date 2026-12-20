@@ -13,7 +13,7 @@ A board game and an action RPG in one, from Kralnu Games. Race three AI rivals r
 - **Three rivals with their own decks.** Everyone holds a hand of five cards and can play two a turn: hostile cards, hidden traps, Ward and Mirror to defend, and Pass the Buck to hand someone else your fight. Rivals hold grudges against whoever hurts them.
 - **Something to aim for.** Bosses on rounds 10, 20 and 30, and prizes for the top three in distance travelled and in damage dealt.
 - **The Colosseum.** Practice any fight with any class, level and gear, take your hero into cup tournaments between circuits, or run the Gauntlet for essences to craft your class's signature item.
-- **Gear that matters.** Weapons and armour with traits and linked gem sockets, merchants whose stock changes every visit, and a 15-card deck you build from cards you win.
+- **Gear that matters.** Weapons and armour with traits and linked gem sockets, merchants whose stock changes every visit, and a 15 to 20 card deck you build from cards you win.
 
 Works offline once installed. Saves stay on your device.
 
@@ -24,6 +24,12 @@ This is an early build. Things will change, and saves may reset between versions
 Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art and imagery with Gemini, an AI by Google. Produced with Muse, an AI by Meta.
 
 ## Changelog
+
+### 1.16.0 · 20 December 2026
+- **Deck editor.** Spare cards scroll along the top and your playing deck is fanned below. Drag cards between them, or tap a card and then where it goes. Decks can now be 15 to 20 cards (was exactly 15). A deck under 15 is never saved over your last good one.
+- **Equip.** Your hero with a slot each for weapon, armour and accessory, painted icons, and a preview of every stat change before you swap. Weapons change colour with each tier.
+- **Enhance.** Your gems are stars around your gear: pluck one and drop it into a socket. Still free, still reversible.
+- **Four new accessories.** Heart Pendant (+12% max HP), Lucky Coin (+10% crit chance), Limit Bell (Limit fills 25% faster) and Thief's Glove (+20% K-Buks from foes you beat on the board).
 
 ### 1.15.0 · 20 December 2026
 - **Main circuit duels.** Each rival has a duel gauge, the red ring round their face. Hostile cards (+20), Pickpocket and Pass the Buck (+25), your traps catching them (+10) and blocking or bouncing their cards (+10) fill it. At 100 they challenge you at the start of your next turn. Win for 300 Kb, a normal fight's EXP and the tiles from their last move; lose and they take yours. The loser goes back to the start tile. Declining costs 200 Kb. Works on full circuits, Circuit+, the Daily and Story.
