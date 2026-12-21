@@ -78,13 +78,26 @@ await step(`opens at v${VERSION} as the Android app`, async () => {
 });
 
 await step('the menu opens from the splash; the save note shows once', async () => {
-  await until(`typeof SPL!=='undefined'&&SPL.ready`);
-  adb('shell', 'input', 'tap', '500', '900');
+  // The splash waits for the menu music; if the music can't play (the test emulator has no sound) it opens the menu itself.
+  await until(`typeof SPL!=='undefined'&&(SPL.ready||!SPL.on)`);
+  if (await js(`!!document.getElementById('splash')&&SPL.on`)) adb('shell', 'input', 'tap', '500', '900');
   await until(`!document.getElementById('splash')&&G.scene==='title'`, 20000);
+  console.log('     splash: ' + await js(`SPL.ready?'opened with its music':'opened without music (no sound on this emulator?)'`));
   await until(`document.querySelector('.cc-hello')`, 15000);
   shot('01-menu-hello');
   await js(`document.querySelector('.cc-hello .kg-yes').click()`);
   assert(await js(`localStorage.getItem('cc-app-hello')`) === '1', 'note not remembered');
+});
+
+await step('the music and sound files load and decode in the app', async () => {
+  const r = await js(`(async()=>{
+    const part=await fetch('audio/main_theme.ogg',{headers:{Range:'bytes=0-99'}}).then(x=>({s:x.status,n:x.headers.get('content-range')})).catch(e=>({e:e.message}));
+    const el=await new Promise(res=>{const a=new Audio('audio/main_theme.ogg');a.preload='auto';const t=setTimeout(()=>res({rs:a.readyState,why:'timeout'}),12000);
+      a.oncanplaythrough=()=>{clearTimeout(t);res({rs:a.readyState,dur:Math.round(a.duration)})};a.onerror=()=>{clearTimeout(t);res({rs:a.readyState,err:a.error&&a.error.code})}; a.load();});
+    let dec=null;try{const b=await (await fetch('audio/'+AUD_HAVE.find(f=>!/loop|theme|rising|fanfare/.test(f))+'.ogg')).arrayBuffer();const ac=new (window.AudioContext||window.webkitAudioContext)();dec=(await ac.decodeAudioData(b)).duration>0;}catch(e){dec='decode: '+e.message}
+    return {part,el,dec,ext:AUD.ext};})()`);
+  console.log('     ' + JSON.stringify(r));
+  assert(r.ext === 'ogg' && r.el.rs >= 3 && r.el.dur > 10 && r.dec === true, JSON.stringify(r));
 });
 
 await step('no service worker; no Install or "Get the app" buttons', async () => {
@@ -128,8 +141,8 @@ await step('offline: in airplane mode, after a full restart, it loads and plays 
   await js(`localStorage.setItem('cc-smoke','kept')`);
   adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'); await sleep(3000);
   await launch();
-  await until(`typeof SPL!=='undefined'&&SPL.ready`);
-  adb('shell', 'input', 'tap', '500', '900');
+  await until(`typeof SPL!=='undefined'&&(SPL.ready||!SPL.on)`);
+  if (await js(`!!document.getElementById('splash')&&SPL.on`)) adb('shell', 'input', 'tap', '500', '900');
   await until(`!document.getElementById('splash')&&G.scene==='title'`, 20000);
   const r = await js(`(async()=>{await document.fonts.ready;return{kept:localStorage.getItem('cc-smoke'),hello:localStorage.getItem('cc-app-hello'),c:document.fonts.check('700 20px Cinzel'),note:!!document.querySelector('.cc-hello')}})()`);
   assert(r.kept === 'kept' && r.hello === '1' && r.c && !r.note, JSON.stringify(r));
