@@ -25,6 +25,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.18.2 · 21 December 2026
+- The final boss looks the part.
+- In boss fights the view eases up a little so a big boss never hides under the top bar.
+
 ### 1.18.1 · 21 December 2026
 - Packs keep a little more room between them, so a pair of Cinders no longer overlaps on screen. Hitboxes and damage unchanged.
 

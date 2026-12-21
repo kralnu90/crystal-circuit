@@ -222,3 +222,10 @@ How it works:
 - Muse saw two Cinders overlapping in Practice. Packs never overlap at spawn (always 130 units apart), and hitboxes never overlapped: it was the paintings, which are about twice as wide as the hitboxes.
 - `CRE_GAP` (next to `creSpread`) is now the single tuning number: 14 → 24. Measured over 40 fights each (damage taken in 4 s standing still, Cinders+Wisp / 3 Brutes / Gloops+Dart+Cinder): 14 = 117/60/174, 24 = 122/47/190, 30 = 152/45/178. 30 made Cinder packs noticeably harder, so 24 it is.
 - Still intended: creatures mid-wind-up, dashing or leaping are never pushed (it would move their telegraph). Cinders also run right up to you before blowing up, so one overlapping the hero is the attack, not a bug.
+
+## 21 Dec 2026 · 1.18.2 · Tyrant redesign (brief by Muse, art by Kris with Gemini)
+- `creatures/crystal-tyrant-v2.webp` replaces the pink star; `creatures/tyrants-shadow.webp` is the Shadow's own painting (`CRE.tyshadow`, chosen by `creOf(e)` from the label). The old tint is gone. Both 135px on a 390px phone, standing on the ground (no longer floating). Hitbox unchanged.
+- `hx/hy` = where the heart sits in the painting; `core` = its glow colour. The glow beats faster as HP falls (3 to 8 a second, cheap: one gradient a frame).
+- Rims: the Shadow always glows red (`rim`), the Tyrant's element glow is kept faint (35%). The Shadow's orbiting crystals are dark red.
+- Player text stays spoiler-light: What's New only says "The final boss looks the part."
+- Camera: in boss fights (not duels) the view target moves up so a boss's painting top and HP bar clear the top bar (104px), limited so the hero stays above the bottom controls (250px). View only.
