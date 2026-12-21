@@ -164,6 +164,11 @@ jobs:
           name: android-test-screenshots
           path: smoke/
 
+      - name: Small copies of the screenshots in the log (work branches only, for reviewing without the artifact)
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          for f in smoke/*.png; do [ -f "$f" ] || continue; echo "SHOT $(basename "$f") $(convert "$f" -resize 300x -quality 55 jpg:- | base64 -w0)"; done
+
   linux:
     runs-on: ubuntu-latest
     timeout-minutes: 30
