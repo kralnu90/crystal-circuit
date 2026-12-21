@@ -75,7 +75,10 @@ Linux files, as a GitHub Release.
 
 **Never** commit the `.jks` file, paste the password into a chat (including to Claude), or put either in an email.
 
-## Later: Google's developer verification
+## Later: Google's developer verification (decision deferred)
+
+**Decided 21 Dec 2026: not yet.** UK installs work as they are until Google's 2027 rollout, so the fee isn't worth paying now. Revisit before the rollout reaches the UK.
+
 
 Google plans to require, from 2027, that apps installed from outside the Play Store come from a developer who has
 verified their identity with Google. Until then, nothing changes for players in the UK. When it arrives, an app from

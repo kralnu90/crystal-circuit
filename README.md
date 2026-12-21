@@ -31,6 +31,7 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 - **Crystal Circuit as an app:** Android (APK) and Linux (.deb and AppImage), from the [download page](https://kralnugames.com/crystal-circuit/download.html) (More › Get the app). Same game, plays offline from the first launch, full screen, and updates itself. Free, no ads, no tracking, no account.
 - The apps keep their own save, separate from the browser version, and say so on first launch.
 - Playing in an Android phone's browser, you're offered the app once, with honest install steps (including what Google Play Protect may say).
+- **Fixed:** the website now keeps the hero sprites for offline play from the first visit.
 - Every release has SHA-256 fingerprints for its files. How the apps are built: [apps/README.md](apps/README.md).
 
 ### 1.18.2 · 21 December 2026
