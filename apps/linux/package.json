@@ -1,0 +1,64 @@
+{
+  "name": "crystal-circuit",
+  "productName": "Crystal Circuit",
+  "version": "1.19.0",
+  "description": "A board game and an action RPG in one. Roll the board, fight the fates, out-play your rivals.",
+  "homepage": "https://kralnugames.com/crystal-circuit/",
+  "author": {
+    "name": "Kralnu Games",
+    "email": "hello@kralnugames.com"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "stage": "node ../shared/stage.mjs linux",
+    "start": "npm run stage && electron .",
+    "dist": "npm run stage && electron-builder --linux AppImage deb --x64 --publish never",
+    "test": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright": "1.63.0"
+  },
+  "build": {
+    "appId": "com.kralnugames.crystalcircuit",
+    "productName": "Crystal Circuit",
+    "artifactName": "crystal-circuit-v${version}-linux-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.js",
+      "www/**/*"
+    ],
+    "afterPack": "scripts/after-pack.cjs",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "executableName": "crystal-circuit",
+      "icon": "www/icons/icon-512.png",
+      "category": "Game",
+      "synopsis": "A board game and an action RPG in one",
+      "maintainer": "Kralnu Games <hello@kralnugames.com>",
+      "vendor": "Kralnu Games",
+      "desktop": {
+        "entry": {
+          "Keywords": "game;board;rpg;dice;cards;crystal;"
+        }
+      }
+    },
+    "deb": {
+      "packageCategory": "games",
+      "afterInstall": "scripts/deb-after-install.sh",
+      "afterRemove": "scripts/deb-after-remove.sh"
+    },
+    "publish": [],
+    "compression": "maximum"
+  }
+}

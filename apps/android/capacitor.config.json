@@ -1,0 +1,13 @@
+{
+  "appId": "com.kralnugames.crystalcircuit",
+  "appName": "Crystal Circuit",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#070916"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

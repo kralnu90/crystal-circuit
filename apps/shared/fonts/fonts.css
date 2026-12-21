@@ -1,0 +1,5 @@
+/* The game's two fonts, bundled so the installed apps look right with no internet.
+   Cinzel and Inter are free fonts under the SIL Open Font License 1.1 (see the *-OFL.txt files next to this).
+   Trimmed to Latin characters and the weights the game uses (Cinzel 600-700, Inter 400-600). */
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:600 700;font-display:swap;src:url(Cinzel.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(Inter.woff2) format('woff2')}

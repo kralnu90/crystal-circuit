@@ -110,3 +110,5 @@ The sound files in `audio/` are compressed game-ready copies (.ogg and .m4a) mad
 | crowd_cheer_loop (Cup fights) | Card & Board Games SFX & Music | GameDev Market |
 
 Gear and menu icons (`gear/`, 45 files): painted with Gemini, cropped by Muse, backgrounds removed by Claude.
+
+Fonts: **Cinzel** (The Cinzel Project Authors) and **Inter** (The Inter Project Authors), both under the SIL Open Font License 1.1. The website loads them from Google Fonts; the Android and Linux apps carry trimmed copies with their licence files (`apps/shared/fonts/`).

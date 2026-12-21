@@ -17,6 +17,8 @@ A board game and an action RPG in one, from Kralnu Games. Race three AI rivals r
 
 Works offline once installed. Saves stay on your device.
 
+📲 **[Get the app](https://kralnugames.com/crystal-circuit/download.html)** for Android or Linux: the same game, playing offline from the first launch and updating itself. The app keeps its own save, separate from the browser.
+
 This is an early build. Things will change, and saves may reset between versions.
 
 ☕ [Support on Ko-fi](https://ko-fi.com/kralnu90) · ✉️ hello@kralnugames.com
@@ -24,6 +26,12 @@ This is an early build. Things will change, and saves may reset between versions
 Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art and imagery with Gemini, an AI by Google. Produced with Muse, an AI by Meta.
 
 ## Changelog
+
+### 1.19.0 · 21 December 2026
+- **Crystal Circuit as an app:** Android (APK) and Linux (.deb and AppImage), from the [download page](https://kralnugames.com/crystal-circuit/download.html) (More › Get the app). Same game, plays offline from the first launch, full screen, and updates itself. Free, no ads, no tracking, no account.
+- The apps keep their own save, separate from the browser version, and say so on first launch.
+- Playing in an Android phone's browser, you're offered the app once, with honest install steps (including what Google Play Protect may say).
+- Every release has SHA-256 fingerprints for its files. How the apps are built: [apps/README.md](apps/README.md).
 
 ### 1.18.2 · 21 December 2026
 - The final boss looks the part.

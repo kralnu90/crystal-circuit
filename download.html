@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Download Crystal Circuit · Kralnu Games</title>
+<meta name="description" content="Crystal Circuit for Android (APK) and Linux (.deb and AppImage). Free, no ads, no account.">
+<meta name="theme-color" content="#0b1040">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#070916;--panel:#111a4a;--line:#2b3a8c;--ink:#eef1ff;--soft:#b9c2ee;--gold:#e0b03a;--blue:#6fd3ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2a7a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 48px}
+h1,h2{font-family:Cinzel,Georgia,serif;letter-spacing:1px;margin:0}
+h1{font-size:clamp(28px,6vw,40px);text-align:center;text-shadow:0 0 18px rgba(111,211,255,.6)}
+.tag{text-align:center;color:var(--soft);margin:6px 0 22px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.card.you{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.card h2{font-size:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card h2 small{font:600 13px Inter,sans-serif;color:var(--gold);letter-spacing:0}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;color:#1a1200;background:var(--gold);border-radius:14px;padding:11px 16px;font-weight:700;min-width:200px}
+.btn small{font-weight:600;opacity:.8}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--soft)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+ol,ul{padding-left:22px;margin:10px 0}
+li{margin:7px 0}
+code,.sha{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:rgba(0,0,0,.35);border-radius:6px;padding:1px 6px}
+.sha{display:block;word-break:break-all;padding:8px 10px;margin:4px 0 10px;user-select:all}
+.note{color:var(--soft);font-size:14px}
+.save{border-left:4px solid var(--blue);padding:8px 12px;background:rgba(111,211,255,.08);border-radius:8px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+a{color:var(--blue)}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
+.status{text-align:center;color:var(--soft);min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Crystal Circuit</h1>
+  <p class="tag">A board game and an action RPG in one. Free, no ads, no account.</p>
+  <p class="status" id="status">Finding the newest version…</p>
+
+  <section class="card" id="android">
+    <h2>Android <small id="a-ver"></small></h2>
+    <p>The whole game in one app: faster, plays offline from the first launch, full screen, and updates itself.</p>
+    <div class="dl"><a class="btn" id="a-btn" aria-disabled="true" href="https://github.com/kralnu90/crystal-circuit/releases/latest">Download APK<small id="a-size">checking…</small></a></div>
+    <p class="save"><b>Your save:</b> the app keeps its own save, separate from your browser. Progress from playing in a browser doesn't carry over into the app (or back).</p>
+    <h3>Installing it, step by step</h3>
+    <p>Apps from outside the Play Store come with a few standard warnings. Here's what you'll see, so none of it is a surprise:</p>
+    <ol>
+      <li>Tap <b>Download APK</b>. Your browser may warn that this type of file can be harmful: it says that about every app file. Tap <b>Download anyway</b>, then tap the finished download to open it (or find it in <b>Files › Downloads</b>).</li>
+      <li>Android may say your browser (or Files app) isn't allowed to install unknown apps. That's normal for apps from outside the Play Store: tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</li>
+      <li><b>Google Play Protect</b> may say it doesn't recognise the app or its developer, or offer to scan it. That's because Crystal Circuit isn't from the Play Store, not because anything was found. Let it scan if it asks, then tap <b>Install</b> (or <b>More details › Install anyway</b>). Please keep Play Protect switched on.</li>
+      <li>Tap <b>Install</b>, then <b>Open</b>. Crystal Circuit is now on your home screen.</li>
+    </ol>
+    <p><b>Updates:</b> when a new version is out, the game shows a banner. Tap <b>Update</b>: the app downloads it, checks its fingerprint, and Android asks you to confirm. The first time, Android asks you to allow Crystal Circuit to install its own updates. Your save stays.</p>
+    <details><summary>What the app can and can't do</summary>
+      <ul>
+        <li>It asks for two permissions: <b>internet</b> (to check for and download updates, and to open links like Ko-fi in your browser) and <b>installing its own updates</b> (you confirm every one on Android's screen).</li>
+        <li>No ads, no tracking, no account, no access to your photos, files, contacts, location, camera or microphone.</li>
+        <li>Needs Android 7.0 or newer.</li>
+      </ul>
+    </details>
+    <details><summary>Check the download's fingerprint (optional)</summary>
+      <p class="note">Every file has a SHA-256 fingerprint. If the one you work out for your download matches this, it's exactly the file Kralnu Games published.</p>
+      <code class="sha" id="a-sha">…</code>
+    </details>
+  </section>
+
+  <section class="card" id="linux">
+    <h2>Linux <small id="l-ver"></small></h2>
+    <p>For PCs and laptops with a 64-bit Intel or AMD processor (x86_64). Plays offline, updates itself.</p>
+    <div class="dl">
+      <a class="btn" id="d-btn" aria-disabled="true" href="https://github.com/kralnu90/crystal-circuit/releases/latest">.deb for Ubuntu, Pop!_OS, Mint, Debian<small id="d-size">checking…</small></a>
+      <a class="btn alt" id="i-btn" aria-disabled="true" href="https://github.com/kralnu90/crystal-circuit/releases/latest">AppImage for any other Linux<small id="i-size">checking…</small></a>
+    </div>
+    <p class="save"><b>Your save:</b> the app keeps its own save, separate from your browser.</p>
+    <h3>.deb (Ubuntu, Pop!_OS, Linux Mint, Debian)</h3>
+    <ol>
+      <li>Open the downloaded file with your software installer and choose <b>Install</b>, or in a terminal: <code>sudo apt install ./crystal-circuit-v<span class="v">…</span>-linux-amd64.deb</code></li>
+      <li>Find <b>Crystal Circuit</b> in your app list.</li>
+    </ol>
+    <h3>AppImage (everything else)</h3>
+    <ol>
+      <li>Make it runnable: right-click the file › <b>Properties</b> › switch on <b>Allow executing file as program</b>, or in a terminal: <code>chmod +x crystal-circuit-v<span class="v">…</span>-linux-x86_64.AppImage</code></li>
+      <li>Double-click it. No installing needed. If it doesn't start, your system needs FUSE 2: on Ubuntu 24.04 and newer <code>sudo apt install libfuse2t64</code>, on older ones <code>sudo apt install libfuse2</code>.</li>
+    </ol>
+    <p><b>Updates:</b> when a new version is out, the game shows a banner. Press <b>Update</b>: the .deb asks for your password and installs over the old one; the AppImage replaces itself. Then it restarts. Your save stays.</p>
+    <details><summary>Check the downloads' fingerprints (optional)</summary>
+      <p class="note">In a terminal, <code>sha256sum</code> followed by the file name prints its fingerprint. It should match:</p>
+      <p class="note">.deb</p><code class="sha" id="d-sha">…</code>
+      <p class="note">AppImage</p><code class="sha" id="i-sha">…</code>
+      <p class="note">All the fingerprints are also in <a id="sums" href="https://github.com/kralnu90/crystal-circuit/releases/latest">SHA256SUMS.txt</a> on the release.</p>
+    </details>
+  </section>
+
+  <section class="card" id="web">
+    <h2>iPhone, iPad and everything else</h2>
+    <p>Play in your browser at <a href="./">kralnugames.com/crystal-circuit</a>. To keep it on your home screen and play offline: on iPhone or iPad, open it in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>. On a computer, use the install button in Chrome's or Edge's address bar.</p>
+  </section>
+
+  <footer>
+    <p>Made by Kralnu Games · <a href="https://kralnugames.com">kralnugames.com</a> · <a href="mailto:hello@kralnugames.com">hello@kralnugames.com</a></p>
+    <p>The source is public: <a href="https://github.com/kralnu90/crystal-circuit">github.com/kralnu90/crystal-circuit</a> · <a href="https://github.com/kralnu90/crystal-circuit/releases">all releases</a></p>
+  </footer>
+</main>
+<script>
+// Fills in the newest release's files, sizes and SHA-256 fingerprints straight from GitHub, so this page never goes stale.
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isLinux=!isAndroid&&/Linux/i.test(ua);
+  var mine=isAndroid?'android':isLinux?'linux':isIOS?'web':null;
+  if(mine){var c=$(mine);c.classList.add('you');c.parentNode.insertBefore(c,$('status').nextSibling);}
+  function mb(n){return (n/1048576).toFixed(0)+' MB'}
+  function set(btn,size,sha,a,label){if(!a){$(size).textContent='not in this release yet';return}
+    var b=$(btn);b.href=a.browser_download_url;b.removeAttribute('aria-disabled');$(size).textContent=a.name.replace(/^crystal-circuit-/,'')+' · '+mb(a.size);
+    var m=/^sha256:([0-9a-f]{64})$/i.exec(a.digest||'');$(sha).textContent=m?m[1].toLowerCase():'(see SHA256SUMS.txt on the release)';}
+  fetch('https://api.github.com/repos/kralnu90/crystal-circuit/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){if(r.status===404)throw new Error('none');if(!r.ok)throw new Error('busy');return r.json()})
+    .then(function(j){var v=String(j.tag_name||'').replace(/^v/,''),as=j.assets||[],f=function(re){return as.filter(function(x){return re.test(x.name||'')})[0]};
+      $('status').textContent='Newest version: v'+v+(j.published_at?' · released '+new Date(j.published_at).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'');
+      $('a-ver').textContent='v'+v;$('l-ver').textContent='v'+v;
+      Array.prototype.forEach.call(document.querySelectorAll('.v'),function(s){s.textContent=v});
+      set('a-btn','a-size','a-sha',f(/\.apk$/i));set('d-btn','d-size','d-sha',f(/-linux-amd64\.deb$/));set('i-btn','i-size','i-sha',f(/-linux-x86_64\.AppImage$/));
+      var s=f(/^SHA256SUMS\.txt$/);if(s)$('sums').href=s.browser_download_url;})
+    .catch(function(e){$('status').innerHTML=e.message==='none'?'The apps are being built: check back in a few minutes.':'Couldn\'t reach GitHub just now. The files are on the <a href="https://github.com/kralnu90/crystal-circuit/releases/latest">releases page</a>.';
+      ['a-size','d-size','i-size'].forEach(function(id){$(id).textContent='see the releases page'});
+      ['a-btn','d-btn','i-btn'].forEach(function(id){$(id).removeAttribute('aria-disabled')});});
+})();
+</script>
+</body>
+</html>
