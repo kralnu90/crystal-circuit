@@ -25,6 +25,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.18.1 · 21 December 2026
+- Packs keep a little more room between them, so a pair of Cinders no longer overlaps on screen. Hitboxes and damage unchanged.
+
 ### 1.18.0 · 21 December 2026
 - **Painted monsters.** All 12 creatures and bosses are now painted portraits (made with Gemini) that always face you, about half again as big on a phone.
 - **Brought to life in code:** breathing and bobbing, squash as they move, a pull-back before each attack and a lunge into it, a white flash when hit, a pink glow when staggered, and a fade-out when beaten.

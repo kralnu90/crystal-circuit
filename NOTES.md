@@ -217,3 +217,8 @@ How it works:
 - `creSpread(dt)` keeps hitboxes from overlapping (gap of 14 units). Bigger foes are pushed less; nothing mid-wind-up, dashing or leaping is pushed. No damage, speed or AI numbers changed.
 - `foePreview` (Practice) now lays the group out by painting size and fits it in the frame.
 - Hero sprites, projectiles, zones and telegraphs are unchanged this pass.
+
+## 21 Dec 2026 · 1.18.1 · Pack spread (note from Muse's live check)
+- Muse saw two Cinders overlapping in Practice. Packs never overlap at spawn (always 130 units apart), and hitboxes never overlapped: it was the paintings, which are about twice as wide as the hitboxes.
+- `CRE_GAP` (next to `creSpread`) is now the single tuning number: 14 → 24. Measured over 40 fights each (damage taken in 4 s standing still, Cinders+Wisp / 3 Brutes / Gloops+Dart+Cinder): 14 = 117/60/174, 24 = 122/47/190, 30 = 152/45/178. 30 made Cinder packs noticeably harder, so 24 it is.
+- Still intended: creatures mid-wind-up, dashing or leaping are never pushed (it would move their telegraph). Cinders also run right up to you before blowing up, so one overlapping the hero is the attack, not a bug.
