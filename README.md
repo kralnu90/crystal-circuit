@@ -25,6 +25,13 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.18.0 · 21 December 2026
+- **Painted monsters.** All 12 creatures and bosses are now painted portraits (made with Gemini) that always face you, about half again as big on a phone.
+- **Brought to life in code:** breathing and bobbing, squash as they move, a pull-back before each attack and a lunge into it, a white flash when hit, a pink glow when staggered, and a fade-out when beaten.
+- A soft glow in each creature's element colour shows what it is, and keeps dark creatures visible.
+- Packs spread out a little instead of stacking on top of each other.
+- **Unchanged:** hitboxes, damage and every fight number. The shadow under a creature is still exactly where it can be hit.
+
 ### 1.17.0 · 20 December 2026
 - **One way to equip, one way to socket.** Colosseum Practice and the Forge now use the same Equip and Enhance screens as your hero. No more dropdowns.
 - **Practice** shows your hero against the exact foes you're about to fight, and now lets you pick an accessory.

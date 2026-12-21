@@ -206,3 +206,14 @@ How it works:
 - **Custom board:** `customCheck()` does the friendly checks; `parsePath()` is unchanged so boards already in progress still load. Being one tile from the start counts as closed.
 - **How to Play** is data in `HOW()`: five tabs (the brief's four, plus Modes for Circuit+, Hall, Daily, Heroes and Achievements).
 - Not touched: Shop and battle report.
+
+## 21 Dec 2026 · 1.18.0 · Creature visual overhaul (brief by Muse, art by Kris with Gemini)
+- **"Gemini paints, code animates."** `creatures/*.webp` (12 files, 244 KB, cached by the service worker). `CRE` (section 7a end) holds each painting's content box `b` (0..1 of its square), its phone size `px` (longest side on a 390px screen) and `fl` (floats above its shadow). Sizes: smalls 48, Mire Shell 50, Brute 64, Lock Warden 95, Warden 100, Gatekeeper 105, Hexarch 108, Tyrant 120.
+- **Hitboxes untouched.** Paintings are feet-anchored like the hero sprites: the bottom of the painting sits on the ground shadow at `e.y+r*.9`, so the shadow still marks the true hitbox. A shot that clips a creature's head but not its shadow misses (same as on heroes).
+- `drawCre()` does all the animation (idle squash, walk hop, lean toward you, wind-up pull-back, lunge for 0.22s after a wind-up, dash blur, death shrink and drift). It falls back to the old code-drawn shapes until an image loads, so nothing breaks offline or on a slow first load.
+- Tints and the element rim are small copies made once per creature (`creTint`, `creRim`) and cached. Every creature gets a rim in its element colour (region creatures take the region's; fixed ones their own). Tyrant's Shadow is the Tyrant with a dark violet tint; the Heartwarden reuses the Warden as is.
+- `creBox(e)` is the one place that says where a painting stands: HP bars, boss names and the wind-up ring use it. The target marker is now a ring on the ground at the hitbox.
+- `drawBattle` draws shadows first, then everyone sorted by depth (the hero in among them), then all bars on top.
+- `creSpread(dt)` keeps hitboxes from overlapping (gap of 14 units). Bigger foes are pushed less; nothing mid-wind-up, dashing or leaping is pushed. No damage, speed or AI numbers changed.
+- `foePreview` (Practice) now lays the group out by painting size and fits it in the frame.
+- Hero sprites, projectiles, zones and telegraphs are unchanged this pass.
