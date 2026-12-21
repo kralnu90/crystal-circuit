@@ -8,7 +8,7 @@ thin wrappers that carry a copy of the website inside them, so there is still on
 | Folder | `apps/android` (Capacitor 8) | `apps/linux` (Electron 45) |
 | Files | `crystal-circuit-vX.Y.Z.apk` | `…-linux-amd64.deb`, `…-linux-x86_64.AppImage` |
 | Needs | Android 7.0+ | x86_64 Linux (AppImage: FUSE 2) |
-| Size | about 15 MB | about 110 MB each (most of it is Electron's built-in Chromium) |
+| Size | about 17 MB | about 110 MB each (most of it is Electron's built-in Chromium) |
 | Permissions | `INTERNET`, `REQUEST_INSTALL_PACKAGES` | none granted to the page |
 | Updates | in the app: downloads the APK, checks its SHA-256, opens Android's installer | in the app: downloads the .deb/AppImage, checks it, installs it, restarts |
 | Save | its own (the WebView's storage) | its own (`~/.config/Crystal Circuit`) |
