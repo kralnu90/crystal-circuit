@@ -167,7 +167,14 @@ jobs:
       - name: Small copies of the screenshots in the log (work branches only, for reviewing without the artifact)
         if: always() && github.ref != 'refs/heads/main'
         run: |
-          for f in smoke/*.png; do [ -f "$f" ] || continue; echo "SHOT $(basename "$f") $(convert "$f" -resize 300x -quality 55 jpg:- | base64 -w0)"; done
+          pip install -q pillow
+          python3 -c "
+          import glob,io,base64,os
+          from PIL import Image
+          for f in sorted(glob.glob('smoke/*.png')):
+              im=Image.open(f).convert('RGB');im.thumbnail((300,700));b=io.BytesIO();im.save(b,'JPEG',quality=55)
+              print('SHOT',os.path.basename(f),base64.b64encode(b.getvalue()).decode())
+          "
 
   linux:
     runs-on: ubuntu-latest
