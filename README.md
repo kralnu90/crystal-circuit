@@ -27,6 +27,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.21.1 · 22 December 2026
+- Android app: the strip kept clear of the camera at the top of the screen is painted the game's navy (#0B1040) instead of the system theme's grey.
+
 ### 1.21.0 · 22 December 2026
 - **The endgame ladder.** A hero below level 30 at round 30 is deemed unworthy and meets the Gatekeeper twice instead, back to back. Level 30 heroes receive a formal invitation from the Herald to the **King's Board**: the whole court, five boss fights in a row, for a crown and nothing else. Retiring a level 30 hero is now their **final journey**: clear the King's Board with them and their Hero Soul crystallises; fall, and they come back to try again.
 

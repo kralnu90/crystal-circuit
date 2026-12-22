@@ -15,6 +15,7 @@ import com.getcapacitor.BridgeActivity;
  * Crystal Circuit for Android: the whole game runs from the APK (Capacitor), so it plays offline.
  * Full screen: the status bar and navigation bar are hidden (swipe from an edge to see them for a moment).
  * A camera notch or punch-hole is kept clear by padding the game away from it, so nothing ends up under it.
+ * That padding is painted the game's navy (1.21.1), so it reads as part of the game rather than a grey bar.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -22,8 +23,15 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(UpdaterPlugin.class); // the game's own updater (see index.html, kg-update)
         super.onCreate(savedInstanceState);
-        getWindow().getDecorView().setBackgroundColor(Color.BLACK);
+        // The strip kept clear of a camera notch is painted the game's own top colour (index.html theme-color), not the theme's grey
+        int edge = Color.parseColor("#0B1040");
+        getWindow().getDecorView().setBackgroundColor(edge);
+        getWindow().setStatusBarColor(edge);
+        getWindow().setNavigationBarColor(Color.parseColor("#05061A"));
         View web = bridge.getWebView();
+        if (web.getParent() instanceof View) ((View) web.getParent()).setBackgroundColor(edge);
+        View content = findViewById(android.R.id.content);
+        if (content != null) content.setBackgroundColor(edge);
         ViewCompat.setOnApplyWindowInsetsListener(web, (v, insets) -> {
             Insets cut = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();

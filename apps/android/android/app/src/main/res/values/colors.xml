@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1.21.1: the game's top navy, behind the camera cutout strip -->
+    <color name="ccEdge">#0B1040</color>
+</resources>
