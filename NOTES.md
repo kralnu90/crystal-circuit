@@ -243,3 +243,8 @@ How it works:
 - **Website offline fix:** `sw.js`'s CORE list now includes the six hero sprites (`sprites/`). Before, the website only cached them once a fight had loaded them, so a fresh offline visit could miss them.
 - **Google developer verification:** planned worldwide from 2027 for apps from outside the Play Store. Until then UK installs work as now. Decided 21 Dec 2026: deferred (no need before the rollout reaches the UK); revisit then. Registering means the Android Developer Console (one-time fee, ID) with package `com.kralnugames.crystalcircuit` + the key's SHA-256: see SIGNING.md.
 
+## 22 Dec 2026 · 1.19.1 · The real music (Kris's kit, `Game Kits/Crystal Circuit` on his laptop)
+- The seven stand-ins are replaced (files removed): title `cosmic_theme` (Andrey Sitkov, Pack 49 Arpeggios), board `board_calm` (77 Synthscapes), board rounds 21+ `board_tense` (Pack 17 Synth music), fights `battle` and boss fights `boss_battle` (Fantasy Ultimate Music Collection; different tracks from the stand-ins), Gauntlet `gauntlet` (Pack 60 Battle), Cup crowd `colosseum_crowd_loop` (Sports Sound Effects Bundle). Sources from the kit's sound list.
+- Encoding from the WAVs: trailing silence trimmed (0.25 s kept, so fade-outs stay but loops don't sit in silence), turned down to -18 LUFS like the stand-ins (gain only, no compression; peaks -4 to -8 dBTP), 44.1 kHz stereo, Vorbis 112k + AAC 128k, no embedded cover art.
+- The apps get it automatically: version.json changed, so the workflow publishes v1.19.1 and the installed apps offer the update.
+

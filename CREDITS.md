@@ -22,9 +22,10 @@ The sound files in `audio/` are compressed game-ready copies (.ogg and .m4a) mad
 | Bow & Arrow Sounds | GameDev Market licence (via Humble Bundle) |
 | Sports Sound Effects Bundle | GameDev Market licence (via Humble Bundle) |
 | Combat Loops Music Bundle | GameDev Market licence (via Humble Bundle) |
-| Game Music Ultimate Bundle | GameDev Market licence (via Humble Bundle) |
-| Pack 13 – Theme music (Andrey Sitkov) | Andrey Sitkov licence (via Humble Bundle) |
-| Music Pack 20 – Darkness (Andrey Sitkov) | Andrey Sitkov licence (via Humble Bundle) |
+| Pack 49 – Arpeggios (Andrey Sitkov) | Andrey Sitkov licence |
+| 77 Synthscapes (Andrey Sitkov) | Andrey Sitkov licence |
+| Pack 17 – Synth music (Andrey Sitkov) | Andrey Sitkov licence |
+| Pack 60 – Battle (Andrey Sitkov) | Andrey Sitkov licence |
 | 80 CC0 RPG SFX | CC0 (public domain) |
 | Kenney – RPG Sounds | CC0 (public domain) |
 | SFX Loops | Free pack |
@@ -101,13 +102,13 @@ The sound files in `audio/` are compressed game-ready copies (.ogg and .m4a) mad
 | shop | Casual Game Complete Music Pack | GameDev Market |
 | victory | Casual Game Complete Music Pack | GameDev Market |
 | colosseum | Combat Loops Music Bundle | GameDev Market |
-| main_theme (title screen) | Pack 13 – Theme music | Andrey Sitkov |
-| adventure_loop (board) | Game Music Ultimate Bundle | GameDev Market |
-| dark_rising (board, rounds 21+) | Music Pack 20 – Darkness | Andrey Sitkov |
-| battle_fantasy_loop (fights) | Fantasy Ultimate Music Collection | GameDev Market |
-| boss_battle_loop (boss fights) | Fantasy Ultimate Music Collection | GameDev Market |
-| heroic_fantasy_loop (Gauntlet) | Fantasy Ultimate Music Collection | GameDev Market |
-| crowd_cheer_loop (Cup fights) | Card & Board Games SFX & Music | GameDev Market |
+| cosmic_theme (title screen) | Pack 49 – Arpeggios | Andrey Sitkov |
+| board_calm (board) | 77 Synthscapes | Andrey Sitkov |
+| board_tense (board, rounds 21+) | Pack 17 – Synth music | Andrey Sitkov |
+| battle (fights) | Fantasy Ultimate Music Collection | GameDev Market |
+| boss_battle (boss fights) | Fantasy Ultimate Music Collection | GameDev Market |
+| gauntlet (Gauntlet) | Pack 60 – Battle | Andrey Sitkov |
+| colosseum_crowd_loop (Cup fights) | Sports Sound Effects Bundle | GameDev Market |
 
 Gear and menu icons (`gear/`, 45 files): painted with Gemini, cropped by Muse, backgrounds removed by Claude.
 

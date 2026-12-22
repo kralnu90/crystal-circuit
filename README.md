@@ -27,6 +27,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.19.1 · 22 December 2026
+- **The real soundtrack:** new music for the title screen, the board (calm, then tense from round 21), fights, boss fights and the Gauntlet, plus a new Cup crowd. Levelled to the same volume as before.
+
 ### 1.19.0 · 21 December 2026
 - **Crystal Circuit as an app:** Android (APK) and Linux (.deb and AppImage), from the [download page](https://kralnugames.com/crystal-circuit/download.html) (More › Get the app). Same game, plays offline from the first launch, full screen, and updates itself. Free, no ads, no tracking, no account.
 - The apps keep their own save, separate from the browser version, and say so on first launch.
