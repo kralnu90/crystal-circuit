@@ -27,6 +27,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.20.0 · 22 December 2026
+- **The circuit has started whispering.** Now and then a line on the loading screen, on the board when you pause, or before a boss. Five torn letters to find on the circuit, kept in the journal. A few new things for the rivals and the Herald to say, and words from the circuit in How to Play, the Hall, Crafting and more.
+- Once your hero is strong enough, the circuit notices. Each moment comes once per hero.
+
 ### 1.19.1 · 22 December 2026
 - **The real soundtrack:** new music for the title screen, the board (calm, then tense from round 21), fights, boss fights and the Gauntlet, plus a new Cup crowd. Levelled to the same volume as before.
 

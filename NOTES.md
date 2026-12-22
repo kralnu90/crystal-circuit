@@ -248,3 +248,14 @@ How it works:
 - Encoding from the WAVs: trailing silence trimmed (0.25 s kept, so fade-outs stay but loops don't sit in silence), turned down to -18 LUFS like the stand-ins (gain only, no compression; peaks -4 to -8 dBTP), 44.1 kHz stereo, Vorbis 112k + AAC 128k, no embedded cover art.
 - The apps get it automatically: version.json changed, so the workflow publishes v1.19.1 and the installed apps offer the update.
 
+## 22 Dec 2026 · 1.20.0 · Whispers & tip bits (brief and words by Muse, from Kris's direction)
+- All the text is in `LORE` (section 7a end). Spoiler-light by design: it alludes to the master, his court and the crafted weapon and never says how he fights. Keep new lines to that.
+- **Letters:** `loreFind()` after a tile's fate on the main circuit (not Story, not Daily): from round 3, at most one per circuit, 5% a landing. Found count is shared by all heroes: `loadAll().lore.letters` (0-5; missing = 0, so old saves migrate). Shown at the end of Felix's journal (`loreJournal()`).
+- **Whispers:** loading screen (1 in 3 visits; an inline copy of the seven lines sits by the splash), board idle (40 s without input, decided once per circuit, half the time), before a boss (30%, not the Gatekeeper, who has his own line).
+- **Rivals:** Brann, Sera, Ilko, Maeve each have one line in `LORE.rivals`; `rivSay` swaps it in about 1 in 20 on start/doubles/takeLead/fallBehind/buckReceived, once per rival per circuit. The Herald's line replaces his cash-out line 8% of the time.
+- **Place lines:** Crafting (signature weapon), Hall of Heroes, the Gatekeeper's round 10 card, the retire confirmation.
+- **Tips:** How to Play shows one of `LORE.tips` each time it's drawn. Two are reworded from the draft to match the game: the Tyrant fights at any level (it's Circuit+ that needs level 30), and a Hero Soul comes from retiring a level 30 hero.
+- **Parked for the endgame build** (Unworthy / King's Board / Hero Soul journey / Herald invitation, Kris 22 Dec: its own build, after this one):
+  - King's Board unlock line, not placed anywhere yet: "The court is assembled. The master is waiting."
+  - The draft's original tips, which only become true once the endgame ships. Swap them back in for the reworded ones in `LORE.tips` then: "Reach level 30 before round 30, or the master will not deign to face you." and "A Hero Soul is earned, not given. The final journey proves it."
+- **Acknowledgement ladder:** `ackCheck()` at the start of a main circuit (not Story/Daily): the highest of 25/28/30 the hero has reached that hasn't spoken yet; saved on the hero as `p.ack` (missing = 0). A hero made above a threshold hears only the highest. Existing level 30 heroes hear the level 30 line once on their next circuit. Overlay `.ack`, tap to skip; the rival's opening line waits for it.
