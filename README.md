@@ -27,6 +27,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.24.1 · 22 December 2026
+- Android app: clearer update guidance. The update banner and the download page now say exactly what Google Play Protect may show ("Harmful app blocked" on updates) and how to go on (More details › Install anyway), and ask players to keep Play Protect on. Wording only.
+
 ### 1.24.0 · 22 December 2026
 - **Star clusters.** Gems are collected, never sold. Finding a gem you already own adds a copy: in the Enhance sky it shows as a bright star with smaller companions, one per spare copy, with a ×N count, and a nebula once there are more than six. Socket one and a companion winks out; take it out and it rejoins. New copies wink in the next time you open the sky.
 - Copies in sockets stack with diminishing returns: two Vigors give +30% HP (not +40%), three +35%. Same for Focus and Fury. A spell socketed twice keeps one button and gets 25% stronger (37.5% with three). Each Elemental or Spread copy works in its own linked pair.
