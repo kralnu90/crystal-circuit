@@ -27,6 +27,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.21.0 · 22 December 2026
+- **The endgame ladder.** A hero below level 30 at round 30 is deemed unworthy and meets the Gatekeeper twice instead, back to back. Level 30 heroes receive a formal invitation from the Herald to the **King's Board**: the whole court, five boss fights in a row, for a crown and nothing else. Retiring a level 30 hero is now their **final journey**: clear the King's Board with them and their Hero Soul crystallises; fall, and they come back to try again.
+
 ### 1.20.0 · 22 December 2026
 - **The circuit has started whispering.** Now and then a line on the loading screen, on the board when you pause, or before a boss. Five torn letters to find on the circuit, kept in the journal. A few new things for the rivals and the Herald to say, and words from the circuit in How to Play, the Hall, Crafting and more.
 - Once your hero is strong enough, the circuit notices. Each moment comes once per hero.

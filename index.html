@@ -426,6 +426,11 @@ button.sm{padding:6px 10px;font-size:13px}
 .cc-whis.on{opacity:.9}
 #spW{z-index:1;max-width:min(86vw,520px);margin:0;text-align:center;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:#dfe4ff;opacity:0;text-shadow:0 2px 6px #000;transition:opacity 1.2s ease 1.2s}
 #spW.on{opacity:.9}
+#tbox button.kbb{border-color:#ffd66d;background:linear-gradient(180deg,rgba(255,214,109,.16),rgba(120,70,10,.12));box-shadow:0 0 0 1px rgba(255,214,109,.35),0 0 18px rgba(255,200,90,.18)}
+#tbox button.kbb::before{content:'👑';margin-right:6px}
+.letter.invite{text-align:center;font-size:15.5px;padding:62px 18px 18px;transform:none;position:relative}
+.letter.invite b{font-family:Cinzel,Georgia,serif;font-style:normal;font-size:17px}
+.letter.invite .seal{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-style:normal;background:radial-gradient(circle at 35% 30%,#ff9ec0,#c2185b 55%,#6a0b33);box-shadow:0 0 14px rgba(255,90,150,.7),inset 0 -3px 6px rgba(0,0,0,.4)}
 .parch .sig{display:block;text-align:right;margin-top:6px;font-weight:700;font-style:italic}
 #cardIn .beat{font-style:italic;opacity:.92}
 #cardIn .how{font-size:13px;text-align:left;line-height:1.45;background:rgba(111,211,255,.08);border:1px solid rgba(111,211,255,.32);border-radius:10px;padding:8px 10px;margin:8px 0}
@@ -516,7 +521,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.20.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.21.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -1013,8 +1018,8 @@ function S(){ // derived stats
 }
 function fixVitals(){const st=S(),p=G.p;p.hp=clamp(p.hp,0,st.maxhp);p.mp=clamp(p.mp,0,st.maxmp);const fit=(arr,n)=>{arr.length=Math.max(arr.length,0);while(arr.length>n)arr.pop();};fit(p.ws,slotsOf(p.weapon));fit(p.as,aSlotsOf(p.armour));}
 function heal(fh,fm){const st=S(),p=G.p;p.hp=Math.min(st.maxhp,p.hp+Math.round(st.maxhp*fh));p.mp=Math.min(st.maxmp,p.mp+Math.round(st.maxmp*(fm==null?fh:fm)));}
-function gainExp(n){const p=G.p;p.exp+=n;let ups=0;const a=S();while(p.lvl<LVMAX&&p.exp>=need(p.lvl)){p.exp-=need(p.lvl);p.lvl++;ups++;}if(p.lvl>=LVMAX){p.lvl=LVMAX;p.exp=0;}
-  if(ups){const b=S();p.hp+=b.maxhp-a.maxhp;p.mp+=b.maxmp-a.maxmp;}return ups;} // level-ups no longer fully heal
+function gainExp(n){const p=G.p,lv0=p.lvl;p.exp+=n;let ups=0;const a=S();while(p.lvl<LVMAX&&p.exp>=need(p.lvl)){p.exp-=need(p.lvl);p.lvl++;ups++;}if(p.lvl>=LVMAX){p.lvl=LVMAX;p.exp=0;}
+  if(ups){const b=S();p.hp+=b.maxhp-a.maxhp;p.mp+=b.maxmp-a.maxmp;}if(lv0<LVMAX&&p.lvl>=LVMAX&&G.m&&!G.arena)G.m.hit30=1;return ups;} // level-ups no longer fully heal
 // Hero roster: every hero keeps their own class, level, gear, gems, deck and circuit in progress.
 const HSAVE='crystal-circuit-heroes';
 function loadAll(){
@@ -1043,8 +1048,11 @@ const ACH=[
  // a few extras beyond the brief's twelve
  {id:'journal',n:'Journal Keeper',  t:'Journal Keeper',   ico:'📖',d:"Finish the Prologue in Story: Felix's Journal",goal:8,prog:a=>Math.max(0,...a.slots.map(x=>x.p.story||0))},
  {id:'crystal',n:'Crystal Champion',t:'Crystal Champion', ico:'🔷',d:'Win the Crystal Cup'},
- {id:'faces', n:'Many Faces',       t:'Many Faces',       ico:'🎭',d:'Have a hero of every class on your roster',goal:6,prog:a=>new Set(a.slots.map(x=>x.p.cls)).size}];
-const ACHG=[['Fights',['first','rival','boss','tyrant']],['Circuits',['circ','podium','treas','cards']],['Colosseum',['cup','crystal','gaunt','sig']],['Heroes and Story',['journal','max','faces']]];
+ {id:'faces', n:'Many Faces',       t:'Many Faces',       ico:'🎭',d:'Have a hero of every class on your roster',goal:6,prog:a=>new Set(a.slots.map(x=>x.p.cls)).size},
+ // 1.21.0: hidden until earned
+ {id:'unworthy',n:'Unworthy',       t:'The Unworthy',     ico:'🪨',d:'Be deemed unworthy on round 30, then beat the Gatekeeper twice',hid:1},
+ {id:'court', n:'Crowned by the Court',t:'Crowned',       ico:'👑',d:"Clear the King's Board",hid:1}];
+const ACHG=[['Fights',['first','rival','boss','tyrant']],['Circuits',['circ','podium','treas','cards']],['Colosseum',['cup','crystal','gaunt','sig']],['Heroes and Story',['journal','max','faces']],['Secrets of the circuit',['unworthy','court']]];
 const ACHI=Object.fromEntries(ACH.map(x=>[x.id,x]));
 let ACHD=null,achQ=[],achBusy=false,achT=0;
 function achGet(){if(!ACHD){const a=loadAll();ACHD=a.ach||{};}ACHD.u=ACHD.u||{};ACHD.n=ACHD.n||{};return ACHD;}
@@ -1074,6 +1082,7 @@ function achHTML(p){const d=achGet(),a=loadAll(),n=ACH.filter(x=>d.u[x.id]).leng
   h+=earned.length||cpT||hlT?'<div class="ttlpick">'+[`<button class="sm${cur?'':' on'}" data-act="achTitle" data-arg="">None</button>`].concat(cpT?[`<button class="sm${cur==='cp'?' on':''}" data-act="achTitle" data-arg="cp">Circuit+${p.cpWon} Champion</button>`]:[],hlT?[`<button class="sm${cur==='hall'?' on':''}" data-act="achTitle" data-arg="hall">Hall Champion</button>`]:[],earned.map(x=>`<button class="sm${x.id===cur?' on':''}" data-act="achTitle" data-arg="${x.id}">${x.t}</button>`)).join('')+'</div>':'<p class="note">Unlock an achievement to earn your first title.</p>';
   h+=ACHG.map(([gn,ids])=>`<h3>${gn}<i class="ct">${ids.filter(i=>d.u[i]).length}/${ids.length}</i></h3><div class="achl">`+ids.map(i=>{const x=ACHI[i],on=!!d.u[x.id];let pr='';
     if(x.goal&&!on){const v=Math.min(x.goal,x.cnt?(d.n[x.cnt]||0):x.prog(a));pr=`<div class="apb"><i style="width:${Math.round(v/x.goal*100)}%"></i></div><em>${v} / ${x.goal}</em>`;}
+    if(x.hid&&!on)return `<div class="ach"><span class="ai"><span>❔</span><sub>🔒</sub></span><div><b>???</b><small>A secret of the circuit.</small></div></div>`;
     return `<div class="ach${on?' on':''}"><span class="ai"><span>${x.ico}</span>${on?'':'<sub>🔒</sub>'}</span><div><b>${x.n}</b><small>${x.d}</small><small class="at">Title: ${x.t}</small>${pr}</div></div>`;}).join('')+'</div>').join('');
   return h;}
 
@@ -1159,16 +1168,20 @@ const dateNice=t=>{try{return new Date(t).toLocaleDateString('en-GB',{day:'numer
 const soulName=k=>`${CLASSES[k].n} Soul`;
 const soulSkill=k=>CLASSES[k].skill.n.charAt(0)+CLASSES[k].skill.n.slice(1).toLowerCase();
 const BUST='<path d="M20 4a9 9 0 0 1 9 9c0 5-3 10-9 10s-9-5-9-10a9 9 0 0 1 9-9ZM3 46c0-12 7-19 17-19s17 7 17 19Z"/>'; // head and shoulders, for empty places
+// Moves the current hero to the Hall. soul: a Lv 30 hero who cleared the final journey (1.21.0); below Lv 30, the EXP bank as before.
+function retireDo(soul){const a2=loadAll(),s2=a2.slots[a2.cur];if(!s2)return;const d=hallLoad(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),now=Date.now(),snap=JSON.parse(JSON.stringify(s2.p));
+  d.heroes.push({id,p:snap,date:now,soul});if(soul)d.souls.push({id:'s'+id,cls:snap.cls,from:`${heroLabel(snap)} (retired ${dateNice(now)})`,hero:id,date:now,to:null});hallStore(d);
+  const bank=soul?0:retireExp(snap);if(bank)a2.expBank=(a2.expBank||0)+bank;a2.slots.splice(a2.cur,1);a2.cur=0;storeAll(a2);G.p=null;G.m=null;G.slot=null;G.view='main';toast(soul?`Retired to the Hall. A ${soulName(snap.cls)} crystallises`:`Retired to the Hall. ${fmt(bank)} EXP waits for your next hero`);}
 function hallHTML(p){const d=hallLoad(),a=loadAll(),free=d.souls.filter(x=>!x.to);
-  if(!d.heroes.length&&!d.souls.length)return `<h3>Hall of Heroes</h3><div class="plqs" aria-hidden="true">${`<div class="plq"><svg viewBox="0 0 40 46">${BUST}</svg><u></u></div>`.repeat(3)}</div>${whisP(LORE.hall)}<p>Nobody has retired yet. When you're done with a hero, open <b>Heroes</b> on the main menu and choose <b>Retire this hero</b>.</p><p class="note">They rest here for good with their gear, gems and fighting style, and you can duel them. Retire at Lv ${LVMAX} and they leave a <b>Hero Soul</b>: a second skill for another hero. Retire sooner and ${RETIRE_EXP*100}% of their EXP goes to your next new hero.</p>`;
-  let h=`${whisP(LORE.hall)}<p class="note">Retired heroes rest here for good. Retire a hero from the Heroes screen. A hero retired at Lv 30 leaves a <b>Hero Soul</b>: give it to another hero to grant a second skill.</p>`;
+  if(!d.heroes.length&&!d.souls.length)return `<h3>Hall of Heroes</h3><div class="plqs" aria-hidden="true">${`<div class="plq"><svg viewBox="0 0 40 46">${BUST}</svg><u></u></div>`.repeat(3)}</div>${whisP(LORE.hall)}<p>Nobody has retired yet. When you're done with a hero, open <b>Heroes</b> on the main menu and choose <b>Retire this hero</b>.</p><p class="note">They rest here for good with their gear, gems and fighting style, and you can duel them. A Lv ${LVMAX} hero who completes their final journey leaves a <b>Hero Soul</b>: a second skill for another hero. Retire sooner and ${RETIRE_EXP*100}% of their EXP goes to your next new hero.</p>`;
+  let h=`${whisP(LORE.hall)}<p class="note">Retired heroes rest here for good. Retire a hero from the Heroes screen. A Lv 30 hero who completes their final journey leaves a <b>Hero Soul</b>: give it to another hero to grant a second skill.</p>`;
   h+=`<h3>Hero Souls · ${free.length} unused</h3>`;
-  if(!d.souls.length)h+='<p class="note">No souls yet. Retire a Lv 30 hero to crystallise one.</p>';
+  if(!d.souls.length)h+='<p class="note">No souls yet. A Lv 30 hero who completes their final journey crystallises one.</p>';
   h+=d.souls.map(x=>{const C=CLASSES[x.cls];return `<div class="ac-row"><div><b>${CLASS_GLYPH[x.cls]} ${soulName(x.cls)}</b><small>Grants ${soulSkill(x.cls)} · from ${x.from}${x.to?` · given to ${x.to}`:''}</small></div>${x.to?'<span class="tag" style="background:#5a6290">Used</span>':`<button class="sm gold" data-act="soulGive" data-arg="${x.id}">Give</button>`}</div>`;}).join('');
   if(free.length)h+=`<p class="note">A soul skill sits beside the hero's own skill, with double the cooldown. Each soul can be given once, and each hero can hold one soul.</p>`;
   h+=`<h3>Hall of Heroes · ${d.heroes.length}</h3>`;
   if(!d.heroes.length)h+='<p class="note">Nobody has retired yet.</p>';
-  h+='<div class="tiles two">'+d.heroes.slice().reverse().map(x=>{const q=x.p,C=CLASSES[q.cls];return menuTile('hallView',x.id,CLASS_GLYPH[q.cls],heroLabel(q),{g:C.c,cls:'wide',sub:`${titleOf(q)?titleOf(q)+' · ':''}Retired ${dateNice(x.date)}${x.soul?' · 💠 Soul':''}`});}).join('')+'</div>';
+  h+='<div class="tiles two">'+d.heroes.slice().reverse().map(x=>{const q=x.p,C=CLASSES[q.cls];return menuTile('hallView',x.id,CLASS_GLYPH[q.cls],(q.kbWon?'👑 ':'')+heroLabel(q),{g:C.c,cls:'wide',sub:`${titleOf(q)?titleOf(q)+' · ':''}Retired ${dateNice(x.date)}${x.soul?' · 💠 Soul':''}`});}).join('')+'</div>';
   return h;}
 function heroBuild(q){const C=CLASSES[q.cls],wn=q.weapon==='sig'?SIGS[q.cls].n:(WEAPONS[q.weapon]?WEAPONS[q.weapon].pre+' '+C.wpn:q.weapon),an=ARMOUR[q.armour]?ARMOUR[q.armour].n:q.armour,
     gem=g=>g&&GEMS[g]?GEMS[g].n:'empty',deck={};(q.deck||[]).forEach(id=>deck[id]=(deck[id]||0)+1);
@@ -1195,26 +1208,27 @@ function buildBoard(def){
   const xs=tiles.map(t=>t.x),ys=tiles.map(t=>t.y);const minx=Math.min(...xs),miny=Math.min(...ys);
   return{def,tiles,n,minx,miny,cols:Math.max(...xs)-minx+1,rows:Math.max(...ys)-miny+1};
 }
-function newMatch(def,story,daily){
+function newMatch(def,story,daily,kb){
   const b=buildBoard(def);if(!b){toast('That board path is not valid');return;}
   if(!story&&deckShort(G.p)){openDeck();toast(deckShort(G.p),3200);return;}
   const names=RIVALS.slice().sort(()=>Math.random()-.5),cls=Object.keys(CLASSES).sort(()=>Math.random()-.5);
   G.m={def,diff:G.p.diff||'normal',agg:G.p.agg||'normal',round:1,pos:0,dist:0,dmg:0,traps:[],log:[],
     riv:[0,1,2].map(i=>({n:names[i],cls:cls[i],col:RCOL[i],lvl:G.p.lvl,exp:0,hpf:1,pos:0,dist:0,dmg:0,wins:0}))};
   if(daily)dailySetup(G.m,daily);
-  if(!story&&!daily&&cpSel(G.p))G.m.cp=cpSel(G.p);
+  if(kb)kbSetup(G.m,kb);
+  if(!story&&!daily&&!kb&&cpSel(G.p))G.m.cp=cpSel(G.p);
   if(story)storySetup(G.m,story);
   seeded('cards',()=>initCards(G.m));
   if(story)storyCards(G.m);
   const st=S();G.p.hp=st.maxhp;G.p.mp=st.maxmp;G.p.limit=0; // fresh at the start of a match only
   enterMatch(b);
-  if(!story){standCheck();turnKey('start');(async()=>{const spoke=await ackCheck();setTimeout(()=>{const r=anyRiv();if(r&&G.m&&G.m.round===1)rivSay(G.m.riv.indexOf(r),'start');},spoke?300:700);})();}
+  if(!story&&!kb){standCheck();turnKey('start');(async()=>{const spoke=await ackCheck();setTimeout(()=>{const r=anyRiv();if(r&&G.m&&G.m.round===1)rivSay(G.m.riv.indexOf(r),'start');},spoke?300:700);})();}
 }
 function enterMatch(b){
   G.board=b||buildBoard(G.m.def);G.busy=false;G.doubles=false;$('rollBtn').disabled=false;$('rollBtn').textContent='ROLL';fixVitals(); // the button is left off when a circuit ends
   if(!G.m.ps)initCards(G.m);G.m.ps.plays=0;G.m.ps.discUsed=false;drawUp(G.m.ps);
   G.toks=[0,1,2,3].map(i=>{const t=G.board.tiles[posOf(i)];return{x:t.x,y:t.y};});
-  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn`);
+  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:G.m.kb?`The King's Board · ${KB[G.m.kb.stage].n} waits at the end of this round`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn`);
 }
 const posOf=i=>i===0?G.m.pos:G.m.riv[i-1].pos;
 const DIE=n=>String.fromCharCode(9855+n);
@@ -1231,7 +1245,7 @@ async function moveTok(i,steps,dir,delay,warp){
   return null;
   }finally{if(warp){G.beam[i]=0;const p=G.tokPos[i];if(p)burst(p[0],p[1],THEME.gem.amethyst.core,18);}setTimeout(()=>{if(G.dir[i]===dir)G.dir[i]=1;},700);}
 }
-function lapBonus(i){const s=G.m.story;if(s){if(i===0)s.laps++;else G.m.riv[i-1].laps=(G.m.riv[i-1].laps||0)+1;}
+function lapBonus(i){if(G.m.kb)return;const s=G.m.story;if(s){if(i===0)s.laps++;else G.m.riv[i-1].laps=(G.m.riv[i-1].laps||0)+1;}
   if(i===0){const p=G.p,g=40+p.lvl*8;p.gil+=g;heal(.25);toast(`Circuit complete! +${g} Kb, a little rest`);}
   else{const r=G.m.riv[i-1];r.hpf=Math.min(1,r.hpf+.25);}
 }
@@ -1246,6 +1260,7 @@ async function doRoll(){
   await sleep(250);await moveTok(0,steps,dir,180,warp);await sleep(200);
   const tile=G.board.tiles[m.pos],am=takeAmbush('me');
   if(am){await card('Ambush!','<p>A hidden Ambush springs on you! A Hard fight.</p>',[['Fight!','ok','gold']]);const T=TIERS.hard;await playerFight({n:'Ambush',comp:pick(T.comps),off:T.off,drops:'hard',c:T.c},tile,1);}
+  else if(m.kb&&tile.kind!=='shop')toast(pick(KBQUIET));
   else if(tile.kind==='start'){heal(.5);await card('Sanctuary',"<p>You rest in the crystal's light. 50% HP and MP restored.</p>",[['Continue','ok']]);}
   else if(tile.kind==='shop'){if(await card("Merchant's Rest",'<p>A trader has made camp here, anvil and all.</p>',[['Shop & Forge','shop','gold'],['Leave','ok']])==='shop')await shopVisit();}
   else if(!(m.story&&await storyLand(tile))){await fate(tile);if(G.m)await loreFind();}
@@ -1259,7 +1274,8 @@ async function restOfRound(){
   while(true){
     for(const r of m.riv)await aiTurn(r);
     if(m.story&&await storyCheck())return;
-    if(BOSSR[m.round]&&!m.story)await bossRound(BOSSR[m.round]);
+    if(m.kb){if(await kbRound())return;}
+    else if(BOSSR[m.round]&&!m.story)await bossRound(BOSSR[m.round]);
     if(m.round>=RND(m)){await finishMatch();return;}
     m.round++;m.traps=m.traps.filter(t=>m.round-t.round<=TRAPLIFE);
     const L=leaderKey();for(const k of['me',0,1,2])if(k!==L){const g=AG(k).ps.grudge;g[L]=(g[L]||0)+.5;} // the leader slowly draws everyone's attention
@@ -1294,7 +1310,7 @@ async function duelCheck(){const m=G.m,p=G.p,k=m.riv.findIndex(r=>!r.out&&(r.due
 function standings(key){const m=G.m;return[{n:'You',me:true,v:m[key]},...m.riv.filter(r=>!r.out).map(r=>({n:r.n,r,v:r[key]}))].sort((a,b)=>b.v-a.v);}
 function finQuotes(race){let fq='';if(chatOn()){const rv=G.m.riv.filter(r=>!r.out),wn=race[0],wr=wn.me?null:wn.r,lz=rv.filter(r=>r!==wr);
     if(wr)fq+=rquote(wr,line(wr.n,LINES[wr.n].finishWin));if(lz.length){const r=pick(lz);fq+=rquote(r,line(r.n,LINES[r.n].finishLose,{target:wn.me?heroCall():wn.n}));}}return fq;}
-async function finishMatch(){if(G.m.story)return storyEnd(null);if(G.m.daily)return dailyEnd();
+async function finishMatch(){if(G.m.kb)return kbEnd(true);if(G.m.story)return storyEnd(null);if(G.m.daily)return dailyEnd();
   const p=G.p,race=standings('dist'),dmg=standings('dmg'),k=(1+p.lvl*.05)*(1+CP.kb*cpOf());let gil=0,extra=[],podium=false;
   const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb'+(i===0?' + treasure':'');if(e.me){gil+=g;podium=true;if(i===0){extra.push(giveRare(),giveCard(true));p.golds++;}else if(Math.random()<.5)extra.push(giveCard(false));}}
     return `<div class="${e.me?'me':''}"><span>${i+1}. ${e.n} <small>(${fmt(e.v)} ${unit})</small></span><span>${pr}</span></div>`;}).join('')+'</div>';
@@ -1402,12 +1418,21 @@ async function bossRound(bs){
   const m=G.m,p=G.p,final=m.round>=ROUNDS,off=bs.off+(m.story?0:S().gs);
   const bq=m.story?'':(()=>{const r=anyRiv();return r&&chatOn()?rquote(r,line(r.n+':boss',LINES.boss[m.round],{boss:bs.n,round:m.round,player:heroCall()})):'';})();
   const wq=m.story?'':bs.n==='The Gatekeeper'?whisP(LORE.gate):Math.random()<.3?whisP(whisper()):''; // the Gatekeeper's line, or now and then a whisper before a boss
-  await card(`Round ${m.round}: ${bs.n}`,`${bq}<p>${bs.d}</p>${wq}<p><span class="tag" style="background:${bs.c}">Boss</span>${bs.tough?' <span class="tag" style="background:#c8203f;color:#fff">💀 Tougher than you</span>':''}${bs.noLvl?'':` &nbsp;Enemy Lv ${Math.max(1,p.lvl+off+CP.lv*cpOf())}${off>bs.off?` <small>(+${off-bs.off} for your gear)</small>`:''}${cpOf()?` <small>(+${CP.lv*cpOf()} Circuit+${cpOf()})</small>`:''}`}</p>`,[['Fight!','ok','gold']]);
-  await playerFight({n:bs.n,comp:bs.comp,labels:bs.labels,rwLvl:bs.rwLvl,hpm:bs.hpm,atkm:bs.atkm,off,drops:'bossround',c:bs.c,final},G.board.tiles[m.pos],1);
+  if(final&&p.lvl<LVMAX)await card(`Round ${m.round}`,`${bq}<p class="beat">The master of the circuit deems you unworthy!</p><p>The Gatekeeper returns in its place, stronger than before. Beat it twice, back to back, with no rest between.</p><p><span class="tag" style="background:#ff9a4a">Boss</span> &nbsp;Enemy Lv ${Math.max(1,p.lvl+UNW.off+S().gs+CP.lv*cpOf())}${S().gs?` <small>(+${S().gs} for your gear)</small>`:''}</p>`,[['Fight!','ok','gold']]);
+  else await card(`Round ${m.round}: ${bs.n}`,`${bq}<p>${bs.d}</p>${wq}<p><span class="tag" style="background:${bs.c}">Boss</span>${bs.tough?' <span class="tag" style="background:#c8203f;color:#fff">💀 Tougher than you</span>':''}${bs.noLvl?'':` &nbsp;Enemy Lv ${Math.max(1,p.lvl+off+CP.lv*cpOf())}${off>bs.off?` <small>(+${off-bs.off} for your gear)</small>`:''}${cpOf()?` <small>(+${CP.lv*cpOf()} Circuit+${cpOf()})</small>`:''}`}</p>`,[['Fight!','ok','gold']]);
+  if(final&&p.lvl<LVMAX)await unworthy();
+  else await playerFight({n:bs.n,comp:bs.comp,labels:bs.labels,rwLvl:bs.rwLvl,hpm:bs.hpm,atkm:bs.atkm,off,drops:'bossround',c:bs.c,final},G.board.tiles[m.pos],1);
   let h='',tw=[],tl=[];for(const r of m.riv){if(r.out)continue;const w=simFight(r,bs.comp,bs.off,bs.p,bs.cost,1);r.sent=false;r.wipeNew=false;(w?tw:tl).push(r);h+=`<div><span>${r.n}</span><span>${w?'<b style="color:#8dffb0">Victory</b>':`<b style="color:#ff7b7b">Defeated, -${r.lost} tiles</b>`}</span></div>`;}
   let tq='';if(final&&chatOn()&&!m.story){if(tw.length)tq+=rquote(pick(tw),line('tyrW',LINES.tyrantWin));if(tl.length)tq+=rquote(pick(tl),line('tyrL',LINES.tyrantLose));}
   await card(`Rivals vs ${bs.n}`,`<div class="pod">${h}</div>${tq}`,OK);
 }
+// Unworthy (1.21.0): the Gatekeeper at round 30 strength, twice. Normal boss rewards for each; no Circuit+ unlock, no Tyrant crown.
+async function unworthy(){const m=G.m,p=G.p,off=UNW.off+S().gs,tile=G.board.tiles[m.pos],sp={n:'The Gatekeeper',comp:['gatekeeper'],off,drops:'bossround',c:'#ff9a4a'};
+  if(!await playerFight(Object.assign({},sp),tile,1))return;
+  await card('Again',`<p class="beat">The gate grinds shut, and opens again. The Gatekeeper rises a second time.</p><div class="rw"><span>HP</span><b>${Math.round(p.hp)} / ${S().maxhp}</b><span>MP</span><b>${Math.round(p.mp)} / ${S().maxmp}</b></div>`,[['Fight!','ok','gold']]);
+  if(!await playerFight(Object.assign({},sp,{n:'The Gatekeeper, again'}),G.board.tiles[m.pos],1))return;
+  achGive('unworthy');
+  await card('Unworthy, and still standing',`<p>The Gatekeeper falls twice. The master does not come down, but the circuit saw it.</p><p class="note">Only a level ${LVMAX} hero is worth his time.</p>`,[['Continue','ok','gold']]);}
 async function fate(tile){
   $('cardIn').innerHTML=`<h2>Fate Die</h2><div class="d12" id="d12">?</div><p>${tile.biome.n}</p>`;$('card').classList.remove('hidden');SND('tile_reveal_shimmer',{v:.7});
   for(let i=0;i<11;i++){$('d12').textContent=rnd(1,12);await sleep(60);}
@@ -2346,6 +2371,8 @@ const ACT={
   hero(i){const a=loadAll();if(!a.slots[+i])return;a.cur=+i;storeAll(a);G.slot=+i;G.p=a.slots[+i].p;G.m=a.slots[+i].m;G.picking=false;renderTitle();toast(`Lv ${G.p.lvl} ${CLASSES[G.p.cls].n} selected`);},
   newhero(){G.picking=true;renderTitle();},
   dailyGo(){dailyStart();},
+  kbGo(){const m=G.m;kbStart(!!(m&&m.kb&&m.kb.journey));},
+  async kbQuit(){const m=G.m;if(!m||!m.kb)return;const j=m.kb.journey;if(await card(j?'Step back from the journey?':'Give up this run?',j?'<p>Your hero stays with you. The final journey can be started again from Retire this hero.</p>':'<p>Nothing is lost. The court starts from the gate next time.</p>',[[j?'Step back':'Give up','go'],['Keep going','no','gold']])!=='go')return;kbLeave(m.kb);},
   async dailyQuit(){const m=G.m;if(!m||!m.daily)return;if(await card('Give up this run?','<p>No result is saved for this run. Your best for today is kept.</p>',[['Give up','go'],['Keep playing','no','gold']])!=='go')return;dailyLeave(m.daily);},
   ac(arg){const a=G.ac,[k,v]=arg.split(':'),lim={lvl:[1,LVMAX],elvl:[1,LVMAX],up:[0,MAXUP],pot:[0,9],hipot:[0,9],eth:[0,9]};
     if(lim[k]){const old=a[k];a[k]=clamp(a[k]+(+v),lim[k][0],lim[k][1]);if(k==='lvl'&&a.elvl===old)a.elvl=a[k];}
@@ -2388,10 +2415,10 @@ const ACT={
   setTog(k){if(k==='chat')SET.chat=!chatOn();else if(k==='sound')SET.sound=!SET.sound;else if(k==='shake')SET.shake=!SET.shake;else if(k==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else SET.speed=SET.speed==='fast'?'normal':'fast';applySet();if(!$('menu').classList.contains('hidden'))renderMenu();else renderTitle();},
   cancelpick(){G.picking=false;G.view='heroes';renderTitle();},
   async retire(){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const q=s.p,soul=q.lvl>=LVMAX;
+    if(soul){const C=CLASSES[q.cls];if(await card("This hero's final journey",`<p class="beat">This hero's final journey. Face the King's Board — the Tyrant's whole court. Clear it, and their soul crystallises forever.</p><p>Clear all ${KB.length} fights and your ${C.n} goes to the <b>Hall of Heroes</b> with a crown, leaving a <b>${soulName(q.cls)}</b> behind. Fall, and they come back to you, free to try again.</p>${s.m&&!s.m.kb?'<p class="note">Your circuit in progress is kept safe while the journey runs.</p>':''}${whisP(LORE.retire)}`,[['Not yet','x','gold'],['Begin the final journey','go']])!=='go')return;
+      G.p=s.p;G.m=s.m;G.slot=a.cur;await kbStart(true);return;}
     if(await card('Retire this hero?',`<p>${heroLabel(q)} goes to the <b>Hall of Heroes</b> in the Colosseum for good. They can't come back to the circuit${s.m?', and their circuit in progress ends':''}.</p>${soul?`<p>A Lv ${LVMAX} hero leaves a <b>Hero Soul</b> behind: give it to another hero to grant them ${soulSkill(q.cls)} as a second skill.</p>`:`<p>Only a Lv ${LVMAX} hero leaves a Hero Soul. Instead, <b>${fmt(retireExp(q))} EXP</b> (${RETIRE_EXP*100}% of what they earned) goes to the next new hero you make.</p>`}${whisP(LORE.retire)}`,[['Keep them','x','gold'],['Retire','yes']])!=='yes')return;
-    const a2=loadAll(),s2=a2.slots[a2.cur];if(!s2)return;const d=hallLoad(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),now=Date.now(),snap=JSON.parse(JSON.stringify(s2.p));
-    d.heroes.push({id,p:snap,date:now,soul});if(soul)d.souls.push({id:'s'+id,cls:snap.cls,from:`${heroLabel(snap)} (retired ${dateNice(now)})`,hero:id,date:now,to:null});hallStore(d);
-    const bank=retireExp(snap);if(bank)a2.expBank=(a2.expBank||0)+bank;a2.slots.splice(a2.cur,1);a2.cur=0;storeAll(a2);G.p=null;G.m=null;G.slot=null;renderTitle();toast(soul?`Retired to the Hall. A ${soulName(snap.cls)} crystallises`:`Retired to the Hall. ${fmt(bank)} EXP waits for your next hero`);},
+    retireDo(false);renderTitle();},
   hTab(t){G.hTab=t;G.aTab='hall';const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;},
   trnGo(mode){trnEnter(mode);},trnRet(id){trnEnter('ret',id);},trnFight(){trnMatch('fight');},trnWatch(){trnMatch('watch');},trnSkip(){trnMatch('skip');},
   trnFf(){if(B&&B.duo){B.ff=B.ff===4?1:4;$('wFf').textContent=B.ff===4?'Normal speed':'Fast-forward';}},
@@ -2472,7 +2499,7 @@ const HOW=()=>({board:['🎲','Board',[
   ['🛡️','Heroes','Make as many as you like, one of each class or several. Each keeps their own level, gear and deck.'],
   ['📅','Daily Circuit','A 10-round circuit that is the same for everyone each day, with one boss on round 10. Replay it as often as you like: your best result for the day is kept.'],
   ['➕','Circuit+','Beat the Tyrant at level 30 to open Circuit+1 for that hero: tougher enemies, better pay, and you keep everything. It goes up to Circuit+5.'],
-  ['🏛️','Hall of Heroes','Retired heroes go to the Hall in the Colosseum. A hero retired at level 30 leaves a Hero Soul you can give to another hero: a second skill button, with double the cooldown. Below level 30 there is no soul, but 25% of their EXP goes to the next new hero you make.'],
+  ['🏛️','Hall of Heroes','Retired heroes go to the Hall in the Colosseum. Retiring a level 30 hero starts their final journey: clear the King\'s Board with them and they leave a Hero Soul you can give to another hero, a second skill button with double the cooldown. If they fall, they come back to try again. Below level 30 there is no soul, but 25% of their EXP goes to the next new hero you make.'],
   ['🏆','Hall fights','Tap a retired hero to duel them: they fight with the gear, gems and habits they retired with. With four or more retired heroes you can hold a tournament. A 🎟️ ticket makes it a prize fight: 500 Kb for a duel, 2,000 Kb and the Hall Champion title for a tournament. Without one it\'s just for fun.'],
   ['🥇','Achievements','Unlock them anywhere except Colosseum practice. Each one earns a title: choose which one each hero wears from the Achievements tile.']]]});
 function howHTML(){const H0=HOW();return `${whisP('A word from the circuit: '+pick(LORE.tips))}<div class="htabs" role="tablist">${Object.entries(H0).map(([k,v])=>`<button role="tab" aria-selected="${k===HT}" class="${k===HT?'on':''}" data-act="howTab" data-arg="${k}"><span>${v[0]}</span>${v[1]}</button>`).join('')}</div><div class="help">${H0[HT][2].map(([i,t,d])=>`<div class="hts"><span>${i}</span><div><b>${t}</b>${d}</div></div>`).join('')}</div>`;}
@@ -2499,7 +2526,7 @@ function customLive(v){G.cpath=v;const ok=customCheck(v).ok;$('cmsg').className=
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.20.0','The circuit has started whispering. Listen out for it, keep an eye out for torn letters on the board, and watch what the circuit says once your hero grows strong.'],['1.19.1','The real Crystal Circuit soundtrack: new music for the title screen, the board (calm, and tense from round 21), fights, boss fights and the Gauntlet, and a new crowd for Cup fights. Same volume as before.'],['1.19.0','Crystal Circuit is now an app too: for Android (an APK) and Linux (.deb and AppImage), from the download page (More › Get the app). Same game, plays offline from the first launch, full screen, and updates itself. The app keeps its own save, separate from the browser version. Playing in an Android phone\'s browser, you\'ll be offered the app once.'],['1.18.2','The final boss looks the part. In boss fights the view also eases up a little so a big boss never hides under the top bar.'],['1.18.1','Packs keep a little more room between them, so creatures like a pair of Cinders no longer overlap each other on screen. Hitboxes and damage are unchanged.'],['1.18.0','The monsters get painted. Every creature and boss in fights is now a hand-painted portrait that always faces you, about half again as big as before, brought to life in code: they breathe, bob, squash as they move, pull back before an attack and lunge into it, flash white when hit, glow pink when staggered and fade away when beaten. A soft glow round each one shows its element. Packs spread out instead of piling into one blob. Hitboxes and fights are unchanged: the shadow under each creature is still exactly where you can hit it.'],['1.17.0','The rest of the menus catch up. Colosseum practice now uses the same Equip and Enhance screens as your real heroes, with accessories too, and shows exactly who you are about to fight. Crafting shows your signature weapon as a dark outline that fills up as you gather its ingredients: tap one to see where it comes from. The Forge has the same look as Equip. Your hand, your rivals, your status and your heroes are all pictures now instead of lists. Class picking compares all six, Achievements are grouped, How to Play has tabs, Story shows your path through the chapters, and Custom board has examples and tells you what to fix'],['1.16.2','A menu tidy-up. Panels are easier to read, empty screens show what will go there, locked things look locked, and Settings is the same wherever you open it. The main menu keeps the game up front and everything else in one small row. How to Play now opens properly from the menu during a circuit'],['1.16.1','A proper loading screen: the menu now opens together with its music, and the odd little jingle before it is gone'],['1.16.0','A new look for your gear! Every weapon, armour and accessory now has a painted icon, and weapons change colour with each tier. The deck editor is now a table: your spare cards along the top, your deck fanned out below, and you drag cards between them. Decks can be 15 to 20 cards. Equip shows your hero with a slot for each piece and what will change before you swap. Enhance turns your gems into stars you pluck from the sky and drop into your sockets. Everything also works by tapping. Plus four new accessories: Heart Pendant, Lucky Coin, Limit Bell and Thief\'s Glove'],['1.15.0','Duels! Every rival now has a duel gauge, the red ring round their face. Wind them up with hostile cards, traps and blocks and they will challenge you to a fight, one on one, on any circuit, the Daily and in Story. Win for K-Buks, EXP and the tiles from their last move, or pay them off. And the Hall of Heroes is open for fights: duel your retired heroes, who use the gear, gems and fighting style they retired with, or hold a tournament of four or eight. Enter as yourself, bring a retired hero back for one more go, or just watch. Spend a ticket to fight for prizes and the Hall Champion title'],['1.14.3','Class portraits redrawn to match their paintings, and new paintings for the Lancer and the Ranger'],['1.14.2','New key art! The heroes gather on the title screen, each class has its own painting when you pick a hero, and a floating crystal board sits behind the menus'],['1.14.1','Your rivals have faces! All eight now show a portrait when they speak, and so do the Gauntlet Herald, the Proving Hall challengers and every class hero'],['1.14.0','Three big additions. Daily Circuit: a 10-round circuit that is the same for every player each day, with a boss on round 10. Find it under Start a circuit, play it as often as you like and share the daily code to compare with friends. Circuit+: beat the Tyrant at level 30 and that hero can start again at Circuit+1, keeping everything. Each tier gives enemies +2 levels and +10% HP and pays +25% K-Buks, up to Circuit+5, with a Champion title for each. Retiring: retired heroes now go to the Hall of Heroes in the Colosseum instead of vanishing. A level 30 hero leaves a Hero Soul, which gives another hero a second skill. A hero retired below level 30 passes 25% of their EXP to the next new hero you make. Also fixed: main menu tiles are three across again instead of one long column, and the Roll button no longer stays switched off when you start a new circuit straight after finishing one'],['1.13.2','Music on the title screen, the board (it darkens from round 21), in fights, boss fights and the Gauntlet, plus a cheering crowd in Cup fights'],['1.13.1','The full Crystal Circuit sound kit: dice, pawns, cards, sword hits, spells, guards, dodges, shop and forge, crafting, the Colosseum crowd, the Gauntlet and Cups, plus menu, shop and Colosseum music and a victory fanfare'],['1.13.0','New sound system: sounds load while you\'re on the menu and play from your phone\'s memory, so there\'s no lag mid-fight, and they\'re saved for offline play. First real sounds for enemy hits, defeats and roars, essence drops and gem sockets. Music and Effects volume sliders in Settings'],['1.12.1','Rivals now taunt each other too: when a rival plays a card on another rival, their deck has something to say about it'],['1.12.0','Your rivals talk! Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board: they gloat when they take the lead, grumble when they fall behind, and let you know when you have become their top grudge. Their decks have lines when their cards land, and class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. Boss rounds, the circuit podium and the Gauntlet get lines too. Turn it off with Rival chatter in Settings'],['1.11.0','Achievements! Fifteen to unlock across circuits, Story, Cups and the Gauntlet, each with a title you can show on your hero card. Pick a title for each hero from the new Achievements tile on the main menu, or from Your heroes. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
+const CHANGES=[['1.21.0','The circuit\'s final round has a new answer for heroes who arrive before they\'re ready, and level 30 heroes may find the circuit has noticed them. Retiring a level 30 hero is now their final journey.'],['1.20.0','The circuit has started whispering. Listen out for it, keep an eye out for torn letters on the board, and watch what the circuit says once your hero grows strong.'],['1.19.1','The real Crystal Circuit soundtrack: new music for the title screen, the board (calm, and tense from round 21), fights, boss fights and the Gauntlet, and a new crowd for Cup fights. Same volume as before.'],['1.19.0','Crystal Circuit is now an app too: for Android (an APK) and Linux (.deb and AppImage), from the download page (More › Get the app). Same game, plays offline from the first launch, full screen, and updates itself. The app keeps its own save, separate from the browser version. Playing in an Android phone\'s browser, you\'ll be offered the app once.'],['1.18.2','The final boss looks the part. In boss fights the view also eases up a little so a big boss never hides under the top bar.'],['1.18.1','Packs keep a little more room between them, so creatures like a pair of Cinders no longer overlap each other on screen. Hitboxes and damage are unchanged.'],['1.18.0','The monsters get painted. Every creature and boss in fights is now a hand-painted portrait that always faces you, about half again as big as before, brought to life in code: they breathe, bob, squash as they move, pull back before an attack and lunge into it, flash white when hit, glow pink when staggered and fade away when beaten. A soft glow round each one shows its element. Packs spread out instead of piling into one blob. Hitboxes and fights are unchanged: the shadow under each creature is still exactly where you can hit it.'],['1.17.0','The rest of the menus catch up. Colosseum practice now uses the same Equip and Enhance screens as your real heroes, with accessories too, and shows exactly who you are about to fight. Crafting shows your signature weapon as a dark outline that fills up as you gather its ingredients: tap one to see where it comes from. The Forge has the same look as Equip. Your hand, your rivals, your status and your heroes are all pictures now instead of lists. Class picking compares all six, Achievements are grouped, How to Play has tabs, Story shows your path through the chapters, and Custom board has examples and tells you what to fix'],['1.16.2','A menu tidy-up. Panels are easier to read, empty screens show what will go there, locked things look locked, and Settings is the same wherever you open it. The main menu keeps the game up front and everything else in one small row. How to Play now opens properly from the menu during a circuit'],['1.16.1','A proper loading screen: the menu now opens together with its music, and the odd little jingle before it is gone'],['1.16.0','A new look for your gear! Every weapon, armour and accessory now has a painted icon, and weapons change colour with each tier. The deck editor is now a table: your spare cards along the top, your deck fanned out below, and you drag cards between them. Decks can be 15 to 20 cards. Equip shows your hero with a slot for each piece and what will change before you swap. Enhance turns your gems into stars you pluck from the sky and drop into your sockets. Everything also works by tapping. Plus four new accessories: Heart Pendant, Lucky Coin, Limit Bell and Thief\'s Glove'],['1.15.0','Duels! Every rival now has a duel gauge, the red ring round their face. Wind them up with hostile cards, traps and blocks and they will challenge you to a fight, one on one, on any circuit, the Daily and in Story. Win for K-Buks, EXP and the tiles from their last move, or pay them off. And the Hall of Heroes is open for fights: duel your retired heroes, who use the gear, gems and fighting style they retired with, or hold a tournament of four or eight. Enter as yourself, bring a retired hero back for one more go, or just watch. Spend a ticket to fight for prizes and the Hall Champion title'],['1.14.3','Class portraits redrawn to match their paintings, and new paintings for the Lancer and the Ranger'],['1.14.2','New key art! The heroes gather on the title screen, each class has its own painting when you pick a hero, and a floating crystal board sits behind the menus'],['1.14.1','Your rivals have faces! All eight now show a portrait when they speak, and so do the Gauntlet Herald, the Proving Hall challengers and every class hero'],['1.14.0','Three big additions. Daily Circuit: a 10-round circuit that is the same for every player each day, with a boss on round 10. Find it under Start a circuit, play it as often as you like and share the daily code to compare with friends. Circuit+: beat the Tyrant at level 30 and that hero can start again at Circuit+1, keeping everything. Each tier gives enemies +2 levels and +10% HP and pays +25% K-Buks, up to Circuit+5, with a Champion title for each. Retiring: retired heroes now go to the Hall of Heroes in the Colosseum instead of vanishing. A level 30 hero leaves a Hero Soul, which gives another hero a second skill. A hero retired below level 30 passes 25% of their EXP to the next new hero you make. Also fixed: main menu tiles are three across again instead of one long column, and the Roll button no longer stays switched off when you start a new circuit straight after finishing one'],['1.13.2','Music on the title screen, the board (it darkens from round 21), in fights, boss fights and the Gauntlet, plus a cheering crowd in Cup fights'],['1.13.1','The full Crystal Circuit sound kit: dice, pawns, cards, sword hits, spells, guards, dodges, shop and forge, crafting, the Colosseum crowd, the Gauntlet and Cups, plus menu, shop and Colosseum music and a victory fanfare'],['1.13.0','New sound system: sounds load while you\'re on the menu and play from your phone\'s memory, so there\'s no lag mid-fight, and they\'re saved for offline play. First real sounds for enemy hits, defeats and roars, essence drops and gem sockets. Music and Effects volume sliders in Settings'],['1.12.1','Rivals now taunt each other too: when a rival plays a card on another rival, their deck has something to say about it'],['1.12.0','Your rivals talk! Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board: they gloat when they take the lead, grumble when they fall behind, and let you know when you have become their top grudge. Their decks have lines when their cards land, and class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. Boss rounds, the circuit podium and the Gauntlet get lines too. Turn it off with Rival chatter in Settings'],['1.11.0','Achievements! Fifteen to unlock across circuits, Story, Cups and the Gauntlet, each with a title you can show on your hero card. Pick a title for each hero from the new Achievements tile on the main menu, or from Your heroes. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
 const menuTile=(act,arg,ico,label,o={})=>`<button class="tile${o.on?' on':''}${o.cls?' '+o.cls:''}" ${act?`data-act="${act}"`:''} ${arg!=null?`data-arg="${arg}"`:''} ${o.attr||''} style="--g:${o.g||'#6FD3FF'}">${o.art?`<img class="cart" src="${o.art}" alt="" loading="lazy" decoding="async">`:`<span class="ti">${ico}</span>`}<span class="tl">${label}</span>${o.badge!=null?`<span class="tb">${o.badge}</span>`:''}${o.sub?`<small>${o.sub}</small>`:''}</button>`;
 function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1,c=Math.min(46/w,46/h),n=r.pts.length,cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
   return `<svg viewBox="0 0 48 48" width="44" height="44">${r.pts.map((p,i)=>`<rect x="${(1+(p[0]-mx)*c+(46-w*c)/2).toFixed(1)}" y="${(1+(p[1]-my)*c+(46-h*c)/2).toFixed(1)}" width="${(c*.82).toFixed(1)}" height="${(c*.82).toFixed(1)}" rx="${(c*.2).toFixed(1)}" fill="${i===0?'#F4F7FF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
@@ -2514,7 +2541,7 @@ function renderTitle(){
     if(!G.cup&&!G.gaunt&&!G.hallR&&!G.trn){G.p=s.p;G.m=s.m;}const p=(G.cup||G.gaunt||G.hallR||G.trn)?G.p:s.p,C=CLASSES[p.cls];
     if(v==='main'){
       h+=`<div class="herocard"><div class="pg" style="--cc:${C.c}"><span>${CLASS_GLYPH[p.cls]}</span></div><div><b>Lv ${p.lvl} ${C.n}</b>${achTitle(p)?`<em class="ttl">${achTitle(p)}</em>`:''}<small>${p.gil} Kb · ${p.golds} podium golds · ${p.crowns} Tyrants slain</small></div></div>`;
-      if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:s.m.daily?`Daily Circuit · Round ${s.m.round} of ${DROUNDS} · ${s.m.def.n}`:s.m.cp?`Circuit+${s.m.cp} · Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
+      if(s.m)h+=`<button class="gold big" data-act="cont">Continue<small>${s.m.story?`Story · Chapter ${s.m.story.ch+1}: ${STORY[s.m.story.ch].t}`:s.m.daily?`Daily Circuit · Round ${s.m.round} of ${DROUNDS} · ${s.m.def.n}`:s.m.kb?`${s.m.kb.journey?'Final journey':"The King's Board"} · Court ${s.m.kb.stage+1} of ${KB.length}: ${KB[s.m.kb.stage].n}`:s.m.cp?`Circuit+${s.m.cp} · Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n}`:`Round ${s.m.round} of ${ROUNDS} · ${s.m.def.n} · ${DIFF[s.m.diff||'normal'].n} · ${AGG[s.m.agg||'normal'].n} rivals`}</small></button>`;
       h+=`<button class="${s.m?'':'gold '}big" data-act="view" data-arg="circuit">${s.m?'New circuit':'Start a circuit'}<small>${ROUNDS} rounds, or the 10-round Daily${cpNext(p)?` · Circuit+${cpNext(p)} open`:''}</small></button>`;
       h+=`<button class="big storyb" data-act="view" data-arg="story">Story · Felix's Journal<small>${(p.story||0)>=STORY.length?'Prologue complete · reread or replay':`Prologue · Chapter ${(p.story||0)+1} of ${STORY.length}: ${STORY[p.story||0].t}`}</small></button>`;
       h+=`<button class="big" data-act="view" data-arg="arena">Colosseum<small>Practice, cups, the Gauntlet and the Hall of Heroes</small></button>`;
@@ -2522,8 +2549,8 @@ function renderTitle(){
         +menuTile('view','ach','🏆','Achievements',{g:'#FFC93D',badge:`${ACH.filter(x=>achGet().u[x.id]).length}/${ACH.length}`})+menuTile('howto',null,'❓','How to play',{g:'#1FB5C9'})+menuTile('view','settings','⚙️','Settings',{g:'#CFD6FF'})+'</div>';
       h+=`<div class="chips"><button class="chip" data-install type="button">Install</button><button class="chip" data-apps type="button">Get the app</button><button class="chip" data-act="view" data-arg="news">What's new</button><button class="chip" data-get-latest type="button">Get the latest</button><button class="chip" data-act="review">Review</button><a class="chip" href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a><button class="chip" data-act="credits">Credits</button></div>`;
     }else if(v==='circuit'){
-      h+=back();if(s.m)h+=`<p class="warn">${s.m.daily?`Starting a new circuit abandons your daily run${s.m.daily.keep?` and the circuit it is keeping safe (round ${s.m.daily.keep.round} on ${s.m.daily.keep.def.n})`:''}.`:`Starting a new circuit abandons the one in progress (round ${s.m.round} on ${s.m.def.n}).`}</p>`;
-      {const D=dailyInfo(),db=dailyBest(D.date);h+=`<button class="big dailyb" data-act="view" data-arg="daily">Daily Circuit · ${dailyNice(D.date)}<small>${D.board.n} · ${db?'Best today: '+dailyLine(db):`${DROUNDS} rounds · the same for everyone today`}</small></button><h3>Full circuit · ${ROUNDS} rounds</h3>`;}
+      h+=back();if(s.m)h+=`<p class="warn">${s.m.kb?`Starting a new circuit abandons your ${s.m.kb.journey?'final journey':"King's Board run"}${s.m.kb.keep?` and the circuit it is keeping safe (round ${s.m.kb.keep.round} on ${s.m.kb.keep.def.n})`:''}.`:s.m.daily?`Starting a new circuit abandons your daily run${s.m.daily.keep?` and the circuit it is keeping safe (round ${s.m.daily.keep.round} on ${s.m.daily.keep.def.n})`:''}.`:`Starting a new circuit abandons the one in progress (round ${s.m.round} on ${s.m.def.n}).`}</p>`;
+      {const D=dailyInfo(),db=dailyBest(D.date);h+=`<button class="big dailyb" data-act="view" data-arg="daily">Daily Circuit · ${dailyNice(D.date)}<small>${D.board.n} · ${db?'Best today: '+dailyLine(db):`${DROUNDS} rounds · the same for everyone today`}</small></button>${kbOpen(p)?`<button class="big kbb" data-act="view" data-arg="kb">The King's Board<small>By invitation · the whole court, one after another${p.kbWon?` · 👑 ×${p.kbWon}`:''}</small></button>`:''}<h3>Full circuit · ${ROUNDS} rounds</h3>`;}
       const cd=p.diff||'normal';
       h+='<h3>Difficulty</h3><div class="tiles">'+[['story','🌙','#8dffb0'],['normal','⚔️','#FFC93D'],['hard','💀','#FF3D5A']].map(([k,ic,g])=>menuTile('diff',k,ic,DIFF[k].n,{g,on:k===cd})).join('')+`</div><p class="note">${DIFF[cd].d}</p>`;
       {const cn=cpNext(p);if(cn){const cs=cpSel(p);h+='<h3>Circuit+</h3><div class="tiles">'+menuTile('cpPick',0,'🏁','Normal',{g:'#6FD3FF',on:!cs,sub:'No bonus'})+Array.from({length:cn},(_,i)=>i+1).map(t=>menuTile('cpPick',t,'➕',`Circuit+${t}`,{g:t===cn?'#FFC93D':'#FF8A5C',on:t===cs,sub:t===cn&&!(p.cpWon>=t)?'New':`+${CP.lv*t} Lv`})).join('')+`</div><p class="note">${cs?`<b>Circuit+${cs}:</b> ${cpDesc(cs)}. You keep your level, gear, gems and deck. Beat the Tyrant at Lv 30 to earn Circuit+${cs} Champion${cs<CPMAX?` and open Circuit+${cs+1}`:''}.`:`A normal circuit, no bonus. Circuit+ goes up to +${CPMAX}.`}</p>`;}}
@@ -2534,7 +2561,7 @@ function renderTitle(){
       h+=back('circuit','Boards')+customHTML();
     }else if(v==='heroes'){
       h+=back()+'<h3>Your heroes</h3>'+heroesHTML(a,p)
-        +`<div class="tiles two" style="margin-top:12px">${menuTile('deck',null,mi('card-back'),'Deck editor',{g:'#B06BFF',sub:`${p.deck.length} cards`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}</div><button class="big danger" data-act="retire">Retire this hero<small>Lv ${p.lvl} ${C.n} goes to the Hall for good</small></button>`;
+        +`<div class="tiles two" style="margin-top:12px">${menuTile('deck',null,mi('card-back'),'Deck editor',{g:'#B06BFF',sub:`${p.deck.length} cards`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}</div><button class="big danger" data-act="retire">Retire this hero<small>${p.lvl>=LVMAX?`The final journey: the King's Board, for a ${soulName(p.cls)}`:`Lv ${p.lvl} ${C.n} goes to the Hall for good`}</small></button>`;
     }else if(v==='settings'){
       h+=back()+'<h3>Settings</h3>'+settingsHTML();
     }else if(v==='arena'){h+=backR()+`<div class="tiles four">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt'&&G.aTab!=='hall',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}${menuTile('aTab','hall','🏛️','Hall',{g:'#F4D9A0',on:G.aTab==='hall',sub:'Retired heroes'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):G.aTab==='hall'?hallTabs()+(G.hTab==='trn'?trnHome(p):hallHTML(p)):arenaHTML(p));
@@ -2545,6 +2572,7 @@ function renderTitle(){
     }else if(v==='story'){h+=backR()+storyHTML(p);
     }else if(v==='ach'){h+=back()+achHTML(p);
     }else if(v==='daily'){h+=back('circuit','Circuits')+dailyHTML(p);
+    }else if(v==='kb'){h+=back('circuit','Circuits')+(kbOpen(p)?kbHTML(p):'<p class="note">This hero has not been invited.</p>');
     }else if(v==='news'){
       h+=back()+"<h3>What's new</h3><img class='pixart' src='art/lineup-pixel.webp' width='960' height='540' alt='Six heroes on the crystal board' loading='lazy' decoding='async'>"+CHANGES.map(([vv,t])=>`<div class="news"><b>v${vv}</b><span>${t}</span></div>`).join('');
     }
@@ -2553,6 +2581,7 @@ function renderTitle(){
   
   if($('foeCv'))foePreview($('foeCv'),arenaComp(G.ac),BIOMES.find(b=>b.id===G.ac.biome)||BIOMES[0],FOES[G.ac.foe].labels);
   if(v==='custom'&&$('cpath'))$('cpath').addEventListener('input',e=>customLive(e.target.value));
+  if(v==='main'||v==='circuit')kbInviteSoon(); // 1.21.0: the King's Board invitation
 }
 let toastT=0;
 function toast(m,ms){if(QUIET)return;const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{t.style.opacity=0;},ms||2100);}
@@ -3464,11 +3493,13 @@ const LORE={
   gate:"The gate does not open for the unworthy.",
   retire:"Every soul here was once dismissed.",
   // in-world survival tips (How to Play). Two are reworded from the draft so they only say what the game really does.
-  tips:["Face the master at level 30. Only a level 30 hero who beats him opens the way to Circuit+.",
+  tips:["Reach level 30 before round 30, or the master will not deign to face you.",
     "Craft your signature weapon. Circuit-born steel bites where ordinary blades skate.",
     "Socket for survival, not just damage. The court punishes glass.",
     "Keep potions for the court. Pride is not a healing item.",
-    "A Hero Soul is earned, not given: only a hero who reaches level 30 leaves one behind."],
+    "A Hero Soul is earned, not given. The final journey proves it."],
+  // 1.21.0: the Herald brings the King's Board invitation (the second line was parked in NOTES for this build)
+  invite:{herald:"The master has taken notice of you. Few receive this. Fewer survive the honour.",court:"The court is assembled. The master is waiting."},
   // the acknowledgement ladder: once per hero, at the first circuit started at each level
   ack:[[25,"The circuit acknowledges you. A presence turns its attention your way — a tingle up your spine, like being counted."],
     [28,"The crystals lean toward you as you pass. Somewhere, a courtier looks up."],
@@ -3480,7 +3511,7 @@ const whisP=t=>`<p class="whis">“${t}”</p>`;
 function loreGet(){const a=loadAll();const l=a.lore&&typeof a.lore==='object'?a.lore:{};return{letters:Math.max(0,Math.min(LORE.letters.length,l.letters|0))};}
 function loreSet(n){const a=loadAll();a.lore=Object.assign({},a.lore,{letters:n});storeAll(a);}
 // a torn letter on the main circuit: at most one per circuit, from round 3, about one landing in twenty
-async function loreFind(){const m=G.m;if(!m||m.story||m.daily||m.letter||m.round<3)return;const L=loreGet().letters;if(L>=LORE.letters.length||Math.random()>.05)return;
+async function loreFind(){const m=G.m;if(!m||m.story||m.daily||m.kb||m.letter||m.round<3)return;const L=loreGet().letters;if(L>=LORE.letters.length||Math.random()>.05)return;
   m.letter=1;loreSet(L+1);
   await card('A torn letter',`<div class="letter">${LORE.letters[L]}</div><p class="note">Letter ${L+1} of ${LORE.letters.length}. It's kept in the journal (Story › Read the journal).</p>`,[['Keep it','ok','gold']]);}
 function loreJournal(){const n=loreGet().letters;return `<h4 class="lh">Letters found on the circuit · ${n} of ${LORE.letters.length}</h4>`+
@@ -3490,13 +3521,95 @@ function ackShow(t){return new Promise(res=>{const o=document.createElement('div
   let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>{o.remove();res();},900);};
   requestAnimationFrame(()=>o.classList.add('in'));setTimeout(()=>o.classList.add('say'),1700);setTimeout(end,7200);o.addEventListener('pointerdown',()=>setTimeout(end,0));});}
 // once per hero: the highest threshold reached that hasn't spoken yet (a hero made above a threshold hears only the highest)
-async function ackCheck(){const p=G.p,m=G.m;if(!p||!m||m.story||m.daily)return false;const done=p.ack|0;let hit=null;
-  for(const [lv,t] of LORE.ack)if(p.lvl>=lv&&lv>done)hit=[lv,t];if(!hit)return false;p.ack=hit[0];save();await ackShow(hit[1]);return true;}
+async function ackCheck(){const p=G.p,m=G.m;if(!p||!m||m.story||m.daily||m.kb)return false;const done=p.ack|0;let hit=null;
+  for(const [lv,t] of LORE.ack)if(lv<LVMAX&&p.lvl>=lv&&lv>done)hit=[lv,t];if(!hit)return false;p.ack=hit[0];save();await ackShow(hit[1]);return true;}
 // a whisper on the board when you've been idle a while: at most once a circuit, and not every circuit
 let IDLE_T=Date.now();['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{IDLE_T=Date.now();},{passive:true,capture:true}));
 setInterval(()=>{const m=G.m;if(!m||m.story||G.scene!=='board'||G.busy||m.whis||document.querySelector('.ack,.cc-whis'))return;const c=$('card');if(c&&!c.classList.contains('hidden'))return;
   if(Date.now()-IDLE_T<40000)return;m.whis=1;if(Math.random()>.5)return; // decided once per circuit: half the time it stays quiet
   const w=document.createElement('div');w.className='cc-whis';w.textContent=whisper();document.body.appendChild(w);setTimeout(()=>w.classList.add('on'),30);setTimeout(()=>{w.classList.remove('on');setTimeout(()=>w.remove(),1500);},6500);},5000);
+/* ---------------- THE ENDGAME LADDER (1.21.0): Unworthy, the King's Board, the final journey, the invitation ----------------
+   Brief by Kris and Muse, 21-22 Dec 2026. Repo notes in NOTES.md (1.21.0).
+   Unworthy: a hero below Lv 30 at the round 30 boss meets the Gatekeeper twice instead (UNW), no rest between. No Circuit+ unlock, no Tyrant crown.
+   King's Board: m.kb = {stage 0-4, journey, keep, keepV}. A 16-tile board, no rivals, no Fate Die, no Sanctuary or lap healing (Merchant still open).
+   At the end of each round the next member of the court (KB) fights you. Between fights: Mend or one of two card blessings. No rewards: a crown (p.kbWon).
+   Final journey: retiring a Lv 30 hero starts a journey run. Clear it and the hero retires with a Hero Soul; fall and the hero comes back, free to try again.
+   Invitation: p.kbInv. The first time a hero is Lv 30 and no circuit they turned 30 in is still running, on the main menu. Opens the King's Board. */
+const UNW={off:8}; // round 30 for a hero below Lv 30: the Gatekeeper at +8 levels (the Heartwarden is +5, the Tyrant +10), twice, plus gear levels as every boss
+const KB=[ // the court, in order. off = levels above the hero (gear levels added on top, as on the circuit). Difficulty is always Normal.
+ {n:'The Gatekeeper',     ico:'🗿',comp:['gatekeeper'],off:6,c:'#ff9a4a',d:'The giant of stone and iron that bars the road, here as the first of the court.'},
+ {n:'The Lock Warden',    ico:'🔒',comp:['lockwarden'],off:7,hpm:2.6,atkm:1.35,c:'#7a9bb0',d:'The old keeper of the locks. Slow, patient, and no longer holding back.'},
+ {n:'The Storm Hexarch',  ico:'⚡',comp:['dart','hexarch','dart'],off:8,c:'#ff5a6e',d:'The sorcerer of the old circuit, with its thralls at its side.'},
+ {n:'The Heartwarden',    ico:'🛡️',comp:['cinder','warden','cinder'],labels:[null,'Heartwarden',null],off:9,c:'#ff7a3a',d:'The guardian of the heart of the circuit, the last before the throne.'},
+ {n:'The Crystal Tyrant', ico:'💎',comp:['tyrant'],off:10,hpm:1,atkm:1.15,c:'#ff3b6e',final:1,d:'The master of the circuit.'}];
+const KBHEAL=.4; // Mend: +40% HP and MP. The other choice is one of two card blessings for the next fight
+const KBOARD={id:'court',n:"The King's Board",path:'R4 D4 L4 U4'};
+const KBQUIET=['The court watches you pass','Somewhere above, a courtier makes a note','The crystals here are cold to the touch','No springs on this board. No rest either','The throne room hums under your feet'];
+const kbOpen=p=>!!(p&&p.lvl>=LVMAX&&p.kbInv);
+function kbSetup(m,k){m.kb={stage:0,journey:!!k.journey,keep:k.keep||null,keepV:k.keepV||null};m.rounds=KB.length;m.diff='normal';m.agg='normal';m.riv.forEach(r=>{r.out=true;});}
+async function kbStart(journey){const p=G.p;if(!p||p.lvl<LVMAX)return;if(deckShort(p)){openDeck();toast(deckShort(p),3200);return;}
+  const cur=G.m;
+  if(cur&&(cur.daily||cur.story||cur.kb)){const what=cur.kb?(cur.kb.journey?'final journey':"King's Board run"):cur.daily?'daily run':`chapter (${STORY[cur.story.ch].t})`;
+    if(await card(cur.kb?'Start again?':'Leave this run?',`<p>Your ${what} in progress is dropped.</p>`,[['Go on','go'],['Stay','no','gold']])!=='go')return;}
+  const box=cur?(cur.kb||cur.daily||cur.story):null,keep=cur?(box?box.keep:cur):null,keepV=cur?(box?box.keepV:{hp:p.hp,mp:p.mp,limit:p.limit}):null;
+  G.m=null;newMatch(KBOARD,null,null,{journey,keep,keepV});}
+function kbLeave(k){const p=G.p,st=S();G.m=k.keep||null;
+  if(k.keep&&k.keepV){p.hp=clamp(k.keepV.hp,1,st.maxhp);p.mp=clamp(k.keepV.mp,0,st.maxmp);p.limit=k.keepV.limit||0;}else{p.hp=st.maxhp;p.mp=st.maxmp;p.limit=0;}
+  G.busy=false;save();G.retView='kb';setScene('title');document.getElementById('title').scrollTop=0;}
+// One member of the court. No EXP, K-Buks, drops or Boss Cores here: the King's Board is for the honour.
+async function kbFight(){const m=G.m,k=m.kb,i=k.stage,bs=KB[i],p=G.p,gs=S().gs,off=bs.off+gs;
+  await card(`The court · ${i+1} of ${KB.length}`,`<h3 style="margin:0 0 6px">${bs.ico} ${bs.n}</h3><p>${bs.d}</p><p><span class="tag" style="background:${bs.c}">Court</span>${bs.final?'':` &nbsp;Enemy Lv ${p.lvl+off}${gs?` <small>(+${gs} for your gear)</small>`:''}`}</p>`,[['Fight!','ok','gold']]);
+  const ps=m.ps,buf=ps.buf||{};ps.buf={};
+  const res=await battle({n:bs.n,comp:bs.comp.slice(),labels:bs.labels,hpm:bs.hpm,atkm:bs.atkm,off,drops:'kb',c:bs.c,final:!!bs.final,kb:1},G.board.tiles[m.pos],buf);
+  if(res.win&&achOK())achGive('first');
+  return res.win;}
+// End of a round on the King's Board: the court fights you. true = the run is over (kbEnd has run).
+async function kbRound(){const m=G.m,k=m.kb;
+  if(!await kbFight()){await kbEnd(false);return true;}
+  if(k.stage>=KB.length-1){await kbEnd(true);return true;}
+  k.stage++;save();const nx=KB[k.stage],st=S(),p=G.p,opts=shuffle(['barrier','surge','berserk','opening']).slice(0,2);
+  const c=await card('The court gives you a moment',`<p>${nx.ico} <b>${nx.n}</b> is next. Rest, or take a blessing into that fight.</p><div class="rw"><span>HP</span><b>${Math.round(p.hp)} / ${st.maxhp}</b><span>MP</span><b>${Math.round(p.mp)} / ${st.maxmp}</b><span>Potions</span><b>${p.potion} · Ethers ${p.ether}</b></div>`
+    +opts.map(id=>`<p class="note"><b>${CARDS[id].n}:</b> ${CARDS[id].d}</p>`).join(''),[[`Mend · +${KBHEAL*100}% HP and MP`,'heal','gold'],...opts.map(id=>[`Blessing: ${CARDS[id].n}`,id])]);
+  if(c==='heal'){heal(KBHEAL);toast('You catch your breath');}else{m.ps.buf=Object.assign({},m.ps.buf,{[c]:true});toast(`${CARDS[c].n} will be with you against ${nx.n}`);}
+  fixVitals();save();return false;}
+async function kbEnd(win){const m=G.m,k=m.kb,p=G.p,C=CLASSES[p.cls];
+  if(win){p.kbWon=(p.kbWon||0)+1;achGive('court');save();
+    if(k.journey){
+      await card('The court bows',`<p class="beat">The whole court has fallen. The ${C.n}'s final journey is complete.</p><p>👑 They go to the <b>Hall of Heroes</b> with the crown of the King's Board, and their <b>${soulName(p.cls)}</b> crystallises: give it to another hero to grant ${soulSkill(p.cls)} as a second skill.</p>`,[['Enshrine them','ok','gold']]);
+      G.m=null;G.busy=false;save();retireDo(true);setScene('title');SFX.win();return;}
+    await card('Crowned by the court',`<p class="beat">The court has fallen, every one of them. 👑</p><p>The King's Board gives nothing you can spend. Your ${C.n} carries its crown instead${p.kbWon>1?` (${p.kbWon} clears)`:''}.</p>`,[['Leave the throne room','ok','gold']]);
+  }else{
+    const hint=ULTKO?`<p><i>${CATAHINT}</i></p>`:'';
+    await card('The court dismisses you',`${hint}<p>You fall to ${KB[k.stage].n}, ${k.stage+1} of ${KB.length}. The run is over.</p><p>${k.journey?`Your ${C.n} comes back to you, unbroken. The final journey can be tried again whenever you're ready.`:"There's no penalty here. Present yourself again when you're ready: the court always starts from the gate."}</p>`,[['Leave','ok','gold']]);
+  }
+  kbLeave(k);}
+// The run summary on the King's Board menu
+function kbHTML(p){const cur=G.m,run=cur&&cur.kb;
+  let h=`<h3>👑 The King's Board</h3><p class="note">By invitation of the master of the circuit. Five fights, one after another, against the whole court. A short board with no rivals, no Fate Die and no springs: the Merchant is the only stop.</p>`;
+  h+='<div class="achl">'+KB.map((b,i)=>`<div class="ach on"><span class="ai"><span>${b.ico}</span></span><div><b>${i+1}. ${b.n}</b><small>${b.d}</small></div></div>`).join('')+'</div>';
+  h+=`<p class="note">After each fight, rest (+${KBHEAL*100}% HP and MP) or take a blessing into the next. Potions work as usual. Nothing else heals you. Fall, and the run is over: the court always starts from the gate.</p><p class="note">No K-Buks, EXP or loot. A crown for the hero who clears it.</p>`;
+  h+=`<div class="ares ${p.kbWon?'w':''}"><b>${p.kbWon?`👑 Cleared ${p.kbWon} time${p.kbWon>1?'s':''} by this hero`:'Not cleared yet by this hero'}</b></div>`;
+  if(run)h+=`<button class="gold big" data-act="cont">${run.journey?'Continue the final journey':'Continue the run'}<small>Court ${run.stage+1} of ${KB.length}: ${KB[run.stage].n}</small></button>`;
+  else if(cur&&cur.daily)h+=`<p class="warn">Your daily run is in progress. Starting the King's Board drops it.</p>`;
+  else if(cur&&cur.story)h+=`<p class="warn">Chapter ${cur.story.ch+1} (${STORY[cur.story.ch].t}) is in progress. Starting the King's Board abandons it.</p>`;
+  else if(cur)h+=`<p class="note">Your circuit in progress (round ${cur.round} on ${cur.def.n}) is kept safe and comes back when the run ends.</p>`;
+  h+=`<button class="${run?'':'gold '}big kbb" data-act="kbGo">${run?'Start again from the gate':'Present yourself'}<small>${KB.length} fights · Normal</small></button>`;
+  if(run&&!run.journey)h+=`<button class="big" data-act="kbQuit">Give up this run<small>${run.keep?'Your circuit in progress comes back':'Nothing is lost'}</small></button>`;
+  if(run&&run.journey)h+=`<button class="big" data-act="kbQuit">Step back from the journey<small>Your hero stays. You can try again later</small></button>`;
+  return h;}
+// The invitation: once per hero, on the main menu, never while the circuit they turned 30 in is still running.
+async function kbInvite(){const a=loadAll(),s=a.slots[a.cur],p=G.p;if(G.inviting||!s||!p||G.slot!==a.cur)return;
+  if(p.lvl<LVMAX||p.kbInv||(s.m&&s.m.hit30)||G.scene!=='title'||G.cup||G.gaunt||G.trn||G.hallR)return;
+  if(!$('card').classList.contains('hidden')||document.querySelector('.ack'))return;
+  G.inviting=1;const C=CLASSES[p.cls];
+  try{
+    if((p.ack|0)<LVMAX){p.ack=LVMAX;save();await ackShow(LORE.ack.find(x=>x[0]===LVMAX)[1]);}
+    await card('A visitor',`${quote(HERALD.n,HERALD.col,LORE.invite.herald,HERALD.key)}<p>The Herald holds out a letter, sealed with a shard of crystal.</p>`,[['Break the seal','ok','gold']]);
+    await card('An invitation',`<div class="letter invite"><span class="seal" aria-hidden="true">👑</span>By order of the master of the circuit:<br><b>The ${C.n}</b> is invited to the King's Board.<br><br>${LORE.invite.court} Present yourself when you are worthy of the honour — and the risk.</div>`,[['Accept the invitation','ok','gold']]);
+    p.kbInv=1;save();SFX.win();toast("The King's Board is open to this hero: it's with the circuits",4200);
+    if(G.scene==='title'&&(G.view==='main'||G.view==='circuit')){const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;}
+  }finally{G.inviting=0;}}
+function kbInviteSoon(){setTimeout(()=>{kbInvite();},450);}
 /* ---------------- 7b. COSMIC BOARD (v1.0: the "Fantasy Crystals" overhaul) ---------------- */
 const GEMOF={ember:'ruby',frost:'sapphire',storm:'citrine',gale:'emerald'};
 const tileGem=t=>THEME.gem[t.kind==='start'?'diamond':t.kind==='shop'?'amethyst':GEMOF[t.biome.id]];
@@ -3930,7 +4043,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.20.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.21.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
