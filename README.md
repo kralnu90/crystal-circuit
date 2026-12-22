@@ -27,6 +27,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.24.0 · 22 December 2026
+- **Star clusters.** Gems are collected, never sold. Finding a gem you already own adds a copy: in the Enhance sky it shows as a bright star with smaller companions, one per spare copy, with a ×N count, and a nebula once there are more than six. Socket one and a companion winks out; take it out and it rejoins. New copies wink in the next time you open the sky.
+- Copies in sockets stack with diminishing returns: two Vigors give +30% HP (not +40%), three +35%. Same for Focus and Fury. A spell socketed twice keeps one button and gets 25% stronger (37.5% with three). Each Elemental or Spread copy works in its own linked pair.
+
 ### 1.23.0 · 22 December 2026
 - **Crystal board pieces.** Every pawn is a floating crystal shard with its class symbol glowing inside (sword, prayer beads, staff, bow, spear, shield). You are gold and white and a little bigger; each rival keeps their own colour. On your turn your crystal lights up with a soft beam and ring; whoever is moving pulses and rises. Pieces on the same tile gather in a small cluster.
 
