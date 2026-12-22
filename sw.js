@@ -1,7 +1,7 @@
 // Crystal Circuit offline support (the game, its icons and the Google Fonts it uses).
 // The game page is fetched fresh whenever there's signal, so updates show up on their own;
 // the saved copy is only used offline. Bump VERSION if icons or the manifest change.
-const VERSION='cc-v30';
+const VERSION='cc-v31';
 const AUDIO='ccaud-1'; // sound kit cache: kept across game updates so the sounds are only ever downloaded once
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png',
   'portraits/brann.png','portraits/sera.png','portraits/ilko.png','portraits/maeve.png','portraits/dax.png','portraits/orla.png','portraits/tobin.png','portraits/vessa.png','portraits/wren.png','portraits/corvin.png','portraits/hask.png','portraits/herald.png','portraits/warrior.png','portraits/monk.png','portraits/mage.png','portraits/ranger.png','portraits/lancer.png','portraits/guardian.png',

@@ -27,6 +27,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.22.0 · 22 December 2026
+- **Big screens.** From 1200×600 landscape (desktops, laptops, the Linux app) the game uses the width: key art beside the main menu, two-column menus, a bigger board with the standings to the left and your hand and dice to the right, roomier Equip (painting with slots either side), Enhance and deck editor, and an interface scaled to the screen. Phones and smaller windows are unchanged.
+- **Hero names.** Name a hero when you make them (or skip it), and rename them any time from the Heroes screen. The name shows on the main menu, the Heroes list, rival chatter, the King's Board letter, the final journey, the Hall and on the Hero Soul.
+- Keyboard: arrow keys move between buttons in menus and pop-ups, Enter presses, Escape closes.
+
 ### 1.21.1 · 22 December 2026
 - Android app: the strip kept clear of the camera at the top of the screen is painted the game's navy (#0B1040) instead of the system theme's grey.
 
