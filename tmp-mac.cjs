@@ -1,18 +1,11 @@
-const { _electron: electron } = require('./apps/desktop/node_modules/playwright');
-const { spawn, execSync } = require('child_process'); const sleep = ms => new Promise(r => setTimeout(r, ms));
-let lines = []; const lg = spawn('/usr/bin/log', ['stream', '--style', 'compact', '--predicate', 'process == "tccd"']);
-lg.stdout.on('data', d => String(d).split('\n').forEach(l => { if (/prompt|entitlement|AUTHREQ_RESULT/i.test(l)) lines.push(l.slice(0, 420)); }));
-const EXE = '/Applications/Crystal Circuit.app/Contents/MacOS/Crystal Circuit';
-const ACT = { idle: null, click: w => w.mouse.click(300, 300), mute: w => w.mouse.click(300, 300),
-  audiocontext: w => w.evaluate(async () => { const c = new AudioContext(), o = c.createOscillator(); o.connect(c.destination); o.start(); await c.resume(); await new Promise(r => setTimeout(r, 1500)); window.__t = c.currentTime; }) };
-async function t(name) { try { execSync('tccutil reset All com.kralnugames.crystalcircuit', { stdio: 'ignore' }); } catch {}
-  const a = await electron.launch({ executablePath: EXE, args: ['--user-data-dir=/tmp/p-' + name + Date.now(), ...(name === 'mute' ? ['--mute-audio'] : [])], timeout: 60000 }); const w = await a.firstWindow();
-  await w.waitForFunction(() => typeof SPL !== 'undefined' && SPL.ready, null, { timeout: 60000 }); await sleep(4000); const n0 = lines.length;
-  if (ACT[name]) await ACT[name](w); await sleep(7000);
-  const snd = await w.evaluate(() => [window.__t, typeof AUD !== 'undefined' && AUD.ctx && AUD.ctx.state].join(' '));
-  let shot = 'ok'; try { await w.screenshot({ timeout: 8000 }); } catch (e) { shot = 'TIMEOUT'; }
-  execSync(`screencapture -x /tmp/s-${process.env.TAG}-${name}.png`); 
-  console.log(`\n### ${name}: tcc lines before acting ${n0}, after ${lines.length}; page picture ${shot}; sound ${snd}; mic lines ${lines.filter(l => /Microphone/.test(l)).length}`);
-  lines.filter(l => /Microphone|crystal|prompt/i.test(l)).slice(0, 10).forEach(l => console.log('   ' + l)); lines = [];
-  await Promise.race([a.close(), sleep(8000)]); try { execSync('pkill -9 -x "Crystal Circuit"'); } catch {} await sleep(2000); }
-(async () => { await sleep(3000); for (const n of process.argv.slice(2)) await t(n); lg.kill(); process.exit(0); })().catch(e => { console.error(e); lines.forEach(l => console.log(l)); process.exit(1); });
+const { _electron: electron } = require('./apps/desktop/node_modules/playwright'); const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => { for (const args of [[], ['--mute-audio'], ['--disable-audio-output']]) {
+  const a = await electron.launch({ executablePath: '/Applications/Crystal Circuit.app/Contents/MacOS/Crystal Circuit', args: ['--user-data-dir=/tmp/p' + Date.now(), ...args] }); const w = await a.firstWindow();
+  w.on('console', m => console.log('   console:', m.type(), m.text().slice(0, 200)));
+  await w.waitForFunction(() => typeof SPL !== 'undefined'); const t0 = Date.now(); for (let i = 0; i < 16; i++) { await sleep(500); const s = await w.evaluate(() => ({ on: SPL.on, ready: SPL.ready, splash: !!document.getElementById('splash'), pre: AUD.pre && [AUD.pre.done, AUD.pre.bad, AUD.pre.a.readyState, AUD.pre.a.networkState, AUD.pre.a.error && AUD.pre.a.error.message], ac: AC && AC.state })); if (i % 3 === 0) console.log(args.join() || 'plain', i * .5 + 's', JSON.stringify(s)); }
+  console.log(JSON.stringify(await w.evaluate(async () => { const out = {}; const x = new Audio(); out.can = [x.canPlayType('audio/ogg; codecs="vorbis"'), x.canPlayType('audio/ogg; codecs="opus"')];
+    const f = AUD.url(MUSIC.title.f); out.f = f; const t = performance.now(); const r = await fetch(f), b = await r.arrayBuffer(); out.fetch = [r.status, r.headers.get('content-type'), b.byteLength, Math.round(performance.now() - t)];
+    try { const c = new OfflineAudioContext(2, 44100, 44100); const d = await c.decodeAudioData(b.slice(0)); out.decode = d.duration; } catch (e) { out.decode = e.message; }
+    out.ev = await new Promise(res => { const ev = [], y = new Audio(); const t = performance.now(); ['loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'stalled', 'suspend', 'error', 'waiting'].forEach(n => y.addEventListener(n, () => ev.push(n + '@' + Math.round(performance.now() - t) + (y.error ? ':' + y.error.message : '')))); y.preload = 'auto'; y.src = f; setTimeout(() => res(ev), 6000); });
+    const c = new AudioContext(); await Promise.race([c.resume(), new Promise(r => setTimeout(r, 3000))]); const t1 = c.currentTime; await new Promise(r => setTimeout(r, 1000)); out.ac = [c.state, t1, c.currentTime]; return out; }))); await a.close(); }
+  process.exit(0); })().catch(e => { console.error(e); process.exit(1); });
