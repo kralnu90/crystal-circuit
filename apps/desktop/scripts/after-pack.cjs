@@ -1,4 +1,4 @@
-// electron-builder afterPack hook: put a small launcher in front of the Electron binary.
+// electron-builder afterPack hook, Linux only: put a small launcher in front of the Electron binary.
 // Chromium's sandbox needs either a setuid-root chrome-sandbox (the .deb sets that up) or unprivileged user
 // namespaces. Ubuntu 24.04 and systems based on it (Pop!_OS 24.04) block those for apps such as AppImages,
 // and Electron would then refuse to start. The launcher turns the sandbox off only in that case: the game
@@ -13,7 +13,7 @@ exports.default = async function afterPack(ctx) {
   if (!fs.existsSync(bin)) throw new Error('after-pack: no ' + bin);
   if (!fs.existsSync(real)) fs.renameSync(bin, real);
   fs.writeFileSync(bin, `#!/bin/sh
-# Crystal Circuit launcher (see linux-app/scripts/after-pack.cjs)
+# Crystal Circuit launcher (see apps/desktop/scripts/after-pack.cjs)
 HERE="$(dirname "$(readlink -f "$0")")"
 SB="$HERE/chrome-sandbox"
 EXTRA=""

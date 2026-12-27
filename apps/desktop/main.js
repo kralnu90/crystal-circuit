@@ -1,4 +1,4 @@
-// Crystal Circuit for Linux (Electron). The whole game is copied into www/ (npm run stage) and served from a private
+// Crystal Circuit for Windows, Mac and Linux (Electron). The whole game is copied into www/ (npm run stage) and served from a private
 // app://game/ address, so it plays offline exactly like the website. Links to other sites (Ko-fi, the website,
 // email) open in your normal browser. The game asks for no permissions; nothing else is allowed.
 'use strict';
@@ -6,6 +6,8 @@ const { app, BrowserWindow, protocol, shell, session, Menu, nativeImage, ipcMain
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const updater = require('./updater');
+
+const MAC = process.platform === 'darwin';
 
 const WWW = path.join(__dirname, 'www');
 const START = 'app://game/index.html';
@@ -23,6 +25,11 @@ const TYPES = {
 // save in localStorage stays put), "secure" (like https), fetch-able, and streamable (music seeks in long tracks).
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true, codeCache: true } }]);
 app.setName('Crystal Circuit');
+// Windows: the same id the installer puts on the shortcuts, so the running game and a pinned icon are one button.
+if (process.platform === 'win32') app.setAppUserModelId('com.kralnugames.crystalcircuit');
+// Mac: Chromium keeps an encryption key for cookies and passwords in the login keychain, and macOS would ask players
+// about it after an update. The game has no cookies or passwords, so it doesn't need the keychain at all.
+if (MAC) app.commandLine.appendSwitch('use-mock-keychain');
 // No spell-checking: the game has no text to check, and Chromium would otherwise download a dictionary from Google
 // the moment the app starts. Switched off as each session is created, before it can ask.
 app.on('session-created', ses => { try { ses.setSpellCheckerEnabled(false); ses.setSpellCheckerLanguages([]); } catch (e) { /* not on this system */ } });
@@ -70,15 +77,25 @@ function createWindow() {
   // Every link that isn't the game itself goes to your browser; the game never opens other windows.
   win.webContents.setWindowOpenHandler(({ url }) => { openOutside(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!isGame(url)) { e.preventDefault(); openOutside(url); } });
-  // F11 full screen; Ctrl+Shift+I developer tools (handy when reporting a bug).
+  // F11 full screen (on a Mac: Ctrl+Cmd+F, from the View menu); Ctrl+Shift+I, or Option+Cmd+I on a Mac, developer tools
+  // (handy when reporting a bug).
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type !== 'keyDown') return;
-    if (input.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
-    else if (input.control && input.shift && input.key.toLowerCase() === 'i') { win.webContents.toggleDevTools(); e.preventDefault(); }
+    if (input.key === 'F11' && !MAC) { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
+    else if (MAC ? input.meta && input.alt && input.code === 'KeyI' : input.control && input.shift && input.key.toLowerCase() === 'i') { win.webContents.toggleDevTools(); e.preventDefault(); }
   });
   win.loadURL(START);
   return win;
 }
+
+// Windows and Linux need no menu bar. On a Mac the menu is also what makes Cmd+Q, Cmd+C and Cmd+V work (pasting a save
+// code, for example), so there it gets the standard short one.
+const macMenu = () => Menu.buildFromTemplate([
+  { label: 'Crystal Circuit', submenu: [{ role: 'about' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' }, { type: 'separator' }, { role: 'quit' }] },
+  { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
+  { label: 'View', submenu: [{ role: 'togglefullscreen' }] },
+  { label: 'Window', submenu: [{ role: 'minimize' }, { role: 'zoom' }, { role: 'close' }] },
+]);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit(); // already open: the first copy comes to the front instead
@@ -88,7 +105,7 @@ if (!app.requestSingleInstanceLock()) {
     if (w) { if (w.isMinimized()) w.restore(); w.focus(); }
   });
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    Menu.setApplicationMenu(MAC ? macMenu() : null);
     protocol.handle('app', serve);
     const ses = session.defaultSession;
     const ALLOWED = new Set(['fullscreen', 'clipboard-sanitized-write']); // nothing else (no camera, mic, location, notifications)
