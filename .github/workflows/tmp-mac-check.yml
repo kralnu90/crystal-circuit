@@ -14,9 +14,10 @@ jobs:
           system_profiler SPAudioDataType || true
           hdiutil attach -nobrowse -readonly -mountpoint /tmp/cc dl/*.dmg
           ditto "/tmp/cc/Crystal Circuit.app" "/Applications/Crystal Circuit.app"
-          (cd apps/desktop && npm ci --silent)
-          TAG=before node tmp-mac.cjs idle
+          mkdir -p /tmp/o
+          look() { tccutil reset Microphone com.kralnugames.crystalcircuit || true; S=$(date '+%Y-%m-%d %H:%M:%S'); open "/Applications/Crystal Circuit.app"; sleep 25; screencapture -x /tmp/o/$1.png; echo "### $1"; pgrep -lx "Crystal Circuit" || echo "NOT RUNNING"
+            log show --start "$S" --style compact --predicate 'process == "tccd"' 2>/dev/null | grep -iE 'prompting|requires entitlement|AUTHREQ_RESULT' | grep -v 'Platform binary' | cut -c1-330 | tail -12; pkill -9 -x "Crystal Circuit"; sleep 3; }
+          look before
           codesign --force --deep --options runtime --entitlements ent.plist -s - "/Applications/Crystal Circuit.app"
-          codesign -dv "/Applications/Crystal Circuit.app" 2>&1 | grep flags
-          TAG=after node tmp-mac.cjs idle audiocontext
-          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow && mkdir -p /tmp/o && cp /tmp/s-*.png /tmp/o/ && /tmp/venv/bin/python apps/shared/shots-to-log.py /tmp/o
+          look after
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow && /tmp/venv/bin/python apps/shared/shots-to-log.py /tmp/o
