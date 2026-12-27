@@ -4302,7 +4302,7 @@ html:not(.kg-can-install) [data-install]{display:none!important}
 </script>
 
 <style id="cc-apps-style">
-html.cc-windows *,html.cc-linux *{scrollbar-width:thin;scrollbar-color:#5a6bd0 transparent} /* the plain white scrollbar those systems draw looks out of place */
+html.cc-windows *,html.cc-mac *,html.cc-linux *{scrollbar-width:thin;scrollbar-color:#5a6bd0 transparent} /* the plain white scrollbar those systems draw looks out of place */
 html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 .cc-apk{max-height:calc(100% - 32px);overflow:auto}
 .cc-apk ol{margin:0;padding-left:20px;display:grid;gap:8px}
@@ -4438,7 +4438,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
     try{
       try{window.kgBeforeUpdate&&window.kgBeforeUpdate()}catch(e){}
       if(window.ccDesktop){
-        var STAGE={check:function(){return 'Checking for the new version…'},download:function(p){return 'Downloading the update… '+p.pct+'%'},install:function(){return APP==='linux'?'Installing: type your password in the box that opens.':'Installing. Crystal Circuit will close and open again by itself…'},restart:function(){return 'Updated! Restarting Crystal Circuit…'}};
+        var STAGE={check:function(){return 'Checking for the new version…'},download:function(p){return 'Downloading the update… '+p.pct+'%'},install:function(){return APP==='linux'?'Installing: type your password in the box that opens.':'Installing. This can take a minute, then Crystal Circuit closes and opens again by itself…'},restart:function(){return 'Updated! Restarting Crystal Circuit…'}};
         var off=window.ccDesktop.onUpdateProgress(function(p){var f=STAGE[p&&p.stage];if(f)say(f(p))});
         var r;try{r=await window.ccDesktop.installUpdate()}catch(e){r={ok:false,reason:'error',message:e.message||String(e)}}
         off();

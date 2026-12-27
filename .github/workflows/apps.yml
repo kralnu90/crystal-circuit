@@ -365,6 +365,7 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :LSMinimumSystemVersion' -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist"
           codesign --verify --deep --strict --verbose=2 "$APP"
           codesign -dv "$APP" 2>&1 | grep -E 'Signature|Identifier|flags'
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep Key
 
       - uses: actions/upload-artifact@v4
         with:
@@ -432,7 +433,7 @@ jobs:
           mkdir -p ~/Downloads/cc && ditto "/Applications/Crystal Circuit.app" ~/Downloads/cc/"Crystal Circuit.app"
           xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" ~/Downloads/cc/"Crystal Circuit.app"
           spctl -a -vv ~/Downloads/cc/"Crystal Circuit.app" || true
-          ( open ~/Downloads/cc/"Crystal Circuit.app" & ) ; sleep 15; screencapture -x test-output/21-first-open.png || true
+          ( open ~/Downloads/cc/"Crystal Circuit.app" & ) ; for n in 1 2 3; do sleep 25; screencapture -x test-output/21-first-open-$n.png || true; done
 
       - uses: actions/upload-artifact@v4
         if: always()

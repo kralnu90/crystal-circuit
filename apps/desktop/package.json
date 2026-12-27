@@ -16,7 +16,7 @@
     "start": "npm run stage && electron .",
     "dist:linux": "npm run stage && electron-builder --linux AppImage deb --x64 --publish never",
     "dist:win": "npm run stage && electron-builder --win nsis --x64 --publish never",
-    "dist:mac": "npm run stage && electron-builder --mac dmg --universal --publish never",
+    "dist:mac": "npm run stage && electron-builder --mac dmg --universal --publish never && node scripts/shrink-dmg.mjs",
     "icons": "python3 scripts/gen-icons.py",
     "test": "node tests/smoke.cjs"
   },
@@ -85,9 +85,11 @@
       "icon": "build/icon-mac.png",
       "category": "public.app-category.role-playing-games",
       "identity": "-",
-      "hardenedRuntime": false,
+      "hardenedRuntime": true,
       "gatekeeperAssess": false,
-      "artifactName": "crystal-circuit-v${version}-mac-universal.${ext}"
+      "artifactName": "crystal-circuit-v${version}-mac-universal.${ext}",
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
     },
     "dmg": {
       "title": "Crystal Circuit",
@@ -96,17 +98,17 @@
       "iconTextSize": 13,
       "window": {
         "width": 660,
-        "height": 440
+        "height": 470
       },
       "contents": [
         {
           "x": 180,
-          "y": 190,
+          "y": 180,
           "type": "file"
         },
         {
           "x": 480,
-          "y": 190,
+          "y": 180,
           "type": "link",
           "path": "/Applications"
         }

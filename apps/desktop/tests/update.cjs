@@ -40,7 +40,7 @@ async function update(digest) {
       return new Response('no', { status: 404 });
     });
   }, { VERSION, name, url, FILE: path.resolve(FILE), digest });
-  await win.evaluate(() => { localStorage.setItem('cc-update-test', 'kept'); window.kgSeen = []; new MutationObserver(() => { const t = (document.querySelector('.kg-upd') || {}).textContent; if (t && kgSeen[kgSeen.length - 1] !== t) kgSeen.push(t); }).observe(document.body, { childList: true, subtree: true, characterData: true }); });
+  await win.evaluate(() => { localStorage.setItem('cc-update-test', 'kept'); window.kgSeen = []; let last = '', t0 = Date.now(); new MutationObserver(() => { const t = (document.querySelector('.kg-upd') || {}).textContent; if (t && last !== t) { last = t; kgSeen.push(`${((Date.now() - t0) / 1000).toFixed(0)}s ${t}`); } }).observe(document.body, { childList: true, subtree: true, characterData: true }); });
   await win.mouse.click(300, 300);
   await win.evaluate(() => { setTimeout(() => KralnuUpdate.now(), 0); });
   return { app, win };
@@ -75,8 +75,9 @@ async function update(digest) {
   await sleep(3000);
 
   const b = await launch({}), w = await b.firstWindow(); await ready(w);
+  await w.mouse.click(300, 300); await sleep(2500);
   const st = await w.evaluate(() => ({ v: GAME_VERSION, kept: localStorage.getItem('cc-update-test') }));
-  await w.screenshot({ path: path.join(OUT, '11-after-update.png') });
+  await w.screenshot({ path: path.join(OUT, '11-after-update.png') }).catch(() => console.log('    (no picture this time)'));
   await b.close();
   assert(st.v === VERSION && st.kept === 'kept', `the save is still there in v${st.v}`);
   console.log('\nupdate test passed');

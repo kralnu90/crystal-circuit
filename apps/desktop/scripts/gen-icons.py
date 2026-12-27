@@ -1,7 +1,7 @@
 """Make the Windows and Mac icons (build/icon.ico, build/icon-mac.png) from the game's icons/icon-512.png.
 Run from apps/desktop:  npm run icons   (needs Python 3 with Pillow)
 The picture behind the Mac disk image (build/dmg-background.png and @2x) is a screenshot of scripts/dmg-background.html
-at 660 x 440, at 1x and 2x."""
+at 660 x 480, at 1x and 2x."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 
