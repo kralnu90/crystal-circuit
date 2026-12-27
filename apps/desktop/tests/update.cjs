@@ -26,7 +26,7 @@ const running = () => {
 // Something that belongs to this one copy of the app: the date and number of its main program file on the disk.
 const stamp = () => { const s = fs.statSync(EXE, { bigint: true }); return `${s.ino}/${s.birthtimeNs}`; };
 const launch = env => electron.launch({ executablePath: EXE, args: [], env: { ...process.env, ...env }, timeout: 60000 });
-const ready = w => w.waitForFunction(() => typeof GAME_VERSION === 'string' && window.CCApps && typeof SPL !== 'undefined' && SPL.ready, null, { timeout: 60000 });
+const ready = w => w.waitForFunction(() => typeof GAME_VERSION === 'string' && window.CCApps && typeof SPL !== 'undefined' && (SPL.ready || !SPL.on), null, { timeout: 60000 });
 
 /** Run the update from the game's own button, with `digest` as GitHub's fingerprint. Returns the app and its window. */
 async function update(digest) {

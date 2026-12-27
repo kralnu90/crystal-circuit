@@ -8,7 +8,7 @@ thin wrappers that carry a copy of the website inside them, so there is still on
 | Folder | `apps/android` (Capacitor 8) | `apps/desktop` (Electron 45) | `apps/desktop` | `apps/desktop` |
 | Files | `crystal-circuit-vX.Y.Z.apk` | `…-windows-x64-setup.exe` | `…-mac-universal.dmg` | `…-linux-amd64.deb`, `…-linux-x86_64.AppImage` |
 | Needs | Android 7.0+ | Windows 10 or 11, 64-bit | macOS 13+, Apple silicon or Intel | x86_64 Linux (AppImage: FUSE 2) |
-| Size | about 17 MB | about 123 MB | about MACSIZE MB (both processors in one) | about 115 MB each |
+| Size | about 17 MB | about 123 MB | about 185 MB (both processors in one) | about 115 MB each |
 | Permissions | `INTERNET`, `REQUEST_INSTALL_PACKAGES` | none granted to the page; installs without administrator rights | none granted to the page | none granted to the page |
 | Updates (all inside the app, SHA-256 checked) | opens Android's installer | runs the new installer, which reopens the game | copies the new app in, swaps the two, reopens | installs the .deb / replaces the AppImage, restarts |
 | Save | its own (the WebView's storage) | its own (`%APPDATA%\Crystal Circuit`) | its own (`~/Library/Application Support/Crystal Circuit`) | its own (`~/.config/Crystal Circuit`) |
@@ -23,7 +23,7 @@ can't read it. The app tells players once, on first launch; the download page an
 Bump the version as usual (`GAME_VERSION`, `BUILD`, `version.json`, the `sw.js` cache) and push to main.
 `.github/workflows/apps.yml` then builds and tests every app, and publishes GitHub Release `vX.Y.Z` with the APK, the
 Windows installer, the Mac .dmg, the .deb, the AppImage and `SHA256SUMS.txt`. The Mac file is added a few minutes after the others, once
-its own tests pass, because GitHub sometimes runs short of Macs (see the top of the workflow file). If anything else fails
+its own tests pass, because GitHub sometimes runs short of Macs; `retry-mac.yml` tries again by itself when that happens. If anything else fails
 its tests, nothing is published. The download page (`download.html`), the Android prompt on the website and
 the apps' own update checks all read that newest release, so nothing else needs updating.
 

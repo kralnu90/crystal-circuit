@@ -4,8 +4,8 @@
 #   Windows: apps/desktop, an installer for x64, installed, played, updated and removed on Windows first.
 #   Mac:     apps/desktop, one .dmg for Apple silicon and Intel, installed, played and updated on both kinds of Mac first.
 #            GitHub sometimes runs short of Macs and drops the job ("not acquired by Runner"), so the Mac file is added to
-#            the release on its own, after the others: nobody else's update waits for it. If it was dropped, open the run in
-#            the Actions tab and choose Re-run failed jobs. Until then the Mac app just doesn't offer that version.
+#            the release on its own, after the others: nobody else's update waits for it. retry-mac.yml tries a dropped job
+#            again by itself. Until the file is there, the Mac app just doesn't offer that version.
 # Every release also gets SHA256SUMS.txt. The download page (download.html) and the apps' own updaters read the
 # newest release, so publishing is all it takes.
 #
@@ -357,7 +357,7 @@ jobs:
           npm run dist:mac
           ls -la dist
 
-      - name: What's in the app (processors, oldest macOS, signature)
+      - name: What's in the app (processors, oldest macOS, signature, no way to ask for the microphone)
         working-directory: apps/desktop
         run: |
           APP="dist/mac-universal/Crystal Circuit.app"
@@ -365,7 +365,9 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :LSMinimumSystemVersion' -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist"
           codesign --verify --deep --strict --verbose=2 "$APP"
           codesign -dv "$APP" 2>&1 | grep -E 'Signature|Identifier|flags'
-          codesign -d --entitlements - "$APP" 2>/dev/null | grep Key
+          codesign -dv "$APP" 2>&1 | grep -q 'flags=.*runtime'
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep Key | tee /tmp/ent.txt
+          if grep -q audio-input /tmp/ent.txt; then echo '::error::macOS could ask players for the microphone'; exit 1; fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -498,7 +500,7 @@ jobs:
 
           - **Android:** \`$(basename "$APK")\` ($(size "$APK") MB). Android 7.0 or newer.
           - **Windows:** \`$(basename "$WIN")\` ($(size "$WIN") MB). Windows 10 or 11, 64-bit.
-          - **Mac:** \`crystal-circuit-v$VERSION-mac-universal.dmg\` (about MACSIZE MB). macOS 13 (Ventura) or newer, Apple silicon and Intel. It joins the list a few minutes after the others, once its own tests have passed.
+          - **Mac:** \`crystal-circuit-v$VERSION-mac-universal.dmg\` (about 185 MB). macOS 13 (Ventura) or newer, Apple silicon and Intel. It joins the list a few minutes after the others, once its own tests have passed.
           - **Linux (Ubuntu, Pop!_OS, Mint, Debian):** \`$(basename "$DEB")\` ($(size "$DEB") MB). x86_64.
           - **Any other Linux:** \`$(basename "$IMG")\` ($(size "$IMG") MB). Make it executable, then run it (needs FUSE 2). x86_64.
 

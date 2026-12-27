@@ -46,7 +46,8 @@ const launch = (env = {}) => electron.launch({ executablePath: EXE, args: [`--us
   });
 
   await step('the menu opens from the splash; the save note shows once', async () => {
-    await win.waitForFunction(() => typeof SPL !== 'undefined' && SPL.ready, null, { timeout: 30000 });
+    // On a slow first start the splash gives up waiting for the music and lifts by itself: that's fine too.
+    await win.waitForFunction(() => typeof SPL !== 'undefined' && (SPL.ready || !SPL.on), null, { timeout: 30000 });
     await win.mouse.click(300, 300);
     await win.waitForFunction(() => !document.getElementById('splash') && G.scene === 'title', null, { timeout: 20000 });
     await win.waitForSelector('.cc-hello', { timeout: 15000 });
@@ -105,6 +106,12 @@ const launch = (env = {}) => electron.launch({ executablePath: EXE, args: [`--us
     await win.waitForFunction(() => typeof GAME_VERSION === 'string', null, { timeout: 30000 });
     const r = await win.evaluate(() => ({ kept: localStorage.getItem('cc-smoke'), hello: localStorage.getItem('cc-app-hello'), n: Object.keys(localStorage).length }));
     assert(r.kept === 'kept' && r.hello === '1' && r.n >= keys, JSON.stringify(r));
+  });
+
+  await step('the title music plays', async () => {
+    await win.waitForFunction(() => SPL.ready || !SPL.on, null, { timeout: 30000 });
+    await win.mouse.click(300, 300);
+    await win.waitForFunction(() => AC && AC.state === 'running' && AUD.tr.title && AUD.tr.title.a && AUD.tr.title.a.currentTime > .5, null, { timeout: 20000 });
   });
 
   await step('the Update button reaches the app updater', async () => {
