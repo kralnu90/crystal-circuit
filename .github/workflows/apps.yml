@@ -3,6 +3,9 @@
 #   Linux:   apps/desktop (Electron), AppImage + .deb for x86_64, tested by launching both on Ubuntu first.
 #   Windows: apps/desktop, an installer for x64, installed, played, updated and removed on Windows first.
 #   Mac:     apps/desktop, one .dmg for Apple silicon and Intel, installed, played and updated on both kinds of Mac first.
+#            GitHub sometimes runs short of Macs and drops the job ("not acquired by Runner"), so the Mac file is added to
+#            the release on its own, after the others: nobody else's update waits for it. If it was dropped, open the run in
+#            the Actions tab and choose Re-run failed jobs. Until then the Mac app just doesn't offer that version.
 # Every release also gets SHA256SUMS.txt. The download page (download.html) and the apps' own updaters read the
 # newest release, so publishing is all it takes.
 #
@@ -335,7 +338,8 @@ jobs:
           path: apps/desktop/dist/*-windows-x64-setup.exe
 
   mac:
-    runs-on: macos-latest
+    # The Intel machines are a separate, quieter pool, and can build for both processors. When GitHub retires them, use macos-latest.
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -443,7 +447,7 @@ jobs:
           /tmp/venv/bin/python apps/shared/shots-to-log.py apps/desktop/test-output
 
   publish:
-    needs: [android, android-test, linux, windows, mac, mac-test]
+    needs: [android, android-test, linux, windows]
     # Releases come from main only, and only with the real signing key.
     if: needs.android.outputs.signed == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -465,18 +469,13 @@ jobs:
           name: windows
           path: dist
 
-      - uses: actions/download-artifact@v4
-        with:
-          name: mac
-          path: dist
-
       - name: Publish the release (or add missing files to it), with SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./version.json').version")
           TAG="v$VERSION"
-          (cd dist && sha256sum *.apk *.exe *.dmg *.deb *.AppImage > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          (cd dist && sha256sum *.apk *.exe *.deb *.AppImage > SHA256SUMS.txt && cat SHA256SUMS.txt)
           ls -la dist
           if gh release view "$TAG" >/dev/null 2>&1; then
             HAVE=$(gh release view "$TAG" --json assets --jq '.assets[].name')
@@ -488,7 +487,7 @@ jobs:
           fi
           WHATSNEW=$(node apps/shared/whatsnew.mjs "$VERSION")
           size() { du -m "$1" | cut -f1; }
-          APK=$(ls dist/*.apk); DEB=$(ls dist/*.deb); IMG=$(ls dist/*.AppImage); WIN=$(ls dist/*-windows-x64-setup.exe); MAC=$(ls dist/*-mac-universal.dmg)
+          APK=$(ls dist/*.apk); DEB=$(ls dist/*.deb); IMG=$(ls dist/*.AppImage); WIN=$(ls dist/*-windows-x64-setup.exe)
           cat > notes.md <<NOTES
           ## What's new in v$VERSION
           $WHATSNEW
@@ -498,7 +497,7 @@ jobs:
 
           - **Android:** \`$(basename "$APK")\` ($(size "$APK") MB). Android 7.0 or newer.
           - **Windows:** \`$(basename "$WIN")\` ($(size "$WIN") MB). Windows 10 or 11, 64-bit.
-          - **Mac:** \`$(basename "$MAC")\` ($(size "$MAC") MB). MACOS_MIN or newer, Apple silicon and Intel.
+          - **Mac:** \`crystal-circuit-v$VERSION-mac-universal.dmg\` (about MACSIZE MB). macOS 13 (Ventura) or newer, Apple silicon and Intel. It joins the list a few minutes after the others, once its own tests have passed.
           - **Linux (Ubuntu, Pop!_OS, Mint, Debian):** \`$(basename "$DEB")\` ($(size "$DEB") MB). x86_64.
           - **Any other Linux:** \`$(basename "$IMG")\` ($(size "$IMG") MB). Make it executable, then run it (needs FUSE 2). x86_64.
 
@@ -511,3 +510,30 @@ jobs:
           NOTES
           sed -i 's/^          //' notes.md
           gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "Crystal Circuit v$VERSION" --notes-file notes.md
+
+  publish-mac:
+    # Adds the Mac file (and its fingerprint) to the release the publish job made.
+    needs: [publish, mac, mac-test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac
+          path: dist
+
+      - name: Add the .dmg to the release, and its line to SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(node -p "require('./version.json').version")"
+          DMG=$(basename dist/*-mac-universal.dmg)
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qxF "$DMG"; then echo "$TAG already has $DMG - leaving it"; exit 0; fi
+          cd dist
+          gh release upload "$TAG" "$DMG"
+          gh release download "$TAG" --pattern SHA256SUMS.txt
+          grep -qF "$DMG" SHA256SUMS.txt || sha256sum "$DMG" >> SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" SHA256SUMS.txt --clobber

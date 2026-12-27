@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Download Crystal Circuit · Kralnu Games</title>
-<meta name="description" content="Crystal Circuit for Android (APK) and Linux (.deb and AppImage). Free, no ads, no account.">
+<meta name="description" content="Crystal Circuit for Windows, Mac, Android and Linux. Free, no ads, no account.">
 <meta name="theme-color" content="#0b1040">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +73,61 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
     </details>
   </section>
 
+  <section class="card" id="windows">
+    <h2>Windows <small id="w-ver"></small></h2>
+    <p>For PCs and laptops with Windows 10 or 11, 64-bit. The game in its own window: plays offline, updates itself.</p>
+    <div class="dl"><a class="btn" id="w-btn" aria-disabled="true" href="https://github.com/kralnu90/crystal-circuit/releases/latest">Download for Windows<small id="w-size">checking…</small></a></div>
+    <p class="save"><b>Your save:</b> the app keeps its own save, separate from your browser. Back up save in Settings can move your heroes across.</p>
+    <h3>Installing it, step by step</h3>
+    <p>Windows warns you about apps from developers it doesn't know yet, and Crystal Circuit isn't registered with Microsoft. Here's what you'll see:</p>
+    <ol>
+      <li>Click <b>Download for Windows</b>. Your browser may say the file isn't commonly downloaded. If it does, open the download's menu (<b>…</b>) and choose <b>Keep</b>.</li>
+      <li>Open the file. If a blue box says <b>'Windows protected your PC'</b>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>It installs in a few seconds and opens by itself. After that it's on your desktop and in the Start menu.</li>
+    </ol>
+    <p><b>If it says 'Smart App Control blocked an app':</b> some Windows 11 PCs have this extra protection, and it has no 'Run anyway'. Please leave it switched on and <a href="./">play in your browser</a> instead: it's the same game.</p>
+    <p><b>Updates:</b> when a new version is out, the game shows a banner. Click <b>Update</b>: it downloads, checks the file's fingerprint, installs it and opens again. Your save stays.</p>
+    <details><summary>What it installs, and how to remove it</summary>
+      <ul>
+        <li>It installs just for you, so it doesn't ask for an administrator password.</li>
+        <li>No ads, no tracking, no account. The only thing it uses the internet for is checking for and downloading updates.</li>
+        <li>To remove it: <b>Settings › Apps › Installed apps › Crystal Circuit › Uninstall</b>. Your save is left behind in case you come back.</li>
+      </ul>
+    </details>
+    <details><summary>Check the download's fingerprint (optional)</summary>
+      <p class="note">In PowerShell, <code>Get-FileHash</code> followed by the file name prints its SHA-256 fingerprint. It should match this one (capital or small letters don't matter):</p>
+      <code class="sha" id="w-sha">…</code>
+    </details>
+  </section>
+
+  <section class="card" id="mac">
+    <h2>Mac <small id="m-ver"></small></h2>
+    <p>One download for every Mac with macOS 13 (Ventura) or newer, Apple silicon or Intel. The game in its own window: plays offline, updates itself.</p>
+    <div class="dl"><a class="btn" id="m-btn" aria-disabled="true" href="https://github.com/kralnu90/crystal-circuit/releases/latest">Download for Mac<small id="m-size">checking…</small></a></div>
+    <p class="save"><b>Your save:</b> the app keeps its own save, separate from your browser. Back up save in Settings can move your heroes across.</p>
+    <h3>Installing it, step by step</h3>
+    <p>macOS stops apps from developers who aren't registered with Apple until you say otherwise. Crystal Circuit isn't registered, so the first time takes a few extra clicks:</p>
+    <ol>
+      <li>Click <b>Download for Mac</b>, open the file, and drag the crystal onto the <b>Applications</b> folder.</li>
+      <li>Open <b>Crystal Circuit</b> from Applications. macOS says it <b>can't check it</b>. Click <b>Done</b> (not <b>Move to Bin</b>).</li>
+      <li>Open <b>System Settings › Privacy &amp; Security</b> and scroll down to <b>Security</b>. Next to the line about Crystal Circuit, click <b>Open Anyway</b>. The button is only there for about an hour after step 2, so if it's gone, do step 2 again.</li>
+      <li>Click <b>Open Anyway</b> or <b>Open</b> once more, and type your Mac's password if it asks. That's it: from now on it opens like any other app.</li>
+    </ol>
+    <p>If you'd rather not, that's completely fair: <a href="./">play in your browser</a> instead. It's the same game.</p>
+    <p><b>Updates:</b> when a new version is out, the game shows a banner. Click <b>Update</b>: it downloads, checks the file's fingerprint, swaps itself for the new version and opens again. This works when the game is in your Applications folder. Your save stays.</p>
+    <details><summary>What the app can and can't do</summary>
+      <ul>
+        <li>No ads, no tracking, no account. The only thing it uses the internet for is checking for and downloading updates.</li>
+        <li>It doesn't use your contacts, location, camera or microphone, and only opens a file when you pick one (a save backup, for example).</li>
+        <li>To remove it, drag it from Applications to the Bin.</li>
+      </ul>
+    </details>
+    <details><summary>Check the download's fingerprint (optional)</summary>
+      <p class="note">In Terminal, <code>shasum -a 256</code> followed by the file name prints its fingerprint. It should match:</p>
+      <code class="sha" id="m-sha">…</code>
+    </details>
+  </section>
+
   <section class="card" id="linux">
     <h2>Linux <small id="l-ver"></small></h2>
     <p>For PCs and laptops with a 64-bit Intel or AMD processor (x86_64). Plays offline, updates itself.</p>
@@ -114,8 +169,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
 // Fills in the newest release's files, sizes and SHA-256 fingerprints straight from GitHub, so this page never goes stale.
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isLinux=!isAndroid&&/Linux/i.test(ua);
-  var mine=isAndroid?'android':isLinux?'linux':isIOS?'web':null;
+  var ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isWin=/Windows NT/i.test(ua),isMac=!isIOS&&/Macintosh/i.test(ua),isLinux=!isAndroid&&/Linux/i.test(ua);
+  var mine=isAndroid?'android':isWin?'windows':isMac?'mac':isLinux?'linux':isIOS?'web':null;
   if(mine){var c=$(mine);c.classList.add('you');c.parentNode.insertBefore(c,$('status').nextSibling);}
   function mb(n){return (n/1048576).toFixed(0)+' MB'}
   function set(btn,size,sha,a,label){if(!a){$(size).textContent='not in this release yet';return}
@@ -125,13 +180,13 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
     .then(function(r){if(r.status===404)throw new Error('none');if(!r.ok)throw new Error('busy');return r.json()})
     .then(function(j){var v=String(j.tag_name||'').replace(/^v/,''),as=j.assets||[],f=function(re){return as.filter(function(x){return re.test(x.name||'')})[0]};
       $('status').textContent='Newest version: v'+v+(j.published_at?' · released '+new Date(j.published_at).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'');
-      $('a-ver').textContent='v'+v;$('l-ver').textContent='v'+v;
+      ['a-ver','w-ver','m-ver','l-ver'].forEach(function(id){$(id).textContent='v'+v});
       Array.prototype.forEach.call(document.querySelectorAll('.v'),function(s){s.textContent=v});
-      set('a-btn','a-size','a-sha',f(/\.apk$/i));set('d-btn','d-size','d-sha',f(/-linux-amd64\.deb$/));set('i-btn','i-size','i-sha',f(/-linux-x86_64\.AppImage$/));
+      set('a-btn','a-size','a-sha',f(/\.apk$/i));set('w-btn','w-size','w-sha',f(/-windows-x64-setup\.exe$/));set('m-btn','m-size','m-sha',f(/-mac-universal\.dmg$/));set('d-btn','d-size','d-sha',f(/-linux-amd64\.deb$/));set('i-btn','i-size','i-sha',f(/-linux-x86_64\.AppImage$/));
       var s=f(/^SHA256SUMS\.txt$/);if(s)$('sums').href=s.browser_download_url;})
     .catch(function(e){$('status').innerHTML=e.message==='none'?'The apps are being built: check back in a few minutes.':'Couldn\'t reach GitHub just now. The files are on the <a href="https://github.com/kralnu90/crystal-circuit/releases/latest">releases page</a>.';
-      ['a-size','d-size','i-size'].forEach(function(id){$(id).textContent='see the releases page'});
-      ['a-btn','d-btn','i-btn'].forEach(function(id){$(id).removeAttribute('aria-disabled')});});
+      ['a-size','w-size','m-size','d-size','i-size'].forEach(function(id){$(id).textContent='see the releases page'});
+      ['a-btn','w-btn','m-btn','d-btn','i-btn'].forEach(function(id){$(id).removeAttribute('aria-disabled')});});
 })();
 </script>
 </body>
