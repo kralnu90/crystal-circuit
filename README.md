@@ -6,7 +6,7 @@ A board game and an action RPG in one, from Kralnu Games. Race three AI rivals r
 
 ## [▶ Play the work in progress](https://kralnugames.com/crystal-circuit/)
 
-- **Story mode.** The Prologue, *Felix's Journal*: eight short chapters set in the world of Aldmere that teach the game one system at a time. You enter Varek Voss's Emberglass Circuit in place of your sick older brother, guided by his journal.
+- **Story mode.** The Prologue, *Felix's Journal*: six short chapters set in the world of Aldmere that teach the game one system at a time. You enter Varek Voss's Emberglass Circuit in place of your sick older brother, guided by his journal.
 - **Two fronts.** Roll 2d6 to move round the board (doubles roll again). Land on a tile and a 12-sided Fate Die decides what happens: a 1, 4, 8 or 12 is a fight, from easy to deadly.
 - **Real-time fights.** Move, attack, guard, dodge, use your class skill and cast spells on the move. Tap Guard just before a hit for a perfect guard. Hit weaknesses to stagger enemies.
 - **Six classes.** Warrior, Monk, Mage, Ranger, Lancer and Guardian, each with its own attack and skill. Make as many heroes as you like.
@@ -26,6 +26,16 @@ This is an early build. Things will change, and saves may reset between versions
 Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art and imagery with Gemini, an AI by Google. Produced with Muse, an AI by Meta.
 
 ## Changelog
+
+### 1.25.0 · 27 December 2026
+- **Story or Jump in.** New players choose how to start. Jump in is one practice fight and then a **starter circuit**: 10 rounds, calm rivals and a boss at the end. It's also on the circuit screen until you've finished one.
+- **Lessons that teach.** The first fight waits for you to move and swing, the Lock Warden won't fall until you've guarded, and the Mire Shells won't crack until you've cast. Tips follow what you do. Losing a lesson costs nothing.
+- **A shorter Prologue.** Chapters 1 to 3 are now one, so there are six. A Next chapter button takes you straight on. Your progress carries over, and Felix's original pages are all still in the journal.
+- **A gentler first circuit.** No Hard or Deadly fights in rounds 1 to 5, and no Deadly ones in rounds 6 to 10. The bosses and the Daily are unchanged.
+- **Spells from level 1.** Every class starts with enough MP for one Fire. A spell you can't afford yet shows the level you'll need. Spell costs are unchanged.
+- **Less waiting.** Rivals move faster, and ROLL becomes SPEED UP during their turns.
+- **Fixed:** skipping the Prologue unlocked Journal Keeper and Rival's Bane. You keep them if you already have them.
+- The Android app is only offered once you've won a fight. Clearer wording for tiles, damage and Story difficulty.
 
 ### 1.24.1 · 22 December 2026
 - Android app: clearer update guidance. The update banner and the download page now say exactly what Google Play Protect may show ("Harmful app blocked" on updates) and how to go on (More details › Install anyway), and ask players to keep Play Protect on. Wording only.
