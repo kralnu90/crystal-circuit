@@ -27,6 +27,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.25.1 · 27 December 2026
+- **Back up your save.** Settings on the main menu has Back up save: keep a copy of all your heroes as a file or a code, and restore it on another phone, browser or the app. A restore shows what it will replace, and can be undone. A new device can restore from the class picker.
+- How to Play now says six story chapters, not eight.
+
 ### 1.25.0 · 27 December 2026
 - **Story or Jump in.** New players choose how to start. Jump in is one practice fight and then a **starter circuit**: 10 rounds, calm rivals and a boss at the end. It's also on the circuit screen until you've finished one.
 - **Lessons that teach.** The first fight waits for you to move and swing, the Lock Warden won't fall until you've guarded, and the Mire Shells won't crack until you've cast. Tips follow what you do. Losing a lesson costs nothing.

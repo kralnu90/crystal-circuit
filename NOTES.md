@@ -313,7 +313,7 @@ Code: the block after `LORE` headed "THE ENDGAME LADDER (1.21.0)", plus hooks in
 - Where the words are: the update banner (`kg-update` script: the progress message when the APK is checked, just before Android's screen, and the message after), the Android install prompt in the game (`cc-apps`, step 3), and `download.html` (Android step 3 and the Updates paragraph). Every place keeps "Please keep Play Protect switched on".
 
 ## 27 Dec 2026 · 1.25.0 · The first ten minutes
-From a new-player playtest of 1.24.1: mashing Attack won the guard and magic lessons, then lost almost every Hard fight on the circuit. Released with Kris's go-ahead (27 Dec). `GAME_VERSION`, `BUILD` and `version.json` 1.25.0, cache `cc-v35`. The hub news post is still to do.
+From a new-player playtest of 1.24.1: mashing Attack won the guard and magic lessons, then lost almost every Hard fight on the circuit. Released with Kris's go-ahead (27 Dec). `GAME_VERSION`, `BUILD` and `version.json` 1.25.0, cache `cc-v35`. The hub news post went up on 27 Dec. Crystal Circuit stays on the hub's WIP page (Kris).
 
 1. **Lessons need the skill.** Battle coach (`coachStart`, `coachEv`, `coachTick`, `coachDraw`, `#coach`): `spec.coach` steps move on when the player does the thing. `spec.lock` stops foes dropping below `floor` until `need` has happened `n` times. `spec.ui` hides buttons the lesson doesn't use. `spec.lesson` makes losing free, with an instant retry. The Lock Warden needs 2 guards (`LK_GUARD`), the Mire Shells need 1 spell hit (free, `castMp`). `B.tq` (timed tips) is gone. While locked, the Warden walks faster to far-off heroes and its counter winds up slower (.95 s, was .45).
 2. **First circuit.** `m.first` (set in `newMatch` when no hero has finished a full circuit, never on the Daily). `firstCap()`: rounds 1-5 Hard and Deadly become Normal, rounds 6-10 Deadly becomes Hard. Also covers Curse, Ambush and Pass the Buck. Bosses unchanged. Story chapter 3 also no longer rolls a Hard fight.
@@ -326,3 +326,12 @@ From a new-player playtest of 1.24.1: mashing Attack won the guard and magic les
 9. **Wording.** "1 page", "12 tiles · 340 dmg", Story difficulty text, and skip rewards added up into one line each.
 
 Tested headless on a phone-sized and a desktop screen: all six classes through the practice fight and lessons; the whole Prologue; a full starter circuit; ten kinds of 1.24.1 save; Colosseum, Daily and a normal circuit; no script errors. **Not checked by a person or on a real phone.** Things to judge by hand: how the two-guard lesson feels, the wording of the coach lines, and whether rival turns are now too quick to follow.
+
+## 27 Dec 2026 · 1.25.1 · Save backup
+Released with Kris's go-ahead. Cache `cc-v36`. Code: the "Save backup" block just before `settingsHTML`; title view `backup` (main menu Settings only, so a restore never lands mid-circuit, plus a chip on the class picker when there are no heroes).
+- One code holds heroes, Hall and souls, Daily results and practice bests, not settings. `CC1.` = gzipped, `CC0.` = plain, ends `.CC`. **A new localStorage key holding player progress must be added to `BKEYS`.**
+- Pasted codes are untrusted: `bkClean` strips HTML characters, `bkCheck` tries every hero before anything is written, and codes from a newer version are refused. The replaced save is kept in `cc-undo`.
+- The Android app hides Save to a file (its WebView has no download handler) and shows the code instead.
+- Tested headless: full round trip, wiped device, file, undo, damaged/cut/tampered codes, no storage room. **Not tested in the real Android or Linux apps.**
+- The Guard Charm and board report button listed as open in HANDOVER-1.10.md were already fixed in earlier versions.
+- Biggest gap left: the story stops at the Prologue, which promises an Act 1.
