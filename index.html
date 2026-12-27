@@ -442,6 +442,7 @@ html.wide #coach{left:28px;bottom:120px;max-width:300px;font-size:15px}
 .letter.invite .seal{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-style:normal;background:radial-gradient(circle at 35% 30%,#ff9ec0,#c2185b 55%,#6a0b33);box-shadow:0 0 14px rgba(255,90,150,.7),inset 0 -3px 6px rgba(0,0,0,.4)}
 
 /* ---------- 1.22.0: hero name prompt ---------- */
+.bkt{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:12px;border:1.5px solid #cdd6ff;background:rgba(5,6,26,.7);color:#EEF1FF;font:13px ui-monospace,monospace;word-break:break-all;resize:none;-webkit-user-select:text;user-select:text}.bkb button{min-height:46px;padding:0 16px}#bkMsg:empty{display:none}
 .nmin{display:block;width:100%;box-sizing:border-box;margin:4px 0 2px;padding:12px 14px;border-radius:12px;border:1.5px solid #cdd6ff;background:rgba(5,6,26,.7);color:#EEF1FF;font:600 18px Inter,system-ui,sans-serif;text-align:center;-webkit-user-select:text;user-select:text;touch-action:manipulation}
 .nmin:focus{outline:none;border-color:#FFC93D;box-shadow:0 0 0 3px rgba(255,201,61,.25)}.nmin.bad{border-color:#ff8a8a}
 :focus-visible{outline:2px solid #FFC93D;outline-offset:2px}
@@ -2653,7 +2654,7 @@ function classBars(k){const C=CLASSES[k],mx=f=>Math.max(...Object.values(CLASSES
 /* ---- how to play ---- */
 let HT='board';
 const HOW=()=>({board:['🎲','Board',[
-  ['📖','New here?','Play <b>Story · Felix\'s Journal</b> from the main menu. Eight short chapters teach everything here, one piece at a time.'],
+  ['📖','New here?','Play <b>Story · Felix\'s Journal</b> from the main menu. Six short chapters teach everything here, one piece at a time.'],
   ['🏁','The goal',`A circuit is ${ROUNDS} rounds against three AI rivals. At the end, prizes go to the top three for <b>distance travelled</b> and for <b>damage dealt</b>. Bosses arrive on rounds 10, 20, 25 and 30.`],
   ['🎲','Your turn','Play up to 2 cards from your hand, then roll 2d6 and move. Doubles roll again. Land on a normal tile and the 12-sided Fate Die decides what happens: 1, 4, 8 and 12 are fights (1 easiest, 12 hardest). Enemies match your level and your gear, so better kit keeps fights fair rather than easy.'],
   ['🤺','Duels',`The red ring round a rival's face is their duel gauge. Hostile cards (+20), Pickpocket and Pass the Buck (+25), traps that catch them (+10) and blocking their cards (+10) all fill it. At 100 they challenge you at the start of your next turn. Win for ${DUEL.prize} Kb, EXP and the tiles from their last move. Lose and they take yours, and you go back to the start tile. You can pay ${DUEL.fee} Kb to decline.`]]],
@@ -2713,9 +2714,11 @@ function renderTitle(){
   const a=loadAll(),s=a.slots[a.cur]||null;let v=G.view||'main';if(G.cup)v=G.view='cup';if(G.gaunt)v=G.view='gaunt';if(G.trn)v=G.view='trn';let h='';G.slot=s?a.cur:null;
   const back=(to,label)=>`<button class="sm back" data-act="view" data-arg="${to||'main'}">← ${label||'Main menu'}</button>`;
   const repB=`<button class="sm repIn" data-act="repShow">Battle report</button>`,backR=()=>LASTREP?`<div class="backrow">${back()}${repB}</div>`:back(); // menus carry the report button in the panel; board fights put it on the result card
-  if(!s||G.picking){ // pick a class
+  if(v==='backup')h+=back(s?'settings':'main',s?'Settings':'Back')+bkHTML(a); // before the class picker: a new phone has no hero yet
+  else if(!s||G.picking){ // pick a class
     if(s)h+=back('heroes','Your heroes');
     h+=`<h3>${s?'Choose a class for your new hero':'Choose your class'}</h3><p>Each hero keeps their own level, gear and deck, so you can try them all.</p>${a.expBank?`<p class="note">💠 <b>${fmt(a.expBank)} EXP</b> from a retired hero is waiting for the hero you pick.</p>`:''}<div class="tiles two">`+Object.keys(CLASSES).map(k=>{const C=CLASSES[k];return menuTile('cls',k,CLASS_GLYPH[k],C.n,{g:C.c,sub:C.d+classBars(k),cls:'wide hero',art:`art/${k}.webp`});}).join('')+'</div>';
+    if(!s)h+='<div class="chips"><button class="chip" data-act="view" data-arg="backup">💾 Restore a saved copy</button></div>';
   }else{
     if(!G.cup&&!G.gaunt&&!G.hallR&&!G.trn){G.p=s.p;G.m=s.m;}const p=(G.cup||G.gaunt||G.hallR||G.trn)?G.p:s.p,C=CLASSES[p.cls];
     if(v==='main'){
@@ -2745,7 +2748,7 @@ function renderTitle(){
       h+=back()+'<div class="wcols"><div class="wcol"><h3>Your heroes</h3>'+heroesHTML(a,p)+'</div><div class="wcol"><h3 class="wonly">This hero</h3>'
         +`<div class="tiles" style="margin-top:12px">${menuTile('heroName',null,'✒️','Name',{g:'#8dffb0',sub:p.name||'Class title'})}${menuTile('deck',null,mi('card-back'),'Deck editor',{g:'#B06BFF',sub:`${p.deck.length} cards`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}</div><button class="big danger" data-act="retire">Retire this hero<small>${p.lvl>=LVMAX?`The final journey: the King's Board, for a ${soulName(p.cls)}`:`Lv ${p.lvl} ${C.n} goes to the Hall for good`}</small></button></div></div>`;
     }else if(v==='settings'){
-      h+=back()+'<h3>Settings</h3>'+settingsHTML();
+      h+=back()+'<h3>Settings</h3>'+settingsHTML(true);
     }else if(v==='controls'){
       h+=back('settings','Settings')+'<h3>Controls</h3>'+controlsHTML();
     }else if(v==='arena'){h+=backR()+`<div class="tiles four">${menuTile('aTab','practice','🎯','Practice',{g:'#6FD3FF',on:G.aTab!=='cups'&&G.aTab!=='gaunt'&&G.aTab!=='hall',sub:'No rewards'})}${menuTile('aTab','cups','🏆','Cups',{g:'#FFC93D',on:G.aTab==='cups',sub:'Real prizes'})}${menuTile('aTab','gaunt','⚔️','Gauntlet',{g:'#FF3D5A',on:G.aTab==='gaunt',sub:'Essences'})}${menuTile('aTab','hall','🏛️','Hall',{g:'#F4D9A0',on:G.aTab==='hall',sub:'Retired heroes'})}</div>`+(G.aTab==='cups'?cupsHTML(p):G.aTab==='gaunt'?gauntHTML(p):G.aTab==='hall'?hallTabs()+(G.hTab==='trn'?trnHome(p):hallHTML(p)):arenaHTML(p));
@@ -3297,7 +3300,69 @@ Object.assign(ACT,{
   enOut(){if(EN.sel&&EN.sel.i!=null)enOutAt(EN.sel.i);}});
 /* ---------------- AUDIO HOOKS (menus, shop, forge, crafting) ---------------- */
 // the one Settings screen, shown from the main menu and from the pause menu
-function settingsHTML(){return audHTML()+'<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('controls','','🎮','Controls',{g:'#6FD3FF',on:!!(Object.keys(SET.lay||{}).length||SET.keys||SET.btn!=='normal'),sub:'Touch and keyboard'})+'</div>'
+/* ---- Save backup (1.25.1) ----
+   One text code holds everything a player has: heroes (with circuits in progress, achievements, letters), the Hall and souls,
+   Daily results and practice bests. Settings stay with the device. The same code is what the file contains.
+   Format: CC1.<base64url of gzipped JSON>.CC, or CC0. for plain JSON where the browser can't compress. The .CC end shows a cut-off paste.
+   A pasted code is never trusted: bkClean strips anything that could act as HTML, bkCheck tries every hero before a byte is written,
+   and the save being replaced is kept in 'cc-undo' so a restore can be undone. */
+const BKEYS={heroes:HSAVE,hall:HALLKEY,daily:DKEY,arena:ASAVE},BKAT='cc-backup-at',BKUNDO='cc-undo';let BKCODE='',BKPASTE='',BKMSG='';
+const bkGet=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
+const bkWhen=()=>{const t=+bkGet(BKAT)||0;return t?'Last copy: '+dateNice(t):'No copy made yet';};
+function bkPack(){const d={};for(const k in BKEYS){const v=k==='heroes'?loadAll():bkGet(BKEYS[k]);if(v)d[k]=v;}return{g:'crystal-circuit',v:GAME_VERSION,t:Date.now(),d};}
+const bkB64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const bkU8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const bkPipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
+async function bkEncode(o){const u=new TextEncoder().encode(JSON.stringify(o));
+  if(typeof CompressionStream==='function')try{return 'CC1.'+bkB64(await bkPipe(u,new CompressionStream('gzip')))+'.CC';}catch(e){}
+  return 'CC0.'+bkB64(u)+'.CC';}
+function bkClean(x,k){if(typeof x==='string')return x.replace(/[<>"`]/g,'').slice(0,400);if(Array.isArray(x))return x.map(y=>bkClean(y));
+  if(x&&typeof x==='object'){const o={};for(const i of Object.keys(x))if(/^[\w :.,+-]{1,60}$/.test(i)&&i!=='__proto__')o[i]=i==='name'?cleanName(x[i]):bkClean(x[i]);return o;}return x;}
+const bkNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false;};
+// Returns {error} or {pack}. Works on a copy: nothing on the device changes here.
+async function bkDecode(txt){const s=String(txt||'').replace(/\s+/g,'');if(!s)return{error:'Paste your save code first, or open your saved file.'};
+  const m=s.match(/CC([01])\.([\w-]+)\.CC/);if(!m)return{error:/CC[01]\./.test(s)?'That code is cut short. Copy all of it, from CC1 at the start to .CC at the end.':"That isn't a Crystal Circuit save code."};
+  let o;try{let u=bkU8(m[2]);if(m[1]==='1'){if(typeof DecompressionStream!=='function')return{error:'This browser is too old to read that code. Update it and try again.'};u=await bkPipe(u,new DecompressionStream('gzip'));}o=JSON.parse(new TextDecoder().decode(u));}
+  catch(e){return{error:'That code is damaged, so nothing was changed. Try copying it again.'};}
+  if(!o||o.g!=='crystal-circuit'||!o.d)return{error:"That isn't a Crystal Circuit save code."};
+  if(bkNewer(o.v,GAME_VERSION))return{error:'That copy is from a newer version of the game. Update the game first, then try again.'};
+  o=bkClean(o);return bkCheck(o)?{pack:o}:{error:'That save has something in it this game can\'t read, so nothing was changed.'};}
+function bkCheck(o){const keep=G.p;try{const h=o.d.heroes;if(!h||!Array.isArray(h.slots))return false;
+    for(const x of h.slots){const p=x&&x.p;if(!p||!Object.hasOwn(CLASSES,p.cls)||!(p.lvl>=1&&p.lvl<=LVMAX))return false;migrate(p);
+      if(!p.deck.every(c=>CARDS[c])||!p.ws.concat(p.as,p.gems).every(g=>!g||GEMS[g])||(p.acc&&!ACC[p.acc]))return false;
+      G.p=p;const st=S();if(!(st.maxhp>0&&st.maxmp>0))return false;
+      if(x.m&&!(x.m.def&&buildBoard(x.m.def)&&Array.isArray(x.m.riv)&&x.m.ps))return false;}
+    const l=o.d.hall;if(l&&!(Array.isArray(l.heroes)&&Array.isArray(l.souls)&&l.heroes.every(r=>r&&r.p&&CLASSES[r.p.cls])&&l.souls.every(r=>r&&CLASSES[r.cls])))return false;
+    return h.slots.length>0||!!(l&&l.heroes.length);}catch(e){return false;}finally{G.p=keep;}}
+function bkSum(d){const h=(d.heroes&&d.heroes.slots)||[],n=d.hall&&d.hall.heroes?d.hall.heroes.length:0;
+  return (h.length?h.slice().sort((a,b)=>b.p.lvl-a.p.lvl).slice(0,3).map(x=>heroLabel(x.p)).join(', ')+(h.length>3?` and ${h.length-3} more`:''):'No heroes')+(n?` · ${n} in the Hall`:'');}
+// Writes a checked pack. If the device runs out of room part way, everything is put back as it was.
+function bkWrite(pack){const old={},now=bkPack();for(const k in BKEYS)old[k]=localStorage.getItem(BKEYS[k]);const u0=localStorage.getItem(BKUNDO);
+  try{if(now.d.heroes.slots.length||now.d.hall)localStorage.setItem(BKUNDO,JSON.stringify(now));
+    for(const k in BKEYS){if(pack.d[k])localStorage.setItem(BKEYS[k],JSON.stringify(pack.d[k]));else localStorage.removeItem(BKEYS[k]);}}
+  catch(e){try{u0==null?localStorage.removeItem(BKUNDO):localStorage.setItem(BKUNDO,u0);for(const k in old)old[k]==null?localStorage.removeItem(BKEYS[k]):localStorage.setItem(BKEYS[k],old[k]);}catch(e2){}return false;}
+  G.p=null;G.m=null;G.slot=null;ACHD=null;G.picking=false;BKCODE=BKPASTE=BKMSG='';return true;}
+async function bkRestore(pack,undo){const now=bkPack();
+  const r=await card(undo?'Undo the restore?':'Restore this save?',`<p><b>${undo?'Going back to':'The copy'}</b> · ${dateNice(pack.t)}<br>${bkSum(pack.d)}</p><p><b>On this device now</b><br>${bkSum(now.d)}</p>${now.d.heroes.slots.length||now.d.hall?'<p class="note">This replaces everything on this device. You can undo it from Settings, Back up save.</p>':''}`,[[undo?'Undo it':'Restore','ok','gold'],['Cancel','no']],'no');
+  if(r!=='ok')return;const ok=bkWrite(pack);if(ok)G.view='main';else BKMSG='There wasn\'t enough room to restore that, so nothing was changed.';renderTitle();$('title').scrollTop=0;if(ok)toast(undo?'Your earlier save is back':'Save restored');}
+function bkHTML(a){const has=a.slots.length||hallLoad().heroes.length,und=bkGet(BKUNDO),app=window.CCAPP==='android'; // the Android app can't save files from the page, so it shows the code instead
+  let h='<h3>Back up your save</h3><p class="note">Your heroes live only on this device. Clear your browser or lose your phone and they go with it, so keep a copy somewhere safe.</p>';
+  if(has)h+=`<div class="chips bkb">${app?'':'<button class="gold" data-act="bkFile">Save to a file</button>'}<button class="${app?'gold':''}" data-act="bkCopy">Copy save code</button></div>${BKCODE?`<textarea id="bkOut" class="bkt" readonly rows="3" aria-label="Your save code">${BKCODE}</textarea><p class="note">Paste it into a note or an email to yourself.</p>`:''}<p class="note">${bkWhen()}</p>`;
+  h+=`<h3>Restore a copy</h3><p class="note">Works between browsers, phones and the apps.</p><div class="chips bkb"><button data-act="bkOpen">Open a file</button></div><textarea id="bkIn" class="bkt" rows="3" placeholder="Or paste your save code here" aria-label="Paste your save code" autocomplete="off" autocapitalize="off" spellcheck="false">${BKPASTE}</textarea><p class="warn" id="bkMsg" role="status">${BKMSG}</p><button class="big" data-act="bkPasted">Restore from the code</button>`;
+  if(und&&und.d)h+=`<button class="big" data-act="bkUndo">Undo the last restore<small>${bkSum(bkClean(und.d))}</small></button>`;return h;}
+const bkSay=m=>{BKMSG=m;const e=$('bkMsg');if(e)e.textContent=m;};
+const bkDone=()=>{try{localStorage.setItem(BKAT,String(Date.now()));}catch(e){}renderTitle();};
+async function bkTake(txt){const r=await bkDecode(txt);if(r.error){bkSay(r.error);return;}bkSay('');await bkRestore(r.pack);}
+Object.assign(ACT,{
+  async bkFile(){const c=await bkEncode(bkPack()),u=URL.createObjectURL(new Blob([c],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download=`crystal-circuit-save-${new Date().toISOString().slice(0,10)}.txt`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);bkDone();toast('Save file made');},
+  async bkCopy(){BKCODE=await bkEncode(bkPack());renderTitle();const o=$('bkOut');let ok=false;try{await navigator.clipboard.writeText(BKCODE);ok=true;}catch(e){try{o.focus();o.select();ok=document.execCommand('copy');}catch(e2){}}
+    if(ok){bkDone();toast('Save code copied');}else toast('Press and hold the code to copy it');},
+  bkOpen(){const i=document.createElement('input');i.type='file';i.accept='.txt,text/plain';i.style.display='none';i.addEventListener('change',async()=>{const f=i.files&&i.files[0];i.remove();if(!f)return;if(f.size>4e6){bkSay("That isn't a Crystal Circuit save file.");return;}let s='';try{s=await f.text();}catch(e){}await bkTake(s||'x');});document.body.appendChild(i);i.click();},
+  bkPasted(){BKPASTE=($('bkIn').value||'').replace(/[<>&"]/g,'');return bkTake(BKPASTE);},
+  bkUndo(){const u=bkGet(BKUNDO);if(u&&u.d){const p=bkClean(u);if(bkCheck(p))return bkRestore(p,true);}bkSay("That earlier save can't be read any more.");}
+});
+function settingsHTML(bk){ // bk: the main menu's Settings also has Back up; the board's doesn't, so a restore never lands mid-circuit
+  return audHTML()+'<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('controls','','🎮','Controls',{g:'#6FD3FF',on:!!(Object.keys(SET.lay||{}).length||SET.keys||SET.btn!=='normal'),sub:'Touch and keyboard'})+(bk?menuTile('view','backup','💾','Back up save',{g:'#22D39A',sub:bkWhen()}):'')+'</div>'
   +`<div class="chips"><button class="chip" data-act="credits">Credits</button><button class="chip" data-act="review">Leave a review</button><a class="chip" href="mailto:hello@kralnugames.com">Contact</a></div><p class="note" style="text-align:center;font-size:12px;margin:8px 0 0">v${GAME_VERSION} · hello@kralnugames.com</p>`;}
 function audHTML(){const r=(k,ico,n)=>`<label class="aud"><span>${ico} ${n}</span><input type="range" min="0" max="100" step="5" value="${Math.round(SET[k]*100)}" oninput="audSet('${k}',this)"><b>${Math.round(SET[k]*100)}%</b></label>`;
   return `<div class="audBox">${r('mv','🎵','Music')}${r('sv','🔔','Effects')}</div>`;}
@@ -4281,7 +4346,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 
   // ---- inside an app: the save is its own (Android's WebView and the Linux app keep it apart from any browser)
   if(APP){onMenu(function(){if(store('cc-app-hello'))return;
-    var s=sheet('cc-hello','Welcome to the Crystal Circuit app','<b>Welcome to the app</b><p>This app keeps its own save, separate from the browser version, so progress from the browser doesn\'t carry over (and the other way round). It plays offline and updates itself when a new version is out.</p><div class="kg-row"><button type="button" class="kg-yes">OK</button></div>');
+    var s=sheet('cc-hello','Welcome to the Crystal Circuit app','<b>Welcome to the app</b><p>This app keeps its own save, separate from the browser version, so it starts fresh. To bring your heroes across, open Settings, Back up save in each one. It plays offline and updates itself when a new version is out.</p><div class="kg-row"><button type="button" class="kg-yes">OK</button></div>');
     s.querySelector('.kg-yes').onclick=function(){store('cc-app-hello','1');s.remove()};s.querySelector('.kg-yes').focus()});return}
 
   // ---- the website on an Android phone: offer the app once
@@ -4290,7 +4355,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
   if(!android||installed||store('cc-apk-prompt'))return;
   onMenu(function(){release().then(function(r){if(!r.apk||store('cc-apk-prompt')||document.querySelector('.kg-sheet'))return;
     var s=sheet('cc-apk','Get the Android app','<b>Playing on Android? Get the app — faster, offline, full screen.</b>'
-      +'<p>Free, no ads, no account. '+mb(r.apk.size)+'. Your progress in this browser stays here: the app starts its own save.</p>'
+      +'<p>Free, no ads, no account. '+mb(r.apk.size)+'. Your progress in this browser stays here: the app starts its own save, and Back up save in Settings can move your heroes over.</p>'
       +'<div class="kg-row"><button type="button" class="kg-no">Keep playing in browser</button><a class="kg-yes" href="'+r.apk.url+'">Download APK</a></div>');
     s.querySelector('.kg-no').onclick=function(){store('cc-apk-prompt','browser');s.remove()};
     s.querySelector('.kg-yes').addEventListener('click',function(){store('cc-apk-prompt','download');
