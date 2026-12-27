@@ -15,7 +15,8 @@ jobs:
           hdiutil attach -nobrowse -readonly -mountpoint /tmp/cc dl/*.dmg
           ditto "/tmp/cc/Crystal Circuit.app" "/Applications/Crystal Circuit.app"
           (cd apps/desktop && npm ci --silent)
-          node tmp-mac.cjs idle click audiocontext mute
+          TAG=before node tmp-mac.cjs idle
           codesign --force --deep --options runtime --entitlements ent.plist -s - "/Applications/Crystal Circuit.app"
           codesign -dv "/Applications/Crystal Circuit.app" 2>&1 | grep flags
-          node tmp-mac.cjs click audiocontext
+          TAG=after node tmp-mac.cjs idle audiocontext
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow && mkdir -p /tmp/o && cp /tmp/s-*.png /tmp/o/ && /tmp/venv/bin/python apps/shared/shots-to-log.py /tmp/o
