@@ -1,0 +1,21 @@
+# Temporary: finds out what makes macOS ask about the microphone. Only runs on the tmp-mac-check branch.
+name: tmp mac check
+on: { push: { branches: [tmp-mac-check] } }
+permissions: { contents: read, actions: read }
+jobs:
+  check:
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: mac, path: dl, run-id: 52180290580, github-token: "${{ github.token }}" }
+      - run: |
+          system_profiler SPAudioDataType || true
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/cc dl/*.dmg
+          ditto "/tmp/cc/Crystal Circuit.app" "/Applications/Crystal Circuit.app"
+          (cd apps/desktop && npm ci --silent)
+          node tmp-mac.cjs idle click audiocontext mute
+          codesign --force --deep --options runtime --entitlements ent.plist -s - "/Applications/Crystal Circuit.app"
+          codesign -dv "/Applications/Crystal Circuit.app" 2>&1 | grep flags
+          node tmp-mac.cjs click audiocontext
