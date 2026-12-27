@@ -6,7 +6,7 @@ A board game and an action RPG in one, from Kralnu Games. Race three AI rivals r
 
 ## [▶ Play the work in progress](https://kralnugames.com/crystal-circuit/)
 
-- **Story mode.** The Prologue, *Felix's Journal*: eight short chapters set in the world of Aldmere that teach the game one system at a time. You enter Varek Voss's Emberglass Circuit in place of your sick older brother, guided by his journal.
+- **Story mode.** The Prologue, *Felix's Journal*: six short chapters set in the world of Aldmere that teach the game one system at a time. You enter Varek Voss's Emberglass Circuit in place of your sick older brother, guided by his journal.
 - **Two fronts.** Roll 2d6 to move round the board (doubles roll again). Land on a tile and a 12-sided Fate Die decides what happens: a 1, 4, 8 or 12 is a fight, from easy to deadly.
 - **Real-time fights.** Move, attack, guard, dodge, use your class skill and cast spells on the move. Tap Guard just before a hit for a perfect guard. Hit weaknesses to stagger enemies.
 - **Six classes.** Warrior, Monk, Mage, Ranger, Lancer and Guardian, each with its own attack and skill. Make as many heroes as you like.
