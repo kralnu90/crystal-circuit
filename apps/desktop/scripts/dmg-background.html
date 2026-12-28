@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- The picture behind the Mac disk image's window: see scripts/gen-icons.py. The app icon sits at 180,180 and the
+     Applications folder at 480,180 (package.json, build.dmg.contents). Finder writes their names itself, in black or white
+     depending on the Mac, so the plates under them are a mid blue that both can be read on. The window is 470 high with its title bar,
+     so the bottom 50 or so of the picture are left plain: how much of them shows depends on the macOS version. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../shared/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:660px;height:480px;overflow:hidden;position:relative;color:#eef1ff;font:14px/1.45 Inter,sans-serif;
+  background:radial-gradient(420px 260px at 50% 38%,rgba(70,110,230,.45),transparent 70%),linear-gradient(180deg,#213388,#0b1040 55%,#070916)}
+h1{font:700 25px/1 Cinzel,serif;letter-spacing:1px;text-align:center;padding-top:28px;text-shadow:0 0 16px rgba(111,211,255,.7)}
+h1+p{text-align:center;color:#c9d1f7;margin-top:9px}
+.plate{position:absolute;top:238px;height:26px;border-radius:13px;background:#7f92dc}
+.arrow{position:absolute;left:276px;top:156px}
+.first{position:absolute;left:36px;right:36px;top:304px;padding:13px 18px;border-radius:14px;background:rgba(9,14,48,.78);border:1px solid #3b4da8}
+.first b{color:#f2c14e}
+</style>
+<h1>Crystal Circuit</h1><p>Drag the crystal onto the Applications folder</p>
+<i class="plate" style="left:113px;width:134px"></i><i class="plate" style="left:413px;width:134px"></i>
+<svg class="arrow" width="108" height="48" viewBox="0 0 108 48" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h92M80 7l18 17-18 17"/></svg>
+<div class="first"><b>The first time you open it,</b> macOS will stop it, because the game isn't registered with Apple. Close that message, then open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only do this once.</div>

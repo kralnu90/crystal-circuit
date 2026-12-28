@@ -1,9 +1,9 @@
-// Copies the game into an app's www/ folder, for the Android app (apps/android) and the Linux app (apps/linux).
-// Usage (from either app folder):  node ../shared/stage.mjs <android|linux>
+// Copies the game into an app's www/ folder, for the Android app (apps/android) and the Windows, Mac and Linux app (apps/desktop).
+// Usage (from either app folder):  node ../shared/stage.mjs <android|desktop>
 //
 // What goes in: every picture folder in full (the website fetches some, like the hero sprites, only when they're
 // first needed, so the service worker's CORE list in sw.js isn't the whole set; it is still checked, and every file
-// on it must be here), the .ogg music and sounds (Android's WebView and the Linux app play .ogg; the .m4a copies are
+// on it must be here), the .ogg music and sounds (Android's WebView and the desktop apps play .ogg; the .m4a copies are
 // only for iPhones), and the two fonts from apps/shared/fonts (the website gets them from Google Fonts, the apps have
 // to work offline from the first launch). sw.js itself is left out: inside an app the files are already on the
 // device, and the game doesn't start a service worker there.
@@ -12,7 +12,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const platform = process.argv[2];
-if (!['android', 'linux'].includes(platform)) { console.error('usage: node stage.mjs <android|linux>'); process.exit(2); }
+if (!['android', 'desktop'].includes(platform)) { console.error('usage: node stage.mjs <android|desktop>'); process.exit(2); }
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..', '..');           // the game (repo root)
 const www = resolve(here, '..', platform, 'www');
@@ -52,7 +52,7 @@ html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.c
   .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^"]*">/, '<link rel="stylesheet" href="fonts/fonts.css">');
 if (html === before || /fonts\.googleapis\.com/.test(html)) throw new Error('stage: could not swap the Google Fonts link for the bundled fonts');
 writeFileSync(join(www, 'index.html'), html);
-// The app's own package version follows the game (electron-builder names and stamps the Linux files from it).
+// The app's own package version follows the game (electron-builder names and stamps the desktop files from it).
 const pkgFile = resolve(here, '..', platform, 'package.json'), pkg = JSON.parse(readFileSync(pkgFile, 'utf8'));
 if (pkg.version !== version) { pkg.version = version; writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n'); console.log(`set ${platform}/package.json version to ${version}`); }
 writeFileSync(join(www, 'app.json'), JSON.stringify({ platform, version, built: new Date().toISOString() }) + '\n');

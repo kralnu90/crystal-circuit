@@ -17,7 +17,7 @@ A board game and an action RPG in one, from Kralnu Games. Race three AI rivals r
 
 Works offline once installed. Saves stay on your device.
 
-📲 **[Get the app](https://kralnugames.com/crystal-circuit/download.html)** for Android or Linux: the same game, playing offline from the first launch and updating itself. The app keeps its own save, separate from the browser.
+📲 **[Get the app](https://kralnugames.com/crystal-circuit/download.html)** for Windows, Mac, Android or Linux: the same game, playing offline from the first launch and updating itself. The app keeps its own save, separate from the browser.
 
 This is an early build. Things will change, and saves may reset between versions.
 
@@ -26,6 +26,11 @@ This is an early build. Things will change, and saves may reset between versions
 Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art and imagery with Gemini, an AI by Google. Produced with Muse, an AI by Meta.
 
 ## Changelog
+
+### 1.26.0 · 28 December 2026
+- **Crystal Circuit for Windows and Mac**, from the [download page](https://kralnugames.com/crystal-circuit/download.html) (More › Get the app). The same game in its own window, playing offline from the first launch and updating itself. Windows 10 and 11 (64-bit); one Mac download for Apple silicon and Intel, macOS 13 (Ventura) or newer.
+- The game isn't registered with Microsoft or Apple, so both will warn you the first time you open it. The download page shows what you'll see and what to do.
+- The apps keep their own save. Back up save in Settings moves your heroes across.
 
 ### 1.25.1 · 27 December 2026
 - **Back up your save.** Settings on the main menu has Back up save: keep a copy of all your heroes as a file or a code, and restore it on another phone, browser or the app. A restore shows what it will replace, and can be undone. A new device can restore from the class picker.

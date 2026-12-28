@@ -1,6 +1,11 @@
 # Builds Crystal Circuit's installable apps and publishes them as one GitHub Release named after version.json (v1.19.0 …):
 #   Android: apps/android (Capacitor), a signed APK, tested on an Android emulator first.
-#   Linux:   apps/linux (Electron), AppImage + .deb for x86_64, tested by launching both on Ubuntu first.
+#   Linux:   apps/desktop (Electron), AppImage + .deb for x86_64, tested by launching both on Ubuntu first.
+#   Windows: apps/desktop, an installer for x64, installed, played, updated and removed on Windows first.
+#   Mac:     apps/desktop, one .dmg for Apple silicon and Intel, installed, played and updated on both kinds of Mac first.
+#            GitHub sometimes runs short of Macs and drops the job ("not acquired by Runner"), so the Mac file is added to
+#            the release on its own, after the others: nobody else's update waits for it. retry-mac.yml tries a dropped job
+#            again by itself. Until the file is there, the Mac app just doesn't offer that version.
 # Every release also gets SHA256SUMS.txt. The download page (download.html) and the apps' own updaters read the
 # newest release, so publishing is all it takes.
 #
@@ -14,7 +19,8 @@
 #   CC_KEY_ALIAS          the key's alias
 # Without them nothing is published (an APK signed with a throwaway test key can't be updated later).
 # Android only installs an update signed with the same key: keep the keystore and its password backed up.
-name: Apps (Android + Linux)
+# The Windows and Mac apps are not signed with a paid certificate (see "Windows and Mac warnings" in apps/README.md).
+name: Apps (Android, Linux, Windows, Mac)
 
 on:
   push:
@@ -186,13 +192,13 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: apps/linux/package-lock.json
+          cache-dependency-path: apps/desktop/package-lock.json
 
       - name: Build the Linux app (AppImage + .deb)
-        working-directory: apps/linux
+        working-directory: apps/desktop
         run: |
           npm ci
-          npm run dist
+          npm run dist:linux
           ls -la dist
 
       - name: Prepare a test desktop (like Ubuntu 24.04 / Pop!_OS 24.04, user namespaces restricted)
@@ -208,14 +214,14 @@ jobs:
 
       - name: Smoke test (opens, fonts and art offline, menu, a fight, links, saving, updater)
         timeout-minutes: 7
-        working-directory: apps/linux
+        working-directory: apps/desktop
         env:
           CC_UPDATE_TEST_TOKEN: ${{ github.token }}  # only for the updater dry run's request to the GitHub API
         run: timeout 360 node tests/smoke.cjs
 
       - name: AppImage starts
         timeout-minutes: 3
-        working-directory: apps/linux
+        working-directory: apps/desktop
         run: |
           APPIMG=$(ls dist/*.AppImage); chmod +x "$APPIMG"
           ( sleep 22; cp appimage.log early.log ) & timeout 25 "$APPIMG" > appimage.log 2>&1 || code=$?
@@ -225,7 +231,7 @@ jobs:
 
       - name: .deb installs, has its app-menu entry and icon, starts with its sandbox on, removes cleanly
         timeout-minutes: 4
-        working-directory: apps/linux
+        working-directory: apps/desktop
         run: |
           DEB=$(ls dist/*.deb)
           dpkg-deb -I "$DEB" | sed -n '1,20p'
@@ -246,17 +252,205 @@ jobs:
         if: always()
         with:
           name: linux-test-screenshots
-          path: apps/linux/test-output/
+          path: apps/desktop/test-output/
 
       - uses: actions/upload-artifact@v4
         with:
           name: linux
           path: |
-            apps/linux/dist/*.AppImage
-            apps/linux/dist/*.deb
+            apps/desktop/dist/*.AppImage
+            apps/desktop/dist/*.deb
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Keep the files exactly as they are in the repository (no Windows line endings)
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Build the Windows installer
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          npm run dist:win
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Install it (just for this user, no administrator prompt)
+        timeout-minutes: 5
+        working-directory: apps/desktop
+        run: |
+          $setup = (Get-ChildItem dist/*-windows-x64-setup.exe).FullName
+          Start-Process -FilePath $setup -ArgumentList '/S' -Wait
+          $u = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.DisplayName -eq 'Crystal Circuit' }
+          $u | Format-List DisplayName, DisplayVersion, Publisher, DisplayIcon, UninstallString
+          $exe = ($u.DisplayIcon -replace ',\d+$', '').Trim('"')
+          if ((Split-Path $exe -Leaf) -ne 'Crystal Circuit.exe') { $exe = Join-Path (Split-Path $exe) 'Crystal Circuit.exe' }
+          if (-not (Test-Path $exe)) { throw "not installed: $exe" }
+          (Get-Item $exe).VersionInfo | Format-List ProductName, FileVersion, CompanyName, FileDescription
+          foreach ($l in "$([Environment]::GetFolderPath('Desktop'))\Crystal Circuit.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Crystal Circuit.lnk") { if (Test-Path $l) { "shortcut: $l" } else { throw "no shortcut: $l" } }
+          "CC_EXE=$exe" >> $env:GITHUB_ENV
+          "CC_FILE=$setup" >> $env:GITHUB_ENV
+
+      - name: Smoke test (opens, fonts and art offline, menu, a fight, links, saving, updater)
+        timeout-minutes: 7
+        working-directory: apps/desktop
+        run: node tests/smoke.cjs
+
+      - name: Update test (the game's own Update button, start to finish)
+        timeout-minutes: 12
+        working-directory: apps/desktop
+        run: node tests/update.cjs
+
+      - name: Uninstalls cleanly and leaves the save alone
+        timeout-minutes: 4
+        run: |
+          $dir = Split-Path $env:CC_EXE
+          Start-Process -FilePath (Join-Path $dir 'Uninstall Crystal Circuit.exe') -ArgumentList '/S' -Wait
+          foreach ($i in 1..30) { if (-not (Test-Path $env:CC_EXE)) { break }; Start-Sleep 2 }
+          if (Test-Path $env:CC_EXE) { throw 'still there after uninstalling' }
+          if (-not (Test-Path "$env:APPDATA\Crystal Circuit\Local Storage")) { throw 'the save folder went too' }
+          'removed cleanly, save kept'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-test-screenshots
+          path: apps/desktop/test-output/
+
+      - name: Small copies of the screenshots in the log (work branches only, for reviewing without the artifact)
+        if: always() && github.ref != 'refs/heads/main'
+        shell: bash
+        run: |
+          pip install -q pillow
+          python apps/shared/shots-to-log.py apps/desktop/test-output
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: apps/desktop/dist/*-windows-x64-setup.exe
+
+  mac:
+    # The Intel machines are a separate, quieter pool, and can build for both processors. When GitHub retires them, use macos-latest.
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Build the Mac app (one .dmg for Apple silicon and Intel)
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          npm run dist:mac
+          ls -la dist
+
+      - name: What's in the app (processors, oldest macOS, signature, no way to ask for the microphone)
+        working-directory: apps/desktop
+        run: |
+          APP="dist/mac-universal/Crystal Circuit.app"
+          lipo -archs "$APP/Contents/MacOS/Crystal Circuit"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :LSMinimumSystemVersion' -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign -dv "$APP" 2>&1 | grep -E 'Signature|Identifier|flags'
+          codesign -dv "$APP" 2>&1 | grep -q 'flags=.*runtime'
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep Key | tee /tmp/ent.txt
+          if grep -q audio-input /tmp/ent.txt; then echo '::error::macOS could ask players for the microphone'; exit 1; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: apps/desktop/dist/*-mac-universal.dmg
+
+  mac-test:
+    # The finished .dmg, on both kinds of Mac.
+    needs: mac
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac
+          path: apps/desktop/dist
+
+      - name: Install it (open the .dmg, copy the app to Applications)
+        timeout-minutes: 8
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          sw_vers; uname -m
+          DMG="$PWD/$(ls dist/*-mac-universal.dmg)"
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/cc-disk "$DMG"
+          ls -la /tmp/cc-disk
+          ditto "/tmp/cc-disk/Crystal Circuit.app" "/Applications/Crystal Circuit.app"
+          hdiutil detach /tmp/cc-disk
+          codesign --verify --deep --strict "/Applications/Crystal Circuit.app"
+          echo "CC_EXE=/Applications/Crystal Circuit.app/Contents/MacOS/Crystal Circuit" >> "$GITHUB_ENV"
+          echo "CC_FILE=$DMG" >> "$GITHUB_ENV"
+
+      - name: Smoke test (opens, fonts and art offline, menu, a fight, links, saving, updater)
+        timeout-minutes: 8
+        working-directory: apps/desktop
+        run: node tests/smoke.cjs
+
+      - name: Update test (the game's own Update button, start to finish)
+        timeout-minutes: 14
+        working-directory: apps/desktop
+        run: node tests/update.cjs
+
+      - name: Pictures of the .dmg window and of macOS's first-open warning (work branches only)
+        if: always() && github.ref != 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 4
+        working-directory: apps/desktop
+        run: |
+          spctl --status || true
+          hdiutil attach "$CC_FILE"; sleep 6
+          open "/Volumes/Crystal Circuit"; sleep 6; screencapture -x test-output/20-dmg-window.png || true
+          osascript -e 'tell application "Finder" to close every window' || true
+          mkdir -p ~/Downloads/cc && ditto "/Applications/Crystal Circuit.app" ~/Downloads/cc/"Crystal Circuit.app"
+          xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" ~/Downloads/cc/"Crystal Circuit.app"
+          spctl -a -vv ~/Downloads/cc/"Crystal Circuit.app" || true
+          ( open ~/Downloads/cc/"Crystal Circuit.app" & ) ; for n in 1 2 3; do sleep 25; screencapture -x test-output/21-first-open-$n.png || true; done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-test-screenshots-${{ matrix.os }}
+          path: apps/desktop/test-output/
+
+      - name: Small copies of the screenshots in the log (work branches only, for reviewing without the artifact)
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow
+          /tmp/venv/bin/python apps/shared/shots-to-log.py apps/desktop/test-output
 
   publish:
-    needs: [android, android-test, linux]
+    needs: [android, android-test, linux, windows]
     # Releases come from main only, and only with the real signing key.
     if: needs.android.outputs.signed == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -273,13 +467,18 @@ jobs:
           name: linux
           path: dist
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: dist
+
       - name: Publish the release (or add missing files to it), with SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./version.json').version")
           TAG="v$VERSION"
-          (cd dist && sha256sum *.apk *.deb *.AppImage > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          (cd dist && sha256sum *.apk *.exe *.deb *.AppImage > SHA256SUMS.txt && cat SHA256SUMS.txt)
           ls -la dist
           if gh release view "$TAG" >/dev/null 2>&1; then
             HAVE=$(gh release view "$TAG" --json assets --jq '.assets[].name')
@@ -291,7 +490,7 @@ jobs:
           fi
           WHATSNEW=$(node apps/shared/whatsnew.mjs "$VERSION")
           size() { du -m "$1" | cut -f1; }
-          APK=$(ls dist/*.apk); DEB=$(ls dist/*.deb); IMG=$(ls dist/*.AppImage)
+          APK=$(ls dist/*.apk); DEB=$(ls dist/*.deb); IMG=$(ls dist/*.AppImage); WIN=$(ls dist/*-windows-x64-setup.exe)
           cat > notes.md <<NOTES
           ## What's new in v$VERSION
           $WHATSNEW
@@ -300,8 +499,12 @@ jobs:
           The easiest way is the download page, with step-by-step install help: **https://kralnugames.com/crystal-circuit/download.html**
 
           - **Android:** \`$(basename "$APK")\` ($(size "$APK") MB). Android 7.0 or newer.
+          - **Windows:** \`$(basename "$WIN")\` ($(size "$WIN") MB). Windows 10 or 11, 64-bit.
+          - **Mac:** \`crystal-circuit-v$VERSION-mac-universal.dmg\` (about 185 MB). macOS 13 (Ventura) or newer, Apple silicon and Intel. It joins the list a few minutes after the others, once its own tests have passed.
           - **Linux (Ubuntu, Pop!_OS, Mint, Debian):** \`$(basename "$DEB")\` ($(size "$DEB") MB). x86_64.
           - **Any other Linux:** \`$(basename "$IMG")\` ($(size "$IMG") MB). Make it executable, then run it (needs FUSE 2). x86_64.
+
+          The first time you open the Windows or Mac app, your computer will warn you that it doesn't know the developer: the game isn't registered with Microsoft or Apple. The download page shows what you'll see and what to do.
 
           The apps play offline, update themselves, and keep their own save (separate from the browser version).
           Free, no ads, no tracking, no account. Every file's SHA-256 fingerprint is in \`SHA256SUMS.txt\`.
@@ -310,3 +513,30 @@ jobs:
           NOTES
           sed -i 's/^          //' notes.md
           gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "Crystal Circuit v$VERSION" --notes-file notes.md
+
+  publish-mac:
+    # Adds the Mac file (and its fingerprint) to the release the publish job made.
+    needs: [publish, mac, mac-test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac
+          path: dist
+
+      - name: Add the .dmg to the release, and its line to SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(node -p "require('./version.json').version")"
+          DMG=$(basename dist/*-mac-universal.dmg)
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qxF "$DMG"; then echo "$TAG already has $DMG - leaving it"; exit 0; fi
+          cd dist
+          gh release upload "$TAG" "$DMG"
+          gh release download "$TAG" --pattern SHA256SUMS.txt
+          grep -qF "$DMG" SHA256SUMS.txt || sha256sum "$DMG" >> SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" SHA256SUMS.txt --clobber

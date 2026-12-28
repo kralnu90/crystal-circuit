@@ -1,14 +1,16 @@
-// Linux app smoke test: launches the packed app (dist/linux-unpacked, through its launcher) with Playwright's Electron
-// driver and checks it works as an installed game: opens at the right version → knows it's the Linux app (no service
+// Desktop app smoke test (Windows, Mac and Linux): launches the packed app (CC_EXE, or on Linux dist/linux-unpacked, through its launcher) with Playwright's Electron
+// driver and checks it works as an installed game: opens at the right version → knows which app it is (no service
 // worker, no Install button, "Get the app" hidden) → bundled fonts and art load with no internet → the splash opens the
 // menu and the one-time save note shows → links to websites open outside the app → the save survives closing and
 // reopening → no permissions are granted → the updater's dry run (real download + fingerprint check) when a release
-// exists. Screenshots go to test-output/.  Run after `npm run dist`:  xvfb-run -a node tests/smoke.cjs
+// exists. Screenshots go to test-output/.  On Linux, run after `npm run dist:linux`:  xvfb-run -a node tests/smoke.cjs
+// tests/update.cjs tests a whole update on Windows and Mac.
 const { _electron: electron } = require('playwright');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
+const PLATFORM = { win32: 'windows', darwin: 'mac' }[process.platform] || 'linux';
 const APP = path.resolve(__dirname, '..');
 const EXE = process.env.CC_EXE || path.join(APP, 'dist/linux-unpacked/crystal-circuit');
 const OUT = path.join(APP, 'test-output');
@@ -35,16 +37,17 @@ const launch = (env = {}) => electron.launch({ executablePath: EXE, args: [`--us
   };
   watch(win);
 
-  await step(`opens at v${VERSION} as the Linux app`, async () => {
+  await step(`opens at v${VERSION} as the ${PLATFORM} app`, async () => {
     await win.waitForLoadState('domcontentloaded');
     await win.waitForFunction(() => typeof GAME_VERSION === 'string' && window.CCApps, null, { timeout: 30000 });
     const st = await win.evaluate(() => ({ url: location.href, v: GAME_VERSION, app: window.CCAPP, d: window.ccDesktop && window.ccDesktop.version, cls: document.documentElement.className }));
-    assert(st.url === 'app://game/index.html' && st.v === VERSION && st.app === 'linux' && st.d === VERSION && /cc-app/.test(st.cls), JSON.stringify(st));
+    assert(st.url === 'app://game/index.html' && st.v === VERSION && st.app === PLATFORM && st.d === VERSION && /cc-app/.test(st.cls), JSON.stringify(st));
     assert(await app.evaluate(({ app }) => app.getVersion()) === VERSION, 'electron app version');
   });
 
   await step('the menu opens from the splash; the save note shows once', async () => {
-    await win.waitForFunction(() => typeof SPL !== 'undefined' && SPL.ready, null, { timeout: 30000 });
+    // On a slow first start the splash gives up waiting for the music and lifts by itself: that's fine too.
+    await win.waitForFunction(() => typeof SPL !== 'undefined' && (SPL.ready || !SPL.on), null, { timeout: 30000 });
     await win.mouse.click(300, 300);
     await win.waitForFunction(() => !document.getElementById('splash') && G.scene === 'title', null, { timeout: 20000 });
     await win.waitForSelector('.cc-hello', { timeout: 15000 });
@@ -105,6 +108,12 @@ const launch = (env = {}) => electron.launch({ executablePath: EXE, args: [`--us
     assert(r.kept === 'kept' && r.hello === '1' && r.n >= keys, JSON.stringify(r));
   });
 
+  await step('the title music plays', async () => {
+    await win.waitForFunction(() => SPL.ready || !SPL.on, null, { timeout: 30000 });
+    await win.mouse.click(300, 300);
+    await win.waitForFunction(() => AC && AC.state === 'running' && AUD.tr.title && AUD.tr.title.a && AUD.tr.title.a.currentTime > .5, null, { timeout: 20000 });
+  });
+
   await step('the Update button reaches the app updater', async () => {
     await app.evaluate(({ ipcMain }) => { ipcMain.removeHandler('cc:install-update'); ipcMain.handle('cc:install-update', async () => ({ ok: false, reason: 'up-to-date', message: 'You already have the latest version (test).' })); });
     await win.evaluate(() => KralnuUpdate.now());
@@ -113,8 +122,8 @@ const launch = (env = {}) => electron.launch({ executablePath: EXE, args: [`--us
   });
   await app.close();
 
-  // Updater dry run: a real download of the newest release's file and a fingerprint check (nothing installed).
-  await step('updater dry run against the newest release (if there is one)', async () => {
+  // Updater dry run (Linux; on Windows and Mac tests/update.cjs does a whole update): a real download of the newest release's file and a fingerprint check (nothing installed).
+  if (PLATFORM === 'linux') await step('updater dry run against the newest release (if there is one)', async () => {
     const a = await launch({ CC_UPDATE_TEST_KIND: 'appimage', CC_UPDATE_TEST_AS_VERSION: '0.0.1', CC_UPDATE_TEST_DRY_RUN: '1' });
     const w = await a.firstWindow();
     await w.waitForFunction(() => window.ccDesktop, null, { timeout: 30000 });
@@ -126,7 +135,6 @@ const launch = (env = {}) => electron.launch({ executablePath: EXE, args: [`--us
     console.log('     ' + r.message);
   });
 
-  assert(true);
   console.log(errors.length ? '  page errors:\n   ' + errors.join('\n   ') : '  no page errors');
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed || errors.length ? 1 : 0);

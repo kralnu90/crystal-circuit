@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- What the Mac app may do beyond the basics. Deliberately short: the game's JavaScript engine needs allow-jit, and an app
+     without a paid certificate needs disable-library-validation to load its own parts. There is no audio-input: some Macs
+     treat playing sound as opening the microphone too, and without this line macOS refuses that part quietly instead of
+     asking the player for the microphone. -->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.cs.allow-jit</key><true/>
+  <key>com.apple.security.cs.disable-library-validation</key><true/>
+</dict>
+</plist>
