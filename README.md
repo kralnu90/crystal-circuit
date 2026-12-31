@@ -27,6 +27,13 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.28.0 · 31 December 2026
+- **A new Fate Die.** The box is gone. A twelve-sided crystal drops onto the board, tumbles through every angle and turns its number to you.
+- **Its glow shows the stakes.** Gold is kind, blue is an Easy fight, amber a Normal one or a trap, red a Hard one, and flames mean Deadly. Each also moves differently, so it reads without colour.
+- One short line says what fate decided, then it goes. Tap anywhere, or press the roll key, to hurry it along.
+- The odds and outcomes haven't changed. A healing spring found at full health now says plainly that it did nothing.
+- Follows the Dice rolls setting (Full, Quick, Off) and reduced motion.
+
 ### 1.27.0 · 31 December 2026
 - **Crystal dice you can throw.** Two faceted crystal dice replace the old dice display. Drag them and flick them onto the board: they tumble, bounce off each other and the edges, and settle on your roll.
 - Tap the dice, press ROLL or use the roll key for a quick tumble.
