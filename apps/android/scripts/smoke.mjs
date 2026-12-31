@@ -107,7 +107,7 @@ await step('no service worker; no Install or "Get the app" buttons', async () =>
 });
 
 await step('bundled fonts and art load', async () => {
-  const r = await js(`(async()=>{await document.fonts.ready;const imgs=performance.getEntriesByType('resource').filter(e=>/\\.(png|webp)$/.test(e.name));return{c:document.fonts.check('700 20px Cinzel'),i:document.fonts.check('400 16px Inter'),imgs:imgs.length,bad:imgs.filter(e=>e.responseStatus&&e.responseStatus!==200).map(e=>e.name)}})()`);
+  const r = await js(`(async()=>{await document.fonts.ready;const imgs=performance.getEntriesByType('resource').filter(e=>/\\.(png|webp)$/.test(e.name));return{c:document.fonts.check('700 20px Cinzel'),i:document.fonts.check('400 16px Signika'),imgs:imgs.length,bad:imgs.filter(e=>e.responseStatus&&e.responseStatus!==200).map(e=>e.name)}})()`);
   assert(r.c && r.i && r.imgs > 5 && !r.bad.length, JSON.stringify(r));
   shot('02-menu');
 });

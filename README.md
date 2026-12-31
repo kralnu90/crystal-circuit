@@ -27,6 +27,16 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.29.0 · 31 December 2026
+- **One look for every panel.** Pop-ups, menus, fights and results share one jewelled frame, with colour by occasion: red for danger, gold for rewards, teal for information, warm amber for story.
+- **A proper shop.** Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows or the left and right keys. Tap anything to see what it does, and exactly how it would change your stats, before you buy. Stock and prices are unchanged.
+- Fights, bosses and duels show who you're facing, how tough they are and what they attack with. Bosses have a nameplate in the fight.
+- Wins and losses are shown as big, clear numbers, and the battle report opens with the one thing worth trying next time.
+- One family of icons replaces the emoji, body text has a new typeface (Signika), and small, faint text is gone.
+- Menus are grouped, Crafting keeps its button in reach, the deck can be laid out as a grid, achievements show the day you earned them, and What's New is easier to scan.
+- Fixed on phones: the level badge, chat button, board line, deck edges and menu text no longer get cut off or lost against the background.
+- Panels no longer blur the board behind them, so the game runs more smoothly.
+
 ### 1.28.0 · 31 December 2026
 - **A new Fate Die.** The box is gone. A twelve-sided crystal drops onto the board, tumbles through every angle and turns its number to you.
 - **Its glow shows the stakes.** Gold is kind, blue is an Easy fight, amber a Normal one or a trap, red a Hard one, and flames mean Deadly. Each also moves differently, so it reads without colour.

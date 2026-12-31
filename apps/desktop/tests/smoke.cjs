@@ -67,9 +67,9 @@ const launch = (env = {}) => electron.launch({ executablePath: EXE, args: [`--us
   });
 
   await step('bundled fonts and art load; nothing is fetched from the internet but the update check', async () => {
-    const r = await win.evaluate(async () => { await document.fonts.ready; return { cinzel: document.fonts.check('700 20px Cinzel'), inter: document.fonts.check('400 16px Inter'),
+    const r = await win.evaluate(async () => { await document.fonts.ready; return { cinzel: document.fonts.check('700 20px Cinzel'), signika: document.fonts.check('400 16px Signika'),
       faces: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family) }; });
-    assert(r.cinzel && r.inter && r.faces.some(f => /Cinzel/.test(f)) && r.faces.some(f => /Inter/.test(f)), JSON.stringify(r));
+    assert(r.cinzel && r.signika && r.faces.some(f => /Cinzel/.test(f)) && r.faces.some(f => /Signika/.test(f)), JSON.stringify(r));
     const other = outside.filter(u => !/^https:\/\/api\.github\.com\/repos\/kralnu90\/crystal-circuit\/releases\/latest/.test(u));
     assert(!other.length, 'fetched from outside: ' + other.join(', '));
     await win.screenshot({ path: path.join(OUT, '02-menu.png') });

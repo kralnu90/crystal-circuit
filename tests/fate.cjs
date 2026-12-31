@@ -32,7 +32,7 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
 
   console.log('nothing gives it away early');
   {
-    const p = await open(PHONE); const seen = [];
+    const p = await open(PHONE); const seen = []; await p.waitForFunction(() => !$('chatL').innerText, null, { timeout: 15000 }); // the rivals' hellos fade first, or their going would look like a change
     for (let n = 1; n <= 12; n++) seen.push(await p.evaluate(async n => { hurt(.5); G.m.ps.curse = false; let calls = 0; const m0 = Math.random; const pr = land(n), a = state(); let leak = 0, why = '', fr = 0, shown = [], rungs = new Set();
       Math.random = () => { calls++; return m0(); }; while (FD.st === 'roll') { fr++; rungs.add(FD.rung); if (state() !== a || $('fdl').classList.contains('on')) { leak++; why = why || a + ' >> ' + state(); } if (FD.t < FD.T * .7) shown.push(fateTop(FD.q)); await new Promise(r => requestAnimationFrame(r)); if (FD.st === 'roll') calls = 0; } Math.random = m0;
       const at = { rung: FD.rung, line: $('fdl').innerText, changed: state() !== a }; await frames(2); const top = fateTop(FD.q); window.asked = ''; answer(); await pr; return { n, leak, why, fr, rungs: [...rungs].join(), at, top, early: shown.filter(x => x === n).length / shown.length, asked }; }, n));
@@ -57,7 +57,7 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
     r = await go(9); ok(r.rung === 'calm' && /^Wandering Merchant/.test(r.asked), `9: "${r.line}", then the merchant asks as before`);
     r = await go(10); ok(r.rung === 'calm' && (r.d.exp !== 0 || r.d.lvl > 0), `10: "${r.line}"`); r = await go(11); ok(r.rung === 'calm' && (r.d.gems === 1 || r.d.gil === 150), `11: "${r.line}"`);
     const F = [[1, 'even', 'Easy', -3], [4, 'hard', 'Normal', 0], [8, 'danger', 'Hard', 3], [12, 'deadly', 'Deadly', 5]];
-    for (const [n, rung, name, off] of F) { r = await go(n); ok(r.rung === rung && r.line.includes(`${name} fight.`) && r.asked.includes(name) && /Fight!/.test(r.asked) && r.fights.length === 1 && r.fights[0][0] === name && r.fights[0][1] >= off, `${n}: "${r.line}" (${rung}), then the fight box and the fight`); ok(r.log.length === 1 && r.log[0] === 'you|' + r.line, '   one line in the log, not shown twice'); }
+    for (const [n, rung, name, off] of F) { r = await go(n); ok(r.rung === rung && r.line.includes(`${name} fight.`) && r.asked.toLowerCase().includes(name.toLowerCase()) && /Fight!/.test(r.asked) && r.fights.length === 1 && r.fights[0][0] === name && r.fights[0][1] >= off, `${n}: "${r.line}" (${rung}), then the fight box and the fight`); ok(r.log.length === 1 && r.log[0] === 'you|' + r.line, '   one line in the log, not shown twice'); }
     r = await go(8, { curse: true }); ok(r.rung === 'deadly' && /Deadly/.test(r.line) && /Cursed!/.test(r.asked) && !r.curse, 'a cursed 8 is a Deadly fight, in flames, and the curse is spent');
     r = await go(12, { first: 1 }); ok(r.rung === 'hard' && /Normal/.test(r.line) && /goes easy/.test(r.asked), 'a first circuit still turns a 12 into a Normal fight, and the aura agrees');
     r = await go(8, { notes: ['Fate Shift +1'] }); ok(/Hard fight\.\s*Fate Shift \+1/.test(r.line), 'a card that touched the roll is named under the line');
