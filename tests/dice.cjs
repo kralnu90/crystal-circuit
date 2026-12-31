@@ -97,6 +97,18 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
     await p.close();
   }
 
+  console.log('a real mouse and a real finger');
+  {
+    let p = await open(DESK); const at = () => p.evaluate(() => { const r = $('dice').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    let [x, y] = await at(); await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i < 8; i++) await p.mouse.move(x - i * 40, y - i * 30); await p.mouse.up(); await p.waitForTimeout(60);
+    ok(await p.evaluate(() => DICE.st === 'run' && G.busy), 'a mouse can flick them'); await p.close();
+    p = await open(DESK); [x, y] = await at(); await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i < 8; i++) await p.mouse.move(x + i * 90, y - i * 20); await p.mouse.up(); await p.waitForTimeout(60);
+    ok(await p.evaluate(() => DICE.st !== 'held' && !DG), 'letting go outside the window still lets go of the dice'); await p.close();
+    p = await open(PHONE); [x, y] = await at(); const c = await p.context().newCDPSession(p), touch = (type, X, Y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: X, y: Y }] });
+    await touch('touchStart', x, y); for (let i = 1; i < 8; i++) await touch('touchMove', x - i * 4, y - i * 36); await touch('touchEnd'); await p.waitForTimeout(60);
+    ok(await p.evaluate(() => DICE.st === 'run' && G.busy && scrollY === 0), 'a finger can flick them'); await p.close();
+  }
+
   console.log('rivals');
   {
     const p = await open(PHONE);

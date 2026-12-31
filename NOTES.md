@@ -356,4 +356,4 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
 - Sounds: `dice_roll_single` on bounces, `gem_link` on settling, through the existing effects slider.
 - The Fate Die is untouched. Next to these it does look flat: one for Kris and Muse.
 - Removed `tmp-mac.cjs`, a leftover test script that went out with 1.26.0 by mistake (harmless, nothing private).
-- Tested headless: `tests/dice.cjs`; a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
+- Tested headless: `tests/dice.cjs` (41 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.

@@ -4222,7 +4222,7 @@ function diceFrame(){const now=performance.now(),dt=Math.min(.1,(now-(DICE.now||
 const DTAP=8,DDROP=150; // px before a press counts as a drag; px a second below which letting go near the tray puts the dice back
 function diceFlick(d,e){const now=e.timeStamp,P=d.tr.filter(p=>now-p.t<=100),a=P[0],b=P[P.length-1];if(!a||b.t-a.t<4)return{vx:0,vy:0};const dt=Math.max(16,now-a.t)/1000;return{vx:(b.x-a.x)/dt,vy:(b.y-a.y)/dt};}
 function diceBack(){DICE.held=null;if(DICE.st!=='held')return;DICE.d.forEach((d,k)=>d.n=DICE.mine[k]);DICE.st='home';DICE.t=0;DICE.from=DICE.d.map(d=>({x:d.x,y:d.y,s:d.s,q:d.q}));}
-$('dice').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;e.preventDefault();
+$('dice').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;e.preventDefault();try{$('dice').setPointerCapture(e.pointerId);}catch(x){} // a mouse let go outside the window still lets go of the dice
   if(!diceReady()){dragStart(e,{lift:()=>false,tap(){if(G.rivT)doRoll();},cancel(){}});return;} // rivals moving: a tap hurries them along, like the button
   const up=e.pointerType==='mouse'?0:34,note=(d,ev)=>{d.tr.push({x:ev.clientX,y:ev.clientY,t:ev.timeStamp});if(d.tr.length>24)d.tr.shift();};
   dragStart(e,{tr:[{x:e.clientX,y:e.clientY,t:e.timeStamp}],lift(dx,dy,ev){note(this,ev);return Math.hypot(dx,dy)>DTAP;},
