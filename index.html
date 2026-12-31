@@ -219,8 +219,16 @@ html.wide #coach{left:28px;bottom:120px;max-width:300px;font-size:15px}
 #menuIn .herocard .pg{width:46px;height:52px}
 #menuIn .herocard b{display:block;font:700 15px Cinzel,Georgia,serif}
 #menuIn .herocard small{opacity:.8;font-size:12px}
-#dice{display:flex;gap:6px;font-size:44px;line-height:40px;color:#EEF1FF;text-shadow:0 0 10px rgba(111,211,255,.6)}
-#dice span{display:inline-block;width:40px;text-align:center}
+#dice{flex:0 0 118px;height:72px;margin:-9px 0 -9px -4px;padding:0;background:none;border:0;box-shadow:none;border-radius:16px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* only the place to press: the dice are drawn on #dc0 and #dc1 */
+@media (max-width:379px){#dice{flex-basis:104px}#rollBtn{font-size:16px;letter-spacing:1px}} /* narrow phones: room for SPEEDING UP */
+#dice:active{cursor:grabbing;transform:none;filter:none}
+#dlay{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:6}
+#dlay canvas{position:fixed;left:0;top:0;will-change:transform}
+#dsum{position:fixed;z-index:3;transform:translate(-50%,-50%) scale(.8);opacity:0;padding:.08em .62em .12em;border-radius:2em;white-space:nowrap;font:700 30px/1.45 Cinzel,Georgia,serif;color:#EEF1FF;background:rgba(9,7,36,.9);border:2px solid var(--c);transition:opacity .22s,transform .22s}
+#dsum b{font-size:1.42em;line-height:1;color:var(--c);vertical-align:-.04em}
+#dsum.dbl{border-width:3px}
+#dsum.on{opacity:1;transform:translate(-50%,-50%);transition:opacity .08s,transform .18s cubic-bezier(.3,1.9,.5,1)}
+#dsum.still{transition:opacity .15s;transform:translate(-50%,-50%)}
 #rollBtn{flex:1;font:700 19px Cinzel,Georgia,serif;letter-spacing:2px;padding:14px 4px}
 
 .overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
@@ -566,10 +574,12 @@ if(Math.random()<1/3){var s=document.getElementById('splash'),p=document.createE
 
 <div id="plays" class="hidden"></div>
 <div id="bottom" class="glass hidden">
-  <div id="dice"><span id="d1">&#9856;</span><span id="d2">&#9856;</span></div>
+  <button id="dice" type="button" aria-label="Roll the dice. Flick them onto the board, or tap."></button>
   <button id="rollBtn" class="gold" data-act="roll">ROLL</button>
   <button data-act="menu">MENU</button>
 </div>
+
+<div id="dlay" class="hidden"><canvas id="dc0" aria-hidden="true"></canvas><canvas id="dc1" aria-hidden="true"></canvas><div id="dsum" role="status" aria-live="polite"></div></div>
 
 <div id="chud" class="hidden">
   <div id="items">
@@ -606,7 +616,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.26.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.27.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -1335,10 +1345,9 @@ function enterMatch(b){
   G.board=b||buildBoard(G.m.def);G.busy=false;G.doubles=false;$('rollBtn').disabled=false;$('rollBtn').textContent='ROLL';fixVitals(); // the button is left off when a circuit ends
   if(!G.m.ps)initCards(G.m);G.m.ps.plays=0;G.m.ps.discUsed=false;drawUp(G.m.ps);
   G.toks=[0,1,2,3].map(i=>{const t=G.board.tiles[posOf(i)];return{x:t.x,y:t.y};});
-  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:G.m.kb?`The King's Board · ${KB[G.m.kb.stage].n} waits at the end of this round`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn`);
+  save();setScene('board');toast(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:G.m.kb?`The King's Board · ${KB[G.m.kb.stage].n} waits at the end of this round`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn${flickTip()}`);
 }
 const posOf=i=>i===0?G.m.pos:G.m.riv[i-1].pos;
-const DIE=n=>String.fromCharCode(9855+n);
 async function moveTok(i,steps,dir,delay,warp){
   const m=G.m,n=G.board.n,who=i===0?m:m.riv[i-1],key=i===0?'me':i-1;G.dir[i]=dir;
   if(warp){G.beam[i]=1;delay=45;}
@@ -1356,16 +1365,17 @@ function lapBonus(i){if(G.m.kb)return;const s=G.m.story;if(s){if(i===0)s.laps++;
   if(i===0){const p=G.p,g=40+p.lvl*8;p.gil+=g;heal(.25);toast(`Circuit complete! +${g} Kb, a little rest`);}
   else{const r=G.m.riv[i-1];r.hpf=Math.min(1,r.hpf+.25);}
 }
-async function rollDice(){let a,b;SFX.dice();for(let i=0;i<9;i++){a=rnd(1,6);b=rnd(1,6);$('d1').textContent=DIE(a);$('d2').textContent=DIE(b);await sleep(55);}return[a,b];}
-async function doRoll(){
+// The roll is decided here, the moment the dice are let go (1.27.0). v = the speed of the player's flick, if there was one: it only goes to the show.
+async function rollDice(v){const n=[rnd(1,6),rnd(1,6)];await diceShow(n,{v});return n;}
+async function doRoll(v){
   if(G.rivT&&G.scene==='board'){HUR=RUSH;$('rollBtn').textContent='SPEEDING UP';return;} // rivals' turn: hurry them along
   if(G.busy||G.scene!=='board')return;G.busy=true;$('rollBtn').disabled=true;const m=G.m,ps=m.ps;turnKey('me');if(!G.doubles)m.d0=m.dist; // d0 = distance before this turn's move (what a lost duel gives up)
-  let[a,b]=await rollDice();G.doubles=a===b;let steps=a+b,dir=1;const notes=[],warp=ps.warp;
+  let[a,b]=await rollDice(v);G.doubles=a===b;let steps=a+b,dir=1;const notes=[],warp=ps.warp;
   if(ps.warp){steps=toShop(m.pos);notes.push('Warp to the Merchant');}
   else{if(ps.mod)notes.push(`${ps.mod>0?'+':''}${ps.mod}`);if(ps.slow)notes.push(`slowed -${ps.slow}`);steps=Math.max(1,steps+ps.mod-ps.slow);if(ps.rev){dir=-1;notes.push('REVERSED');}}
   ps.mod=0;ps.slow=0;ps.rev=false;ps.warp=false;
-  toast(`Rolled ${a+b}${notes.length?` (${notes.join(', ')}) - moving ${steps}`:''}${G.doubles?' - doubles, roll again':''}`);
-  await sleep(250);await moveTok(0,steps,dir,140,warp);await sleep(200);
+  toast(`${a} + ${b} = ${a+b}${notes.length?` (${notes.join(', ')}) - moving ${steps}`:''}${G.doubles?' - doubles, roll again':''}`);
+  await diceHome({full:v?430:240,quick:240,off:340}[diceMode()],v?160:110);await moveTok(0,steps,dir,140,warp);await sleep(200);
   const tile=G.board.tiles[m.pos],am=takeAmbush('me');
   if(am){const T=TIERS[firstCap('hard')];await card('Ambush!',`<p>A hidden Ambush springs on you! A ${T.n} fight.</p>`,[['Fight!','ok','gold']]);await playerFight({n:'Ambush',comp:pick(T.comps),off:T.off,drops:T.key,c:T.c},tile,1);}
   else if(m.kb&&tile.kind!=='shop')toast(pick(KBQUIET));
@@ -1377,6 +1387,7 @@ async function doRoll(){
   if(G.doubles){G.busy=false;$('rollBtn').disabled=false;$('rollBtn').textContent='ROLL AGAIN';toast('Doubles - roll again!');return;}
   await restOfRound();
 }
+const flickTip=()=>SET.flk||diceMode()!=='full'?'':'. Flick the dice!'; // until the first flick
 async function restOfRound(){
   const m=G.m,rb=$('rollBtn');
   while(true){
@@ -1394,7 +1405,7 @@ async function restOfRound(){
     break;
   }
   fixVitals();save();G.busy=false;$('rollBtn').disabled=false;$('rollBtn').textContent='ROLL';
-  const fx=activeFx(m.ps).filter(x=>/Reversed|Slowed/.test(x));toast(`Round ${m.round} of ${RND(m)} - your turn${fx.length?' ('+fx.join(', ')+')':''}`);
+  const fx=activeFx(m.ps).filter(x=>/Reversed|Slowed/.test(x));toast(`Round ${m.round} of ${RND(m)} - your turn${fx.length?' ('+fx.join(', ')+')':''}${flickTip()}`);
 }
 // ---- Main circuit duels: one challenge per turn, hero against hero by Colosseum rules (Gauntlet enemy rates, both start fresh, cards and Circuit+ don't count).
 // Your HP, MP, Limit and the Might tally go back to what they were. Loser: back to the start tile, minus the tiles from their last move. Winner gains those tiles.
@@ -1490,12 +1501,12 @@ async function aiTurn(r){
   await aiCards(r,k);
   let again=true,g=0;
   while(again&&g++<3){
-    const a=rnd(1,6),b=rnd(1,6);again=a===b;$('d1').textContent=DIE(a);$('d2').textContent=DIE(b);SND('dice_roll_single',{v:.45,jit:.1});
+    const a=rnd(1,6),b=rnd(1,6);again=a===b;await diceShow([a,b],{riv:r});
     let steps=a+b,dir=1,note='';const warp=ps.warp;
     if(ps.warp){steps=toShop(r.pos);note=' - WARP';}
     else{if(ps.mod>0)note+=` +${ps.mod}`;if(ps.slow)note+=` (slowed -${ps.slow})`;steps=Math.max(1,steps+ps.mod-ps.slow);if(ps.rev){dir=-1;note+=' - REVERSED';}}
     ps.mod=0;ps.slow=0;ps.rev=false;ps.warp=false;
-    toast(`${r.n} rolls ${a+b}${note}${again?' - doubles':''}`);if(again)rivSay(k,'doubles');await sleep(380);
+    toast(`${r.n} rolls ${a+b}${note}${again?' - doubles':''}`);if(again)rivSay(k,'doubles');await diceHome(240);
     await moveTok(i,steps,dir,85,warp);await sleep(150);
     const msg=await aiLand(r,k);toast(msg);wipeCheck();grudgeCheck();standCheck();await sleep(SAY&&SAY.i===i?2400:1400);
     if(r.sent){r.sent=false;again=false;}
@@ -2498,7 +2509,7 @@ function skyLoop(s){const cv=s.cv,x=cv.getContext('2d'),D=Math.min(2,devicePixel
     x.globalCompositeOperation='source-over';x.globalAlpha=1;requestAnimationFrame(f);};requestAnimationFrame(f);}
 const ACT={
   achTitle(id){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const p=G.p&&G.slot===a.cur?G.p:s.p;p.title=id&&(id==='cp'?p.cpWon>=1:id==='hall'?p.hallW>=1:achGet().u[id])?id:null;if(p!==s.p)s.p.title=p.title;G.p=p;save();renderTitle();},
-  roll:doRoll,
+  roll:()=>doRoll(),
   menu(){if(!G.busy)openMenu('hub');},
   async closeMenu(){if(G.menuTab==='deck'&&!await deckLeave())return;closeMenu();if(G.scene==='title')renderTitle();},
   tab(a){G.menuTab=a;G.sel=null;G.hcs=null;if(a==='craft')G.craftKey=null;renderMenu();$('menuIn').scrollTop=0;},
@@ -2591,7 +2602,7 @@ const ACT={
   controls(){KEYCAP=null;if(!$('menu').classList.contains('hidden')){G.menuTab='controls';renderMenu();$('menuIn').querySelector('.mbody').scrollTop=0;}else{G.view='controls';renderTitle();document.getElementById('title').scrollTop=0;}},
   keyBind(a){const[id,i]=a.split(':');KEYCAP=KEYCAP&&KEYCAP.id===id&&KEYCAP.slot===+i?null:{id,slot:+i};controlsRedraw();},
   keyReset(){KEYCAP=null;delete SET.keys;applySet();controlsRedraw();toast('Keyboard keys back to the defaults');},
-  setTog(k){if(k==='chat')SET.chat=!chatOn();else if(k==='sound')SET.sound=!SET.sound;else if(k==='shake')SET.shake=!SET.shake;else if(k==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else SET.speed=SET.speed==='fast'?'normal':'fast';applySet();if(!$('menu').classList.contains('hidden'))renderMenu();else renderTitle();},
+  setTog(k){if(k==='chat')SET.chat=!chatOn();else if(k==='sound')SET.sound=!SET.sound;else if(k==='shake')SET.shake=!SET.shake;else if(k==='dice')SET.dice=DICEORD[(DICEORD.indexOf(diceMode())+1)%DICEORD.length];else if(k==='btn')SET.btn=BTNORD[(BTNORD.indexOf(SET.btn)+1)%BTNORD.length];else SET.speed=SET.speed==='fast'?'normal':'fast';applySet();if(!$('menu').classList.contains('hidden'))renderMenu();else renderTitle();},
   cancelpick(){G.picking=false;G.view='heroes';renderTitle();},
   async retire(){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const q=s.p,soul=q.lvl>=LVMAX;
     if(soul){const C=CLASSES[q.cls];if(await card("This hero's final journey",`<p class="beat">This hero's final journey. Face the King's Board — the Tyrant's whole court. Clear it, and their soul crystallises forever.</p><p>Clear all ${KB.length} fights and ${q.name||'your '+C.n} goes to the <b>Hall of Heroes</b> with a crown, leaving a <b>${soulName(q.cls)}</b> behind. Fall, and they come back to you, free to try again.</p>${s.m&&!s.m.kb?'<p class="note">Your circuit in progress is kept safe while the journey runs.</p>':''}${whisP(LORE.retire)}`,[['Not yet','x','gold'],['Begin the final journey','go']])!=='go')return;
@@ -2656,7 +2667,7 @@ let HT='board';
 const HOW=()=>({board:['🎲','Board',[
   ['📖','New here?','Play <b>Story · Felix\'s Journal</b> from the main menu. Six short chapters teach everything here, one piece at a time.'],
   ['🏁','The goal',`A circuit is ${ROUNDS} rounds against three AI rivals. At the end, prizes go to the top three for <b>distance travelled</b> and for <b>damage dealt</b>. Bosses arrive on rounds 10, 20, 25 and 30.`],
-  ['🎲','Your turn','Play up to 2 cards from your hand, then roll 2d6 and move. Doubles roll again. Land on a normal tile and the 12-sided Fate Die decides what happens: 1, 4, 8 and 12 are fights (1 easiest, 12 hardest). Enemies match your level and your gear, so better kit keeps fights fair rather than easy.'],
+  ['🎲','Your turn','Play up to 2 cards from your hand, then roll two dice and move. Flick them onto the board, or tap them for a quick roll: how you throw never changes the numbers. Doubles roll again. Land on a normal tile and the 12-sided Fate Die decides what happens: 1, 4, 8 and 12 are fights (1 easiest, 12 hardest). Enemies match your level and your gear, so better kit keeps fights fair rather than easy.'],
   ['🤺','Duels',`The red ring round a rival's face is their duel gauge. Hostile cards (+20), Pickpocket and Pass the Buck (+25), traps that catch them (+10) and blocking their cards (+10) all fill it. At 100 they challenge you at the start of your next turn. Win for ${DUEL.prize} Kb, EXP and the tiles from their last move. Lose and they take yours, and you go back to the start tile. You can pay ${DUEL.fee} Kb to decline.`]]],
  battle:['⚔️','Battle',[
   ['⚔️','Fights','Drag anywhere to move. Attack, Guard, Dodge, your class Skill and spells are on the right; you can resize and move them in Settings. Tap Guard just before a hit for a PERFECT guard.'],
@@ -2706,7 +2717,7 @@ function customLive(v){G.cpath=v;const ok=customCheck(v).ok;$('cmsg').className=
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.26.0','Crystal Circuit for Windows and Mac. Both are on the download page (More › Get the app), next to Android and Linux: the same game in its own window, playing offline from the first launch and updating itself. One Mac download covers every Mac from the last few years. The apps keep their own save, and Back up save in Settings moves your heroes across.'],['1.25.1','Back up your save. Settings now has Back up save: keep a copy of all your heroes as a file or a code, and restore it on another phone, browser or the app. How to Play now gives the right number of story chapters.'],['1.25.0','A better first ten minutes. New players choose Story or Jump in: one practice fight, then a 10-round starter circuit. The lessons now teach guarding and magic by having you do them, and losing one costs nothing. The Prologue is six chapters, and your progress carries over. Your first circuit starts gentler. Every class can cast Fire from level 1. Rivals move faster, with a SPEED UP button during their turns. Skipping the Prologue no longer unlocks its achievements, but you keep any you already have.'],['1.24.1','Android app: clearer update guidance, including what Google Play Protect may say and how to install anyway.'],['1.24.0','Gems are collected, never sold: finding a gem you already own adds another star to it in the Enhance sky, from a pair of stars up to a whole nebula. Extra copies in sockets stack, a little less each time.'],['1.23.0','New board pieces: everyone is a glowing crystal with their class symbol inside. You are the gold one, and it lights up when it is your turn.'],['1.22.0','Big screens: on a desktop or laptop (and the Linux app) the game now uses the width, with a wider title screen, two-column menus, a bigger board with the standings and your hand at the sides, and a roomier Equip, Enhance and deck editor. Arrow keys move between buttons and Escape closes pop-ups. New in Settings: Controls, with the touch button size and layout, and keyboard keys you can change. Heroes can have names: name a new hero when you make them, or rename one from the Heroes screen.'],['1.21.1','Android app: the strip at the top of the screen beside the camera is now the game\'s own navy instead of grey.'],['1.21.0','The circuit\'s final round has a new answer for heroes who arrive before they\'re ready, and level 30 heroes may find the circuit has noticed them. Retiring a level 30 hero is now their final journey.'],['1.20.0','The circuit has started whispering. Listen out for it, keep an eye out for torn letters on the board, and watch what the circuit says once your hero grows strong.'],['1.19.1','The real Crystal Circuit soundtrack: new music for the title screen, the board (calm, and tense from round 21), fights, boss fights and the Gauntlet, and a new crowd for Cup fights. Same volume as before.'],['1.19.0','Crystal Circuit is now an app too: for Android (an APK) and Linux (.deb and AppImage), from the download page (More › Get the app). Same game, plays offline from the first launch, full screen, and updates itself. The app keeps its own save, separate from the browser version. Playing in an Android phone\'s browser, you\'ll be offered the app once.'],['1.18.2','The final boss looks the part. In boss fights the view also eases up a little so a big boss never hides under the top bar.'],['1.18.1','Packs keep a little more room between them, so creatures like a pair of Cinders no longer overlap each other on screen. Hitboxes and damage are unchanged.'],['1.18.0','The monsters get painted. Every creature and boss in fights is now a hand-painted portrait that always faces you, about half again as big as before, brought to life in code: they breathe, bob, squash as they move, pull back before an attack and lunge into it, flash white when hit, glow pink when staggered and fade away when beaten. A soft glow round each one shows its element. Packs spread out instead of piling into one blob. Hitboxes and fights are unchanged: the shadow under each creature is still exactly where you can hit it.'],['1.17.0','The rest of the menus catch up. Colosseum practice now uses the same Equip and Enhance screens as your real heroes, with accessories too, and shows exactly who you are about to fight. Crafting shows your signature weapon as a dark outline that fills up as you gather its ingredients: tap one to see where it comes from. The Forge has the same look as Equip. Your hand, your rivals, your status and your heroes are all pictures now instead of lists. Class picking compares all six, Achievements are grouped, How to Play has tabs, Story shows your path through the chapters, and Custom board has examples and tells you what to fix'],['1.16.2','A menu tidy-up. Panels are easier to read, empty screens show what will go there, locked things look locked, and Settings is the same wherever you open it. The main menu keeps the game up front and everything else in one small row. How to Play now opens properly from the menu during a circuit'],['1.16.1','A proper loading screen: the menu now opens together with its music, and the odd little jingle before it is gone'],['1.16.0','A new look for your gear! Every weapon, armour and accessory now has a painted icon, and weapons change colour with each tier. The deck editor is now a table: your spare cards along the top, your deck fanned out below, and you drag cards between them. Decks can be 15 to 20 cards. Equip shows your hero with a slot for each piece and what will change before you swap. Enhance turns your gems into stars you pluck from the sky and drop into your sockets. Everything also works by tapping. Plus four new accessories: Heart Pendant, Lucky Coin, Limit Bell and Thief\'s Glove'],['1.15.0','Duels! Every rival now has a duel gauge, the red ring round their face. Wind them up with hostile cards, traps and blocks and they will challenge you to a fight, one on one, on any circuit, the Daily and in Story. Win for K-Buks, EXP and the tiles from their last move, or pay them off. And the Hall of Heroes is open for fights: duel your retired heroes, who use the gear, gems and fighting style they retired with, or hold a tournament of four or eight. Enter as yourself, bring a retired hero back for one more go, or just watch. Spend a ticket to fight for prizes and the Hall Champion title'],['1.14.3','Class portraits redrawn to match their paintings, and new paintings for the Lancer and the Ranger'],['1.14.2','New key art! The heroes gather on the title screen, each class has its own painting when you pick a hero, and a floating crystal board sits behind the menus'],['1.14.1','Your rivals have faces! All eight now show a portrait when they speak, and so do the Gauntlet Herald, the Proving Hall challengers and every class hero'],['1.14.0','Three big additions. Daily Circuit: a 10-round circuit that is the same for every player each day, with a boss on round 10. Find it under Start a circuit, play it as often as you like and share the daily code to compare with friends. Circuit+: beat the Tyrant at level 30 and that hero can start again at Circuit+1, keeping everything. Each tier gives enemies +2 levels and +10% HP and pays +25% K-Buks, up to Circuit+5, with a Champion title for each. Retiring: retired heroes now go to the Hall of Heroes in the Colosseum instead of vanishing. A level 30 hero leaves a Hero Soul, which gives another hero a second skill. A hero retired below level 30 passes 25% of their EXP to the next new hero you make. Also fixed: main menu tiles are three across again instead of one long column, and the Roll button no longer stays switched off when you start a new circuit straight after finishing one'],['1.13.2','Music on the title screen, the board (it darkens from round 21), in fights, boss fights and the Gauntlet, plus a cheering crowd in Cup fights'],['1.13.1','The full Crystal Circuit sound kit: dice, pawns, cards, sword hits, spells, guards, dodges, shop and forge, crafting, the Colosseum crowd, the Gauntlet and Cups, plus menu, shop and Colosseum music and a victory fanfare'],['1.13.0','New sound system: sounds load while you\'re on the menu and play from your phone\'s memory, so there\'s no lag mid-fight, and they\'re saved for offline play. First real sounds for enemy hits, defeats and roars, essence drops and gem sockets. Music and Effects volume sliders in Settings'],['1.12.1','Rivals now taunt each other too: when a rival plays a card on another rival, their deck has something to say about it'],['1.12.0','Your rivals talk! Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board: they gloat when they take the lead, grumble when they fall behind, and let you know when you have become their top grudge. Their decks have lines when their cards land, and class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. Boss rounds, the circuit podium and the Gauntlet get lines too. Turn it off with Rival chatter in Settings'],['1.11.0','Achievements! Fifteen to unlock across circuits, Story, Cups and the Gauntlet, each with a title you can show on your hero card. Pick a title for each hero from the new Achievements tile on the main menu, or from Your heroes. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
+const CHANGES=[['1.27.0','Crystal dice you can throw. Drag your two dice and flick them onto the board: they tumble, bounce and settle on your roll. Tap them, or press ROLL, for a quick one. How hard you throw is just for show: the numbers are picked fairly the moment you let go. Rivals roll quick dice in their own colours, and Settings has Full tumble, Quick or Off.'],['1.26.0','Crystal Circuit for Windows and Mac. Both are on the download page (More › Get the app), next to Android and Linux: the same game in its own window, playing offline from the first launch and updating itself. One Mac download covers every Mac from the last few years. The apps keep their own save, and Back up save in Settings moves your heroes across.'],['1.25.1','Back up your save. Settings now has Back up save: keep a copy of all your heroes as a file or a code, and restore it on another phone, browser or the app. How to Play now gives the right number of story chapters.'],['1.25.0','A better first ten minutes. New players choose Story or Jump in: one practice fight, then a 10-round starter circuit. The lessons now teach guarding and magic by having you do them, and losing one costs nothing. The Prologue is six chapters, and your progress carries over. Your first circuit starts gentler. Every class can cast Fire from level 1. Rivals move faster, with a SPEED UP button during their turns. Skipping the Prologue no longer unlocks its achievements, but you keep any you already have.'],['1.24.1','Android app: clearer update guidance, including what Google Play Protect may say and how to install anyway.'],['1.24.0','Gems are collected, never sold: finding a gem you already own adds another star to it in the Enhance sky, from a pair of stars up to a whole nebula. Extra copies in sockets stack, a little less each time.'],['1.23.0','New board pieces: everyone is a glowing crystal with their class symbol inside. You are the gold one, and it lights up when it is your turn.'],['1.22.0','Big screens: on a desktop or laptop (and the Linux app) the game now uses the width, with a wider title screen, two-column menus, a bigger board with the standings and your hand at the sides, and a roomier Equip, Enhance and deck editor. Arrow keys move between buttons and Escape closes pop-ups. New in Settings: Controls, with the touch button size and layout, and keyboard keys you can change. Heroes can have names: name a new hero when you make them, or rename one from the Heroes screen.'],['1.21.1','Android app: the strip at the top of the screen beside the camera is now the game\'s own navy instead of grey.'],['1.21.0','The circuit\'s final round has a new answer for heroes who arrive before they\'re ready, and level 30 heroes may find the circuit has noticed them. Retiring a level 30 hero is now their final journey.'],['1.20.0','The circuit has started whispering. Listen out for it, keep an eye out for torn letters on the board, and watch what the circuit says once your hero grows strong.'],['1.19.1','The real Crystal Circuit soundtrack: new music for the title screen, the board (calm, and tense from round 21), fights, boss fights and the Gauntlet, and a new crowd for Cup fights. Same volume as before.'],['1.19.0','Crystal Circuit is now an app too: for Android (an APK) and Linux (.deb and AppImage), from the download page (More › Get the app). Same game, plays offline from the first launch, full screen, and updates itself. The app keeps its own save, separate from the browser version. Playing in an Android phone\'s browser, you\'ll be offered the app once.'],['1.18.2','The final boss looks the part. In boss fights the view also eases up a little so a big boss never hides under the top bar.'],['1.18.1','Packs keep a little more room between them, so creatures like a pair of Cinders no longer overlap each other on screen. Hitboxes and damage are unchanged.'],['1.18.0','The monsters get painted. Every creature and boss in fights is now a hand-painted portrait that always faces you, about half again as big as before, brought to life in code: they breathe, bob, squash as they move, pull back before an attack and lunge into it, flash white when hit, glow pink when staggered and fade away when beaten. A soft glow round each one shows its element. Packs spread out instead of piling into one blob. Hitboxes and fights are unchanged: the shadow under each creature is still exactly where you can hit it.'],['1.17.0','The rest of the menus catch up. Colosseum practice now uses the same Equip and Enhance screens as your real heroes, with accessories too, and shows exactly who you are about to fight. Crafting shows your signature weapon as a dark outline that fills up as you gather its ingredients: tap one to see where it comes from. The Forge has the same look as Equip. Your hand, your rivals, your status and your heroes are all pictures now instead of lists. Class picking compares all six, Achievements are grouped, How to Play has tabs, Story shows your path through the chapters, and Custom board has examples and tells you what to fix'],['1.16.2','A menu tidy-up. Panels are easier to read, empty screens show what will go there, locked things look locked, and Settings is the same wherever you open it. The main menu keeps the game up front and everything else in one small row. How to Play now opens properly from the menu during a circuit'],['1.16.1','A proper loading screen: the menu now opens together with its music, and the odd little jingle before it is gone'],['1.16.0','A new look for your gear! Every weapon, armour and accessory now has a painted icon, and weapons change colour with each tier. The deck editor is now a table: your spare cards along the top, your deck fanned out below, and you drag cards between them. Decks can be 15 to 20 cards. Equip shows your hero with a slot for each piece and what will change before you swap. Enhance turns your gems into stars you pluck from the sky and drop into your sockets. Everything also works by tapping. Plus four new accessories: Heart Pendant, Lucky Coin, Limit Bell and Thief\'s Glove'],['1.15.0','Duels! Every rival now has a duel gauge, the red ring round their face. Wind them up with hostile cards, traps and blocks and they will challenge you to a fight, one on one, on any circuit, the Daily and in Story. Win for K-Buks, EXP and the tiles from their last move, or pay them off. And the Hall of Heroes is open for fights: duel your retired heroes, who use the gear, gems and fighting style they retired with, or hold a tournament of four or eight. Enter as yourself, bring a retired hero back for one more go, or just watch. Spend a ticket to fight for prizes and the Hall Champion title'],['1.14.3','Class portraits redrawn to match their paintings, and new paintings for the Lancer and the Ranger'],['1.14.2','New key art! The heroes gather on the title screen, each class has its own painting when you pick a hero, and a floating crystal board sits behind the menus'],['1.14.1','Your rivals have faces! All eight now show a portrait when they speak, and so do the Gauntlet Herald, the Proving Hall challengers and every class hero'],['1.14.0','Three big additions. Daily Circuit: a 10-round circuit that is the same for every player each day, with a boss on round 10. Find it under Start a circuit, play it as often as you like and share the daily code to compare with friends. Circuit+: beat the Tyrant at level 30 and that hero can start again at Circuit+1, keeping everything. Each tier gives enemies +2 levels and +10% HP and pays +25% K-Buks, up to Circuit+5, with a Champion title for each. Retiring: retired heroes now go to the Hall of Heroes in the Colosseum instead of vanishing. A level 30 hero leaves a Hero Soul, which gives another hero a second skill. A hero retired below level 30 passes 25% of their EXP to the next new hero you make. Also fixed: main menu tiles are three across again instead of one long column, and the Roll button no longer stays switched off when you start a new circuit straight after finishing one'],['1.13.2','Music on the title screen, the board (it darkens from round 21), in fights, boss fights and the Gauntlet, plus a cheering crowd in Cup fights'],['1.13.1','The full Crystal Circuit sound kit: dice, pawns, cards, sword hits, spells, guards, dodges, shop and forge, crafting, the Colosseum crowd, the Gauntlet and Cups, plus menu, shop and Colosseum music and a victory fanfare'],['1.13.0','New sound system: sounds load while you\'re on the menu and play from your phone\'s memory, so there\'s no lag mid-fight, and they\'re saved for offline play. First real sounds for enemy hits, defeats and roars, essence drops and gem sockets. Music and Effects volume sliders in Settings'],['1.12.1','Rivals now taunt each other too: when a rival plays a card on another rival, their deck has something to say about it'],['1.12.0','Your rivals talk! Brann, Sera, Ilko, Maeve, Dax, Orla, Tobin and Vessa each have their own voice on the board: they gloat when they take the lead, grumble when they fall behind, and let you know when you have become their top grudge. Their decks have lines when their cards land, and class heroes in the Gauntlet, the Proving Hall and Colosseum duels shout as they fight. Boss rounds, the circuit podium and the Gauntlet get lines too. Turn it off with Rival chatter in Settings'],['1.11.0','Achievements! Fifteen to unlock across circuits, Story, Cups and the Gauntlet, each with a title you can show on your hero card. Pick a title for each hero from the new Achievements tile on the main menu, or from Your heroes. Anything your heroes have already done counts straight away'],['1.10.2','Cure now costs the same on every class, the Mage included. The Guard Charm strengthens a Guardian\'s Bulwark shield (35% instead of 25%). Open the last battle report any time from the board Menu. Small fixes to MP-on-kill numbers and the battle report'],['1.10.1','Battle report after every fight: damage dealt and taken by source, guards, shields, healing, MP, and a graph of your health through the fight. Find it on the result card after a board fight, or top right of the Colosseum, Story, Cups and Gauntlet screens'],['1.10.0','Fights reworked. Magic is now a tool, not your main weapon: spells cost more MP and nothing refills it during a fight except Ethers. The Mage still slowly regains MP and pays less for spells. Spread now splits a spell into three smaller shots. Class skills and the Limit Break take twice as long to recharge. Each fight you can drink up to 4 Potions and 1 Hi-Potion. Signature weapons no longer heal you on hit. The Monk\'s skill is now Chi Prayer: a heal, then a few seconds of faster fists and softer hits. Rangers shoot faster and harder. The Guardian blocks 90% but hits softer, and its skill is now Bulwark: a shield that soaks up damage and turns part of every hit into health. Sage\'s and Heartstone weapons now give MP back when you defeat a foe. Enemies are quicker, and some try to cut you off or hunt you down at range. The round 30 Tyrant has learned new tricks. New settings: resize the fight buttons and drag them wherever you like'],['1.9.0','The high road: seven new weapon and seven new armour tiers from Lv 16 to 28, each a small step with more gem sockets and a trait. Your class signature is now a crafted weapon, equipped at Lv 30, the strongest blade in Aldmere. Better gear now gives you a real edge once it passes the gear score cap. Rounds 21 to 24 are tougher, and a new guardian waits on round 25. Practise against the Tyrant\'s Shadow in the Colosseum. Deadly fights are a little gentler, and Story, Cups and the Gauntlet are back to their old enemy strength. Shop prices now show in Kb'],['1.8.0','Fight balance. Enemies now match your gear as well as your level, so new kit keeps fights fair instead of trivial. Easy, Normal, Hard and Deadly fights are further apart. Weakness and stagger together hit hard but no longer one-shot bosses, and the Limit Break is toned down. Every enemy attack now shows a red warning before it lands, and multi-hit attacks wind up a little slower. Heroes now top out at level 30'],['1.7.1','Gil is now K-Buks (Kb), the Kralnu Games currency, with a new hand-drawn gold coin icon. Your savings carry over exactly as they were'],['1.7.0',"Story mode: the Prologue, Felix's Journal. Eight short chapters that teach the game one system at a time, set in Aldmere"],['1.6.0','Pixel-art sprites for all six classes in battle, for your hero and for Gauntlet opponents'],['1.5.1','Ranger rebalance: arrows hit a little softer, lose power at point-blank range, and Volley is a crowd skill rather than a single-target nuke'],['1.5.0','Rival aggression setting (Calm, Normal, Ruthless). Shops only sell gear up to your level, and top-tier gear costs much more'],['1.4.0','Gauntlet mode: ten duels against hero classes with an objective in each fight. Bank class essences, craft your class signature item'],['1.3.0','Colosseum Cups: tournaments for your real hero between circuits. Spend a ticket (earned by finishing circuits), win round after round, cash out or push on for the cup and its prizes'],['1.2.0','The Colosseum: practice fights against any foe, with the class, level and gear you choose. No rewards, no risk'],['1.1.0','A main menu of gem pads, and the same pads for the in-game menu'],['1.0.0','The Fantasy Crystals overhaul: gem board, crystal pieces, glass HUD, tarot cards you aim at rivals'],['0.9.0','Graphical overhaul of the arenas, heroes and enemies'],['0.8.0','A roster of heroes, menus, sound, offline play'],['0.7','Rotating merchants, 29 weapons and armours with traits'],['0.6','Card decks, rival grudges, hidden traps, deck editor'],['0.4','Linked gem sockets and the Elemental gem']];
 const menuTile=(act,arg,ico,label,o={})=>`<button class="tile${o.on?' on':''}${o.cls?' '+o.cls:''}" ${act?`data-act="${act}"`:''} ${arg!=null?`data-arg="${arg}"`:''} ${o.attr||''} style="--g:${o.g||'#6FD3FF'}">${o.art?`<img class="cart" src="${o.art}" alt="" loading="lazy" decoding="async">`:`<span class="ti">${ico}</span>`}<span class="tl">${label}</span>${o.badge!=null?`<span class="tb">${o.badge}</span>`:''}${o.sub?`<small>${o.sub}</small>`:''}</button>`;
 function boardSVG(path){const r=parsePath(path);if(r.error)return '';const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1,c=Math.min(46/w,46/h),n=r.pts.length,cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
   return `<svg viewBox="0 0 48 48" width="44" height="44">${r.pts.map((p,i)=>`<rect x="${(1+(p[0]-mx)*c+(46-w*c)/2).toFixed(1)}" y="${(1+(p[1]-my)*c+(46-h*c)/2).toFixed(1)}" width="${(c*.82).toFixed(1)}" height="${(c*.82).toFixed(1)}" rx="${(c*.2).toFixed(1)}" fill="${i===0?'#F4F7FF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
@@ -3362,7 +3373,7 @@ Object.assign(ACT,{
   bkUndo(){const u=bkGet(BKUNDO);if(u&&u.d){const p=bkClean(u);if(bkCheck(p))return bkRestore(p,true);}bkSay("That earlier save can't be read any more.");}
 });
 function settingsHTML(bk){ // bk: the main menu's Settings also has Back up; the board's doesn't, so a restore never lands mid-circuit
-  return audHTML()+'<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('controls','','🎮','Controls',{g:'#6FD3FF',on:!!(Object.keys(SET.lay||{}).length||SET.keys||SET.btn!=='normal'),sub:'Touch and keyboard'})+(bk?menuTile('view','backup','💾','Back up save',{g:'#22D39A',sub:bkWhen()}):'')+'</div>'
+  return audHTML()+'<div class="tiles">'+menuTile('setTog','sound',SET.sound?'🔊':'🔇','Sound',{g:'#1FB5C9',on:SET.sound,sub:SET.sound?'On':'Off'})+menuTile('setTog','shake','📳','Screen shake',{g:'#FF8A5C',on:SET.shake,sub:SET.shake?'On':'Off'})+menuTile('setTog','speed','⏩','Board speed',{g:'#22D39A',on:SET.speed==='fast',sub:SET.speed==='fast'?'Fast':'Normal'})+menuTile('setTog','dice','🎲','Dice rolls',{g:'#FFD66D',on:diceMode()!=='off',sub:DICEMODE[diceMode()]})+menuTile('setTog','chat','💬','Rival chatter',{g:'#FFC93D',on:chatOn(),sub:chatOn()?'On':'Off'})+menuTile('controls','','🎮','Controls',{g:'#6FD3FF',on:!!(Object.keys(SET.lay||{}).length||SET.keys||SET.btn!=='normal'),sub:'Touch and keyboard'})+(bk?menuTile('view','backup','💾','Back up save',{g:'#22D39A',sub:bkWhen()}):'')+'</div>'
   +`<div class="chips"><button class="chip" data-act="credits">Credits</button><button class="chip" data-act="review">Leave a review</button><a class="chip" href="mailto:hello@kralnugames.com">Contact</a></div><p class="note" style="text-align:center;font-size:12px;margin:8px 0 0">v${GAME_VERSION} · hello@kralnugames.com</p>`;}
 function audHTML(){const r=(k,ico,n)=>`<label class="aud"><span>${ico} ${n}</span><input type="range" min="0" max="100" step="5" value="${Math.round(SET[k]*100)}" oninput="audSet('${k}',this)"><b>${Math.round(SET[k]*100)}%</b></label>`;
   return `<div class="audBox">${r('mv','🎵','Music')}${r('sv','🔔','Effects')}</div>`;}
@@ -4056,6 +4067,172 @@ function drawMini(x,y,s,col,cls,me,ps,alpha,o){o=o||{};
   }
   ctx.restore();
 }
+/* ---------------- CRYSTAL DICE (1.27.0, brief by Kris and Muse) ----------------
+   Two crystal dice rest in the tray by the ROLL button. Flick them onto the board (both together: a turn is one roll), or tap for a quick tumble.
+   FAIRNESS: the numbers come from rollDice() (rnd, as always) the moment the dice are let go. Only then does dicePlan() work out the whole tumble in
+   advance and turn it so the dice finish on those numbers. The throw is never passed to anything that picks a number, and the tumble uses its own
+   random numbers (diceRng), so nothing about a flick can reach a result. tests/dice.cjs checks this.
+   Each die has its own small canvas (#dc0, #dc1) that slides about above the board and the cards, so a slow phone never has to redraw a second full screen.
+   The sum is ordinary text (#dsum), and the sparks for doubles are part of the board's own effects (bfx).
+   SET.dice: 'full' | 'quick' | 'off' (not set = full, or off when the device asks for reduced motion). Rivals always use the quick tumble, or none. */
+const DICEMODE={full:'Full tumble',quick:'Quick',off:'Off'},DICEORD=['full','quick','off'];
+const diceMode=()=>DICEMODE[SET.dice]?SET.dice:matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'full';
+// Rotations are quaternions [w,x,y,z]. The board plane is x right, y down the screen; z points up off the board.
+const qMul=(a,b)=>[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];
+const qAx=(x,y,z,a)=>{const l=Math.hypot(x,y,z)||1,s=Math.sin(a/2)/l;return[Math.cos(a/2),x*s,y*s,z*s];};
+const qInv=q=>[q[0],-q[1],-q[2],-q[3]];
+const qPart=(q,k)=>{const s=q[0]<0?-1:1,w=Math.min(1,q[0]*s);return qAx(q[1]*s,q[2]*s,q[3]*s,2*Math.acos(w)*k);}; // the share k of a rotation, the short way round
+const qMix=(a,b,k)=>qMul(qPart(qMul(b,qInv(a)),k),a);
+const qRot=(q,v)=>{const [w,x,y,z]=q,a=2*(y*v[2]-z*v[1]),b=2*(z*v[0]-x*v[2]),c=2*(x*v[1]-y*v[0]);return[v[0]+w*a+y*c-z*b,v[1]+w*b+z*a-x*c,v[2]+w*c+x*b-y*a];};
+// The faces, 1 to 6 (opposite sides add up to 7), and the turn that brings each one to the top.
+const DFACE=[null,[0,0,1],[1,0,0],[0,1,0],[0,-1,0],[-1,0,0],[0,0,-1]];
+const DUP=DFACE.map((n,i)=>!n||i===1?[1,0,0,0]:i===6?qAx(1,0,0,Math.PI):qAx(n[1],-n[0],0,Math.PI/2));
+const dieTop=q=>{let b=0,m=-9;for(let i=1;i<7;i++){const z=qRot(q,DFACE[i])[2];if(z>m){m=z;b=i;}}return m>.999?b:0;}; // the number showing, or 0 if the die isn't lying flat
+const DPIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+// The shape: a cube with its edges and corners cut like a gem. 6 faces, 12 edge facets, 8 corner facets.
+const DGEO=(()=>{const T=.78,V=[],F=[],key={},v=(...p)=>{const k=p.join();return key[k]??(key[k]=V.push(p)-1);},at=(o)=>v(o[0],o[1],o[2]);
+  for(let i=1;i<7;i++){const n=DFACE[i],a=n.findIndex(Boolean),b=(a+1)%3,c=(a+2)%3;F.push({n,num:i,b,c,p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>{const o=[0,0,0];o[a]=n[a];o[b]=s*T;o[c]=t*T;return at(o);})});}
+  for(let a=0;a<2;a++)for(let b=a+1;b<3;b++)for(const s of[-1,1])for(const t of[-1,1]){const c=3-a-b,n=[0,0,0],mk=(x,y,z)=>{const o=[0,0,0];o[a]=x;o[b]=y;o[c]=z;return at(o);};n[a]=s*Math.SQRT1_2;n[b]=t*Math.SQRT1_2;F.push({n,p:[mk(s,t*T,-T),mk(s,t*T,T),mk(s*T,t,T),mk(s*T,t,-T)]});}
+  for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])F.push({n:[x,y,z].map(k=>k/Math.sqrt(3)),p:[v(x,y*T,z*T),v(x*T,y,z*T),v(x*T,y*T,z)]});
+  return{V,F,T};})();
+const DCAM={s:.88,c:.47},DLIT=(()=>{const l=[-.42,-.38,.82],m=Math.hypot(...l);return l.map(k=>k/m);})(); // seen from above and a little in front; light from the top left
+const DHALF=(()=>{const h=[DLIT[0],DLIT[1]+DCAM.c,DLIT[2]+DCAM.s],m=Math.hypot(...h);return h.map(k=>k/m);})();
+const DICE={d:[0,1].map(k=>({x:0,y:0,z:0,s:0,q:DUP[k?2:5],n:k?2:5})),mine:[5,2],st:'rest',t:0,run:null,held:null,label:null,flare:0,pal:null,tray:null,trayT:0,on:false,size:0,seed:1,spr:{}};
+// Colours: yours are gold and white like your crystal piece, with your class colour glowing inside. Rivals' are their own.
+function dicePal(r){const k=r?r.col:'me:'+G.p.cls;if(DICE.pals&&DICE.pals[k])return DICE.pals[k];
+  const st=r?[shade(r.col,-.68),shade(r.col,-.3),shade(r.col,.12),shade(r.col,.62),shade(r.col,.94)]:['#5E3206','#B9780F','#FFC545','#FFEAAE','#FFFFFF'],C=st.map(c=>c[0]==='#'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c.match(/\d+/g).map(Number));
+  const lut=[];for(let i=0;i<=40;i++){const f=i/40*4,a=Math.min(3,Math.floor(f)),u=f-a;lut.push(`rgb(${C[a].map((v,j)=>Math.round(v+(C[a+1][j]-v)*u)).join()})`);}
+  return(DICE.pals=DICE.pals||{})[k]={k,lut,glow:r?r.col:CLASSES[G.p.cls].c,ink:r?'#120836':'#24104A',text:r?r.col:'#FFD66D'};}
+function diceGlow(col){if(DICE.spr[col])return DICE.spr[col];const [c,x]=offc(64,64,1),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,rgba(col,.95));g.addColorStop(.35,rgba(col,.42));g.addColorStop(1,rgba(col,0));x.fillStyle=g;x.fillRect(0,0,64,64);return DICE.spr[col]=c;}
+// Each face is cut like a board tile: eight facets round a flat, frosted window. The pips sit on the window, so the cuts never cross a number.
+const DCUT={o:[[-.44,-.68],[.44,-.68],[.68,-.44],[.68,.44],[.44,.68],[-.44,.68],[-.68,.44],[-.68,-.44]],n:[[0,-1],[.7,-.7],[1,0],[.7,.7],[0,1],[-.7,.7],[-1,0],[-.7,-.7]]};
+// Draw one die standing at x,y (the point on the board under it), z above it, s wide.
+function drawDie(x,X,Y,z,s,q,P,o){o=o||{};
+  const h=s/2,V=DGEO.V.map(v=>qRot(q,v)),A=o.a==null?1:o.a;let low=0;for(const v of V)if(v[2]<low)low=v[2];
+  const cy=Y-(z-low*h)*DCAM.c,px=V.map(v=>[X+v[0]*h,cy+v[1]*h*DCAM.s-v[2]*h*DCAM.c]),fl=o.flare||0;
+  x.globalAlpha=A*.45/(1+z/s*.6);x.fillStyle='#04031a';x.beginPath();x.ellipse(X+z*.12+h*.14,Y+h*.2,h*(1.16+z/s*.12),h*(1+z/s*.1),0,0,6.3);x.fill();
+  const gl=o.glow==null?.4:o.glow,R=s*(1.05+fl*.55),halo=diceGlow(P.glow);x.globalAlpha=A*Math.min(1,gl+fl*.6);x.globalCompositeOperation='lighter';x.drawImage(halo,X-R,cy-R,R*2,R*2);x.globalCompositeOperation='source-over';
+  x.globalAlpha=A;x.lineJoin='round';
+  const vis=[],hid=[];for(const f of DGEO.F){const n=qRot(q,f.n),d=n[1]*DCAM.c+n[2]*DCAM.s;if(d>.02)vis.push([f,n,d]);else if(f.num)hid.push(f);}
+  const add=f=>{f.p.forEach((i,k)=>k?x.lineTo(px[i][0],px[i][1]):x.moveTo(px[i][0],px[i][1]));x.closePath();};
+  x.strokeStyle='rgba(8,6,34,.92)';x.lineWidth=Math.max(2.5,s*.085);x.beginPath();for(const [f] of vis)add(f);x.stroke(); // a dark edge, as on the pieces, so they stand off the bright tiles
+  const L=P.lut,tone=v=>L[Math.max(0,Math.min(40,Math.round(v*40)))],light=(n)=>Math.max(0,n[0]*DLIT[0]+n[1]*DLIT[1]+n[2]*DLIT[2]),shine=n=>Math.pow(Math.max(0,n[0]*DHALF[0]+n[1]*DHALF[1]+n[2]*DHALF[2]),26);
+  for(const [f,n] of vis){x.fillStyle=tone(f.num?.1+light(n)*.42+fl*.2:.16+light(n)*.62+shine(n)*.75+fl*.3);x.beginPath();add(f);x.fill();} // the body and the cut edges
+  x.globalAlpha=A*(.42+.3*gl+.4*fl);x.globalCompositeOperation='lighter';x.drawImage(halo,X-s*.56,cy-s*.56,s*1.12,s*1.12);x.globalCompositeOperation='source-over'; // your class colour, glowing inside
+  for(const [f,n,d] of vis){if(!f.num||d<.12)continue;
+    const e=[f.b,f.c].map(a=>{const u=[0,0,0];u[a]=1;return qRot(q,u);}),sc=e.map(w=>[w[0]*h,w[1]*h*DCAM.s-w[2]*h*DCAM.c]),c=[0,1].map(k=>f.p.reduce((a,i)=>a+px[i][k],0)/4);
+    x.save();x.transform(sc[0][0],sc[0][1],sc[1][0],sc[1][1],c[0],c[1]);x.globalAlpha=A*.78;
+    if(d>.3)for(let k=0;k<8;k++){const a=DCUT.o[k],b=DCUT.o[(k+1)%8],t=DCUT.n[k],m=[0,1,2].map(j=>n[j]*.8+(e[0][j]*t[0]+e[1][j]*t[1])*.6); // a facet leaning outwards
+      x.fillStyle=tone(.14+light(m)*.62+shine(m)*.7+fl*.25);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(b[0]*1.15,b[1]*1.15);x.lineTo(a[0]*1.15,a[1]*1.15);x.closePath();x.fill();}
+    x.globalAlpha=A*(d>.7?.93:.6);x.fillStyle=tone(.34+light(n)*.66+shine(n)*.12+fl*.2);x.beginPath();DCUT.o.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();
+    if(d>.5){x.globalAlpha=A*(d>.7?.5:.25);x.fillStyle='#fff';x.beginPath();x.moveTo(-.68,-.44);x.lineTo(-.44,-.68);x.lineTo(.1,-.68);x.lineTo(-.68,.1);x.closePath();x.fill();} // a glint across the corner of the window
+    x.globalAlpha=A*Math.min(1,.45+d*.7);const r=f.num===1?.2:.16,pips=o2=>{x.beginPath();for(const [a,b] of DPIP[f.num]){x.moveTo(a*.39+o2+r,b*.39+o2*1.5);x.arc(a*.39+o2,b*.39+o2*1.5,r,0,6.3);}x.fill();};
+    if(d>.6){x.fillStyle='rgba(255,255,255,.8)';pips(.03);}x.fillStyle=P.ink;pips(0);x.restore();}
+  x.globalAlpha=A*.2;x.strokeStyle='#fff';x.lineWidth=Math.max(.7,s*.016);x.beginPath();for(const f of hid)add(f);x.stroke(); // the far edges, faint, seen through the crystal
+  x.globalAlpha=A*.8;x.lineWidth=Math.max(.8,s*.02);x.beginPath();for(const [f] of vis)if(f.num)add(f);x.stroke();
+  x.globalAlpha=1;}
+// ---- The tumble. Worked out in full before it plays: 120 steps a second, both dice, walls, bounces and each other.
+function diceRng(){return srand((performance.now()*1000|0)+7919*DICE.seed++);} // the tumble's own random numbers; the game's are never touched
+const DSTEP=1/120;
+/* dicePlan(want, from, flick, area, s, quick): want = the two numbers already rolled. from = [{x,y,z,q}] where each die is let go.
+   flick = {vx,vy} in px a second. area = {x,y,w,h} the dice must stay inside. s = size of a die on the board.
+   Returns {T, f:[[{x,y,z,q}...] per die], hits:[{t,v}]}. `want` is used for one thing only: which way up each die finishes. */
+function dicePlan(want,from,flick,area,s,quick){
+  const r=diceRng(),u=(a,b)=>a+r()*(b-a),k=s/52,pad=s*.78,A={l:area.x+pad,r:area.x+area.w-pad,t:area.y+pad,b:area.y+area.h-pad},mid=(a,b)=>(a+b)/2;
+  if(A.r<A.l)A.l=A.r=mid(A.l,A.r);if(A.b<A.t)A.t=A.b=mid(A.t,A.b);
+  const inX=v=>clamp(v,A.l,A.r),inY=v=>clamp(v,A.t,A.b),sp0=Math.hypot(flick.vx,flick.vy),top=(quick?620:2700)*k,sp=clamp(sp0,(quick?300:260)*k,top),ang=sp0>1?Math.atan2(flick.vy,flick.vx):-Math.PI/2;
+  const wide=(quick?.16:.07+.2*sp/top),D=from.map((o,i)=>{const a=ang+(i?1:-1)*u(.4,1)*wide,v=sp*u(.9,1.08);
+    const d={x:o.x,y:o.y,z:o.z||0,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:0,q:o.q,yaw:u(-5,5),qs:[],P:[],tc:0,t0:0,flat:0};
+    const ex=inX(o.x+d.vx*.1+(i?1:-1)*s*.2),ey=inY(o.y+d.vy*.1),gap=Math.hypot(ex-o.x,ey-o.y); // let go outside the board (from the tray): first a short arc onto it
+    if(inX(o.x)!==o.x||inY(o.y)!==o.y){d.tc=clamp(gap/Math.max(900*k,v),.12,quick?.2:.28);d.o={x:o.x,y:o.y,z:d.z};d.e={x:ex,y:ey};
+      if(ex<=A.l+1)d.vx=Math.max(Math.abs(d.vx),200*k);if(ex>=A.r-1)d.vx=-Math.max(Math.abs(d.vx),200*k);if(ey>=A.b-1)d.vy=-Math.max(Math.abs(d.vy),240*k);if(ey<=A.t+1)d.vy=Math.max(Math.abs(d.vy),200*k);}
+    d.vz=(quick?170:230)*k+.1*v;return d;});
+  const hits=[],hit=(t,v)=>{const l=hits[hits.length-1];if(v>30*k&&(!l||t-l.t>.035))hits.push({t,v:clamp(v/(900*k),.12,1)});},G0=2500*k,damp=quick?2.2:1.6,rub=640*k,WMAX=21,near=s*1.34;
+  let t=0,end=0;const max=quick?.95:2.3;
+  for(let n=0;n<max/DSTEP;n++){t+=DSTEP;let still=true;
+    D.forEach(d=>{let mx=d.vx,my=d.vy;
+      if(t<=d.tc){const w=t/d.tc;mx=(d.e.x-d.o.x)/d.tc;my=(d.e.y-d.o.y)/d.tc;d.x=d.o.x+(d.e.x-d.o.x)*w;d.y=d.o.y+(d.e.y-d.o.y)*w;d.z=d.o.z*(1-w)+Math.sin(w*Math.PI)*s*(quick?.45:.75);still=false;if(t+DSTEP>d.tc)hit(t,500*k);}
+      else{const v=Math.hypot(d.vx,d.vy),late=t>max*.72?4:1,nv=Math.max(0,v-(damp*v*late+rub*(d.z<2*k?late:.3))*DSTEP),f=v>0?nv/v:0;d.vx*=f;d.vy*=f;d.x+=d.vx*DSTEP;d.y+=d.vy*DSTEP;mx=d.vx;my=d.vy;
+        for(const [ax,lo,hi] of[['x',A.l,A.r],['y',A.t,A.b]]){const va='v'+ax;if(d[ax]<lo||d[ax]>hi){d[ax]=clamp(d[ax],lo,hi);const inward=d[ax]===lo?1:-1;hit(t,Math.abs(d[va]));d[va]=inward*Math.abs(d[va])*.6;d.yaw=u(-8,8);}}
+        d.vz-=G0*DSTEP;d.z+=d.vz*DSTEP;if(d.z<=0){d.z=0;if(d.vz<-150*k&&nv>60*k){hit(t,-d.vz*.8);d.vz=-d.vz*.46;const a=u(-.14,.14),c=Math.cos(a),q=Math.sin(a);[d.vx,d.vy]=[d.vx*c-d.vy*q,d.vx*q+d.vy*c];}else d.vz=0;}
+        if(nv>14*k||d.z>0)still=false;}
+      const v=Math.hypot(mx,my),roll=clamp((v-95*k)/(190*k),0,1)*WMAX*Math.tanh(v/(s*.5)/WMAX); // rolls the way it travels, slow enough to follow by eye, and stops turning just before it stops sliding
+      if(roll>0){d.q=qMul(qAx(-my,mx,0,roll*DSTEP),qMul(qAx(0,0,1,d.yaw*roll/WMAX*DSTEP),d.q));d.flat=t;}});
+    const [a,b]=D;if(t>a.tc&&t>b.tc){const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||.01;if(l<near){const nx=dx/l,ny=dy/l,o=(near-l)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
+      const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){const j=-rel*.9;a.vx-=nx*j;a.vy-=ny*j;b.vx+=nx*j;b.vy+=ny*j;hit(t,-rel);}
+      for(let c=0;c<6;c++){for(const d of D){d.x=inX(d.x);d.y=inY(d.y);}const ex=b.x-a.x,ey=b.y-a.y,m=Math.hypot(ex,ey)||.01;if(m>=near-.5)break;const g=(near-m)/2;let ux=ex/m,uy=ey/m;if(c>2){ux=a.x<mid(A.l,A.r)?1:-1;uy=0;}a.x-=ux*g;a.y-=uy*g;b.x+=ux*g;b.y+=uy*g;}}}
+    D.forEach(d=>{d.P.push([d.x,d.y,d.z]);d.qs.push(d.q);});end=t;if(still)break;}
+  // Turn the whole tumble, a little at every step, so each die ends flat with its number up, at whichever slight angle needs the least turning.
+  const f=D.map((d,i)=>{const last=d.qs[d.qs.length-1],N=d.qs.length,flat=Math.max(2,Math.min(N-1,Math.round(d.flat/DSTEP)));let best=null,bw=-1;
+    const lean=u(-.3,.3);for(let c=0;c<4;c++){const e=qMul(qAx(0,0,1,c*Math.PI/2+lean),DUP[want[i]]),w=Math.abs(qMul(e,qInv(last))[0]);if(w>bw){bw=w;best=e;}}
+    const fix=qMul(best,qInv(last));return d.P.map((p,n)=>{const w=clamp(n/flat,0,1),e=w*w*w*(w*(6*w-15)+10);return{x:p[0],y:p[1],z:p[2],q:n===N-1?best:qMul(qPart(fix,e),d.qs[n])};});});
+  return{T:end,f,hits};}
+// ---- Playing it
+const diceArea=()=>{const a=G.bArea||{x:10,y:158,w:W-20,h:H-414,ts:40};return{x:a.x,y:a.y+(WIDE.on?0:26),w:a.w,h:a.h-(WIDE.on?0:26)};}; // on a phone, clear of the message at the top
+const diceSize=()=>WIDE.on?Math.round(62*WIDE.z):clamp(Math.round(W*.135),46,58);
+function diceTray(now){if(DICE.tray&&!now&&G.time-DICE.trayT<.5)return DICE.tray;const r=$('dice').getBoundingClientRect();DICE.trayT=G.time;if(!r.width)return DICE.tray;
+  const s=Math.min(r.height*.74,r.width*.37);return DICE.tray={s,p:[0,1].map(k=>({x:r.left+r.width*(k?.75:.25),y:r.top+r.height*.5+s*.32,q:k?.16:-.2}))};}
+const diceReady=()=>G.scene==='board'&&!G.busy&&!!G.m&&!$('rollBtn').disabled&&$('card').classList.contains('hidden')&&$('menu').classList.contains('hidden');
+const restQ=(n,k,T)=>qMul(qAx(0,0,1,T.p[k].q),DUP[n]);
+// Puts both dice in the tray showing n (no movement)
+function diceRest(n,pal){const T=diceTray(true);DICE.key=null;DICE.st='rest';DICE.run=null;DICE.pal=pal;if(!T)return;DICE.d.forEach((d,k)=>Object.assign(d,{n:n[k],x:T.p[k].x,y:T.p[k].y,z:0,s:T.s,q:restQ(n[k],k,T)}));}
+/* The numbers are already decided. Show them, and resolve once they can be read. o: {v:{vx,vy} for a flick, riv: the rival rolling} */
+function diceShow(n,o){o=o||{};const riv=o.riv,mode=diceMode(),pal=dicePal(riv),T=diceTray(true);if(!riv)DICE.mine=n.slice();DICE.held=null;DICE.vol=riv?.4:.85;
+  if(mode==='off'||!T||(riv&&HUR>=RUSH)){diceRest(n,pal);diceRead(n,pal,riv,true);return Promise.resolve();}
+  if(DICE.st==='rest'||DICE.st==='home')diceRest(DICE.d.map(d=>d.n),pal);DICE.pal=pal;
+  const quick=!!riv||mode==='quick'||!o.v,s=diceSize(),A=diceArea(),L=dicePlan(n,DICE.d,quick?diceNudge(A):o.v,A,s,quick);
+  return new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(safe);DICE.d.forEach((d,k)=>{const e=L.f[k][L.f[k].length-1];Object.assign(d,{x:e.x,y:e.y,z:0,q:e.q,s,n:n[k]});});DICE.st='set';DICE.run=null;diceRead(n,pal,riv);res();};
+    const safe=setTimeout(fin,4000); // drawing stops while the page is hidden; the turn must never get stuck on it
+    DICE.st='run';DICE.run={L,t:0,h:0,s,s0:DICE.d[0].s,fin,rate:()=>riv?1.9*SPD*(HUR/RIVPACE):quick?(SPD>1?2:1.4):(SPD>1?1.25:1)};});}
+// A tap has no direction of its own: aim gently for the middle of the board
+function diceNudge(A){const d=DICE.d[0],r=diceRng(),a=Math.atan2(A.y+A.h*.5-d.y,A.x+A.w*.5-d.x)+(r()-.5)*.5,v=diceSize()*(7.5+r()*2.5);return{vx:Math.cos(a)*v,vy:Math.sin(a)*v};}
+// The moment they can be read: a flare on each die, a soft chime, the sum in large figures, and a few extra sparks for doubles (round the dice, never over the pips)
+function diceRead(n,pal,riv,still){const A=diceArea(),D=DICE.d,s=D[0].s,dbl=n[0]===n[1],T=DICE.tray;DICE.flare=still&&diceMode()==='off'?0:1;
+  if(!SND('gem_link',{v:riv?.22:.5,r:1.15,max:2}))tone(980,.12,'sine',.03);if(dbl)SND('gem_link',{v:riv?.18:.42,r:1.55,d:.13,max:2});
+  if(dbl&&DICE.flare){const r=diceRng();for(const d of D)for(let k=0;k<(riv?8:16);k++){const a=r()*6.283,v=s*(1.6+r()*3.4),T=.5+r()*.4;bfx({k:'star',x:d.x+Math.cos(a)*s*.6,y:d.y-s*.25+Math.sin(a)*s*.6,vx:Math.cos(a)*v,vy:Math.sin(a)*v-s*.5,c:k%3?pal.glow:'#FFFFFF',z:s*(.06+r()*.07),t:T,T});}} // on the board, so behind the dice and never over the pips
+  const el=$('dsum'),fs=WIDE.on?Math.round(34*WIDE.z*(riv?.8:1)):riv?23:30,h=fs*1.55;let x=(D[0].x+D[1].x)/2,y=Math.min(D[0].y,D[1].y)-s*1.12-h/2;
+  if(still&&T)y=Math.min(T.p[0].y,T.p[1].y)-T.s-h*.62;else if(y-h/2<A.y+(WIDE.on?-18:14))y=Math.max(D[0].y,D[1].y)+s*.62+h/2;
+  DICE.label={a:`${n[0]} + ${n[1]} = `,b:String(n[0]+n[1]),t:0,T:riv?.95:1.35};
+  el.innerHTML=`${DICE.label.a}<b>${DICE.label.b}</b>`;el.style.cssText=`--c:${pal.text};font-size:${fs}px;top:${Math.round(y)}px;left:0;`;el.className=(dbl?'dbl ':'')+(diceMode()==='off'?'still ':'');
+  const w=el.offsetWidth;el.style.left=clamp(x,w/2+8,W-w/2-8)+'px';void el.offsetWidth;el.classList.add('on');}
+// Hold them long enough to read, then send them back to the tray, clear of the tiles, before the piece sets off
+async function diceHome(hold,off){await sleep(hold);if(DICE.st!=='set')return;const T=diceTray(true);if(!T)return;DICE.st='home';DICE.t=0;DICE.from=DICE.d.map(d=>({x:d.x,y:d.y,s:d.s,q:d.q}));await sleep(off||110);}
+function diceFrame(){const now=performance.now(),dt=Math.min(.1,(now-(DICE.now||now))/1000);DICE.now=now;
+  const on=G.scene==='board'&&!!G.m&&!!G.p,sum=$('dsum');if(DICE.on!==on){DICE.on=on;$('dlay').classList.toggle('hidden',!on);DICE.tray=null;}
+  if(!on){if(DICE.label){DICE.label=null;sum.className='';}DICE.pal=null;if(DICE.st!=='run')DICE.st='rest';return;}
+  const T=diceTray();if(!T)return;const ready=diceReady(),D=DICE.d,R=DICE.run,calm=diceMode()==='off';
+  DICE.flare=Math.max(0,DICE.flare-dt*2.6);
+  if(!DICE.pal||(DICE.st==='rest'&&ready&&DICE.pal!==dicePal()))diceRest(DICE.mine,dicePal()); // your turn: back to your own dice and your last roll
+  if(DICE.st==='run'&&R){R.t+=dt*R.rate();const L=R.L,i=Math.min(R.t/DSTEP,L.f[0].length-1),n=Math.floor(i),u=i-n,g=Math.min(1,R.t/.16);
+    while(R.h<L.hits.length&&L.hits[R.h].t<=R.t){const v=L.hits[R.h++].v;if(!SND('dice_roll_single',{v:v*DICE.vol,r:1.32-v*.3,jit:.16,max:3,gap:40}))tone(700+300*v,.03,'square',.03*v);}
+    D.forEach((d,k)=>{const a=L.f[k][n],b=L.f[k][Math.min(n+1,L.f[k].length-1)];d.x=a.x+(b.x-a.x)*u;d.y=a.y+(b.y-a.y)*u;d.z=a.z+(b.z-a.z)*u;d.q=u<.02?a.q:qMix(a.q,b.q,u);d.s=R.s0+(R.s-R.s0)*g;});
+    if(R.t>=L.T)R.fin();}
+  else if(DICE.st==='home'){DICE.t=Math.min(1,DICE.t+dt*4.4*SPD*HUR);const e=DICE.t*DICE.t*(3-2*DICE.t);D.forEach((d,k)=>{const f=DICE.from[k],p=T.p[k];d.x=f.x+(p.x-f.x)*e;d.y=f.y+(p.y-f.y)*e;d.z=Math.sin(e*Math.PI)*T.s*.5;d.s=f.s+(T.s-f.s)*e;d.q=qMix(f.q,restQ(d.n,k,T),e);});if(DICE.t>=1)DICE.st='rest';}
+  else if(DICE.st==='held'&&DICE.held){const H0=DICE.held,f=Math.min(1,dt*24),s=diceSize();D.forEach((d,k)=>{const tx=H0.x+(k?1:-1)*s*.62,ty=H0.y+(k?.1:-.1)*s-H0.up,ox=d.x,oy=d.y;d.x+=(tx-d.x)*f;d.y+=(ty-d.y)*f;d.z+=(s*.5-d.z)*f;d.s+=(s-d.s)*Math.min(1,dt*12);
+      const mx=d.x-ox,my=d.y-oy,m=Math.hypot(mx,my);if(m>.2)d.q=qMul(qAx(-my,mx,0,Math.min(.35,m/s*.9)),d.q);});}
+  else if(DICE.st==='rest')D.forEach((d,k)=>{d.x=T.p[k].x;d.y=T.p[k].y;d.z=0;d.s=T.s;d.q=restQ(d.n,k,T);});
+  if(DICE.label){DICE.label.t+=dt*(calm?1:Math.max(1,SPD*HUR*.6));if(DICE.label.t>=DICE.label.T){DICE.label=null;sum.classList.remove('on');}}
+  // At rest only the glow changes, slowly: a dozen redraws a second is plenty, and none at all when nothing has changed
+  const idle=DICE.st==='rest',glow=idle?(ready?(calm?.5:.46+.3*Math.sin(G.time*2.3)):.16):.55,a=idle&&!ready&&!G.rivT?.82:1,C=Math.ceil(diceSize()*3.4),key=idle&&!DICE.flare?[Math.round(glow*24),a,DICE.pal.k,D[0].n,D[1].n,T.s,T.p[0].x,T.p[0].y,C,DPR].join('|'):'';
+  if(key&&key===DICE.key)return;DICE.key=key;
+  if(DICE.size!==C*DPR){DICE.size=C*DPR;for(const k of[0,1]){const c=$('dc'+k);c.width=c.height=Math.round(C*DPR);c.style.width=c.style.height=C+'px';DICE.d[k].x2=c.getContext('2d');}}
+  D.forEach((d,k)=>{const x=d.x2,mx=d.x,my=d.y-d.s*.3-d.z*DCAM.c*.7,L=Math.round((mx-C/2)*DPR)/DPR,Y=Math.round((my-C/2)*DPR)/DPR,c=$('dc'+k); // the canvas follows the die, on whole pixels so it stays sharp
+    x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,C,C);drawDie(x,d.x-L,d.y-Y,d.z,d.s,d.q,DICE.pal,{glow,flare:DICE.flare,a});c.style.transform=`translate3d(${L}px,${Y}px,0)`;const zi=d.y>=D[1-k].y?2:1;if(d.zi!==zi)c.style.zIndex=d.zi=zi;});}
+// ---- Hands on the dice. A drag that starts on them moves both, and lets go with the speed of the last tenth of a second. Uses the same one-finger drag as the deck screen.
+const DTAP=8,DDROP=150; // px before a press counts as a drag; px a second below which letting go near the tray puts the dice back
+function diceFlick(d,e){const now=e.timeStamp,P=d.tr.filter(p=>now-p.t<=100),a=P[0],b=P[P.length-1];if(!a||b.t-a.t<4)return{vx:0,vy:0};const dt=Math.max(16,now-a.t)/1000;return{vx:(b.x-a.x)/dt,vy:(b.y-a.y)/dt};}
+function diceBack(){DICE.held=null;if(DICE.st!=='held')return;DICE.d.forEach((d,k)=>d.n=DICE.mine[k]);DICE.st='home';DICE.t=0;DICE.from=DICE.d.map(d=>({x:d.x,y:d.y,s:d.s,q:d.q}));}
+$('dice').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;e.preventDefault();
+  if(!diceReady()){dragStart(e,{lift:()=>false,tap(){if(G.rivT)doRoll();},cancel(){}});return;} // rivals moving: a tap hurries them along, like the button
+  const up=e.pointerType==='mouse'?0:34,note=(d,ev)=>{d.tr.push({x:ev.clientX,y:ev.clientY,t:ev.timeStamp});if(d.tr.length>24)d.tr.shift();};
+  dragStart(e,{tr:[{x:e.clientX,y:e.clientY,t:e.timeStamp}],lift(dx,dy,ev){note(this,ev);return Math.hypot(dx,dy)>DTAP;},
+    start(ev){if(!diceReady()){this.dead=1;return;}DICE.st='held';DICE.held={x:ev.clientX,y:ev.clientY,up};SND('gem_socket',{v:.35,r:1.3});try{navigator.vibrate&&navigator.vibrate(8);}catch(x){}},
+    move(ev){note(this,ev);if(DICE.held){DICE.held.x=ev.clientX;DICE.held.y=ev.clientY;}},
+    drop(ev){if(this.dead||DICE.st!=='held')return;const v=diceFlick(this,ev),T=diceTray(),off=T?Math.hypot(ev.clientX-(T.p[0].x+T.p[1].x)/2,ev.clientY-T.p[0].y):0;
+      if(!diceReady()||(Math.hypot(v.vx,v.vy)<DDROP&&off<T.s*2.2)){diceBack();return;} // picked up and put back: nothing is rolled
+      if(!SET.flk){SET.flk=1;applySet();}doRoll(v);},
+    tap(){if(diceReady())doRoll();},cancel(){diceBack();}});});
+$('dice').addEventListener('click',e=>{if(!e.detail)doRoll();}); // Enter or Space on the focused dice (a finger or mouse is handled above)
 /* ---------------- 7c. COSMIC TAROT CARDS ---------------- */
 const CARD_TYPE={move:'move',pace:'move',fate:'fate',self:'fate',now:'now',buff:'buff',def:'def',hostile:'hostile','hostile-all':'hostile',trap:'trap',buck:'trap'};
 const tcol=id=>THEME.cardType[CARD_TYPE[CARDS[id].k]];
@@ -4104,6 +4281,7 @@ const DECK_GLYPH={trapper:'✶',speedster:'»',saboteur:'☠'};
 function bfx(f){G.bfx.push(f);if(G.bfx.length>120)G.bfx.shift();}
 function burst(x,y,c,n){for(let k=0;k<n;k++){const a=rf(0,6.283),v=rf(60,200);bfx({k:'p',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c,t:rf(.35,.6),T:.6});}bfx({k:'ring',x,y,r:40,c,t:.45,T:.45});}
 function drawBfx(dt){for(const f of G.bfx){f.t-=dt;const k=Math.max(0,f.t/f.T);
+    if(f.k==='star'){f.vy+=dt*260;f.vx*=1-dt*1.6;f.x+=f.vx*dt;f.y+=f.vy*dt;const z=f.z*(.5+k);ctx.globalAlpha=Math.min(1,k*1.6);ctx.fillStyle=f.c;ctx.beginPath();for(let i=0;i<8;i++){const r=i%2?z*.7:z*1.7,a=i*Math.PI/4;ctx.lineTo(f.x+Math.cos(a)*r,f.y+Math.sin(a)*r);}ctx.closePath();ctx.fill();ctx.globalAlpha=1;continue;} // sparks for doubles
   if(f.k==='ring'){ctx.save();ctx.globalAlpha=k*.8;ctx.strokeStyle=f.c;ctx.lineWidth=2;ctx.shadowColor=f.c;ctx.shadowBlur=8;ctx.beginPath();ctx.ellipse(f.x,f.y,f.r*(1.3-k*.8),f.r*(1.3-k*.8)*.55,0,0,6.3);ctx.stroke();ctx.restore();}
   else{f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=120*dt;ctx.save();ctx.globalAlpha=k;ctx.fillStyle=f.c;ctx.translate(f.x,f.y);ctx.rotate(f.x*.1);ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(2.5,0);ctx.lineTo(0,4);ctx.lineTo(-2.5,0);ctx.closePath();ctx.fill();ctx.restore();}}
   G.bfx=G.bfx.filter(f=>f.t>0);}
@@ -4112,6 +4290,7 @@ function drawBoard(dt){
   let top=158,bot=H-256,ax=10,aw=W-20,cap=60;if(WIDE.on){const z=WIDE.z;top=Math.round(96*z);bot=H-Math.round(30*z);ax=Math.round(350*z);aw=W-ax-Math.round(500*z);cap=140;}
   const ah=bot-top,ts=Math.max(10,Math.min(aw/b.cols,ah/b.rows,cap));
   const ox=ax+(aw-ts*b.cols)/2-b.minx*ts,oy=top+(ah-ts*b.rows)/2-b.miny*ts,pad=Math.max(1,ts*.07);
+  G.bArea=WIDE.on?{x:ax,y:top,w:aw,h:ah}:{x:4,y:top,w:W-8,h:ah}; // where the dice may tumble
   ctx.drawImage(boardBack(cur.biome),0,0,W,H);
   boardLive(b,m,ts,ox,oy,pad,cur.biome);
   { // pulse on your tile
@@ -4259,7 +4438,7 @@ function frame(t){
   if(G.scene==='battle'&&B){for(let i=0,n=TS*(B.ff||1);i<n&&B;i++)upBattle(dt);if(B)drawBattle();}
   else if(G.scene==='board'&&G.board&&G.m)drawBoard(dt);
   else drawTitle();
-  updHud();requestAnimationFrame(frame);
+  diceFrame();updHud();requestAnimationFrame(frame);
 }
 applySet();$('tver').textContent=GAME_VERSION;setScene('title');try{achSweep();}catch(e){}requestAnimationFrame(frame);
 splStart();
@@ -4391,7 +4570,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.26.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.27.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}

@@ -27,6 +27,13 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.27.0 · 31 December 2026
+- **Crystal dice you can throw.** Two faceted crystal dice replace the old dice display. Drag them and flick them onto the board: they tumble, bounce off each other and the edges, and settle on your roll.
+- Tap the dice, press ROLL or use the roll key for a quick tumble.
+- **The throw never changes the numbers.** They are picked fairly the moment you let go, and the tumble is just the show.
+- The total appears in large figures before your piece moves, and doubles sparkle. Rivals roll quick dice in their own colours.
+- **Settings › Dice rolls:** Full tumble, Quick or Off. Devices set to reduce motion start with Off.
+
 ### 1.26.0 · 28 December 2026
 - **Crystal Circuit for Windows and Mac**, from the [download page](https://kralnugames.com/crystal-circuit/download.html) (More › Get the app). The same game in its own window, playing offline from the first launch and updating itself. Windows 10 and 11 (64-bit); one Mac download for Apple silicon and Intel, macOS 13 (Ventura) or newer.
 - The game isn't registered with Microsoft or Apple, so both will warn you the first time you open it. The download page shows what you'll see and what to do.
