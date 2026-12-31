@@ -1369,12 +1369,12 @@ function lapBonus(i){if(G.m.kb)return;const s=G.m.story;if(s){if(i===0)s.laps++;
 async function rollDice(v){const n=[rnd(1,6),rnd(1,6)];await diceShow(n,{v});return n;}
 async function doRoll(v){
   if(G.rivT&&G.scene==='board'){HUR=RUSH;$('rollBtn').textContent='SPEEDING UP';return;} // rivals' turn: hurry them along
-  if(G.busy||G.scene!=='board')return;G.busy=true;$('rollBtn').disabled=true;const m=G.m,ps=m.ps;turnKey('me');if(!G.doubles)m.d0=m.dist; // d0 = distance before this turn's move (what a lost duel gives up)
+  if(G.busy||G.scene!=='board')return;G.busy=true;$('rollBtn').disabled=true;$('toast').style.opacity=0;const m=G.m,ps=m.ps;turnKey('me');if(!G.doubles)m.d0=m.dist; // d0 = distance before this turn's move (what a lost duel gives up)
   let[a,b]=await rollDice(v);G.doubles=a===b;let steps=a+b,dir=1;const notes=[],warp=ps.warp;
   if(ps.warp){steps=toShop(m.pos);notes.push('Warp to the Merchant');}
   else{if(ps.mod)notes.push(`${ps.mod>0?'+':''}${ps.mod}`);if(ps.slow)notes.push(`slowed -${ps.slow}`);steps=Math.max(1,steps+ps.mod-ps.slow);if(ps.rev){dir=-1;notes.push('REVERSED');}}
   ps.mod=0;ps.slow=0;ps.rev=false;ps.warp=false;
-  toast(`${a} + ${b} = ${a+b}${notes.length?` (${notes.join(', ')}) - moving ${steps}`:''}${G.doubles?' - doubles, roll again':''}`);
+  if(notes.length)toast(`${notes.join(', ')} - moving ${steps}`); // the total itself is by the dice; this is only for what a card changed
   await diceHome({full:v?430:240,quick:240,off:340}[diceMode()],v?160:110);await moveTok(0,steps,dir,140,warp);await sleep(200);
   const tile=G.board.tiles[m.pos],am=takeAmbush('me');
   if(am){const T=TIERS[firstCap('hard')];await card('Ambush!',`<p>A hidden Ambush springs on you! A ${T.n} fight.</p>`,[['Fight!','ok','gold']]);await playerFight({n:'Ambush',comp:pick(T.comps),off:T.off,drops:T.key,c:T.c},tile,1);}
@@ -1506,7 +1506,7 @@ async function aiTurn(r){
     if(ps.warp){steps=toShop(r.pos);note=' - WARP';}
     else{if(ps.mod>0)note+=` +${ps.mod}`;if(ps.slow)note+=` (slowed -${ps.slow})`;steps=Math.max(1,steps+ps.mod-ps.slow);if(ps.rev){dir=-1;note+=' - REVERSED';}}
     ps.mod=0;ps.slow=0;ps.rev=false;ps.warp=false;
-    toast(`${r.n} rolls ${a+b}${note}${again?' - doubles':''}`);if(again)rivSay(k,'doubles');await diceHome(240);
+    if(note)toast(`${r.n}: ${note.replace(/^ -? ?/,'')} - moving ${steps}`);if(again)rivSay(k,'doubles');await diceHome(240);
     await moveTok(i,steps,dir,85,warp);await sleep(150);
     const msg=await aiLand(r,k);toast(msg);wipeCheck();grudgeCheck();standCheck();await sleep(SAY&&SAY.i===i?2400:1400);
     if(r.sent){r.sent=false;again=false;}

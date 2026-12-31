@@ -77,14 +77,19 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
   }
 
   console.log('Full, Quick and Off');
-  const roll = (p, go) => p.evaluate(async src => { const t0 = performance.now(), d0 = G.m.dist; let t1 = 0, tumbled = false, moved = 0, total = false; eval('(' + src + ')')();
-    await new Promise(res => { const w = setInterval(() => { if (DICE.st === 'run') tumbled = true; if (DICE.label && !t1) { t1 = performance.now(); total = G.m.dist === d0; } if (G.m.dist !== d0) { moved = performance.now(); clearInterval(w); res(); } }, 4); });
-    return { read: Math.round(t1 - t0), move: Math.round(moved - t1), tumbled, total, up: DICE.d.map(d => d.n), n: DICE.mine, toast: $('toast').textContent }; }, go.toString());
+  const roll = (p, go) => p.evaluate(async src => { const t0 = performance.now(), d0 = G.m.dist; let t1 = 0, tumbled = false, moved = 0, total = false, sum = ''; eval('(' + src + ')')();
+    await new Promise(res => { const w = setInterval(() => { if (DICE.st === 'run') tumbled = true; if (DICE.label && !t1) { t1 = performance.now(); total = G.m.dist === d0; sum = $('dsum').textContent; } if (G.m.dist !== d0) { moved = performance.now(); clearInterval(w); res(); } }, 4); });
+    return { read: Math.round(t1 - t0), move: Math.round(moved - t1), tumbled, total, up: DICE.d.map(d => d.n), n: DICE.mine, sum, msg: +$('toast').style.opacity ? $('toast').textContent : '' }; }, go.toString());
   for (const [name, set, dev, go, want] of [['Full, flick', { dice: 'full' }, PHONE, () => throwDice(-200, -2000), { tumble: true, max: 2600 }], ['Full, tap', { dice: 'full' }, PHONE, () => tapDice(), { tumble: true, max: 750 }], ['Full, mouse on a desktop', { dice: 'full' }, DESK, () => throwDice(-1800, -900, 'mouse'), { tumble: true, max: 2600 }], ['Full, big screen', { dice: 'full' }, BIG, () => throwDice(-1800, -900, 'mouse'), { tumble: true, max: 2600 }], ['Full, small phone', { dice: 'full' }, SMALL, () => throwDice(0, -1800), { tumble: true, max: 2600 }],
     ['Quick, flick', { dice: 'quick' }, PHONE, () => throwDice(-200, -2000), { tumble: true, max: 900 }], ['Off, tap', { dice: 'off' }, PHONE, () => tapDice(), { tumble: false, max: 80 }], ['Off, flick', { dice: 'off' }, PHONE, () => throwDice(0, -1500), { tumble: false, max: 250 }], ['muted', { dice: 'full', sound: false }, PHONE, () => throwDice(0, -1500), { tumble: true, max: 2600 }], ['old settings, no dice choice', {}, PHONE, () => throwDice(0, -1500), { tumble: true, max: 2600 }]]) {
-    const p = await open(dev, set), r = await roll(p, go); ok(r.tumbled === want.tumble && r.read <= want.max && r.total && r.move >= 250 && r.up.join() === r.n.join() && r.toast.startsWith(`${r.n[0]} + ${r.n[1]} = ${r.n[0] + r.n[1]}`) && !p.errs.length, `${name}: ${want.tumble ? 'tumbles' : 'no tumble'}, readable after ${r.read} ms, piece moves ${r.move} ms later, "${r.toast}" ${p.errs.join()}`); await p.close(); }
+    const p = await open(dev, set), r = await roll(p, go); ok(r.tumbled === want.tumble && r.read <= want.max && r.total && r.move >= 250 && r.up.join() === r.n.join() && r.sum === `${r.n[0]} + ${r.n[1]} = ${r.n[0] + r.n[1]}` && !r.msg && !p.errs.length, `${name}: ${want.tumble ? 'tumbles' : 'no tumble'}, readable after ${r.read} ms, piece moves ${r.move} ms later, "${r.sum}" by the dice only${r.msg ? ' BUT ALSO ' + r.msg : ''} ${p.errs.join()}`); await p.close(); }
   { const p = await open(PHONE, {}, { reducedMotion: 'reduce' }); ok(await p.evaluate(() => diceMode()) === 'off', 'a device that asks for less motion starts with Off'); await p.evaluate(() => ACT.setTog('dice')); ok(await p.evaluate(() => diceMode() === 'full' && JSON.parse(localStorage.getItem('cc-settings')).dice === 'full'), 'but the player can still choose Full, and it is remembered');
     const seq = await p.evaluate(() => [1, 2, 3].map(() => { ACT.setTog('dice'); return diceMode(); }).join()); ok(seq === 'quick,off,full', `the setting goes round ${seq}`); await p.close(); }
+
+  { // the message at the top is only for what a card changed
+    const p = await open(PHONE, { dice: 'off' }); const r = await p.evaluate(async () => { G.m.ps.mod = 3; tapDice(); await new Promise(r => setTimeout(r, 120)); const mine = $('toast').textContent, n = DICE.mine[0] + DICE.mine[1] + 3; await new Promise(r => setTimeout(r, 200)); return { mine, n }; });
+    ok(r.mine === `+3 - moving ${r.n}`, `a card that changes the move is still explained: "${r.mine}"`); await p.close();
+  }
 
   console.log('hands off when it should be');
   {
