@@ -200,6 +200,7 @@ jobs:
           npm ci
           npm run dist:linux
           node ../../tests/dice.cjs   # the dice are fair, land on the roll, and work in every mode
+          node ../../tests/chat.cjs   # board news fades by itself, and the log keeps it all
           ls -la dist
 
       - name: Prepare a test desktop (like Ubuntu 24.04 / Pop!_OS 24.04, user namespaces restricted)
