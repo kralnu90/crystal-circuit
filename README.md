@@ -27,6 +27,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.30.1 · 1 January 2027
+- Fixed: in boss fights on a computer, the boss's health bar no longer covers yours. They sit side by side.
+- Fixed: practice fights on a computer show your hero's face on the fight card, for all six classes.
+- The class portraits in the Colosseum are sharp on big screens.
+
 ### 1.30.0 · 1 January 2027
 - **Draw your own board.** Custom boards are drawn on a grid, not typed: drag with a finger or the mouse, tap, or use the arrow keys. Go back along the path to rub it out; Undo and Clear are always there.
 - **Three grids:** Cosy (12 × 12), Grand (20 × 20) and Ridiculous (32 × 32). Switching keeps your drawing if it fits.

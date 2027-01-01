@@ -205,6 +205,7 @@ jobs:
           node ../../tests/panels.cjs # every panel is readable and whole, and the shop charges what it always did
           node ../../tests/tidy.cjs   # the goal is logged once, every card can be read, and every screen fills its space
           node ../../tests/draw.cjs   # a board can be drawn by finger, mouse or keys, and what you draw is what you play
+          node ../../tests/pc.cjs     # on a computer, the boss's bar never covers yours and faces are sharp and whole
           ls -la dist
 
       - name: Prepare a test desktop (like Ubuntu 24.04 / Pop!_OS 24.04, user namespaces restricted)
