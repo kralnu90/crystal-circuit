@@ -1,0 +1,65 @@
+# One-off: makes the signed APK that Google's Android Developer Console asks for, to prove who owns the app.
+# It is the normal Android app plus one small file, adi-registration.properties. It is never published as a release.
+name: Google ownership file
+
+on:
+  push:
+    branches: [claude/project-thread-4u4oho]
+    paths: [.github/workflows/google-ownership.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/android/package-lock.json
+
+      - name: Copy the game and the snippet into the Android project
+        working-directory: apps/android
+        run: |
+          npm ci
+          npm run sync
+          printf '%s' 'DYM37V7EFOZLCAAAAAAAAAAAAA' > android/app/src/main/assets/adi-registration.properties
+
+      - name: Build the signed APK
+        working-directory: apps/android/android
+        env:
+          CC_KEYSTORE_BASE64: ${{ secrets.CC_KEYSTORE_BASE64 }}
+          CC_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          CC_KEYSTORE_PASSWORD: ${{ secrets.CC_KEYSTORE_PASSWORD }}
+          CC_KEY_ALIAS: ${{ secrets.CC_KEY_ALIAS }}
+        run: |
+          test -n "$CC_KEYSTORE_BASE64" || { echo '::error::No signing key secret'; exit 1; }
+          trap 'rm -f "$CC_KEYSTORE_FILE"' EXIT
+          echo "$CC_KEYSTORE_BASE64" | base64 -d > "$CC_KEYSTORE_FILE"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Check the signature, the name and the snippet
+        run: |
+          mkdir dist
+          APK=dist/crystal-circuit-google-ownership.apk
+          cp apps/android/android/app/build/outputs/apk/release/app-release.apk "$APK"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "$BT"apksigner verify --print-certs "$APK" | tee certs.txt
+          grep -q c86c48d05a8a239ac3fd00cfa50438e78fe3ac83ef2afd9c1e4c1e89e00706b5 certs.txt
+          "$BT"aapt2 dump badging "$APK" | grep "^package: name='com.kralnugames.crystalcircuit'"
+          test "$(unzip -p "$APK" assets/adi-registration.properties)" = 'DYM37V7EFOZLCAAAAAAAAAAAAA'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-ownership
+          path: dist/*.apk
+          retention-days: 3
