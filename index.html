@@ -347,8 +347,13 @@ html.wide #fdl{font-size:calc(17px*var(--uz));max-width:calc(420px*var(--uz))}ht
 .eqi .gi{width:52px;height:52px}.eqi>span:nth-child(2){flex:1;min-width:0}.eqi small{display:block;font-weight:400;font-size:11.5px;opacity:.85;line-height:1.35}.eqi.pv{border-color:#8dffb0;background:rgba(141,255,176,.1)}.eqi.worn{border-color:#FFC93D}.eqi>em{font-style:normal;font-size:11px;color:#FFC93D;flex:none}.eqi.lk{opacity:.6}
 /* enhance: the aether sky */
 .enT{display:flex;gap:8px;padding:0 12px 8px;flex:none}.enT button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 6px;min-height:44px;font-size:12.5px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25)}.enT .gi{width:34px;height:34px}.enT button.on{border-color:#FFC93D;background:rgba(255,201,61,.14)}
-#sky{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;background:radial-gradient(60% 40% at 25% 15%,rgba(107,47,214,.5),transparent),radial-gradient(70% 40% at 85% 80%,rgba(31,181,201,.3),transparent),radial-gradient(50% 30% at 50% 46%,rgba(80,90,220,.35),transparent),#04051a}
-#sky canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;background:#020310}
+#sky canvas,#sky .gg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky .sd,#sky .sf{inset:-2%;width:104%;height:104%;animation:skd 90s ease-in-out infinite alternate}#sky .sf{animation:skd2 70s ease-in-out infinite alternate}@keyframes skd{from{transform:translate(-.6%,.5%)}to{transform:translate(.6%,-.5%)}}@keyframes skd2{from{transform:translate(1.5%,-.9%)}to{transform:translate(-1.5%,.9%)}}
+#sky .gg{inset:auto;transform:rotate(-16deg) scaleY(.6)}#sky .gg canvas{animation:skr 260s linear infinite}@keyframes skr{to{transform:rotate(-360deg)}}#sky.q1 .sd,#sky.q1 .sf,#sky.q1 .gg canvas{animation:none}
+#sky .pool{position:absolute;pointer-events:none;background:radial-gradient(closest-side,rgba(190,215,255,.5),rgba(120,150,255,.2) 50%,transparent)}
+#sky .it .gi{filter:drop-shadow(0 0 1px #e6f0ff) drop-shadow(0 0 2px #a9c4ff) drop-shadow(0 0 12px rgba(120,150,255,.55))}
+.far{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;font:500 13px/1.1 var(--ui);color:#a9b2dc;text-shadow:0 1px 3px #000,0 0 6px #020310;white-space:nowrap}.far i{width:5px;height:5px;border-radius:50%;background:#cdd6ff;box-shadow:0 0 6px #aab6f5;opacity:.6}
 #sky .it{position:absolute;pointer-events:none;animation:flo 6s ease-in-out infinite}#sky .it .gi{width:100%;height:100%}@keyframes flo{50%{transform:translateY(-6px)}}
 .sk,.st{position:absolute;padding:0;border:none;background:none;touch-action:none;-webkit-touch-callout:none}
 .sk{width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#26307a,#0a0c30 75%);border:2.5px solid #aab6f5;box-shadow:0 0 10px #0008,inset 0 0 10px #000a;transition:transform .12s}
@@ -358,7 +363,7 @@ html.wide #fdl{font-size:calc(17px*var(--uz));max-width:calc(420px*var(--uz))}ht
 .st{width:72px;height:66px;margin:-33px 0 0 -36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:3}
 .st .dr{display:flex;flex-direction:column;align-items:center;gap:1px;animation:drf var(--d) ease-in-out infinite alternate}.st .sv{animation:twk 2.6s ease-in-out infinite;animation-delay:var(--dl)}
 .st .nm{font:600 11.5px/1.1 Signika,system-ui,sans-serif;text-shadow:0 1px 3px #000}.st.drag{z-index:30}.st.drag .dr,.st.drag .sv{animation:none}.st.drag .sv{width:46px;height:46px}.st.drag .nm{visibility:hidden}.sk.ghosted .sv{opacity:.15}
-@keyframes drf{from{transform:translate(-3px,2px)}to{transform:translate(3px,-3px)}}@keyframes twk{50%{opacity:.72;transform:scale(.9)}}
+@keyframes drf{from{transform:translate(-3px,2px)}to{transform:translate(3px,-3px)}}@keyframes twk{50%{transform:scale(.86)}}
 #enI{flex:none;min-height:92px;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12.5px;line-height:1.35;background:rgba(5,6,26,.7);border-top:1px solid rgba(255,255,255,.14)}#enI div{flex:1}#enI b{font-size:14px}#enI button{flex:none;min-height:44px}#enI small{opacity:.8}
 @media (prefers-reduced-motion:reduce){.st .dr,.st .sv,#sky .it,.shk{animation:none}}
 /* ---- 1.16.2: menu polish (readable panels, empty states, one look everywhere) ---- */
@@ -535,11 +540,13 @@ html.wide #tbox .kmap{grid-template-columns:1fr 1fr;column-gap:28px}html.wide #t
 .st .cmp i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;background:radial-gradient(circle,#fff 0 28%,var(--c) 48%,transparent 72%);box-shadow:0 0 7px var(--c);animation:twk 2.2s ease-in-out infinite;animation-delay:calc(var(--k)*-.45s)}
 .st .cmp i.in{animation:cwin .7s cubic-bezier(.3,1.6,.5,1) both,twk 2.2s ease-in-out .7s infinite}@keyframes cwin{0%{transform:scale(0);opacity:0}55%{transform:scale(2.2);opacity:1;box-shadow:0 0 18px #fff}100%{transform:scale(1)}}
 .st .cmp i.out{animation:cwout .6s ease-in forwards}@keyframes cwout{0%{transform:scale(1.4);opacity:1;box-shadow:0 0 14px #fff}100%{transform:scale(0);opacity:0}}
-.st .nb{position:absolute;left:50%;top:17px;width:112px;height:84px;margin:-42px 0 0 -56px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 60%,transparent),color-mix(in srgb,var(--c) 24%,transparent) 62%,transparent);filter:blur(3px);pointer-events:none;animation:twk 4s ease-in-out infinite}
+.sk .rr{position:absolute;inset:-15%;width:130%;height:130%;pointer-events:none;animation:skr 48s linear infinite;opacity:.85}.sk .cr{position:relative;width:82%;height:82%;filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 12px var(--c))}.sk .cl{animation:crl 4.5s ease-in-out infinite}@keyframes crl{50%{opacity:.55}}
+.sk.full{background:radial-gradient(circle,color-mix(in srgb,var(--c) 42%,#0a0c30),#070922 72%);border-width:1.5px;box-shadow:0 0 22px 2px color-mix(in srgb,var(--c) 75%,transparent),inset 0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}.sk .nm{top:calc(100% + 5px)!important;z-index:2}
+.st .dr .sv{filter:drop-shadow(0 0 4px var(--c));width:30px;height:30px}.st .nm,.sk .nm{padding:1px 7px;border-radius:9px;background:rgba(3,4,20,.42);box-shadow:0 0 8px 3px rgba(3,4,20,.42)}.st .nm{position:relative;z-index:1;margin-top:4px}.sk.up .nm{top:auto!important;bottom:calc(100% + 5px)}
 .st .xn{display:block;font:700 10.5px/1.1 Signika,system-ui,sans-serif;color:var(--c);text-shadow:0 1px 3px #000;opacity:.95}
 #enI .cpy{opacity:.85}
-.st.drag .cmp,.st.drag .nb,.st.drag .xn{display:none}
-@media (prefers-reduced-motion:reduce){.st .cmp i,.st .nb{animation:none}}
+.st.drag .cmp,.st.drag .xn{display:none}
+@media (prefers-reduced-motion:reduce){.st .cmp i,#sky .sd,#sky .sf,#sky .gg canvas,.sk .rr,.sk .cl{animation:none}}
 .parch .sig{display:block;text-align:right;margin-top:6px;font-weight:700;font-style:italic}
 #cardIn .beat{font-style:italic;opacity:.92}
 #cardIn .how{font-size:13px;text-align:left;line-height:1.45;background:rgba(111,211,255,.08);border:1px solid rgba(111,211,255,.32);border-radius:10px;padding:8px 10px;margin:8px 0}
@@ -986,7 +993,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.30.1';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.30.2';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -3017,7 +3024,7 @@ const enArr=w=>w==='w'?G.p.ws:G.p.as;
 function linkTxt(w){const f=linkFx(w),t=[];if(f.el)t.push(`Strikes deal <b style="color:${EL[f.el].c}">${EL[f.el].n}</b> damage`);f.res.forEach(r=>t.push(`Halves <b style="color:${EL[r].c}">${EL[r].n}</b> damage taken`));f.spread.forEach(x=>t.push(`${GEMS[x].n} is spread`));return t.join(' · ');}
 function skyMount(){const p=G.p,w=EN.w,id=w==='w'?p.weapon:p.armour;
   $('menuIn').querySelector('.mbody').innerHTML=`<div class="enT"><button class="${w==='w'?'on':''}" data-act="enW" data-arg="w">${gearIco('weapon',p.weapon)}${wName(p.weapon)}</button><button class="${w==='a'?'on':''}" data-act="enW" data-arg="a">${gearIco('armour',p.armour)}${ARMOUR[p.armour].n}</button></div>
-  <div id="sky"><canvas></canvas><div class="it">${gearIco(w==='w'?'weapon':'armour',id)}</div><div id="skyO"></div></div><div id="enB"><div id="enI"></div><div id="enR"></div><div class="enF"><button class="sm" data-act="tab" data-arg="equip">${ic('shield')}Change gear</button></div></div>`;
+  <div id="sky"><canvas class="sl"></canvas><div class="pool"></div><div class="it">${gearIco(w==='w'?'weapon':'armour',id)}</div><div id="skyO"></div></div><div id="enB"><div id="enI"></div><div id="enR"></div><div class="enF"><button class="sm" data-act="tab" data-arg="equip">${ic('shield')}Change gear</button></div></div>`;
   $('enR').addEventListener('click',e=>{const b=e.target.closest('button');if(b)enTapSock(+b.dataset.i);});enRoom();
   const sky=$('sky'),W=sky.clientWidth,H=sky.clientHeight,L=layoutOf(w,id),n=L.reduce((a,b)=>a+b,0);
   const band=clamp((H-300)/2,62,120),top=band,R=clamp(Math.min((H-band*2-54)/2,W/2-44),62,172),cx=W/2,cy=top+R+16,sz=R<84?46:54;
@@ -3026,19 +3033,22 @@ function skyMount(){const p=G.p,w=EN.w,id=w==='w'?p.weapon:p.armour;
   const prs=[];let i=0;for(const g of L){if(g===2)prs.push([i,i+1]);i+=g;}
   // each gem has its own place in the sky, above or below the piece
   const ks=Object.keys(GEMS),up=5,yb=cy+R+sz/2+20,bh=Math.max(54,H-yb),home={};ks.forEach((g,j)=>{const U=j<up,m=U?j:j-up,odd=m%2;home[g]=[clamp(W*(m+.5)/5,38,W-38),U?clamp((odd?.72:.32)*top,34,top-8):clamp(yb+(odd?.66:.3)*bh,yb+18,H-34)];});
-  const it=sky.querySelector('.it'),iw=Math.min(R*1.5,258);it.style.cssText=`left:${cx-iw/2}px;top:${cy-iw/2}px;width:${iw}px;height:${iw}px`;
-  if(SKY)SKY.dead=true;SKY={W,H,cx,cy,R,sz,so,prs,home,n,parts:[],trail:[],cv:sky.querySelector('canvas')};
-  {const P=G.p,own={};for(const g of new Set(P.gems))own[g]=gemN(P,g);const seen=P.gemSeen&&typeof P.gemSeen==='object'?P.gemSeen:own;SKY.fc={};for(const g in own)SKY.fc[g]=Math.max(0,gemFree(P,g)-Math.max(0,own[g]-(seen[g]||0)));P.gemSeen=own;if(!G.gs)save();}
+  const it=sky.querySelector('.it'),iw=Math.min(R*1.5,258);it.style.cssText=`left:${cx-iw/2}px;top:${cy-iw/2}px;width:${iw}px;height:${iw}px`;sky.querySelector('.pool').style.cssText=`left:${cx-iw*.55}px;top:${cy+iw*.3}px;width:${iw*1.1}px;height:${iw*.34}px`;
+  if(SKY)SKY.dead=true;SKY={W,H,cx,cy,R,sz,so,prs,home,n,parts:[],trail:[],pulse:[],dirty:1,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,FR:clamp(Math.min(W*.2,H*.25),62,170),cv:sky.querySelector('.sl')};
+  SKY.at={};ks.forEach(g=>{const[a,b]=home[g];SKY.at[g]=[clamp(a,SKY.FR*.8,W-SKY.FR*.8),clamp(b-4,SKY.FR*.72,H-SKY.FR*.72)];});let was=null;
+  {const P=G.p,own={};for(const g of new Set(P.gems))own[g]=gemN(P,g);const seen=P.gemSeen&&typeof P.gemSeen==='object'?P.gemSeen:own;SKY.fc={};for(const g in own)SKY.fc[g]=Math.max(0,gemFree(P,g)-Math.max(0,own[g]-(seen[g]||0)));P.gemSeen=own;
+    if(!G.gs){const b=P.skyBorn||{};was={};for(const g in own)if(b[g])was[g]=Math.min(own[g],seen[g]||own[g]);P.skyBorn=Object.fromEntries(Object.keys(own).map(g=>[g,1]));save();}} // skyBorn: gem types whose birth has been shown, once each
   sky.addEventListener('pointerdown',skyDown);sky.addEventListener('click',e=>{if(e.detail===0){const q=e.target.closest('.st,.sk');if(q)q.dataset.g&&q.classList.contains('st')?enTapStar(q.dataset.g):enTapSock(+q.dataset.i);}});
-  skyDraw();skyLoop(SKY);}
+  sky.addEventListener('pointerdown',()=>skBirthEnd(s0),true);const s0=SKY;skyDraw();skySet(SKY,was);skyLoop(SKY);}
 function skyDraw(fly){const p=G.p,s=SKY,arr=enArr(EN.w),used=new Set(p.ws.concat(p.as).filter(Boolean)),sel=EN.sel,hp=g=>{const[x,y]=s.home[g];return gemFree(p,g)>1?[clamp(x,58,s.W-58),clamp(y,48,s.H-48)]:[x,y];}; // a cluster sits a little further in from the edge so its companions fit
-  $('skyO').innerHTML=s.so.map(([x,y],i)=>{const g=arr[i];return `<button class="sk${g?' full':''}${sel&&sel.i===i?' sel':''}${sel&&sel.g&&!g?' can':''}" data-i="${i}" ${g?`data-g="${g}"`:''} aria-label="${g?GEMS[g].n:'Empty socket'}" style="left:${x}px;top:${y}px;--sz:${s.sz}px;--c:${g?gemCol(g):'#aab6f5'}">${g?starSVG(g)+`<span class="nm">${GEMS[g].n}</span>`:''}</button>`;}).join('')
-   +[...new Set(p.gems)].filter(g=>gemFree(p,g)>0).map((g,i)=>{const f=gemFree(p,g);return `<button class="st${sel&&sel.g===g?' sel':''}${f>6?' neb':''}" data-g="${g}" data-n="${f}" aria-label="${GEMS[g].n}${f>1?', '+f+' copies':''}" style="left:${hp(g)[0]}px;top:${hp(g)[1]}px;--c:${gemCol(g)};--d:${4+i%3}s;--dl:${-i*.5}s"><span class="dr">${f>6?'<i class="nb"></i>':''}<span class="cmp">${CLUS.slice(0,Math.min(f,6)-1).map(([x,y,z],k)=>`<i style="left:${x}px;top:${y}px;--z:${z}px;--k:${k}"></i>`).join('')}</span>${starSVG(g)}<span class="nm">${GEMS[g].n}${f>1?`<small class="xn">×${f}</small>`:''}</span></span></button>`;}).join('');
+  $('skyO').innerHTML=s.so.map(([x,y],i)=>{const g=arr[i],hit=[...new Set(p.gems)].some(q=>gemFree(p,q)>0&&Math.abs(hp(q)[0]-x)<42&&Math.abs(hp(q)[1]-8-(y+s.sz/2+13))<33);return `<button class="sk${g?' full':''}${hit?' up':''}${sel&&sel.i===i?' sel':''}${sel&&sel.g&&!g?' can':''}" data-i="${i}" ${g?`data-g="${g}"`:''} aria-label="${g?GEMS[g].n:'Empty socket'}" style="left:${x}px;top:${y}px;--sz:${s.sz}px;--c:${g?gemCol(g):'#aab6f5'}">${g?runeRing+crystalSVG(g)+`<span class="nm">${GEMS[g].n}</span>`:''}</button>`;}).join('')
+   +Object.keys(GEMS).filter(g=>!p.gems.includes(g)).map(g=>`<span class="far" style="left:${s.home[g][0]}px;top:${s.home[g][1]}px"><i></i>${GEMS[g].n}</span>`).join('') // not found yet: a faint star, far off, with its name
+   +[...new Set(p.gems)].filter(g=>gemFree(p,g)>0).map((g,i)=>{const f=gemFree(p,g);return `<button class="st${sel&&sel.g===g?' sel':''}" data-g="${g}" data-n="${f}" aria-label="${GEMS[g].n}${f>1?', '+f+' copies':''}" style="left:${hp(g)[0]}px;top:${hp(g)[1]}px;--c:${gemCol(g)};--d:${4+i%3}s;--dl:${-i*.5}s"><span class="dr"><span class="cmp">${CLUS.slice(0,Math.min(f,6)-1).map(([x,y,z],k)=>`<i style="left:${x}px;top:${y}px;--z:${z}px;--k:${k}"></i>`).join('')}</span>${starSVG(g)}<span class="nm">${GEMS[g].n}${f>1?`<small class="xn">×${f}</small>`:''}</span></span></button>`;}).join('');
   skyWink();
   if(fly)for(const g in fly){const el=$('skyO').querySelector(`.st[data-g="${g}"]`);if(el&&el.animate)el.animate([{transform:`translate(${fly[g][0]-hp(g)[0]}px,${fly[g][1]-hp(g)[1]}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'});}
-  const ws=linkFx(EN.w);s.live=s.prs.map(([a,b])=>{const x=partner([arr[a],arr[b]],'support');return !!(x&&x[1]&&GEMS[x[1]].kind==='spell'&&(x[0]==='spread'||GEMS[x[1]].el));});enInfo();}
-// companion stars round the main one (px from its centre, size): one per spare copy, up to five, then a nebula
-const CLUS=[[-25,-14,9],[24,-17,8],[27,10,7],[-23,13,7],[1,-29,6]];
+  const l0=s.live;s.dirty=1;s.live=s.prs.map(([a,b])=>{const x=partner([arr[a],arr[b]],'support');return !!(x&&x[1]&&GEMS[x[1]].kind==='spell'&&(x[0]==='spread'||GEMS[x[1]].el));});if(l0)s.live.forEach((on,k)=>{if(on&&!l0[k])s.pulse[k]=1;});enInfo();}
+// companion stars round the main one (px from its centre, size): one per spare copy, up to five; the sky behind shows the rest
+const CLUS=[[-22,-11,6],[21,-14,5],[24,7,5],[-20,9,5],[1,-24,4]];
 // A copy leaving the cluster winks out where its companion was; a copy arriving winks in. SKY.fc = free copies last drawn.
 function skyWink(){const s=SKY,p=G.p;if(!s)return;const now={};for(const g of new Set(p.gems))now[g]=gemFree(p,g);const was=s.fc||now;
   for(const g in now){const a=was[g]||0,b=now[g],el=$('skyO').querySelector(`.st[data-g="${g}"] .cmp`);
@@ -3071,19 +3081,127 @@ function skyDown(e){const t=e.target.closest('.st,.sk'),sky=$('sky');if(!t){if(E
   dragStart(e,{lift:(dx,dy)=>!!g&&Math.hypot(dx,dy)>7,tap(){star?enTapStar(g):enTapSock(i);},holdMs:380,
     hold(d){if(!g)return;d.held=true;EN.sel=star?{g}:{i};$('skyO').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');enInfo();}, // press and hold: just tells you what it is
     start(){EN.sel=star?{g}:{i};enInfo();if(!star){t.classList.add('ghosted');el=document.createElement('div');el.className='st';el.style.cssText=`--c:${gemCol(g)}`;el.innerHTML=`<span class="dr">${starSVG(g)}</span>`;$('skyO').appendChild(el);}el.classList.add('drag');SKY.drag=gemCol(g);SND('gem_fill_up',{v:.35});try{navigator.vibrate&&navigator.vibrate(8);}catch(x){}},
-    move(ev){const q=pos(ev);el.style.left=q[0]+'px';el.style.top=(q[1]-14)+'px';SKY.trail.push({x:q[0],y:q[1]-14,t:1,c:gemCol(g)});const j=near(q);if(j!==hot){hot=j;sky.querySelectorAll('.sk').forEach((x,k)=>x.classList.toggle('hot',k===j));}},
+    move(ev){const q=pos(ev);el.style.left=q[0]+'px';el.style.top=(q[1]-14)+'px';if(!SKY.calm)SKY.trail.push({x:q[0],y:q[1]-14,t:1,c:gemCol(g),s:[rf(-1,1),rf(-1,1),rf(.6,1.7)]});const j=near(q);if(j!==hot){hot=j;sky.querySelectorAll('.sk').forEach((x,k)=>x.classList.toggle('hot',k===j));}},
     drop(ev){const q=pos(ev),j=near(q);end();EN.sel=null;if(j>=0&&j!==i){if(!star)el.remove();enPut(g,j,star?null:i);}else if(star||j===i)skyDraw(star?{[g]:q}:null);else enOutAt(i,q);},
     cancel(){if(!$('skyO'))return;end();EN.sel=null;skyDraw();}});}
-function skyFlare([x,y],c){for(let i=0;i<26;i++){const a=rf(0,6.283),v=rf(40,190);SKY.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:1,c});}SKY.parts.push({x,y,ring:1,t:1,c});}
-function skyLoop(s){const cv=s.cv,x=cv.getContext('2d'),D=Math.min(2,devicePixelRatio||1),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;cv.width=s.W*D;cv.height=s.H*D;let last=performance.now();
-  const bg=Array.from({length:Math.round(s.W*s.H/2600)},()=>[Math.random()*s.W,Math.random()*s.H,Math.random()*1.2+.3,Math.random()*6.28,rf(.6,2)]);
-  const f=now=>{if(s.dead||!cv.isConnected||$('menu').classList.contains('hidden'))return;const dt=Math.min(.05,(now-last)/1000),T=now/1000;last=now;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,s.W,s.H);
-    x.fillStyle='#fff';for(const b of bg){x.globalAlpha=calm?.5:.3+.5*Math.abs(Math.sin(T*b[4]*.6+b[3]));x.beginPath();x.arc(b[0],b[1],b[2],0,6.3);x.fill();}x.globalAlpha=1;
-    s.prs.forEach(([a,b],k)=>{const A=s.so[a],Z=s.so[b],on=s.live&&s.live[k];x.lineCap='round';x.strokeStyle='rgba(255,157,240,.28)';x.lineWidth=s.sz*.5;x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();x.strokeStyle=on?'#ffd6f8':'#ff9df0';x.lineWidth=on?5:3;x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();
-      if(on&&!calm)for(let q=0;q<3;q++){const u=(T*.7+q/3)%1;x.fillStyle='#fff';x.beginPath();x.arc(A[0]+(Z[0]-A[0])*u,A[1]+(Z[1]-A[1])*u,3.2,0,6.3);x.fill();}});
-    x.globalCompositeOperation='lighter';const tr=s.trail;for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];x.globalAlpha=b.t*.75;x.strokeStyle=b.c;x.lineWidth=12*b.t;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}tr.forEach(q=>q.t-=dt*2.4);while(tr.length&&tr[0].t<=0)tr.shift();if(!s.drag&&tr.length)tr.forEach(q=>q.t-=dt*3);
+function skyFlare([x,y],c){if(SKY.calm)return;for(let i=0;i<26;i++){const a=rf(0,6.283),v=rf(40,190);SKY.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:1,c});}SKY.parts.push({x,y,ring:1,t:1,c});}
+/* ---- the earned sky (1.30.2, Kris 1 Jan 2027): every gem you collect adds something lasting to it ----
+   Drawn from the collection alone, never from chance: the same gems give the same sky on every visit.
+   SKF: what each gem type puts there. Copies deepen it up to SKCAP; every copy after that still adds a small star, up to SKDUST.
+   SKM: what completing a set adds. Layers, back to front: .sd (nebulae, still, baked once), .gg (the great galaxy), .sf (stars, baked once), .sl (the only one redrawn).
+   In Practice the gems are lent, so the sky behind them is your own hero's. */
+const SKCAP=8,SKDUST=300;
+const SKF={fire:'nebula',blizzard:'cluster',thunder:'bolt',aero:'spiral',cure:'ring',vigor:'globe',focus:'eye',fury:'burst',elemental:'cross',spread:'fan'};
+const SKM={river:['fire','blizzard','thunder','aero'],veil:['vigor','focus','fury'],heart:['elemental','spread'],galaxy:Object.keys(GEMS)};
+const SKC={fire:['#c01a20','#ff6a1e','#ffd070'],blizzard:['#1f4be0','#4cc0ff','#d8f4ff'],thunder:['#c07800','#ffc81e','#fff08a'],aero:['#00867a','#3dffa0','#d2ffe2'],cure:['#0a8f6e','#4dff9a','#ccffdc'],vigor:['#c8641a','#ffae2e','#ffe9a8'],focus:['#8a3ad0','#ffb43a','#ffe9a8'],fury:['#d0202a','#ff9020','#ffdf90'],elemental:['#6a22e0','#ff6ae8','#ffd2f8'],spread:['#c0148a','#ff62d8','#ffd2f8']}; // cloud colours: richer than the gem's own, so they stay vivid when thin
+const skOwn=()=>{const q=G.gs?G.gs.keep:G.p,o={};for(const g of q&&q.gems||[])if(SKF[g])o[g]=(o[g]||0)+1;return o;};
+const skSets=o=>Object.keys(SKM).filter(k=>SKM[k].every(g=>o[g]));
+const skDeep=n=>clamp((n-1)/(SKCAP-1),0,1);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v);};
+const mkC=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h||w));return c;};
+// one tile of smoke, made once: everything cloudy is cut from it
+let SKN=null;
+function skSmoke(x,y){if(!SKN){SKN=new Float32Array(65536);const r=mulberry(77);let a=.5;for(let f=4;f<=64;f*=2,a*=.52){const L=Float32Array.from({length:f*f},r);for(let j=0;j<256;j++){const v=j*f/256,j0=v|0,q=sst(0,1,v-j0),A=j0*f,Z=(j0+1)%f*f;for(let i=0;i<256;i++){const u=i*f/256,i0=u|0,p=sst(0,1,u-i0),i1=(i0+1)%f;SKN[j*256+i]+=a*((L[A+i0]*(1-p)+L[A+i1]*p)*(1-q)+(L[Z+i0]*(1-p)+L[Z+i1]*p)*q);}}}}
+  x=(x%1+1)%1*256;y=(y%1+1)%1*256;const i=x|0,j=y|0,p=x-i,q=y-j,i1=(i+1)&255,A=j*256,Z=((j+1)&255)*256;return(SKN[A+i]*(1-p)+SKN[A+i1]*p)*(1-q)+(SKN[Z+i]*(1-p)+SKN[Z+i1]*p)*q;}
+// fn(u,v,r) -> [how thick, how hot], u and v from -1 to 1. Hot runs through the three colours.
+function skCloud(w,h,col,fn){const c=mkC(w,h),x=c.getContext('2d'),I=x.createImageData(c.width,c.height),D=I.data,[a,b,z]=col.map(rgb);let k=0;
+  for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++){const u=(i+.5)/c.width*2-1,v=(j+.5)/c.height*2-1,[d,t]=fn(u,v,Math.hypot(u,v)),lo=t<.5,m=clamp(lo?t*2:t*2-1,0,1),p=lo?a:b,q=lo?b:z;for(let n=0;n<3;n++)D[k++]=p[n]+(q[n]-p[n])*m;D[k++]=clamp(d,0,1)*255;}
+  x.putImageData(I,0,0);return c;}
+// a star: a glow, a hot point and, for the bright ones, a cross of light
+const SKG={};
+function skStar(x,px,py,r,c,a,fl){const g=SKG[c]||(SKG[c]=(()=>{const k=mkC(64),y=k.getContext('2d'),G=y.createRadialGradient(32,32,0,32,32,32);G.addColorStop(0,'#fff');G.addColorStop(.13,'#fff');G.addColorStop(.24,c+'b0');G.addColorStop(.5,c+'30');G.addColorStop(1,c+'00');y.fillStyle=G;y.fillRect(0,0,64,64);return k;})());
+  x.globalAlpha=a;x.drawImage(g,px-r*4,py-r*4,r*8,r*8);if(fl){x.drawImage(g,px-fl,py-r*.55,fl*2,r*1.1);x.drawImage(g,px-r*.55,py-fl,r*1.1,fl*2);}x.globalAlpha=1;}
+const skArm=(u,v,wind,tight)=>{const r=Math.hypot(u,v)+1e-4;return Math.pow(.5+.5*Math.cos(2*(Math.atan2(v,u)*wind-Math.log(r+.05)*tight)),2);};
+const SKI={};
+function skCloudOf(g,n){const k=Math.min(n,SKCAP),id=g+k;if(SKI[id])return SKI[id];const d=skDeep(k),N=skSmoke,o=Object.keys(SKF).indexOf(g)*.137,C=SKC[g],lo=.5-.14*d,pw=.62+.38*d;
+  const smoke=(u,v,s)=>N(u*s+o+N(u*.3+o,v*.3)*.35,v*s+o*2),rim=(u,v,r,a,b)=>1-sst(a,b,r+(smoke(u,v,.35)-.5)*.5),vein=(u,v,s)=>1-Math.abs(2*smoke(u,v,s)-1);
+  const F={
+    nebula(u,v,r){const s=smoke(u,v,.34),w=Math.pow(vein(u+.3,v,.5),5),e=rim(u,v,r,.3,.95),q=e*sst(lo-.08,lo+.3,s);return[(q*(.8+.5*w)+.3*w*e+.35*Math.exp(-r*r*9))*(.55+pw),q*(.4+.2*d)+w*.3*e+.35*Math.exp(-r*r*12)];},
+    cluster(u,v,r){const e=rim(u,v*1.2,r,.1,.9),s=Math.pow(smoke(u*1.6+v*.7,v*.5,.5),1.4);return[e*s*pw*1.05,.3+e*.35+.15*d];},
+    bolt(u,v,r){let m=9;for(let i=1;i<SKB.length;i++){const[a,b]=SKB[i-1],[c,e]=SKB[i],t=clamp(((u-a)*(c-a)+(v-b)*(e-b))/((c-a)**2+(e-b)**2),0,1);m=Math.min(m,Math.hypot(u-a-(c-a)*t,v-b-(e-b)*t));}const s=smoke(u,v,.5),q=sst(.42+.1*d,0,m+(s-.5)*.5)*rim(u,v,r,.6,1);return[q*pw*(.35+.7*s),.25+.45*q];},
+    spiral(u,v){const a=-.5,x=u*Math.cos(a)-v*Math.sin(a),y=(u*Math.sin(a)+v*Math.cos(a))*1.75,r=Math.hypot(x,y),s=smoke(x,y,.7),arm=skArm(x,y,1,1.9),f=1-sst(.45,.98,r),core=Math.exp(-r*r*38);return[(f*(arm*(.35+.9*s)+.1)*Math.exp(-r*1.1)*1.25+core)*pw*1.15,.42*arm+.2*s+core];},
+    ring(u,v,r){const y=v*1.15,q=Math.hypot(u,y)+(smoke(u,v,.5)-.5)*.16,b=Math.exp(-((q-.56)**2)/(.011+.006*d)),h=Math.exp(-((q-.76)**2)/.03)*.35,i=q<.56?.24:0;return[(b*(.55+.6*smoke(u,v,.9))+h*smoke(u,v,1.2)+i*sst(.66,.3,q))*pw*(1-sst(.85,1,r)),b*.62+(q<.5?.12:.25)];},
+    globe(u,v,r){const e=Math.exp(-r*r*7),s=smoke(u,v,.8);return[(e*(.75+.3*s)+Math.exp(-r*r*2.4)*.22*(1-sst(.7,1,r)))*pw,.3+e*.5];},
+    eye(u,v){const a=.32,x=u*Math.cos(a)-v*Math.sin(a),y=u*Math.sin(a)+v*Math.cos(a),q=Math.hypot(x,y*3.1),disc=(1-sst(.3,.95,q))*(.5+.7*smoke(x,y*3,.7)),core=Math.exp(-(x*x+y*y*1.9)*26),lane=sst(.07,.02,Math.abs(y-.035+(smoke(x,0,.9)-.5)*.05))*sst(.9,.2,Math.abs(x)),hl=Math.exp(-((Math.hypot(x,y*1.5)-.8)**2)/.006)*.2;return[((disc*.9+core)*(1-lane*.85)+hl)*pw,.25+.35*disc+core*.6-lane*.3];},
+    burst(u,v,r){const t=Math.atan2(v,u),s=N(Math.cos(t)*.55+o,Math.sin(t)*.55+r*.12),ray=Math.pow(1-Math.abs(2*s-1),4),sh=Math.exp(-((r-.68+(s-.5)*.35)**2)/.016),f=1-sst(.7,1,r);return[f*(ray*.75*sst(.05,.5,r)+sh*(.35+.6*smoke(u,v,1))+Math.exp(-r*r*16)*.7)*pw,ray*.4+sh*.25+Math.exp(-r*r*20)*.8+.1];},
+    cross(u,v,r){const s=smoke(u,v,.45),q=Math.max(Math.exp(-(u*u*16+v*v*1.8)),Math.exp(-(v*v*16+u*u*1.8)));return[q*s*pw*1.15*(1-sst(.75,1,r)),.2+.4*q*s];},
+    fan(u,v,r){const t=Math.atan2(u,-v+.55),R=Math.hypot(u,v-.55),p=Math.pow(Math.abs(Math.cos(t*3)),3)*(Math.abs(t)<1.55?1:0),s=smoke(u,v,.55),e=p*(1-sst(.7,1.45,R))*sst(0,.25,R);return[(e*(.3+.95*s)+Math.exp(-R*R*30)*.9)*pw*(1-sst(.86,1,r)),.2+.45*e*s+Math.exp(-R*R*30)*.7];}
+  }[SKF[g]];return SKI[id]=skCloud(100,100,C,F);}
+const SKB=[[-.5,-.78],[.12,-.36],[-.2,-.06],[.34,.24],[.02,.42],[.3,.82]],SKX=[[0,-.74],[.74,0],[0,.74],[-.74,0]]; // the lightning, and the four elements
+// one gem's feature: its cloud, then its own crisp stars and constellation lines. R = half its size.
+function skFeat(x,g,n,cx,cy,R){const k=Math.min(n,SKCAP),d=skDeep(k),c=gemCol(g),r=mulberry(501+Object.keys(SKF).indexOf(g)*97),z=clamp(R/110,.75,1.35),P=(u,v)=>[cx+u*R,cy+v*R];R*=.86+.14*d;
+  x.globalCompositeOperation='screen';x.globalAlpha=1;x.imageSmoothingQuality='high';x.drawImage(skCloudOf(g,n),cx-R,cy-R,R*2,R*2);x.globalCompositeOperation='lighter';
+  const star=(u,v,s,a,f)=>skStar(x,...P(u,v),s*z,c,a,f?f*z:0),line=(a,b)=>{x.globalAlpha=.4+.45*d;x.strokeStyle=c;x.lineWidth=(.9+.9*d)*z;x.beginPath();x.moveTo(...P(...a));x.lineTo(...P(...b));x.stroke();x.globalAlpha=1;},many=(m,f)=>{for(let i=0;i<m;i++)f(r(),r(),r(),i);};
+  const K=SKF[g];
+  if(K==='cluster')many(5+k*3,(a,b,s,i)=>{const t=a*6.283,q=Math.sqrt(b)*(i<6?.5:.8);star(Math.cos(t)*q,Math.sin(t)*q*.8,i<6?1.5+s:.6+s*.6,.95,i<3+d*3?9+8*s:0);});
+  else if(K==='globe')many(34+k*22,(a,b,s)=>{const t=a*6.283,q=Math.pow(b,1.7)*.86;star(Math.cos(t)*q,Math.sin(t)*q,.4+s*.55,.5+.45*s);});
+  else if(K==='spiral')many(10+k*6,(a,b,s)=>{const q=.12+b*.75,t=Math.log(q+.05)*1.9+(a<.5?0:Math.PI)+(s-.5)*.5,X=Math.cos(t)*q,Y=Math.sin(t)*q/1.75,w=.5;star(X*Math.cos(w)-Y*Math.sin(w),X*Math.sin(w)+Y*Math.cos(w),.45+s*.6,.8);});
+  else if(K==='bolt'){for(let i=1;i<SKB.length;i++)line(SKB[i-1],SKB[i]);SKB.forEach(([u,v],i)=>star(u,v,i%2?1.3:1.7,1,(i%2?6:10)*(.7+.6*d)));many(k*2,(a,b,s)=>star(a*1.4-.7,b*1.6-.8,.4+s*.5,.7));}
+  else if(K==='cross'){SKX.forEach((p,i)=>{line(p,SKX[(i+1)%4]);line(p,[0,0]);});SKX.forEach(([u,v])=>star(u,v,1.7,1,11*(.7+.6*d)));star(0,0,2.1,1,15*(.7+.6*d));many(k*2,(a,b,s)=>star(a*1.5-.75,b*1.5-.75,.4+s*.5,.7));}
+  else if(K==='fan'){for(const t of[-1.05,0,1.05]){const p=[Math.sin(t)*.95,.55-Math.cos(t)*1.15];line([0,.55],p);star(...p,1.6,1,9*(.7+.6*d));}star(0,.55,1.9,1,12);many(k*2,(a,b,s)=>star(a*1.5-.75,b*1.3-.8,.4+s*.5,.7));}
+  else{many(5+k*3,(a,b,s)=>{const t=a*6.283,q=Math.sqrt(b)*.85;star(Math.cos(t)*q,Math.sin(t)*q,.4+s*.6,.75);});if(K!=='eye')star(0,0,K==='ring'?1.5:2.2,1,(K==='ring'?8:18)*(.7+.6*d));}
+  x.globalCompositeOperation='source-over';x.globalAlpha=1;}
+// the still back layer for a collection o (gem -> copies)
+function skBake(s,o,D){const{W,H}=s,c=mkC(W*D,H*D),x=c.getContext('2d'),n=Object.keys(o).length,f=n/10,N=skSmoke,sets=skSets(o);c.className='sd';x.setTransform(c.width/W,0,0,c.height/H,0,0);
+  x.fillStyle='#020310';x.fillRect(0,0,W,H);const wash=(u,v,r,h,a)=>{const g=x.createRadialGradient(u*W,v*H,0,u*W,v*H,r*Math.max(W,H));g.addColorStop(0,h+Math.round(a*f*255).toString(16).padStart(2,'0'));g.addColorStop(1,h+'00');x.fillStyle=g;x.fillRect(0,0,W,H);};
+  wash(.22,.16,.6,'#4a24b8',.42);wash(.85,.82,.6,'#136f96',.36);wash(.5,.48,.5,'#2c38a8',.34);
+  const lay=(w,h,col,fn)=>{x.globalCompositeOperation='screen';x.imageSmoothingQuality='high';x.drawImage(skCloud(w,h,col,fn),0,0,W,H);x.globalCompositeOperation='source-over';},A=W/H;
+  if(sets.includes('river'))lay(130,Math.round(130/A),['#3a3fa8','#a9b4ff','#ffffff'],(u,v)=>{const t=v*.86+u*.5+(N(u*.3+.2,v*.3)-.5)*.5,q=N(u*.55*A+.3,v*.55),l=sst(.13,.02,Math.abs(t+.03+(q-.5)*.4)),b=Math.exp(-t*t*7);return[b*(.16+.5*q)*(1-l*.7)*.85,.2+.5*b*q];});
+  if(sets.includes('veil'))lay(130,Math.round(130/A),['#8a5a2a','#ffd66d','#fff6da'],(u,v)=>{const y=-.62+.16*Math.sin(u*3.1+.6)+(N(u*.35+.6,.2)-.5)*.5,h=v-y,ray=.35+.9*Math.pow(N(u*1.4+v*.1,.7),1.5);return[h<0?Math.exp(h*3.6)*ray*.5:Math.exp(-h*h*150)*ray*.5,.3+.25*ray];});
+  if(sets.includes('heart')){const r=s.R*1.75;x.globalCompositeOperation='screen';x.drawImage(skCloud(80,80,['#7a1e9a','#ff8fdc','#ffe9fa'],(u,v,q)=>{const m=N(u*.4+.4+N(u*.3,v*.3)*.3,v*.4+.9),e=1-sst(.25,1,q+(m-.5)*.5);return[e*sst(.3,.75,m)*.72,.15+.5*e*m];}),s.cx-r,s.cy-r,r*2,r*2);x.globalCompositeOperation='source-over';}
+  for(const g in SKF)if(o[g])skFeat(x,g,o[g],...s.at[g],s.FR);
+  for(const g in SKF)if(o[g]){const[a,b]=s.home[g],k=x.createRadialGradient(0,0,8,0,0,42);k.addColorStop(0,'rgba(3,4,20,.62)');k.addColorStop(.6,'rgba(3,4,20,.42)');k.addColorStop(1,'rgba(3,4,20,0)');x.save();x.translate(clamp(a,58,W-58),clamp(b,48,H-48)+21);x.scale(1,.58);x.fillStyle=k;x.fillRect(-42,-42,84,84);x.restore();} // a wisp of dark dust behind each name
+  return c;}
+// small stars: a few at the start, more with every gem. Each keeps its place for good, so the sky only ever gains.
+function skDust(s,o,D){const{W,H}=s,c=mkC(W*D,H*D),x=c.getContext('2d'),r=mulberry(2027),t=Object.keys(o).length,all=Object.values(o).reduce((a,b)=>a+b,0),n=Math.round((t?8+t*16+Math.min(SKDUST,(all-t)*3):0)*clamp(W*H/150000,1,3));c.className='sf';x.setTransform(c.width/W,0,0,c.height/H,0,0);x.globalCompositeOperation='lighter';
+  for(let i=0;i<n;i++){const u=r(),v=r(),q=r(),k=r();skStar(x,u*W,v*H,q<.72?.3+k*.25:q<.95?.55+k*.35:.95+k*.3,k<.6?'#dfe6ff':k<.8?'#ffe6c4':'#b9d4ff',q<.72?.5:.85,q>.97?7:0);}return c;}
+let SKGAL=null;
+const skGalaxy=()=>SKGAL||(SKGAL=(()=>{const c=mkC(560),x=c.getContext('2d'),r=mulberry(9);x.drawImage(skCloud(190,190,['#4a3ad0','#c9b8ff','#fff8ec'],(u,v,q)=>{const s=skSmoke(u*.6,v*.6),a=skArm(u,v,1,2.3),f=1-sst(.5,.98,q),k=Math.exp(-q*q*22);return[f*(a*(.25+.95*s)+.07)*Math.exp(-q*.9)*1.15+k*.75,.18+.4*a*s+k*.8];}),0,0,560,560);
+  x.globalCompositeOperation='lighter';for(let i=0;i<190;i++){const q=.14+Math.sqrt(r())*.76,t=Math.log(q+.05)*2.3+(r()<.5?0:Math.PI)+(r()-.5)*.6,k=r();skStar(x,280+Math.cos(t)*q*280,280+Math.sin(t)*q*280,.5+k*.9,k<.5?'#c9d4ff':k<.8?'#ffd9f4':'#ffe9b8',.85);}return c;})());
+let SKLAST=null,SKQ=0; // the last sky baked (so switching weapon and armour is free), and how far quality has stepped down on this device
+// Puts the layers in place. was = the collection as last seen: what is new since then is born now, once, in under two seconds.
+function skySet(s,was){const sky=$('sky'),o=skOwn(),sets=skSets(o),D=SKQ?.75:Math.min(1.5,devicePixelRatio||1),key=[s.W,s.H,D,JSON.stringify(Object.keys(SKF).map(g=>o[g]||0))].join();
+  if(!SKLAST||SKLAST.key!==key)SKLAST={key,sd:skBake(s,o,D),sf:skDust(s,o,SKQ?1:Math.min(2,devicePixelRatio||1))};
+  s.own=o;s.sets=sets;s.cv.before(SKLAST.sd);SKLAST.sd.style.cssText='';
+  if(sets.includes('galaxy')){const g=document.createElement('div'),z=Math.min(s.R*3.5,s.W*1.15);g.className='gg';g.style.cssText=`left:${s.cx-z/2}px;top:${s.cy-z/2}px;width:${z}px;height:${z}px`;g.appendChild(skGalaxy());s.cv.before(g);}
+  s.cv.before(SKLAST.sf);sky.classList.toggle('q1',SKQ>0);
+  if(!was)return;const nu=Object.keys(o).filter(g=>!was[g]),up=Object.keys(o).filter(g=>was[g]&&Math.min(o[g],SKCAP)>Math.min(was[g],SKCAP));if(!nu.length&&!up.length)return;
+  const old=skBake(s,was,SKQ?.75:1);old.classList.add('old');SKLAST.sd.before(old);sky.classList.add('birth');const c=s.birth={t:0,end:s.calm?.6:nu.length?1.8:.9,nu,up,old};
+  if(!s.calm)c.im=nu.map(g=>{const k=mkC(s.FR*2.1*1.5),x=k.getContext('2d');x.scale(1.5,1.5);skFeat(x,g,o[g],s.FR*1.05,s.FR*1.05,s.FR);return k;});skBirthFade(s);
+  if(nu.length)SND('gem_fill_up',{v:.5});}
+function skBirthFade(s){const c=s.birth,k=s.calm||!c.nu.length?c.t/c.end:sst(.95,1.75,c.t),sky=$('sky');SKLAST.sd.style.opacity=k;SKLAST.sf.style.opacity=.25+.75*k;const g=sky.querySelector('.gg');if(g)g.style.opacity=Object.keys(SKM.galaxy).some(i=>c.nu.includes(SKM.galaxy[i]))?k:1;
+  sky.querySelectorAll('.st').forEach(e=>{e.style.opacity=c.nu.includes(e.dataset.g)?(s.calm?k:sst(.6,1.1,c.t)):1;});}
+function skBirthEnd(s){const c=s.birth;if(!c)return;s.birth=null;c.old.remove();const sky=s.cv.parentNode;if(!sky)return;sky.classList.remove('birth');sky.querySelectorAll('.sd,.sf,.gg,.st').forEach(e=>e.style.opacity='');s.dirty=1;}
+function skBirthDraw(s,x,dt){const c=s.birth;c.t+=dt;if(c.t>=c.end){skBirthEnd(s);return;}skBirthFade(s);if(s.calm)return;x.globalCompositeOperation='lighter';
+  c.nu.forEach((g,i)=>{const[X,Y]=s.at[g],col=gemCol(g),t=c.t-i*Math.min(.03,.25/c.nu.length),r=mulberry(i*31+5),q=clamp(t/.85,0,1);
+    if(t>0&&q<1)for(let j=0;j<22;j++){const a=r()*6.283,d=(40+r()*s.FR*1.1)*(1-q*q),w=a+q*1.6;skStar(x,X+Math.cos(w)*d,Y+Math.sin(w)*d,.6+r()*.9,col,q*.9);}
+    if(q>.3)skStar(x,X,Y,1+3*Math.min(q,1)*(1-sst(.9,1.5,t)),col,sst(.3,1,q)*(1-sst(1.2,1.7,t)),10+34*q*(1-sst(.95,1.5,t)));
+    const b=sst(.7,1.25,t);if(b>0){const z=s.FR*1.05*(.25+.75*b);x.globalAlpha=b*(1-sst(.95,1.75,c.t));x.drawImage(c.im[i],X-z,Y-z,z*2,z*2);x.globalAlpha=1;}
+    if(t>.8&&!(c.rung||0)){c.rung=1;SND('gem_link',{v:.7});}});
+  c.up.forEach(g=>{const[X,Y]=s.at[g],q=c.t/c.end;x.globalAlpha=(1-q)*.7;x.strokeStyle=gemCol(g);x.lineWidth=3*(1-q)+.5;x.beginPath();x.arc(X,Y,s.FR*(.2+.75*q),0,6.3);x.stroke();x.globalAlpha=1;});x.globalCompositeOperation='source-over';}
+// a gem in a socket: cut crystal, lit from inside. Spells have six sides, passives eight, supports four.
+function crystalSVG(g){const c=gemCol(g),k=GEMS[g].kind,n=k==='spell'?6:k==='passive'?8:4,P=(i,r)=>{const a=(i+(n===8?.5:0))/n*6.2832-1.5708;return[Math.cos(a)*r*(n===4?.86:1),Math.sin(a)*r];},pt=a=>a.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ');let f='';
+  for(let i=0;i<n;i++){const m=(i+.5+(n===8?.5:0))/n*6.2832-1.5708,l=-Math.cos(m-.9)*.5-Math.sin(m)*.25;f+=`<polygon points="${pt([P(i,18),P(i+1,18),P(i+1,9),P(i,9)])}" fill="${l>0?'#fff':'#04051a'}" opacity="${(l>0?l*.85:-l*.8).toFixed(2)}"/>`;}
+  return `<svg class="sv cr" viewBox="-20 -20 40 40" aria-hidden="true"><defs><radialGradient id="cg${g}"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><polygon points="${pt(Array.from({length:n},(_,i)=>P(i,18)))}" fill="${c}"/>${f}<polygon points="${pt(Array.from({length:n},(_,i)=>P(i,9)))}" fill="${c}" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle class="cl" r="12" fill="url(#cg${g})"/><polygon points="${pt(Array.from({length:n},(_,i)=>P(i,18)))}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linejoin="round"/></svg>`;}
+const RUNES=['M-2 3V-3L2 0L-2 1','M-2-3L2 3M2-3L-2 3','M0 3V-3M-2-1L0-3L2-1','M-2 3V-3M2 3V-3M-2-1L2 1','M0-3L2 0L0 3L-2 0Z','M-1 3V-3L2-1M-1 0L2 2'];
+const runeRing=`<svg class="rr" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="var(--c)" stroke-linecap="round"><circle r="48" stroke-width=".8" opacity=".55"/><circle r="39.5" stroke-width=".8" opacity=".4"/>${Array.from({length:12},(_,i)=>`<path d="${RUNES[i%6]}" stroke-width="1.3" transform="rotate(${i*30}) translate(0 -43.8)"/>`).join('')}</g></svg>`;
+function skyLoop(s){const cv=s.cv,x=cv.getContext('2d'),calm=s.calm;let D=0,last=performance.now(),drawn=0,slow=0,seen=0;const size=()=>{D=SKQ>1?1:Math.min(2,devicePixelRatio||1);cv.width=s.W*D;cv.height=s.H*D;};size();
+  const r=mulberry(4),tw=Object.keys(s.own).flatMap(g=>{const[X,Y]=s.at[g];return Array.from({length:2},()=>{const a=r()*6.283,d=s.FR*(.35+r()*.75);return[clamp(X+Math.cos(a)*d,6,s.W-6),clamp(Y+Math.sin(a)*d,6,s.H-6),.8+r()*.8,r()*6.28,.35+r()*.5,gemCol(g)];});}); // the bright ones that twinkle: two for each gem type
+  const f=now=>{if(s.dead||!cv.isConnected||$('menu').classList.contains('hidden'))return;requestAnimationFrame(f);const gap=now-last,busy=s.drag||s.trail.length||s.parts.length||s.birth||s.pulse.some(Boolean);
+    // Nothing but twinkling: 30 frames a second is plenty. Reduced motion: only when something changed.
+    if(now-drawn<(calm?0:busy?0:30)||(calm&&!s.dirty&&!s.birth)){last=now;return;}
+    if(!calm&&!s.birth&&seen<90){seen++;if(now-drawn>52)slow++;if(seen===90&&slow>45&&SKQ<2){SKQ++;seen=slow=0;if(SKQ===1)skSoften(s);else size();}} // can't hold 20 frames a second: softer, still nebulae first, then a coarser top layer
+    const dt=Math.min(.05,(now-(drawn||now))/1000),T=now/1000;drawn=last=now;s.dirty=0;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,s.W,s.H);
+    x.globalCompositeOperation='lighter';if(!s.birth||!s.birth.nu.length)for(const b of tw){const k=calm?.8:.55+.45*Math.sin(T*b[4]*2+b[3]);skStar(x,b[0],b[1],b[2],b[5],.35+.6*k,7+9*k*b[2]);}
+    s.prs.forEach(([a,b],k)=>{const A=s.so[a],Z=s.so[b],on=s.live&&s.live[k],L=(w,c,al)=>{x.globalAlpha=al;x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();};x.lineCap='round';
+      if(!on){L(9,'#ff9df0',.12);L(2,'#ff9df0',.75);return;}L(18,'#ff6fe0',.16);L(9,'#ff9df0',.34);L(3,'#ffe6fb',1);
+      const at=u=>[A[0]+(Z[0]-A[0])*u,A[1]+(Z[1]-A[1])*u];if(!calm){const u=(T/3.2)%1;skStar(x,...at(u),2.6,'#ffb8f4',Math.sin(u*3.1416),15);}
+      if(s.pulse[k]>0&&!calm){s.pulse[k]-=dt*1.5;const q=1-Math.max(0,s.pulse[k]),e=sst(0,1,q);for(let i=0;i<5;i++)skStar(x,...at(Math.max(0,e-i*.06)),4.4-i*.7,'#ffb8f4',(1-i*.18)*(1-sst(.85,1,q)*.6),26-i*4);}else s.pulse[k]=0;});x.globalAlpha=1;
+    const tr=s.trail;for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];x.globalAlpha=b.t*.3;x.strokeStyle=b.c;x.lineWidth=7*b.t;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}for(const q of tr){if(q.s){const u=1-q.t;skStar(x,q.x+q.s[0]*(6+14*u),q.y+q.s[1]*(6+14*u)+8*u,q.s[2]*q.t,q.c,q.t,q.s[2]*7*q.t);}q.t-=dt*(s.drag?2:3.5);}while(tr.length&&tr[0].t<=0)tr.shift();
     for(const q of s.parts){q.t-=dt*1.7;if(q.t<=0)continue;x.globalAlpha=q.t;if(q.ring){x.strokeStyle=q.c;x.lineWidth=5*q.t;x.beginPath();x.arc(q.x,q.y,20+60*(1-q.t),0,6.3);x.stroke();}else{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,3*q.t+.5,0,6.3);x.fill();}}s.parts=s.parts.filter(q=>q.t>0);
-    x.globalCompositeOperation='source-over';x.globalAlpha=1;requestAnimationFrame(f);};requestAnimationFrame(f);}
+    x.globalCompositeOperation='source-over';x.globalAlpha=1;if(s.birth)skBirthDraw(s,x,dt);};requestAnimationFrame(f);}
+// this device is struggling: half the nebula detail, and the far layers hold still
+function skSoften(s){const sky=s.cv.parentNode,a=SKLAST.sd,b=mkC(a.width/2,a.height/2);b.className='sd';b.getContext('2d').drawImage(a,0,0,b.width,b.height);a.replaceWith(b);SKLAST.sd=b;SKLAST.key=SKLAST.key.replace(/^([^,]*,[^,]*),[^,]*/,'$1,0.75');sky.classList.add('q1');}
 const ACT={
   achTitle(id){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const p=G.p&&G.slot===a.cur?G.p:s.p;p.title=id&&(id==='cp'?p.cpWon>=1:id==='hall'?p.hallW>=1:achGet().u[id])?id:null;if(p!==s.p)s.p.title=p.title;G.p=p;save();renderTitle();},
   roll:()=>doRoll(),
@@ -3503,7 +3621,8 @@ function cbMount(){const c=$('cbC');if(!c)return;c.addEventListener('pointerdown
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.30.1','1 January 2027','Fixes for big screens',[['Fixed','In boss fights on a computer, the boss\'s health bar no longer covers yours. They sit side by side.'],['Fixed','Practice fights on a computer show your hero\'s face on the fight card, for all six classes.'],['Better','The class portraits in the Colosseum are sharp on big screens.']]],
+const CHANGES=[['1.30.2','1 January 2027','A sky you earn',[['New','Your gems build the sky in Enhance. Each kind adds its own nebula, galaxy or constellation, every copy makes it richer, and completing a set adds something bigger.'],['New','A new kind of gem is born into your sky the next time you open Enhance. Tap to skip.'],['Better','Gems in sockets are cut crystals that glow from inside, and a working link shines with a slow pulse along it.']]],
+['1.30.1','1 January 2027','Fixes for big screens',[['Fixed','In boss fights on a computer, the boss\'s health bar no longer covers yours. They sit side by side.'],['Fixed','Practice fights on a computer show your hero\'s face on the fight card, for all six classes.'],['Better','The class portraits in the Colosseum are sharp on big screens.']]],
 ['1.30.0','1 January 2027','Draw your own board',[['New','Custom boards are drawn now, not typed. Drag with a finger or the mouse, or use the arrow keys, and watch the regions and merchants fall into place as the path grows. Go back along it to rub it out.'],['New','Three grids to draw on: Cosy, Grand and Ridiculous. When your path gets back to the start, the start glows gold: tap it to close the circuit and play.'],['Better','The examples load onto the grid, ready to redraw. Board codes still work, tucked away under Advanced, so you can share a board or paste one in.'],['Fixed','On tall boards, the top row no longer slips under the standings.']],'art/news.webp'],
 ['1.29.1','1 January 2027','A tidy-up',[['Fixed','The chat log keeps your goal once, instead of adding it again every time you continue. Saves that already have the repeats are cleaned up.'],['Fixed','Tap a card in the deck editor and you can read every word of what it does.'],['Better','Heroes opens out the hero you are playing: their painting, stats, gear and deck. Enhance lists every socket and the gem in it.'],['Better','Story chapters show your goal under the board, and the board sits in the middle of the space.'],['Better','The Limit gauge next to your K-Buks says what it is. Tap it on the board to read how it works.'],['Better','Small text is bigger across the game, and so are the symbols on the tiles.']]],
 ['1.29.0','1 January 2027','One look for every panel',[['New','A proper shop. Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows. Tap anything to see what it does, and exactly how it would change your stats, before you buy.'],['New','Fights, bosses and duels show you who you are facing, how tough they are and what they attack with.'],['New','The battle report opens with the one thing worth trying next time.'],['Better','Every panel, menu and button is reframed: colour by occasion, one set of icons, bigger numbers and clearer type.'],['Better','The menus are grouped, Crafting keeps its button in reach, your deck can be laid out as a grid, and achievements show the day you earned them.'],['Fixed','The level badge, chat button and menu text no longer get cut off on phones.']]],
@@ -5581,7 +5700,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.30.1",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.30.2",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
