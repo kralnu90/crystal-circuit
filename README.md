@@ -27,6 +27,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.32.0 · 1 January 2027
+- **Roll, then move.** The tile your roll lands on lights up, and nothing moves until you press MOVE.
+- In between you can change gear and gems, drink a potion, or play a movement card: Haste, Sprint, Pace or Warp. The light shows the roll only; extra tiles are yours to count.
+- A roll is kept if you close the game before moving.
+
 ### 1.31.0 · 1 January 2027
 - **Elements that matter.** Fire beats Wind, Wind beats Bolt, Bolt beats Ice, and Ice beats Fire. A weakness hit does 50% more damage; an element that loses to the foe's does half.
 - **Every fight on the board shows each foe's element and weakness** before you start, bosses included.
