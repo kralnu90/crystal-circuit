@@ -107,6 +107,10 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
     const q = await open(PHONE, {}, { reducedMotion: 'reduce' }); r = await q.evaluate(async () => { shop(0); ACT.shTab(1); const an = $('shP').getAnimations().length; ACT.shPick(shAll()[0].key); setScene('title'); G.view = 'ach'; renderTitle(); await new Promise(r => setTimeout(r, 60)); return { an, run: document.getAnimations().filter(a => a.playState === 'running' && a.effect.target.closest('#tbox,#menuIn,#cardIn')).length }; });
     ok(r.an === 0 && r.run === 0, 'reduced motion: pages change at once and nothing in a panel moves by itself');
   }
+  {
+    const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).version; let notes = ''; try { notes = require('node:child_process').execFileSync('node', [path.join(ROOT, 'apps/shared/whatsnew.mjs'), v], { encoding: 'utf8' }); } catch (e) { }
+    ok(/- \*\*New:\*\* |- \*\*Fixed:\*\* |- \*\*Better:\*\* |- \*\*Balance:\*\* /.test(notes), `the release notes for ${v} can be read from What's New`);
+  }
   const errs = [...new Set(all.flatMap(p => p.errs))]; ok(!errs.length, 'no script errors ' + errs.join(' | '));
   console.log(`\n${good} passed, ${bad} failed`); await browser.close(); srv.close(); process.exit(bad ? 1 : 0);
 })();

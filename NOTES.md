@@ -380,6 +380,7 @@ Presentation and navigation only: prices, stock, odds, rewards and card effects 
 - **Type:** Signika for everything but titles, 11px at the very least, 5.3 to 1 contrast at the lowest.
 - **Frame cost:** background blur is gone from every panel and bar. With the processor slowed four times, before and after in frames a second: board 25 to 39, encounter 31 to 36, menu 28 to 31, shop 21 to 31, boss fight 14 to 17, main menu 42 to 56. Not tried on a real phone yet.
 - What's New: the newest entries are `[version, date, headline, [[New|Better|Fixed|Balance, text]], picture]`; older plain ones fold away under Earlier versions. `art/news.webp` is the top entry's picture: remake it each release from the game's own panels.
+- **Release notes:** `apps/shared/whatsnew.mjs` turns the What's New entry into the GitHub release notes. It reads both formats. The first 1.29.0 publish stopped because it only knew the old one (nothing was released); `tests/panels.cjs` now checks it.
 
 ## 31 Dec 2026 · 1.28.0 · The Fate Die (brief by Kris and Muse)
 Presentation only: `fateRoll`, `FATE`, `TIERS` and every payout are unchanged. Code: the "THE FATE DIE" block after the crystal dice, and `fate(tile)`. Rivals' Fate rolls are still chat lines only.
