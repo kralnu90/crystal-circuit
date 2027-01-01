@@ -27,6 +27,14 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.30.0 · 1 January 2027
+- **Draw your own board.** Custom boards are drawn on a grid, not typed: drag with a finger or the mouse, tap, or use the arrow keys. Go back along the path to rub it out; Undo and Clear are always there.
+- **Three grids:** Cosy (12 × 12), Grand (20 × 20) and Ridiculous (32 × 32). Switching keeps your drawing if it fits.
+- **It tells you as you go:** tiles, merchants and the four regions count up live, and plain words say what's missing. When the path is back at the start and long enough, the start glows gold: tap it to close the circuit, then play.
+- On a phone, small wobbles don't make turns, and your finger can be anywhere on the grid, so it never has to cover what it's drawing.
+- The examples load onto the grid, ready to redraw. Board codes still work, under Advanced. A half-drawn board is kept if you close the game.
+- Fixed: on tall boards, the top row no longer slips under the standings.
+
 ### 1.29.1 · 1 January 2027
 - Fixed: the chat log keeps your goal once, instead of adding it again every time you continue. Saves that already have the repeats are cleaned up.
 - Fixed: the deck editor's card detail shows every word of every card.

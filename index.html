@@ -86,8 +86,6 @@ button.sm{padding:6px 10px;font-size:13px}
 #tbox .ach em{font-style:normal;font-size:11px;opacity:.8}
 #tbox .news{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.4}
 #tbox .news b{color:#FFC93D;min-width:44px}
-#tbox .cprev{display:flex;justify-content:center;padding:8px}
-#tbox .cprev svg{width:120px;height:120px}
 #tbox{background:linear-gradient(135deg,rgba(107,47,214,.22),rgba(31,181,201,.10) 60%,rgba(5,6,26,.6));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #obj{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:6;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;max-width:min(47vw,190px);font-size:12px;border:1px solid rgba(255,255,255,.3)}
 #obj small{font-size:9px;text-transform:uppercase;letter-spacing:1px;opacity:.7;display:block}#obj b{display:block;font-size:12px;line-height:1.2}#obj i{font-style:normal;font-size:18px;font-weight:800}
@@ -430,7 +428,7 @@ html.wide #fdl{font-size:calc(17px*var(--uz));max-width:calc(420px*var(--uz))}ht
 .htabs{position:sticky;top:36px;z-index:2;display:flex;gap:4px;margin:-8px -18px 10px;padding:8px 12px;background:#1b2a74;border-bottom:1px solid rgba(205,214,255,.25)}.htabs button{flex:1;padding:6px 0;min-height:46px;border-radius:11px;background:none;border:1px solid transparent;color:#cdd6ff;font:600 11px/1.2 Signika,system-ui,sans-serif}.htabs button span{display:block;font-size:17px}.htabs button.on{background:linear-gradient(#e0b03a,#b27c18);color:#1a1200}
 .hts{display:flex;gap:10px;text-align:left;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13.5px;line-height:1.45}.hts:last-child{border:none}.hts>span{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(5,6,26,.45);font-size:19px}.hts>span img{width:28px;height:28px}.hts b{color:#ffd66d}.hts>div>b:first-child{display:block;font-size:14px}
 /* custom board */
-#cpath{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}#tbox .cprev svg{width:min(220px,60vw);height:auto}#cmsg{padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.4;background:rgba(34,211,154,.13);border:1px solid rgba(34,211,154,.55)}#cmsg.bad{background:rgba(255,201,61,.1);border-color:rgba(255,201,61,.6)}.lgd{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px}.lgd span{display:flex;align-items:center;gap:7px}.lgd i{width:16px;height:16px;border-radius:4px;background:var(--c);flex:none}.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11.5px}.dirs div{padding:6px 0;border-radius:10px;background:rgba(255,255,255,.06)}.dirs b{display:block;font-size:16px}
+#cpath{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}#cmsg{padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.4;background:rgba(34,211,154,.13);border:1px solid rgba(34,211,154,.55)}#cmsg.bad{background:rgba(255,201,61,.1);border-color:rgba(255,201,61,.6)}
 /* gauntlet ladder */
 .lad{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;align-items:end;margin:10px 0 4px}.lad div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:7px 7px 3px 3px;background:linear-gradient(rgba(255,61,90,.35),rgba(255,61,90,.08));border:1px solid rgba(255,61,90,.45);font:700 10px/1.2 Signika,system-ui,sans-serif;padding:3px 0;height:calc(38px + var(--s)*7px);min-width:0}.lad img{width:84%;aspect-ratio:1;border-radius:5px;object-fit:cover}.lad .d{background:rgba(34,211,154,.28);border-color:#22D39A}.lad .n{border:2px solid #FFC93D;box-shadow:0 0 10px #FFC93D88}.lad small{font-size:8.5px;opacity:.85}
 @media (prefers-reduced-motion:reduce){.sgp *,.sgp::after{animation:none!important}}
@@ -784,7 +782,7 @@ body:has(#menu:not(.hidden):not(.fs)) #toast{top:calc(6px + env(safe-area-inset-
 #tbox .jhead{border:0;box-shadow:inset 0 1px 0 #fff5dc50,inset 0 0 0 1px rgba(244,217,160,.45)}#tbox .jhead>span .ic{width:36px;height:36px;color:#FFE3BB}#tbox .jhead small{font-size:14px;opacity:1;color:var(--mut)}
 .cbars{font-size:12px}.cbars u{height:8px}.crng{font-size:12px}.vsc{border-radius:12px}.vsc b{font-size:14.5px}.vsc small{font-size:13px;opacity:1;color:var(--mut)}.pick6 button{font-size:11.5px;border:0;box-shadow:inset 0 0 0 1px #ffffff2e}.pick6 button.on{box-shadow:inset 0 0 0 2px var(--g,#6FD3FF),0 0 10px -2px var(--g,#6FD3FF)}
 .prz div{border:0;font-size:14px;box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 1px rgba(255,201,61,.45)}.prz span .ic{width:30px;height:30px}.prz b{font-size:16px}.lad div{font-size:12px}.lad small{font-size:11px!important}
-.kr{font-size:15px}.kk{font-size:14px;border-radius:8px}.trs{font-size:14px}.trs small{font-size:13px;opacity:1;color:var(--mut)}.lgd{font-size:14px!important}#cmsg{font-size:14.5px}
+.kr{font-size:15px}.kk{font-size:14px;border-radius:8px}.trs{font-size:14px}.trs small{font-size:13px;opacity:1;color:var(--mut)}#cmsg{font-size:14.5px}
 .starts .start{padding:12px 13px;column-gap:13px;background:linear-gradient(168deg,color-mix(in srgb,var(--g,#4FD3E6) 22%,#252c74),#141a55)}.starts .start b{font:700 19px/1.2 var(--ui)}.starts .start small{font-size:14px;opacity:1;color:var(--mut)}
 .starts .start{--g:#4FD3E6}.starts .start:first-child{--g:#F2B36B}#repIn .npl{margin:0 0 8px}
 /* the desktop's first screen: everything in one look, no scrolling */
@@ -840,6 +838,25 @@ html.wide #menuIn[data-t=gems] .mbody{display:grid;grid-template-columns:minmax(
 .gain small{letter-spacing:.02em;white-space:nowrap}.rvs{display:grid!important;grid-template-columns:auto auto;justify-content:start;gap:2px 18px}#tbox .crng{display:table;margin:6px auto 0}.pick6 button{letter-spacing:-.25px;padding-left:0;padding-right:0}
 /* the smallest labels, a step up */
 #tbox .tile small,#menuIn .tile small,.gt small,.cmpc small,.cmpc em,.stats small,.cbars,.crng,.rvs,.fgr small,.bits>.lab,.eqg,.gain small,.sht [role=tab] span,#menuIn h3,#tbox h3,#cardIn h3,.htabs button,.lad div,#menuIn .dslot small,.ach .rib,.tg,.rvs b,.kmap h4,.bar>span{font-size:13px!important}.pick6 button{font-size:12.5px!important}#tbox .tile .tb,#menuIn .tile .tb,.lad small{font-size:13px!important}.kc b{font-size:12.5px}.kc .pips,.tc .pips{font-size:10.5px}.dg text{font-size:13px}.tc b{font-size:11.5px}#dkFan .kc em{font-size:12px}
+/* ---- 1.30.0: draw your own board. Full screen like the deck editor; the grid is as big as the screen allows ---- */
+#title[data-v=custom]{padding:0;gap:0}#title[data-v=custom]>h1,#title[data-v=custom]>.sub{display:none}
+#title[data-v=custom] #tbox{width:min(560px,100%);min-height:100%;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top)) 8px calc(14px + env(safe-area-inset-bottom));gap:8px;border:0;border-image:none;border-radius:0;corner-shape:round;box-shadow:0 0 40px #000;background:linear-gradient(170deg,#1a1250,#0b1040 55%,#05061A);backdrop-filter:none;-webkit-backdrop-filter:none}#title[data-v=custom] #tbox::before,#title[data-v=custom] #tbox::after{display:none}
+.cbh{display:flex;align-items:center;gap:12px}.cbh .back{margin:0;align-self:auto!important}.cbh b{font:700 20px/1.2 var(--se)}
+.cbm,.cbs{display:flex;flex-direction:column;gap:8px;min-width:0}.cbz{margin:0}.cbz button{min-height:46px;padding:3px 4px;font:600 15px/1.2 var(--ui)}.cbz button small{font-size:13px!important}
+.cbi{display:flex;flex-direction:column;gap:5px;padding:0 4px}.cbn{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}.cbn b{font:700 19px/1.2 var(--ui);color:#fff}.cbn em i{display:inline-block;width:11px;height:11px;margin-left:6px;border-radius:3px;background:#B06BFF;box-shadow:inset 0 1px 0 #fff8}.cbn em{font:600 15px var(--ui);font-style:normal;color:#dfe5ff}
+#title[data-v=custom] #cmsg{display:flex;align-items:center;height:48px;box-sizing:border-box;padding:4px 11px;border:0;border-radius:9px;font-size:14.5px;line-height:1.28;color:#fff;background:rgba(70,84,190,.3);box-shadow:inset 0 0 0 1px #ffffff26}#title[data-v=custom] #cmsg.bad{background:rgba(255,201,61,.13);box-shadow:inset 0 0 0 1px rgba(255,201,61,.6)}#title[data-v=custom] #cmsg.ok{background:rgba(34,211,154,.16);box-shadow:inset 0 0 0 1px rgba(34,211,154,.65)}#title[data-v=custom] #cmsg.go{color:#FFE9A6;background:rgba(227,172,48,.2);box-shadow:inset 0 0 0 1.5px #FFC93D}
+#cbG{position:relative;width:100%;touch-action:none}#cbC{display:block;position:absolute;left:50%;top:0;transform:translateX(-50%);border-radius:6px;touch-action:none;cursor:crosshair;outline:none;box-shadow:0 0 0 2px #5a6bd0,0 0 22px -6px #6FD3FF}#cbC:focus-visible{box-shadow:0 0 0 2px #FFC93D,0 0 22px -6px #FFC93D}
+#cbG>i,#cbG>b{position:absolute;left:0;top:0;pointer-events:none}#cbG .hid{display:none}
+#cbH{border-radius:28%;box-sizing:border-box;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #05061a,0 0 10px 2px #6FD3FF,inset 0 0 6px #6FD3FF}#cbH::after{content:'';position:absolute;inset:-7px;border-radius:34%;border:2px solid #6FD3FF;animation:cbp 1.3s ease-out infinite}@keyframes cbp{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.35)}}
+#cbS{border-radius:28%;box-shadow:0 0 0 2px #fff,0 0 12px 1px #cfe0ff}#cbS.go{box-shadow:0 0 0 3px #FFC93D,0 0 22px 7px #FFC93D;background:radial-gradient(#FFE9A6aa,#FFC93D33);animation:cbg .75s ease-in-out infinite alternate}#cbS.ok{box-shadow:0 0 0 2px #FFC93D,0 0 10px #FFC93D}@keyframes cbg{to{box-shadow:0 0 0 4px #FFE9A6,0 0 34px 13px #FFC93D}}
+#cbL{padding:3px 9px 4px;border-radius:7px;font:700 13px/1.15 var(--ui);white-space:nowrap;color:#1a1200;background:linear-gradient(#fff,#cfd8ff);box-shadow:0 2px 8px #000c}#cbS.go~#cbL{background:linear-gradient(#FFEDB0,#E3AC30);font-size:14px}
+#cbG.done::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side,#FFE9A680,#FFC93D26 60%,transparent);animation:cbd .7s ease-out forwards}@keyframes cbd{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.15)}}
+.cbr{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 13px;font-size:13.5px;color:var(--mut)}.cbr span{display:flex;align-items:center;gap:5px}.cbr i{width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:inset 0 1px 0 #fff8}.cbr b{color:#fff;min-width:1.1em}
+.cbb{display:grid;grid-template-columns:1fr 1fr 1.9fr;gap:8px}.cbb button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;margin:0;padding:6px 8px;font:700 16px/1.15 var(--ui)}.cbb button .ic{width:20px;height:20px}.cbb #cgo{font-size:17px}#title[data-v=custom] #cgo{--b1:#FFEDB0;--b2:#E3AC30;--b3:#96650F;--bt:#1a1200;--ac:#FFC93D}
+#title[data-v=custom] h3{margin:8px 4px 0}#title[data-v=custom] .chips{gap:8px}#title[data-v=custom] .chip{flex:1 1 auto;justify-content:center;min-height:44px}#title[data-v=custom] .note{margin:2px 4px;font-size:14px;line-height:1.4;opacity:1;color:var(--mut)}#cbA{margin:0 4px}#cbA input{margin-top:6px;font-size:16px;padding:11px;border:0;background:#070a30;box-shadow:inset 0 0 0 1.5px #8ea0f080}
+@media (max-height:700px){#title[data-v=custom] #tbox{gap:5px;padding-top:calc(4px + env(safe-area-inset-top))}.cbm,.cbs{gap:5px}.cbz button{min-height:42px}.cbb button{min-height:48px}.cbn b{font-size:17px}}
+html.wide #title[data-v=custom]{padding:0}html.wide #title[data-v=custom] #tbox{display:grid;grid-template-columns:auto minmax(340px,420px);grid-template-rows:auto 1fr;justify-content:center;gap:10px 30px;width:min(1280px,calc(100vw/var(--uz)));padding:14px 24px;min-height:calc(100vh/var(--uz))}html.wide .cbh{grid-column:1/3}html.wide .cbm{display:contents}html.wide #cbG{grid-column:1;grid-row:2;width:calc(100vh/var(--uz) - 96px);align-self:start}html.wide .cbs{grid-column:2;grid-row:2;align-self:start;margin-top:156px}html.wide .cbz{grid-column:2;grid-row:2;align-self:start;height:54px}html.wide .cbi{grid-column:2;grid-row:2;align-self:start;margin-top:66px;padding:0}html.wide .cbs{gap:12px}
+@media (prefers-reduced-motion:reduce){#cbH::after,#cbS.go,#cbG.done::after{animation:none}#cbH::after,#cbG.done::after{display:none}}
 /* the install and update notes, shared by every Kralnu game, in this game's clothes */
 body .kg-sheet{padding:10px 12px;font:15px/1.42 var(--ui)}body .kg-sheet b{font-size:18px}body .kg-row button,body .kg-row a{border:0;border-radius:10px;padding:11px 16px;font:600 15px/1.2 var(--ui);color:var(--ink);background:linear-gradient(#7286EC,#3C4DB4 46%,#212D7A);box-shadow:inset 0 1.5px 0 #ffffff70,inset 0 0 0 1px #ffffff26,inset 0 -3px 0 #00000045,0 2px 0 #060824}body .kg-row .kg-yes{color:#1a1200;background:linear-gradient(#FFEDB0,#E3AC30 42%,#96650F)}
 body .kg-upd{font-family:var(--ui);border:0;border-radius:12px;background:linear-gradient(172deg,#2b3388,#141a55 45%,#0c1040);color:#fff;box-shadow:inset 0 1.5px 0 #ffffff55,inset 0 0 0 1.5px #4FD3E6,0 10px 26px #000b}
@@ -964,7 +981,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.29.1';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.30.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -1653,11 +1670,12 @@ function parsePath(str){
   if(pts.length<12)return{error:'Needs at least 12 tiles'};if(pts.length>120)return{error:'Max 120 tiles'};
   return{pts};
 }
+// A path as tiles: four regions by quarters, and the merchants. Used by the board you play and by the one you're drawing (1.30.0).
+function tilesOf(pts,noShop){const n=pts.length,tiles=pts.map((p,i)=>({x:p[0],y:p[1],kind:'wild',biome:BIOMES[Math.floor(i/(n/4))%4]}));
+  tiles[0].kind='start';const shops=noShop?0:Math.max(2,Math.round(n/14));
+  for(let k=0;k<shops;k++)tiles[Math.round((k+.6)*n/shops)%n].kind='shop';tiles[0].kind='start';return tiles;}
 function buildBoard(def){
-  const r=parsePath(def.path);if(r.error)return null;const n=r.pts.length;
-  const tiles=r.pts.map((p,i)=>({x:p[0],y:p[1],kind:'wild',biome:BIOMES[Math.floor(i/(n/4))%4]}));
-  tiles[0].kind='start';const shops=def.noShop?0:Math.max(2,Math.round(n/14));
-  for(let k=0;k<shops;k++)tiles[Math.round((k+.6)*n/shops)%n].kind='shop';tiles[0].kind='start';
+  const r=parsePath(def.path);if(r.error)return null;const n=r.pts.length,tiles=tilesOf(r.pts,def.noShop);
   const xs=tiles.map(t=>t.x),ys=tiles.map(t=>t.y);const minx=Math.min(...xs),miny=Math.min(...ys);
   return{def,tiles,n,minx,miny,cols:Math.max(...xs)-minx+1,rows:Math.max(...ys)-miny+1};
 }
@@ -1872,6 +1890,7 @@ const IC={
  hammer:'M12.500 2.300l9.200 9.200-3.400 3.400-2-2-1.300 1.300-5-5L11.300 7.900l-2.200-2.200z|o:M9.700 10.700l3.600 3.600-7.100 7.100a2 2 0 0 1-2.900 0l-.7-.7a2 2 0 0 1 0-2.900z',
  exp:'M12 2l8 8h-4.500v4h-7v-4H4z|o:M8.500 15.300h7v2.400h-7zM8.500 19h7v2.400h-7z',
  tiles:'M12 1.800l4.700 2.700v5.400L12 12.600 7.300 9.900V4.500z|o:M6.700 11.500l4.700 2.700v5.400l-4.700 2.700L2 19.600v-5.400zM17.300 11.500l4.700 2.700v5.400l-4.700 2.700-4.700-2.700v-5.400z',
+ undo:'s:M9 4.500 4 9.500l5 5|s:M4.500 9.500H14a5.500 5.500 0 0 1 0 11H9',bin:'s:M4 6.500h16M9.500 6.500V3.500h5v3|o:M6 6.500h12l-1 15H7z|M6 6.500h12l-.2 3H6.200z|e:M9.300 11.500h1.500v7H9.300zM13.200 11.500h1.500v7h-1.500z',
  up:'s:M5 15.500l7-7 7 7',down:'s:M5 8.500l7 7 7-7',left:'s:M15.500 5l-7 7 7 7',right:'s:M8.500 5l7 7-7 7',
  info:'M12 3.300a1.900 1.900 0 1 0 0 3.800 1.900 1.900 0 0 0 0-3.800zM9.300 9.300h4.400v8.200h2v2.700H8.800v-2.700h2V12H9.300z',
  trader:'o:M12 1.800c5 0 8 4 8 9.200 0 3-.6 5-.6 7.500V22H4.600v-3.500C4.600 16 4 14 4 11c0-5.200 3-9.200 8-9.200z|M12 5.500c3 0 4.700 2.300 4.700 5.300S15 17 12 17s-4.700-3.200-4.700-6.200S9 5.500 12 5.500z|e:M8.900 10.400c1.100-.5 2-.3 2.600.6-.9.700-1.800.6-2.600-.6zM15.100 10.400c-1.100-.5-2-.3-2.600.6.9.7 1.800.6 2.600-.6z',
@@ -3067,7 +3086,8 @@ const ACT={
   hcard(i){G.hcs=G.hcs===+i?null:+i;const y=$('menuIn').querySelector('.mbody').scrollTop,z=$('menuIn').scrollTop;renderMenu();$('menuIn').querySelector('.mbody').scrollTop=y;$('menuIn').scrollTop=z;},
   ing(k){const el=$('ingH');if(!el)return;document.querySelectorAll('.ings button').forEach(b=>b.classList.toggle('sel',b.dataset.arg===k));const M=MATS[k],n=(SIGS[G.p.cls].need||{})[k]||0,left=G.p.sig?0:Math.max(0,n-matN(G.p,k));el.innerHTML=`<b style="color:${M.c}">${M.n}</b>${left?` · ${left} more needed`:''}<br>${M.from}.`;},
   howTab(k){HT=k;$('howB').innerHTML=emo(howHTML());$('cardIn').querySelector('.pb').scrollTop=0;cues();},
-  cex(v){$('cpath').value=v;customLive(v);},
+  cex(v){cbKeep();cbLoad(v);},
+  cbSize:z=>cbSize(z),cbUndo:()=>cbUndo(),cbClear:()=>cbClear(),
   acGear(tab){const a=G.ac,y=$('title').scrollTop,p=arenaHero(),all=o=>Object.keys(o);if(FOES[a.foe].shadow)p.lvl=LVMAX; // a stand-in hero who owns one of everything
     Object.assign(p,{weapons:all(WEAPONS),armours:all(ARMOUR),accs:all(ACC),gems:all(GEMS).flatMap(k=>Array(Math.max(1,gemIn(p,k))).fill(k)),up:Object.fromEntries(all(WEAPONS).concat(all(ARMOUR)).map(k=>[k,a.up]))});
     openGear({p,tab,back:'Practice',free:true,done(q){Object.assign(a,{weapon:q.weapon,armour:q.armour,acc:q.acc,ws:q.ws.slice(),as:q.as.slice()});renderTitle();$('title').scrollTop=y;}});},
@@ -3177,7 +3197,7 @@ const ACT={
   cls(k){const ab=loadAll(),bank=ab.expBank||0;G.p=newPlayer(k);G.m=null;G.slot=ab.slots.length;if(bank){gainExp(bank);ab.expBank=0;storeAll(ab);}const st=S();G.p.hp=st.maxhp;G.p.mp=st.maxmp;save();G.picking=false;const fresh=loadAll().slots.length===1&&!hallLoad().heroes.length;G.view='main';renderTitle();toast(bank?`A new ${CLASSES[k].n} joins at Lv ${G.p.lvl}, taught by the hero before them`:'A new '+CLASSES[k].n+' joins your roster');setTimeout(async()=>{if(await nameAsk(G.p,true))renderTitle();if(fresh)startAsk();},350);},
   async heroName(){const a=loadAll(),s=a.slots[a.cur];if(!s)return;G.p=s.p;G.m=s.m;G.slot=a.cur;if(await nameAsk(G.p,false)){const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;}},
   board(i){newMatch(BOARDS[+i]);},
-  custom(){const v=$('cpath').value.trim(),r=customCheck(v);if(r.error){customLive(v);return;}newMatch({id:'custom',n:'Custom Board',path:v});},
+  custom(){cbPlay();},
   diff(k){G.p.diff=k;save();renderTitle();},
   agg(k){G.p.agg=k;save();const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;},
   howto(){HT='board';card('How to play',`<div id="howB">${howHTML()}</div>`,[['Got it','ok','gold']],'ok');},
@@ -3324,7 +3344,12 @@ const HOW=()=>({board:['🎲','Board',[
   ['🏆','Hall fights','Tap a retired hero to duel them: they fight with the gear, gems and habits they retired with. With four or more retired heroes you can hold a tournament. A 🎟️ ticket makes it a prize fight: 500 Kb for a duel, 2,000 Kb and the Hall Champion title for a tournament. Without one it\'s just for fun.'],
   ['🥇','Achievements','Unlock them anywhere except Colosseum practice. Each one earns a title: choose which one each hero wears from the Achievements tile.']]]});
 function howHTML(){const H0=HOW();return `${whisP('A word from the circuit: '+pick(LORE.tips))}<div class="htabs" role="tablist">${Object.entries(H0).map(([k,v])=>`<button role="tab" aria-selected="${k===HT}" class="${k===HT?'on':''}" data-act="howTab" data-arg="${k}"><span>${v[0]}</span>${v[1]}</button>`).join('')}</div><div class="help" style="--g:${{board:'#4FD3E6',battle:'#FF6874',cards:'#C78BFF',gear:'#FFC93D',modes:'#4FE0B0'}[HT]}">${H0[HT][2].map(([i,t,d,g])=>`<div class="hts"><span>${i}</span><div><b>${t}</b>${d}${g||''}</div></div>`).join('')}</div>`;}
-/* ---- custom board ---- */
+/* ---------------- DRAW YOUR OWN BOARD (1.30.0, brief by Kris, via Muse) ----------------
+   The grid is only a way in. What's saved and played is still the path string, and customCheck() and parsePath() still decide what a board is.
+   CB = {size, pts, closed, hist, big, err, note}. pts = the path in grid squares, pts[0] the start, the last one the head.
+   closed = the player has joined the head to the start. big = a pasted board too large for the grid: it plays, but can't be redrawn.
+   Every change goes through cbStep() (one tile on, or one back) or cbLoad() (a whole path), so a drawn path can never cross itself. */
+const CBS=[[12,'Cosy'],[20,'Grand'],[32,'Ridiculous']],CBMIN=12,CBMAX=120,CBKEY='cc-draw',CBD={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};
 const CEX=[['Square','R6 D6 L6 U6'],['Long road','R12 D2 L12 U2'],['Staircase','R3 D2 R3 D2 R3 D3 L9 U7'],['Keyhole','R6 D4 L2 D4 L2 U4 L2 U4']];
 // Friendly checks, on top of parsePath's. Returns {error} or {ok, n}.
 function customCheck(str){const s=(str||'').trim().toUpperCase();if(!s)return{error:'Type some moves, like R6 D6 L6 U6, or tap an example.'};
@@ -3334,21 +3359,143 @@ function customCheck(str){const s=(str||'').trim().toUpperCase();if(!s)return{er
   for(let i=0;i<mv.length;i++)for(let j=0;j<mv[i][1];j++){x+=D[mv[i][0]][0];y+=D[mv[i][0]][1];k++;const key=x+','+y;if(seen.has(key)&&!(key==='0,0'&&k===tot))return{error:`The path runs into itself at move ${i+1} (${mv[i][0]}${mv[i][1]}). Go around instead.`};seen.set(key,k);}
   if(Math.abs(x)+Math.abs(y)>1){const b=[];if(x)b.push((x>0?'L':'R')+Math.abs(x));if(y)b.push((y>0?'U':'D')+Math.abs(y));return{error:`It doesn't get back to the start yet. You still need ${b.join(' and ')}.`};}
   const r=parsePath(s);if(r.error)return{error:/12/.test(r.error)?`That's only ${tot} tiles. A board needs at least 12.`:/120/.test(r.error)?`That's ${tot} tiles. The most a board can have is 120.`:r.error+'.'};return{ok:true,n:r.pts.length};}
-function customSVG(path){const b=buildBoard({path});if(!b)return '';const cols=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'],n=b.n,c=10;
-  return `<svg viewBox="-1 -1 ${b.cols*c+2} ${b.rows*c+2}" style="max-height:220px">${b.tiles.map((t,i)=>`<rect x="${(t.x-b.minx)*c+.8}" y="${(t.y-b.miny)*c+.8}" width="8.4" height="8.4" rx="2" fill="${t.kind==='start'?'#F4F7FF':t.kind==='shop'?'#B06BFF':cols.at(Math.floor(i/(n/4))%4)}"/>`).join('')}</svg>`;}
-const customMsg=v=>{const r=customCheck(v);return r.ok?`<b>Good to go.</b> ${r.n} tiles, ${Math.max(2,Math.round(r.n/14))} merchants.`:r.error;};
-function customHTML(){const v=G.cpath==null?'R6 D3 R4 D8 L10 U11':G.cpath,ok=customCheck(v).ok,esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  return `<h3>Draw your own board</h3><p class="note">Walk a loop with letters and numbers. <b>R6</b> means six tiles right. Finish back where you started.</p><div class="dirs"><div><b>→</b>R right</div><div><b>←</b>L left</div><div><b>↑</b>U up</div><div><b>↓</b>D down</div></div><input id="cpath" aria-label="Board path" value="${esc(v)}" autocomplete="off" autocapitalize="characters" spellcheck="false"><div id="cmsg" class="${ok?'':'bad'}" aria-live="polite">${customMsg(v)}</div><div class="cprev" id="cprev">${ok?customSVG(v):''}</div>
-  <h3>Try one of these</h3><div class="chips">${CEX.map(([n,c])=>`<button class="chip" data-act="cex" data-arg="${c}">${n}</button>`).join('')}</div>
-  <h3>What the tiles are</h3><div class="lgd"><span><i style="--c:#F4F7FF"></i>Start</span><span><i style="--c:#B06BFF"></i>Merchant</span>${BIOMES.map((b,i)=>`<span><i style="--c:${['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'][i]}"></i>${b.n}</span>`).join('')}</div><p class="note">The four regions split the path into quarters, in that order. Land on a region tile and the Fate Die rolls. Merchants are placed for you.</p>
-  <button class="gold big" data-act="custom" id="cgo"${ok?'':' disabled'}>Play this board</button>`;}
-function customLive(v){G.cpath=v;const ok=customCheck(v).ok;$('cmsg').className=ok?'':'bad';$('cmsg').innerHTML=customMsg(v);$('cprev').innerHTML=ok?customSVG(v):'';$('cgo').disabled=!ok;}
+let CB=null;
+// The path as a code, in the format the boards have always used. A run over 30 is split, because one move can be 30 at most.
+function cbCode(pts,closed){const P=closed?pts.concat([pts[0]]):pts,o=[];for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],d=dx>0?'R':dx<0?'L':dy>0?'D':'U',l=o[o.length-1];if(l&&l[0]===d&&l[1]<30)l[1]++;else o.push([d,1]);}return o.map(m=>m.join('')).join(' ');}
+// A code as far as it makes sense: stops at the first tile that would cross the path
+function cbWalk(str){const pts=[[0,0]],seen=new Set(['0,0']);let x=0,y=0;for(const m of String(str||'').toUpperCase().matchAll(/([RLUD])\s*(\d+)/g))for(let i=0;i<Math.min(30,+m[2]);i++){x+=CBD[m[1]][0];y+=CBD[m[1]][1];if(seen.has(x+','+y)||pts.length>=CBMAX)return pts;seen.add(x+','+y);pts.push([x,y]);}return pts;}
+const cbBox=pts=>{const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y);return{x,y,w:Math.max(...X)-x+1,h:Math.max(...Y)-y+1};};
+const cbFits=(pts,size)=>{const b=cbBox(pts);return Math.max(b.w,b.h)<=size;};
+// The same path in the middle of a grid. A lone start goes near the centre
+const cbPlace=(pts,size)=>{const b=cbBox(pts),ox=(pts.length<2?size>>1:(size-b.w)>>1)-b.x,oy=(pts.length<2?size>>1:(size-b.h)>>1)-b.y;return pts.map(p=>[p[0]+ox,p[1]+oy]);};
+const cbSmall=pts=>(CBS.find(s=>cbFits(pts,s[0]))||[0])[0];
+const cbHead=()=>CB.pts[CB.pts.length-1],cbAt=(x,y)=>CB.pts.findIndex(p=>p[0]===x&&p[1]===y),cbNext=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1;
+const cbCanClose=()=>!CB.closed&&!CB.big&&!!customCheck(cbCode(CB.pts)).ok;
+const cbSnap=()=>({pts:CB.pts.map(p=>p.slice()),size:CB.size,closed:CB.closed,big:CB.big});
+function cbKeep(s){CB.hist.push(s||cbSnap());if(CB.hist.length>400)CB.hist.shift();}
+function cbInit(){if(CB)return;CB={size:20,pts:[[10,10]],closed:false,hist:[],big:null,err:'',note:'',ptr:null};
+  try{const d=JSON.parse(localStorage.getItem(CBKEY));if(d&&CBS.some(s=>s[0]===d.s)){const pts=cbWalk(d.c),b=cbBox(pts),q=pts.map(p=>[p[0]+(d.x|0),p[1]+(d.y|0)]),c=cbBox(q);CB.size=d.s;if(c.x>=0&&c.y>=0&&c.x+b.w<=d.s&&c.y+b.h<=d.s)CB.pts=q;else if(cbFits(pts,d.s))CB.pts=cbPlace(pts,d.s);else CB.pts=cbPlace([[0,0]],d.s);CB.closed=!!d.k&&!!customCheck(cbCode(CB.pts)).ok;}}catch(e){}}
+function cbStore(){try{localStorage.setItem(CBKEY,JSON.stringify({c:cbCode(CB.pts),s:CB.size,x:CB.pts[0][0],y:CB.pts[0][1],k:CB.closed?1:0}));}catch(e){}} // so a half-drawn board survives the phone closing the game
+// One tile. Onto the tile before the head rubs the head out; onto a free tile carries on; anything else is refused, and why is kept for the message
+function cbStep(dx,dy){const P=CB.pts,h=cbHead(),x=h[0]+dx,y=h[1]+dy,b=P[P.length-2];if(CB.big)return 0;
+  if(b&&b[0]===x&&b[1]===y){P.pop();CB.closed=false;return -1;}
+  if(x<0||y<0||x>=CB.size||y>=CB.size){CB.why='edge';return 0;}if(cbAt(x,y)>=0){CB.why='taken';return 0;}if(P.length>=CBMAX){CB.why='max';return 0;}
+  P.push([x,y]);CB.closed=false;return 1;}
+/* The head follows a point (in squares, so 3.5 is the middle of the fourth). Along the way it's going it steps at once; to turn or go back, the point has to
+   get `turn` squares off the line. That's what keeps a line straight under a wobbly finger when the squares are small. Dominant direction first, and
+   if that way is blocked it tries the other. Each step brings the head closer, so this always ends. */
+function cbFollow(cx,cy,turn){let n=0;cx=clamp(cx,.01,CB.size-.01);cy=clamp(cy,.01,CB.size-.01);
+  for(let i=0;i<250;i++){const P=CB.pts,h=cbHead(),b=P[P.length-2],gx=Math.floor(cx),gy=Math.floor(cy),k=cbAt(gx,gy),cut=P.length-1-k,man=Math.abs(gx-h[0])+Math.abs(gy-h[1]);
+    if(k>=0&&cut>1&&cut===man){P.length=k+1;CB.closed=false;n++;continue;} // a fast drag back along the path, however many tiles it skipped
+    const dx=cx-h[0]-.5,dy=cy-h[1]-.5,sx=[Math.sign(dx),0],sy=[0,Math.sign(dy)],ax=Math.abs(dx),ay=Math.abs(dy),T=[];
+    const need=(s,a)=>a>=(b&&s[0]===h[0]-b[0]&&s[1]===h[1]-b[1]?.55:b?turn:.6); // on along the same line, or a turn
+    const A=[sx,ax],Y=[sy,ay],ord=ax>=ay?[A,Y]:[Y,A];for(const[s,a]of ord)if(need(s,a))T.push(s);
+    if(!T.length)break;let r=0;for(const s of T){r=cbStep(s[0],s[1]);if(r)break;}if(!r)break;n++;}
+  return n;}
+// How many more tiles it takes to get next to the start through free squares, or -1 if there's no way
+function cbHome(){const S=CB.size,s=CB.pts[0],h=cbHead(),occ=new Uint8Array(S*S);CB.pts.forEach(p=>{occ[p[1]*S+p[0]]=1;});if(CB.pts.length>1&&cbNext(h,s))return 0;let q=[h],d=0;
+  while(q.length){const nx=[];d++;for(const c of q)for(const k in CBD){const x=c[0]+CBD[k][0],y=c[1]+CBD[k][1];if(x<0||y<0||x>=S||y>=S||occ[y*S+x])continue;if(CB.pts.length+d>2&&cbNext([x,y],s))return d;occ[y*S+x]=1;nx.push([x,y]);}q=nx;}return -1;}
+const cbShops=n=>Math.max(2,Math.round(n/14)),cbWay=(dx,dy)=>[dx?`${Math.abs(dx)} ${dx>0?'right':'left'}`:'',dy?`${Math.abs(dy)} ${dy>0?'down':'up'}`:''].filter(Boolean).join(' and ');
+// What to say, and how: '' = just telling you, ok, go (the start is glowing), bad
+function cbSay(){const n=CB.pts.length,h=cbHead(),s=CB.pts[0];
+  if(CB.err)return[CB.err,'bad'];if(CB.note)return[CB.note,'bad'];
+  if(CB.big)return[`<b>Good to go.</b> It's too big for this grid, so you can play it but not redraw it here.`,'ok'];
+  if(CB.closed)return['<b>The circuit is closed.</b> Ready to play.','ok'];
+  if(cbCanClose())return['<b>Tap the start to close the circuit.</b>','go'];
+  if(n===1)return[FINGERS()?'Drag from the glowing start to draw your path.':'Drag from the glowing start, or use the arrow keys.',''];
+  const home=cbHome();if(home<0)return["<b>Boxed in.</b> There's no way back to the start from here. Drag back along the path, or press Undo.",'bad'];
+  if(n+home>CBMAX)return[`<b>Too far from the start.</b> ${CBMAX} tiles is the most, and it takes ${home} to get back. Drag back a little.`,'bad'];
+  if(n>3&&home===0)return[`<b>Too short to close.</b> A board needs ${CBMIN} tiles: ${CBMIN-n} more to go.`,'bad'];
+  if(n<CBMIN)return[`${plural(CBMIN-n,'more tile')} before you can close it.`,''];
+  return[`Not back at the start yet: it's ${cbWay(s[0]-h[0],s[1]-h[1])}.`,''];}
+const cbTell=t=>{CB.note=t;clearTimeout(CB.nt);if(t)CB.nt=setTimeout(()=>{CB.note='';if($('cbC'))cbTop();},3600);};
+const CBWHY={taken:'That tile is taken. Go around it, or drag back along the path to rub it out.',max:`That's ${CBMAX} tiles, the most a board can have.`,edge:"That's the edge of the grid."};
+function cbClose(){if(!cbCanClose())return false;cbKeep();CB.closed=true;cbTell('');SND('gem_link',{v:.8});try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}cbShow();const g=$('cbG');g.classList.remove('done');void g.offsetWidth;g.classList.add('done');return true;}
+function cbUndo(){const s=CB.hist.pop();if(!s)return;CB.err='';cbTell('');CB.big=s.big;CB.closed=s.closed;if(s.size===CB.size)CB.pts=s.pts;else if(cbFits(s.pts,CB.size))CB.pts=cbPlace(s.pts,CB.size);else{CB.pts=s.pts;CB.size=s.size;}SND('card_discard',{v:.35});cbShow();}
+function cbClear(){if(CB.pts.length<2&&!CB.big&&!CB.err)return;cbKeep();CB.pts=cbPlace([[0,0]],CB.size);CB.closed=false;CB.big=null;CB.err='';cbTell('');SND('card_discard',{v:.5});cbShow();}
+function cbSize(z){z=+z;if(z===CB.size||!CBS.some(s=>s[0]===z))return;if(CB.big){CB.size=z;CB.big=null;CB.err='';CB.pts=cbPlace([[0,0]],z);cbShow();return;}
+  if(!cbFits(CB.pts,z)){const b=cbBox(CB.pts),nm=s=>CBS.find(c=>c[0]===s)[1];cbTell(`Your path is ${b.w>=b.h?b.w+' wide':b.h+' tall'} and ${nm(z)} only has room for ${z}, so it's staying on ${nm(CB.size)}.`);SND('crafting_fail',{v:.4});cbShow();return;}
+  CB.pts=cbPlace(CB.pts,z);CB.size=z;cbTell('');cbShow();}
+// Whole boards: an example, or a code typed into the fold
+function cbLoad(code,typed){const r=customCheck(code);CB.err='';CB.big=null;cbTell('');
+  if(r.ok){const pts=cbWalk(code),l=pts[pts.length-1],z=cbSmall(pts);if(!z){CB.big=code.trim().toUpperCase();CB.pts=pts;CB.closed=true;}else{const s=typed&&cbFits(pts,CB.size)?CB.size:z;CB.size=s;CB.pts=cbPlace(pts,s);CB.closed=true;}}
+  else{const pts=cbWalk(code),s=cbFits(pts,CB.size)?CB.size:cbSmall(pts);if(s){CB.size=s;CB.pts=cbPlace(pts,s);}CB.closed=false;CB.err=code.trim()?r.error:'';}
+  cbShow(typed);}
+function cbPlay(){if(CB.err)return;if(!CB.closed){cbClose();return;}const path=CB.big||cbCode(CB.pts,true);if(customCheck(path).ok)newMatch({id:'custom',n:'Custom Board',path});}
+/* ---- what you see ---- */
+const CBCOL=['#FF3D5A','#3D7BFF','#FFC93D','#22D39A'];
+function customHTML(){cbInit();const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  return `<div class="cbm"><div class="seg cbz" role="group" aria-label="Grid size">${CBS.map(([z,n])=>`<button type="button" data-act="cbSize" data-arg="${z}">${n}<small>${z} × ${z}</small></button>`).join('')}</div>
+  <div class="cbi"><div class="cbn"><b id="cbN"></b><span>${CBMIN} at least, ${CBMAX} at most</span></div><div id="cmsg" aria-live="polite"></div></div>
+  <div id="cbG"><canvas id="cbC" tabindex="0" role="application" aria-label="Board grid. Arrow keys draw the path and take it back, Enter closes the circuit, Backspace undoes."></canvas><i id="cbS"></i><i id="cbH"></i><b id="cbL">Start</b></div></div>
+  <div class="cbs"><div class="cbr" id="cbR"></div>
+  <div class="cbb"><button type="button" data-act="cbUndo" id="cbU">${ic('undo')}Undo</button><button type="button" data-act="cbClear" id="cbX">${ic('bin')}Clear</button><button class="gold" type="button" data-act="custom" id="cgo"></button></div>
+  <h3>Start from an example</h3><div class="chips">${CEX.map(([n,c])=>`<button class="chip" data-act="cex" data-arg="${c}">${n}</button>`).join('')}</div>
+  <p class="note cbk">${FINGERS()?'Your finger can be anywhere on the grid: the line follows the way you move it. Go back along the path to rub it out.':'Arrow keys draw, and going back along the path rubs it out. Enter closes the circuit, Backspace undoes.'} The four regions are the four quarters of your path, and merchants are placed for you.</p>
+  <details class="nwo" id="cbA"><summary>${ic('down')}Advanced: paste a board code</summary><p class="note">Every board is also a short code. <b>R6</b> is six tiles right; L, U and D are left, up and down. Copy it to share a board, or paste one in.</p><input id="cpath" aria-label="Board code" value="${esc(CB.big||cbCode(CB.pts,CB.closed))}" autocomplete="off" autocapitalize="characters" spellcheck="false"></details></div>`;}
+const cbGems=()=>{const n=CB.pts.length;return tilesOf(CB.pts,n<CBMIN);};
+// Everything that isn't the grid
+function cbTop(typed){const n=CB.pts.length,[t,k]=cbSay(),c=$('cmsg'),go=cbCanClose(),T=cbGems();c.className=k;if(c.dataset.t!==t){c.dataset.t=t;c.innerHTML=`<span>${t}</span>`;}
+  $('cbN').innerHTML=`${n} tile${n===1?'':'s'}${n<CBMIN?'':` <em>· merchants: ${cbShops(n)}<i></i></em>`}`;
+  $('cbR').innerHTML=BIOMES.map((b,i)=>`<span style="--c:${CBCOL[i]}"><i></i>${b.n.split(' ')[0]} <b>${n<2?0:T.filter(q=>q.kind==='wild'&&q.biome===b).length}</b></span>`).join('');
+  $('cbU').disabled=!CB.hist.length;$('cbX').disabled=n<2&&!CB.big&&!CB.err;const g=$('cgo');g.disabled=!!CB.err||!(CB.closed||go);g.textContent=go?'Close the circuit':'Play this board';g.classList.toggle('glow',CB.closed);
+  document.querySelectorAll('.cbz button').forEach(b=>{const on=+b.dataset.arg===CB.size&&!CB.big;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  if(!typed)$('cpath').value=CB.big||cbCode(CB.pts,CB.closed);}
+function cbShow(typed){if(!$('cbC'))return;cbTop(typed);cbPaint();cbStore();}
+const CBSP={}; // gems drawn once per size, then stamped
+function cbGem(k,px){const id=k+px;if(CBSP[id])return CBSP[id];const s=px/DPR,m=s*.35,[c,x]=offc(s+m*2,s+m*2,DPR);gemTile(x,m,m,s,THEME.gem[{start:'diamond',shop:'amethyst'}[k]||GEMOF[k]],s<9?'':{start:'star',shop:'coin'}[k]||RUNE[k]);return CBSP[id]=c;}
+function cbPaint(){const cv=$('cbC'),box=$('cbG');if(!cv||!box.clientWidth)return;const fit=CB.big?Math.max(cbBox(CB.pts).w,cbBox(CB.pts).h):CB.size,cell=Math.max(DPR,Math.floor(box.clientWidth*DPR/fit))/DPR,px=cell*fit,x=(()=>{if(cv.width!==Math.round(px*DPR)){cv.width=cv.height=Math.round(px*DPR);cv.style.width=cv.style.height=px+'px';}return cv.getContext('2d');})();
+  const P=CB.big?cbPlace(CB.pts,fit):CB.pts,T=cbGems(),n=P.length,mid=p=>[(p[0]+.5)*cell,(p[1]+.5)*cell];CB.cell=cell;box.style.height=px+'px';
+  x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,px,px);x.fillStyle='rgba(6,7,36,.72)';x.fillRect(0,0,px,px);
+  for(let i=0;i<=fit;i++){x.fillStyle=i%4?'rgba(150,165,255,.2)':'rgba(150,165,255,.42)';const t=DPR>1?1.5/DPR*(i%4?.67:1.34):1,q=Math.min(px-t,i*cell);x.fillRect(q,0,t,px);x.fillRect(0,q,px,t);}
+  const line=(w,c)=>{x.strokeStyle=c;x.lineWidth=w;x.lineJoin=x.lineCap='round';x.beginPath();P.forEach((p,i)=>{const q=mid(p);i?x.lineTo(...q):x.moveTo(...q);});if(CB.closed)x.closePath();x.stroke();};
+  if(n>1){line(cell*.5,'rgba(31,181,201,.3)');line(Math.max(1.5,cell*.09),CB.closed?'#FFD66D':'rgba(238,241,255,.85)');}
+  const pad=Math.max(1/DPR,Math.round(cell*.07*DPR)/DPR),s=cell-pad*2,spx=Math.round(s*DPR),m=s*.35;
+  T.forEach((t,i)=>{const c=cbGem(t.kind==='wild'?t.biome.id:t.kind,spx),p=P[i];x.drawImage(c,p[0]*cell+pad-m,p[1]*cell+pad-m,s+m*2,s+m*2);});
+  if(n>1&&cell<17)line(1.2,CB.closed?'rgba(255,240,190,.85)':'rgba(255,255,255,.6)'); // small squares sit tight together: show which way the path runs
+  const ox=(box.clientWidth-px)/2,put=(e,p,k)=>{const q=Math.max(cell*k,cell+6);e.style.width=e.style.height=q+'px';e.style.transform=`translate(${ox+(p[0]+.5)*cell-q/2}px,${(p[1]+.5)*cell-q/2}px)`;},go=cbCanClose(),h=P[n-1];
+  put($('cbS'),P[0],go?1.5:1.16);$('cbS').className=go?'go':CB.closed?'ok':'';put($('cbH'),h,1.2);$('cbH').className=CB.closed||n<2?'hid':'';
+  const L=$('cbL');L.classList.toggle('hid',n>3&&!go);L.textContent=go?'Tap to close':'Start';
+  const S0=P[0],busy=d=>P.reduce((a,p)=>a+((p[1]-S0[1])*d>0&&(p[1]-S0[1])*d*cell<44&&Math.abs(p[0]-S0[0])*cell<58?1:0),0),room=d=>(d<0?S0[1]:fit-1-S0[1])*cell>36,up=room(-1)&&(!room(1)||busy(-1)<=busy(1)); /* the label goes on the emptier side */L.style.transform=`translate(${ox+clamp((P[0][0]+.5)*cell,go?56:30,px-(go?56:30))}px,${up?P[0][1]*cell-(go?10:5):(P[0][1]+1)*cell+(go?10:5)}px) translate(-50%,${up?'-100%':'0'})`;}
+/* ---- fingers, mouse and keys ---- */
+// Where the pointer is, in squares
+const cbPos=e=>{const r=$('cbC').getBoundingClientRect();return[(e.clientX-r.left)/r.width*CB.size,(e.clientY-r.top)/r.height*CB.size,r.width/CB.size];};
+function cbTurn(touch,px){return touch?clamp(14/px,.6,1.25):.6;} // a turn takes 14px of finger, or a bit over half a square if that's more
+function cbDown(e){if(CB.ptr||CB.big||(e.pointerType==='mouse'&&e.button))return;e.preventDefault();const c=$('cbC');try{c.setPointerCapture(e.pointerId);}catch(x){}c.focus({preventScroll:true});
+  const[x,y,px]=cbPos(e),touch=e.pointerType!=='mouse';CB.err='';CB.ptr={id:e.pointerId,x,y,lx:x,ly:y,px,touch,on:false,snap:cbSnap(),off:[0,0]};}
+/* When a drag starts. On or near the head: that's the head you're moving. On an empty grid: the start comes to you. On the path further back: pick it up from
+   there. Anywhere else: the head copies your movement, so a finger needn't cover what it's drawing. */
+function cbLift(d){d.on=true;const h=cbHead(),hx_=h[0]+.5,hy=h[1]+.5,far=Math.hypot(d.x-hx_,d.y-hy)*d.px,near=far<=Math.max(d.px*.8,d.touch?24:10),gx=clamp(Math.floor(d.x),0,CB.size-1),gy=clamp(Math.floor(d.y),0,CB.size-1),k=cbAt(gx,gy);
+  if(near)d.off=d.touch?[hx_-d.x,hy-d.y]:[0,0];else if(CB.pts.length<2){CB.pts=[[gx,gy]];}else if(k>0&&k<CB.pts.length-1){CB.pts.length=k+1;CB.closed=false;if(d.touch)d.off=[gx+.5-d.x,gy+.5-d.y];}else d.off=[hx_-d.x,hy-d.y];}
+function cbMove(e){const d=CB.ptr;if(!d||d.id!==e.pointerId)return;e.preventDefault();const L=e.getCoalescedEvents?e.getCoalescedEvents():[];let n=0,was=CB.pts.length;CB.why='';
+  for(const q of L.length?L:[e]){const[x,y]=cbPos(q);if(!d.on){if(Math.hypot(x-d.x,y-d.y)*d.px<(d.touch?7:4))continue;cbLift(d);n++;}
+    const far=Math.hypot(x-d.lx,y-d.ly),s=Math.max(1,Math.ceil(far/.3));for(let i=1;i<=s;i++)n+=cbFollow(d.lx+(x-d.lx)*i/s+d.off[0],d.ly+(y-d.ly)*i/s+d.off[1],cbTurn(d.touch,d.px));d.lx=x;d.ly=y;} // every point between two readings, so a fast drag leaves no gaps
+  if(CB.why==='max'&&!CB.note)cbTell(CBWHY.max);if(!n)return;if(CB.pts.length!==was){cbTell(CB.why==='max'?CBWHY.max:'');SND('pawn_move',{v:.3,jit:.15,gap:45,max:3});}cbShow();}
+function cbUp(e){const d=CB.ptr;if(!d||d.id!==e.pointerId)return;CB.ptr=null;if(e.type==='pointercancel'&&!d.on)return;
+  const s=CB.pts[0],to=Math.hypot(d.lx+(d.on?d.off[0]:0)-s[0]-.5,d.ly+(d.on?d.off[1]:0)-s[1]-.5)*d.px;
+  if(!d.on)cbTap(d,to);else{if(JSON.stringify(d.snap.pts)!==JSON.stringify(CB.pts))cbKeep(d.snap);if(cbCanClose()&&to<=d.px*.62)cbClose();} // letting go on the glowing start closes it too
+  cbShow();}
+function cbTap(d,to){const h=cbHead(),gx=Math.floor(d.x),gy=Math.floor(d.y),dx=d.x-h[0]-.5,dy=d.y-h[1]-.5,far=Math.hypot(dx,dy)*d.px;
+  if(cbCanClose()&&to<=Math.max(d.px*.75,d.touch?22:0)){cbClose();return;}
+  const one=cbNext([gx,gy],h),soft=d.touch&&far<=30&&far>d.px*.5;
+  if(one||soft){const s=one?[gx-h[0],gy-h[1]]:Math.abs(dx)>=Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)];cbGo(s[0],s[1]);return;}
+  if(CB.pts.length<2&&cbAt(gx,gy)<0){cbKeep();CB.pts=[[gx,gy]];SND('pawn_move',{v:.4});return;} // an empty grid: put the start here
+  if(far>d.px*.5)cbTell('Tap a tile next to the ringed one, or drag from it.');}
+function cbGo(dx,dy){const s=cbSnap();CB.err='';CB.why='';const r=cbStep(dx,dy);if(r){cbKeep(s);cbTell('');SND('pawn_move',{v:.35,jit:.15});}else{const h=cbHead(),t=[h[0]+dx,h[1]+dy],S=CB.pts[0];if(t[0]===S[0]&&t[1]===S[1]&&cbClose())return;cbTell(CBWHY[CB.why]||'');SND('crafting_fail',{v:.25,gap:200});}}
+addEventListener('keydown',e=>{if(!CB||G.scene!=='title'||G.view!=='custom'||!$('cbC')||['rep','card','menu'].some(i=>!$(i).classList.contains('hidden'))||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')||e.altKey)return;
+  const A={ArrowRight:'R',ArrowLeft:'L',ArrowUp:'U',ArrowDown:'D'}[e.key],z=(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z';if((e.ctrlKey||e.metaKey)&&!z)return;
+  if(A){if(CB.big)return;cbGo(...CBD[A]);cbShow();}else if(z||e.key==='Backspace')cbUndo();else if(e.key==='Enter'&&e.target===$('cbC')){if(e.repeat)return;cbPlay();}else return;
+  e.preventDefault();e.stopImmediatePropagation();},true); // before the menus' own arrow keys
+function cbMount(){const c=$('cbC');if(!c)return;c.addEventListener('pointerdown',cbDown);c.addEventListener('pointermove',cbMove);c.addEventListener('pointerup',cbUp);c.addEventListener('pointercancel',cbUp);CB.ptr=null;
+  const t=$('cpath');t.addEventListener('focus',()=>{CB.typing=0;});t.addEventListener('input',()=>{if(!CB.typing){CB.typing=1;cbKeep();}cbLoad(t.value,true);});
+  new ResizeObserver(()=>{if($('cbG')===c.parentNode)cbPaint();}).observe(c.parentNode.parentNode);cbShow();}
 /* ---- gauntlet ladder ---- */
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.29.1','1 January 2027','A tidy-up',[['Fixed','The chat log keeps your goal once, instead of adding it again every time you continue. Saves that already have the repeats are cleaned up.'],['Fixed','Tap a card in the deck editor and you can read every word of what it does.'],['Better','Heroes opens out the hero you are playing: their painting, stats, gear and deck. Enhance lists every socket and the gem in it.'],['Better','Story chapters show your goal under the board, and the board sits in the middle of the space.'],['Better','The Limit gauge next to your K-Buks says what it is. Tap it on the board to read how it works.'],['Better','Small text is bigger across the game, and so are the symbols on the tiles.']]],
-['1.29.0','1 January 2027','One look for every panel',[['New','A proper shop. Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows. Tap anything to see what it does, and exactly how it would change your stats, before you buy.'],['New','Fights, bosses and duels show you who you are facing, how tough they are and what they attack with.'],['New','The battle report opens with the one thing worth trying next time.'],['Better','Every panel, menu and button is reframed: colour by occasion, one set of icons, bigger numbers and clearer type.'],['Better','The menus are grouped, Crafting keeps its button in reach, your deck can be laid out as a grid, and achievements show the day you earned them.'],['Fixed','The level badge, chat button and menu text no longer get cut off on phones.']],'art/news.webp'],
+const CHANGES=[['1.30.0','1 January 2027','Draw your own board',[['New','Custom boards are drawn now, not typed. Drag with a finger or the mouse, or use the arrow keys, and watch the regions and merchants fall into place as the path grows. Go back along it to rub it out.'],['New','Three grids to draw on: Cosy, Grand and Ridiculous. When your path gets back to the start, the start glows gold: tap it to close the circuit and play.'],['Better','The examples load onto the grid, ready to redraw. Board codes still work, tucked away under Advanced, so you can share a board or paste one in.'],['Fixed','On tall boards, the top row no longer slips under the standings.']],'art/news.webp'],
+['1.29.1','1 January 2027','A tidy-up',[['Fixed','The chat log keeps your goal once, instead of adding it again every time you continue. Saves that already have the repeats are cleaned up.'],['Fixed','Tap a card in the deck editor and you can read every word of what it does.'],['Better','Heroes opens out the hero you are playing: their painting, stats, gear and deck. Enhance lists every socket and the gem in it.'],['Better','Story chapters show your goal under the board, and the board sits in the middle of the space.'],['Better','The Limit gauge next to your K-Buks says what it is. Tap it on the board to read how it works.'],['Better','Small text is bigger across the game, and so are the symbols on the tiles.']]],
+['1.29.0','1 January 2027','One look for every panel',[['New','A proper shop. Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows. Tap anything to see what it does, and exactly how it would change your stats, before you buy.'],['New','Fights, bosses and duels show you who you are facing, how tough they are and what they attack with.'],['New','The battle report opens with the one thing worth trying next time.'],['Better','Every panel, menu and button is reframed: colour by occasion, one set of icons, bigger numbers and clearer type.'],['Better','The menus are grouped, Crafting keeps its button in reach, your deck can be laid out as a grid, and achievements show the day you earned them.'],['Fixed','The level badge, chat button and menu text no longer get cut off on phones.']]],
 ['1.28.0','31 December 2026','A new Fate Die',[['New','A twelve-sided crystal drops onto the board, tumbles and turns its number to you. Its glow shows the stakes: gold is kind, blue is an Easy fight, amber a Normal one or a trap, red a Hard one, and if it bursts into flames the fight is Deadly.'],['Better','One line tells you what fate decided. Tap to hurry it along. The odds have not changed.']]],
 ['1.27.0','31 December 2026','Crystal dice you can throw',[['New','Drag your two dice and flick them onto the board, or tap for a quick roll. How hard you throw is just for show: the numbers are picked fairly the moment you let go. Settings has Full tumble, Quick or Off.'],['New','A chat box. Cards played on you, traps, finds and what your rivals say come up at the bottom left and fade away. Tap the chat button to read back through the circuit.'],['Better','Far fewer pop-ups to tap away.']]],
 ['1.26.0','28 December 2026','Windows and Mac',[['New','Both are on the download page (More › Get the app), next to Android and Linux: the same game in its own window, playing offline from the first launch and updating itself. The apps keep their own save, and Back up save in Settings moves your heroes across.']]],
@@ -3391,9 +3538,9 @@ function renderTitle(){
       const ca=p.agg||'normal';h+='<h3>Rivals</h3><div class="tiles">'+Object.keys(AGG).map(k=>menuTile('agg',k,AGG[k].ico,AGG[k].n,{g:AGG[k].c,on:k===ca})).join('')+`</div><p class="note">${AGG[ca].d}</p>`;
       h+='</div><div class="wcol">';
       h+='<h3>Choose a board</h3><div class="tiles two">'+BOARDS.map((b,i)=>{const n=parsePath(b.path).pts.length;return menuTile('board',i,boardSVG(b.path),b.n,{g:'#6FD3FF',sub:`${n} tiles${n>=48?' · long':''}`,cls:'brd'});}).join('')
-        +menuTile('view','custom','✏️','Custom board',{g:'#B06BFF',sub:'Draw your own path',cls:'brd'})+'</div></div></div>';
+        +menuTile('view','custom','✏️','Custom board',{g:'#B06BFF',sub:'Draw your own',cls:'brd'})+'</div></div></div>';
     }else if(v==='custom'){
-      h+=back('circuit','Boards')+customHTML();
+      h+=`<div class="cbh">${back('circuit','Boards')}<b>Draw your own board</b></div>`+customHTML();
     }else if(v==='heroes'){
       h+=back()+'<div class="wcols"><div class="wcol"><h3>Your heroes</h3>'+heroesHTML(a,p)+'</div><div class="wcol"><h3>This hero</h3>'
         +gearPanel(p)+`<div class="bits l hkd">${kindChips(p.deck)}</div><div class="tiles">${menuTile('heroName',null,'✒️','Name',{g:'#8dffb0',sub:p.name||'Class title'})}${menuTile('deck',null,mi('card-back'),'Deck editor',{g:'#B06BFF',sub:`${p.deck.length} cards`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}</div><button class="big danger" data-act="retire">Retire this hero<small>${p.lvl>=LVMAX?`The final journey: the King's Board, for a ${soulName(p.cls)}`:`Lv ${p.lvl} ${C.n} goes to the Hall for good`}</small></button></div></div>`;
@@ -3419,7 +3566,7 @@ function renderTitle(){
   $('tbox').dataset.ac=!s||G.picking?'info':TITLEAC[v]||'info';$('tbox').innerHTML=emo(h);$('title').dataset.v=!s||G.picking?'pick':v;$('title').classList.toggle('home',!s||(v==='main'&&!G.picking)); // title art on the first screen, the board behind the other menus
   
   if($('foeCv'))foePreview($('foeCv'),arenaComp(G.ac),BIOMES.find(b=>b.id===G.ac.biome)||BIOMES[0],FOES[G.ac.foe].labels);
-  if(v==='custom'&&$('cpath'))$('cpath').addEventListener('input',e=>customLive(e.target.value));
+  if(v==='custom')cbMount();
   if(v==='main'||v==='circuit')kbInviteSoon(); // 1.21.0: the King's Board invitation
 }
 let toastT=0;
@@ -5128,7 +5275,7 @@ function drawBfx(dt){for(const f of G.bfx){f.t-=dt;const k=Math.max(0,f.t/f.T);
   G.bfx=G.bfx.filter(f=>f.t>0);}
 function drawBoard(dt){
   const b=G.board,m=G.m,cur=b.tiles[m.pos];
-  const nh=noHand();let top=nh?136:158,bot=H-(nh?232:256),ax=10,aw=W-20,cap=W>430?76:62;if(WIDE.on){const z=WIDE.z;top=Math.round(96*z);bot=H-Math.round(30*z);ax=Math.round(350*z);aw=W-ax-Math.round(500*z);cap=140;}
+  const nh=noHand();let top=nh?136:H<700?158:174,bot=H-(nh?232:256),ax=10,aw=W-20,cap=W>430?76:62;if(WIDE.on){const z=WIDE.z;top=Math.round(96*z);bot=H-Math.round(30*z);ax=Math.round(350*z);aw=W-ax-Math.round(500*z);cap=140;}
   const ah=bot-top,ts=Math.max(10,Math.min(aw/b.cols,ah/b.rows,cap));
   const ox=ax+(aw-ts*b.cols)/2-b.minx*ts,oy=top+(ah-ts*b.rows)/2-b.miny*ts,pad=Math.max(1,ts*.07);
   G.bArea=WIDE.on?{x:ax,y:top,w:aw,h:ah}:{x:4,y:top,w:W-8,h:ah}; // where the dice may tumble
@@ -5423,7 +5570,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.29.1",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.30.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}

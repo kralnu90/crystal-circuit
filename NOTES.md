@@ -366,6 +366,19 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 1 Jan 2027 · 1.30.0 · Draw your own board (brief by Kris, via Muse)
+Presentation and input only. What is saved and played is still the path string; `customCheck()` is word for word what it was, and `parsePath()` still decides. Code: the "DRAW YOUR OWN BOARD" block. Tests: `tests/draw.cjs`, in the release build.
+- **One layout:** `tilesOf(pts, noShop)` (regions by quarters, merchants) was lifted out of `buildBoard()` and is used by both, so the board you draw is the board you play.
+- **The path can't go wrong:** every change goes through `cbStep()` (one tile on, or one back) or `cbLoad()` (a whole code). There is no other way to alter `CB.pts`, except cutting it short.
+- **`cbFollow(x, y, turn)`:** the head follows a point. It steps at once along the way it's going; to turn or go back the point must get `turn` squares off the line (`cbTurn`: 0.6 of a square with a mouse, 14px with a finger). Between two readings the finger's path is split into thirds of a square, so nothing is skipped. Diagonals: dominant direction first.
+- **Where a drag starts (`cbLift`):** near the head, it moves the head. On the path, it picks it up from there. On an empty grid, the start comes to you. Anywhere else, the head copies the movement.
+- **32 × 32 on a phone:** squares are 11.5px (1.9mm) on a 390px screen, 10.5px on 360. Simulated fingers, 150 paths each, never looking or correcting, wobble of 0.54mm: 7% of paths perfect without steadying, about 80% with it. At 0.84mm, near the published average for a tap (0.74 to 0.88mm), about 3 in 10. At 20 × 20: 99% and about 75 to 80%. Not tried by a real finger yet.
+- **Closing:** tap the start, let go on it, arrow into it, Enter, or the main button, which reads Close the circuit until it's done.
+- **Boards bigger than the grid** (a pasted `R30 R10 …`) still play; they just can't be redrawn. `CB.big`.
+- **`cc-draw`** in localStorage keeps the drawing. It is read as untrusted: a damaged one gives an empty grid.
+- Tall boards: `drawBoard` starts 16px lower on phones over 700px high, because the top row sat under the standings. A board that fills the height is about 4% smaller.
+- `art/news.webp` is the new top entry's picture; only the newest entry has one.
+
 ## 1 Jan 2027 · 1.29.1 · Tidy-up (niggle brief by Kris, via Muse)
 Presentation and bug fixes only: 60 seeded runs on 1.29.0 and 1.29.1 end with identical heroes, matches and stock. Tests: `tests/tidy.cjs`, in the release build.
 - **Goal in the chat log:** one writer, not several. `enterMatch()` runs for a new match and for every Continue, and kept its opening line each time. It now keeps it only when the log is empty. `goalTidy()` clears the copies out of older saves. The line still shows above the board each time you come back.
