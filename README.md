@@ -27,6 +27,13 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.30.2 · 1 January 2027
+- **The sky in Enhance is earned.** Each kind of gem adds its own nebula, galaxy, cluster or constellation, and it stays. Every copy makes it richer. The same gems always give the same sky.
+- **Completing a set adds something bigger:** all four elements, all three passives, both supports, and all ten.
+- A new kind of gem is born into the sky the next time you open Enhance: under two seconds, once, and a tap skips it.
+- Gems in sockets are cut crystals with a turning rune ring. A working link glows, with a slow pulse along it. Gems you haven't found yet are faint, far-off stars with their names.
+- With reduced motion on, the sky holds still and a new gem simply fades in.
+
 ### 1.30.1 · 1 January 2027
 - Fixed: in boss fights on a computer, the boss's health bar no longer covers yours. They sit side by side.
 - Fixed: practice fights on a computer show your hero's face on the fight card, for all six classes.

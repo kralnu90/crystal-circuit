@@ -366,6 +366,20 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 1 Jan 2027 · 1.30.2 · The earned Enhance sky (brief by Kris, via Muse)
+Presentation only: socketing, link rules, gem effects and drops are untouched. Code: the "the earned sky" block before `skyLoop`. Tests: `tests/sky.cjs`, in the release build.
+- **The rule:** the sky is drawn from `p.gems` and nothing else, with seeded numbers. Same gems, same sky. Never use `Math.random` in `skBake`, `skDust`, `skFeat` or `skGalaxy`.
+- **A feature per gem (`SKF`):** Fire, a nebula. Blizzard, an ice-blue star cluster. Thunder, a lightning constellation. Aero, a spiral galaxy. Cure, a ring nebula. Vigor, a globular cluster. Focus, a tilted galaxy with a dust lane (an eye). Fury, a supernova burst. Elemental, a four-point constellation. Spread, a three-way fan.
+- **Sets (`SKM`):** four elements, the star river. Three passives, a golden veil. Both supports, a rose nebula behind your gear. All ten, the great galaxy, slowly turning.
+- **Copies:** a feature deepens up to `SKCAP` = 8 copies. Each copy of anything also adds small stars, up to `SKDUST` = 300 (100 copies). Maxed out, the sky averages under 40% brightness.
+- **Layers:** `.sd` nebulae and `.sf` stars are painted once and drifted by CSS; `.gg` is the great galaxy; only `.sl` is redrawn (30 frames a second unless something is happening). `SKLAST` keeps the last sky, so switching weapon and armour repaints nothing.
+- **Birth (`skyBorn`):** on the next Enhance visit, 1.8 s, once per gem type, saved as soon as it starts. Any press ends it and still counts as that press. An extra copy only sends a ripple (0.9 s). Saves from before 1.30.2 see everything they own born together, once.
+- **Practice** lends every gem, so the sky behind is your own hero's and nothing is born there.
+- **Reduced motion:** still sky, nothing drawn unless something changed, no trail, pulse or sparks; a birth is a 0.6 s fade.
+- **Slow devices (`SKQ`):** if half of 90 frames take over 52 ms, nebula detail halves and the far layers stop drifting; if that isn't enough, the top layer drops to 1x. Lasts until the game is reloaded.
+- **Frame cost:** 390 x 844 at 2x, processor slowed four times, no graphics chip, before and after: resting 34 to 31 frames a second, dragging 32 to 25, script about the same per frame (3.4 to 3.1 ms at rest). Opening Enhance 0.08 s to 0.44 s the first time, with every gem owned. Not tried on a real phone.
+- New heroes start with three gems (Fire, Cure, Elemental), so nobody sees the one-gem sky in play.
+
 ## 1 Jan 2027 · 1.30.1 · Three PC fixes (brief by Kris, via Muse)
 Presentation only, wide screens only (`html.wide`); phones and smaller windows use the same rules and files as before. Tests: `tests/pc.cjs`, in the release build.
 - **Boss bar:** on wide screens `#bnp` sat at the top in the middle, where `#top` already was. Now `#top` moves left of the middle while `#chud.bn` is set and the boss is on the right, both 370px and zoomed by `--uz`. Smaller windows already stacked them.
