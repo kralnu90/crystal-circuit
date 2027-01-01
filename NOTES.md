@@ -366,6 +366,14 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 1 Jan 2027 · 1.30.1 · Three PC fixes (brief by Kris, via Muse)
+Presentation only, wide screens only (`html.wide`); phones and smaller windows use the same rules and files as before. Tests: `tests/pc.cjs`, in the release build.
+- **Boss bar:** on wide screens `#bnp` sat at the top in the middle, where `#top` already was. Now `#top` moves left of the middle while `#chud.bn` is set and the boss is on the right, both 370px and zoomed by `--uz`. Smaller windows already stacked them.
+- **Class portraits:** `portraits/<class>-512.webp` (14 to 18 KB each) are made from the 2048px masters in Kris's Drive, the same pictures as the 64px files. The masters are pixel art on a 128px grid, so 512 is exactly four pixels to one. `faceBig()` uses `<picture>` with the same test as `wideCheck()`; they are not in `CORE`, so phones never download them, and if one can't be fetched the 64px file shows.
+- The Monk's painterly 512px expressions were not used here: one painterly face among five pixel ones would stand out.
+- **Practice card:** the painting was stretched across a card twice as wide as it is, leaving a thin strip. It keeps a 300px width now, and `VSY` says how far down each face is.
+- Rivals still have 64px portraits only, so the duel pop-up and the Rivals list are as they were.
+
 ## 1 Jan 2027 · 1.30.0 · Draw your own board (brief by Kris, via Muse)
 Presentation and input only. What is saved and played is still the path string; `customCheck()` is word for word what it was, and `parsePath()` still decides. Code: the "DRAW YOUR OWN BOARD" block. Tests: `tests/draw.cjs`, in the release build.
 - **One layout:** `tilesOf(pts, noShop)` (regions by quarters, merchants) was lifted out of `buildBoard()` and is used by both, so the board you draw is the board you play.
