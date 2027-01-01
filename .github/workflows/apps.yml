@@ -203,6 +203,7 @@ jobs:
           node ../../tests/chat.cjs   # board news fades by itself, and the log keeps it all
           node ../../tests/fate.cjs   # the Fate Die gives nothing away early, and every outcome does what it always did
           node ../../tests/panels.cjs # every panel is readable and whole, and the shop charges what it always did
+          node ../../tests/tidy.cjs   # the goal is logged once, every card can be read, and every screen fills its space
           ls -la dist
 
       - name: Prepare a test desktop (like Ubuntu 24.04 / Pop!_OS 24.04, user namespaces restricted)

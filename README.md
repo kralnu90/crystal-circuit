@@ -27,6 +27,14 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.29.1 · 1 January 2027
+- Fixed: the chat log keeps your goal once, instead of adding it again every time you continue. Saves that already have the repeats are cleaned up.
+- Fixed: the deck editor's card detail shows every word of every card.
+- Heroes opens out the hero you are playing: painting, stats, gear and deck. Enhance lists every socket and the gem in it, with your gear one tap away.
+- Story chapters show your goal under the board, and the board sits in the middle of the space.
+- The Limit gauge next to your K-Buks has a name and a symbol. Tap it on the board to read how it works.
+- Small text is bigger across the game, and so are the symbols on the tiles. The standings stay on one line each when the numbers get long.
+
 ### 1.29.0 · 1 January 2027
 - **One look for every panel.** Pop-ups, menus, fights and results share one jewelled frame, with colour by occasion: red for danger, gold for rewards, teal for information, warm amber for story.
 - **A proper shop.** Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows or the left and right keys. Tap anything to see what it does, and exactly how it would change your stats, before you buy. Stock and prices are unchanged.

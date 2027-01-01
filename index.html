@@ -797,6 +797,49 @@ html.wide #info .sb{font-size:14px}
 .gpan .no,.dslot .emp{opacity:.8;color:#dfe5ff}
 #tbox .warn:empty{display:none}.stars{gap:4px}.stars button{background:none;border:0;padding:2px 5px;font-size:32px;color:#6a74b4;text-shadow:none}.stars button.on{color:#FFD66D;text-shadow:0 0 12px #FFC93D88}#cardIn label{font-size:14.5px;opacity:1;color:var(--mut)}#cardIn textarea,#cardIn input{border:0;border-radius:9px;background:#070a30;box-shadow:inset 0 0 0 1.5px #8ea0f080}
 #plays{--b1:#FFEDB0;--b2:#E3AC30;--b3:#96650F;--bt:#1a1200;--ac:#FFC93D}
+/* ---- 1.29.1: room used properly, and nothing you need to read smaller than 13px ---- */
+/* the Limit gauge: a little medallion with its name, filling from the bottom */
+#top .gl{min-width:72px;gap:5px}.lring{--lc:#FFC93D;position:relative;width:auto;height:27px;min-height:0;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;gap:6px;color:#fff;cursor:pointer;animation:none;corner-shape:round;text-shadow:0 1px 2px #000}
+body:not(:has(#chud:not(.hidden))) .lring{pointer-events:auto}.lring::after{content:'';position:absolute;inset:-7px -13px -9px -10px}
+.lring b{font:600 13px/1 var(--ui);color:#dfe5ff}.lring i{position:relative;isolation:isolate;display:grid;place-items:center;width:25px;height:28px;color:#fff}.lring i .ic{width:15px;height:15px;filter:drop-shadow(0 1px 1px #000)}
+.lring i::before,.lring i::after{content:'';position:absolute;inset:0;z-index:-1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.lring i::before{background:linear-gradient(160deg,#dfe5ff,#7f8ad0 40%,#3a4390)}.lring i::after{inset:2px;background:linear-gradient(to top,#E3AC30 calc(var(--p,0)*1%),#10133f calc(var(--p,0)*1%))}
+.lring.full{background:none;box-shadow:none;animation:none}.lring.full b{color:#FFE08A}.lring.full i{animation:lmf .9s ease-in-out infinite alternate}.lring.full i::before{background:linear-gradient(160deg,#fff,#FFC93D 45%,#96650F)}@keyframes lmf{from{filter:drop-shadow(0 0 2px #FFC93D)}to{filter:drop-shadow(0 0 8px #FFC93D)}}
+@media (prefers-reduced-motion:reduce){.lring.full i{animation:none;filter:drop-shadow(0 0 5px #FFC93D)}}
+.vb .bar{height:17px}.vb .bar span{font-size:13px;line-height:17px}.vb{gap:4px}#tLv{font-size:13px}
+/* the board */
+#info{font-size:14px}#info .sb{font-size:13.5px}#info .sb em{font-size:13px;white-space:normal}#info .sb em s{text-decoration:none}#info .sb em u{display:none;text-decoration:none}#info .sb.pic em{white-space:nowrap}#info .sb.pic em s{display:none}#info .sb.pic em u{display:inline}#info .sb em .ic{width:14px;height:14px;margin:0 2px -2px 5px;color:#cfd6ff}#info .sb em u:first-child .ic{margin-left:0}#info .sb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html.wide #info .sb{grid-template-columns:1fr}@media (max-width:379px){#info .sb em .ic{width:12px;height:12px;margin:0 2px -1px 5px}#info .sb.pic em u:first-child{display:none}.hst{gap:4px;margin:0 8px}.hst small{font-size:12.5px!important}#dkInfo .bits s{display:none}#dkInfo p{font-size:14px}#dkInfo button{max-width:78px;padding-left:8px;padding-right:8px}}#dkInfo s{text-decoration:none}#plays .hi{font-size:13.5px}.cl,#chatH{font-size:14.5px}#chatH .cr{font-size:13px}
+#chat{bottom:calc(var(--cb,227px) + env(safe-area-inset-bottom))}#chatP{bottom:calc(var(--cb,227px) + 44px + env(safe-area-inset-bottom));height:min(330px,calc(100dvh - var(--cb,227px) - 216px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}body.noh{--cb:188px}
+#goal{position:fixed;left:10px;right:10px;max-width:370px;margin:0 auto;box-sizing:border-box;bottom:calc(93px + env(safe-area-inset-bottom));min-height:84px;display:flex;align-items:center;gap:12px;padding:9px 14px 9px 11px;pointer-events:none;border-radius:13px;background:linear-gradient(168deg,rgba(88,70,26,.94),rgba(24,20,66,.95) 62%);box-shadow:inset 0 1.5px 0 #fff3c466,inset 0 0 0 1.5px #E3AC3099,0 4px 14px #000a}#goal.hidden{display:none}
+#goal .hx{flex:none;width:50px;height:55px}#goal>div{flex:1;min-width:0;line-height:1.25}#goal small{display:block;font:700 13px/1.2 var(--ui);letter-spacing:.06em;color:#FFE08A}#goal b{display:block;font:700 18px/1.25 var(--se)}#goal>div>span{display:block;font-size:13.5px;color:var(--mut);margin-top:1px}
+#goal>em{flex:none;text-align:center;font:700 14px/1.3 var(--ui);color:#FFE08A}#goal>em>span{display:flex;gap:4px;margin-top:4px}#goal>em i{width:15px;height:17px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#ffffff40}#goal>em i.on{background:linear-gradient(#FFEDB0,#E3AC30)}
+html.wide #goal{zoom:var(--uz);left:auto;right:24px;width:460px;max-width:none;margin:0;bottom:128px}html.wide #chat{bottom:18px}html.wide #info{font-size:13.5px;width:318px}html.wide #info>.ln{padding:3px 9px}html.wide #plays .hi{font-size:13px}
+/* the deck editor's card detail: see dkRoom() */
+#dkInfo,html.wide #dkInfo{height:auto;box-sizing:border-box}#dkInfo div{max-height:none;overflow:visible}#dkInfo p{font-size:14.5px}#dkInfo .cp,#dkInfo small{font-size:13px}#dkInfo button{max-width:92px;white-space:normal;line-height:1.15}
+/* Heroes: the one you're playing opens out, and the painting takes any spare height */
+.hbig{flex-direction:column;align-items:stretch;gap:9px;padding:0 0 11px!important;overflow:hidden;cursor:default}#tbox .hbig:hover{filter:none}
+.hpic{position:relative;flex:1 1 auto;min-height:190px;display:flex;align-items:flex-end;overflow:hidden;border-radius:13px 13px 0 0}.hpic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}.hpic::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(9,10,46,.72) 78%,rgba(16,19,63,.9))}
+.hpic>div{position:relative;z-index:1;padding:0 13px 2px;line-height:1.3}.hpic b{display:block;font:700 23px/1.2 var(--se)!important;text-shadow:0 2px 5px #000}.hpic small{display:block;font-size:14px!important;color:#eef1ff!important;text-shadow:0 1px 3px #000}#tbox .hbig>p{margin:0 13px;font-size:14px;line-height:1.35;color:#eef1ff}.hrow small.go{color:#8dffb0!important}.hpic .ttl{display:block;font-size:13.5px!important;text-shadow:0 1px 3px #000}
+.hrow .hpic .sel{position:absolute;z-index:1;right:10px;top:10px;font-style:normal;font-size:13px}.hbig>.bar{display:block;flex:none;height:19px;margin:0 11px}.hbig>.bar span{font-size:13px;line-height:19px}
+.hst{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 11px}.hst div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 6px;border-radius:9px;background:rgba(6,8,40,.5);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 50%,transparent)}.hst .ic{width:18px;height:18px;color:color-mix(in srgb,var(--g) 75%,#fff)}.hst b{font:700 18px/1.1 var(--ui)!important}.hst small{font-size:13px!important;line-height:1.1}
+.hkd{margin:0 0 2px}.hkd .cp{font-size:13.5px}#tbox .gpan{margin:2px 0 6px}
+html:not(.wide) #title[data-v=heroes] #tbox,html:not(.wide) #title[data-v=craft] #tbox{flex:1 0 auto;box-sizing:border-box}html:not(.wide) .hbig{flex:1 0 auto}html.wide .hpic{min-height:250px}
+/* Crafting: the painting on its stand takes any spare height */
+html:not(.wide) #title[data-v=craft] .sgf{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}html:not(.wide) #title[data-v=craft] .fbar{margin-top:auto}.ings button span{font-size:14px}
+#menuIn[data-t=craft]{min-height:calc(100% - 8px)}#menuIn[data-t=craft] .mbody{flex:1;display:flex;flex-direction:column}#menuIn[data-t=craft] .mbody>*{flex:none}#menuIn[data-t=craft] .sgf{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}html.wide #menuIn[data-t=craft]{min-height:0}
+@media (min-height:900px){html:not(.wide) .sgp{width:min(290px,66vw)}}
+/* Enhance: the sky, then every socket in a row, then the way to your gear */
+#enB{flex:none;display:flex;flex-direction:column;background:linear-gradient(#0d1040,#0a0c34);box-shadow:inset 0 1.5px 0 #ffffff33}#enB.norow #enR,#enB.nobtn .enF{display:none}#enI{box-sizing:border-box;min-height:0!important;border:0;background:none;padding:10px 14px 6px}#enI div{line-height:1.38}#enI small{font-size:13.5px}#enI b[style*="12.5"]{font-size:14px!important}
+#enR{padding:0 13px}#enR h3{margin:2px 0 7px;display:flex;align-items:baseline;gap:8px}#enR h3 small{letter-spacing:0;text-transform:none;font:400 13px var(--ui);color:var(--mut)}#enR>div{display:grid;gap:8px}#enR.cols>div{grid-template-columns:1fr 1fr}
+#enR button{position:relative;display:flex;align-items:center;gap:11px;min-height:60px;margin:0;padding:8px 12px 8px 9px;text-align:left;border:0;border-radius:11px;corner-shape:round;color:#fff;font:400 14px/1.3 var(--ui);background:linear-gradient(168deg,color-mix(in srgb,var(--c) 20%,#252c74),#12174e);box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent),0 2px 5px #0006}#enR button.sel{box-shadow:inset 0 0 0 2px #FFC93D,0 0 14px -3px #FFC93D}#enR button.emp{background:rgba(10,12,50,.6);box-shadow:inset 0 0 0 1.5px #ffffff2e}
+#enR i{flex:none;position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#070a30;box-shadow:inset 0 0 0 2px var(--c),0 0 10px -2px var(--c)}#enR i svg{width:34px;height:34px}#enR span{min-width:0}#enR b{font:700 16px/1.2 var(--ui);color:var(--c)}#enR button.emp b{color:#dfe5ff}#enR small{display:inline;margin-left:8px;font-size:13px;color:var(--mut)}#enR em{display:block;font-style:normal;font-size:13.5px;color:#e6eaff}
+#enR.cols small{display:block;margin:1px 0 0}#enR.cols em{display:none}#enR .pr0 i::after{content:'';position:absolute;z-index:1;left:50%;top:100%;width:4px;height:36px;margin-left:-2px;border-radius:2px;background:#ff9df0;box-shadow:0 0 8px #ff9df0}#enR.cols .pr0 i::after{left:auto;right:calc(-1*((50vw) - 41px));top:50%;width:0;height:0}
+#enR.cols .pr0::after{content:'';position:absolute;z-index:1;right:-12px;top:50%;width:16px;height:4px;margin-top:-2px;border-radius:2px;background:#ff9df0;box-shadow:0 0 8px #ff9df0}#enR.cols .pr0 i::after{display:none}
+.enF{padding:10px 13px 13px}.enF button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px}.enF .ic{width:18px;height:18px}.st .nm,.sk .nm{font-size:13px}
+@media (max-height:700px){#enR em{display:none}#enR button{min-height:50px;padding:5px 9px}#enR i{width:36px;height:36px}#enR i svg{width:29px;height:29px}#enR>div{grid-template-columns:1fr 1fr}#enR small{display:block;margin:0}#enR .pr0 i::after{display:none}#enR .pr0::after{content:'';position:absolute;z-index:1;right:-12px;top:50%;width:16px;height:4px;margin-top:-2px;border-radius:2px;background:#ff9df0;box-shadow:0 0 8px #ff9df0}#enI{padding:7px 13px 4px}.enF{padding:7px 13px 9px}.enF button{min-height:44px}}
+html.wide #menuIn[data-t=gems] .mbody{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr)}html.wide #menuIn[data-t=gems] .enT{grid-column:1/3}html.wide #enB{min-height:0;box-shadow:inset 1.5px 0 0 #ffffff2e;padding-top:6px}html.wide #enR{flex:1;min-height:0;overflow-y:auto}html.wide #enR.cols>div,html.wide #enR>div{grid-template-columns:1fr}html.wide #enR em,html.wide #enR.cols em{display:block}html.wide #enR .pr0::after,html.wide #enR.cols .pr0::after{display:none}html.wide #enR .pr0 i::after,html.wide #enR.cols .pr0 i::after{display:block;left:50%;right:auto;top:100%;width:4px;height:36px;margin-left:-2px}
+.gain small{letter-spacing:.02em;white-space:nowrap}.rvs{display:grid!important;grid-template-columns:auto auto;justify-content:start;gap:2px 18px}#tbox .crng{display:table;margin:6px auto 0}.pick6 button{letter-spacing:-.25px;padding-left:0;padding-right:0}
+/* the smallest labels, a step up */
+#tbox .tile small,#menuIn .tile small,.gt small,.cmpc small,.cmpc em,.stats small,.cbars,.crng,.rvs,.fgr small,.bits>.lab,.eqg,.gain small,.sht [role=tab] span,#menuIn h3,#tbox h3,#cardIn h3,.htabs button,.lad div,#menuIn .dslot small,.ach .rib,.tg,.rvs b,.kmap h4,.bar>span{font-size:13px!important}.pick6 button{font-size:12.5px!important}#tbox .tile .tb,#menuIn .tile .tb,.lad small{font-size:13px!important}.kc b{font-size:12.5px}.kc .pips,.tc .pips{font-size:10.5px}.dg text{font-size:13px}.tc b{font-size:11.5px}#dkFan .kc em{font-size:12px}
 /* the install and update notes, shared by every Kralnu game, in this game's clothes */
 body .kg-sheet{padding:10px 12px;font:15px/1.42 var(--ui)}body .kg-sheet b{font-size:18px}body .kg-row button,body .kg-row a{border:0;border-radius:10px;padding:11px 16px;font:600 15px/1.2 var(--ui);color:var(--ink);background:linear-gradient(#7286EC,#3C4DB4 46%,#212D7A);box-shadow:inset 0 1.5px 0 #ffffff70,inset 0 0 0 1px #ffffff26,inset 0 -3px 0 #00000045,0 2px 0 #060824}body .kg-row .kg-yes{color:#1a1200;background:linear-gradient(#FFEDB0,#E3AC30 42%,#96650F)}
 body .kg-upd{font-family:var(--ui);border:0;border-radius:12px;background:linear-gradient(172deg,#2b3388,#141a55 45%,#0c1040);color:#fff;box-shadow:inset 0 1.5px 0 #ffffff55,inset 0 0 0 1.5px #4FD3E6,0 10px 26px #000b}
@@ -864,10 +907,11 @@ if(Math.random()<1/3){var s=document.getElementById('splash'),p=document.createE
     <div class="bar" id="hpB"><b></b><i></i><span></span></div>
     <div class="bar" id="mpB"><b></b><i></i><span></span></div>
   </div>
-  <div class="gl"><div class="gil"><i class="coin"></i><span id="tGil">0</span></div><div class="lring" id="lmR" title="Limit"><em></em></div></div>
+  <div class="gl"><div class="gil"><i class="coin"></i><span id="tGil">0</span></div><button class="lring" id="lmR" type="button" data-act="limTip" title="Limit gauge" aria-label="Limit gauge"><b>Limit</b><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.800 1.800 4.800 13.500h5.600L9.300 22.200 19.200 10h-6.100z" fill="currentColor"/></svg></i></button></div>
   <div class="xp" id="xpB"><i></i></div>
 </div>
 <div id="info" class="hidden"></div>
+<div id="goal" class="hidden"></div>
 <div id="toast" class="win"></div>
 <div id="achT" aria-live="polite"></div>
 
@@ -920,7 +964,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.29.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.29.1';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -1635,11 +1679,16 @@ function newMatch(def,story,daily,kb,starter){
   enterMatch(b);
   if(!story&&!kb&&!starter){standCheck();turnKey('start');(async()=>{const spoke=await ackCheck();setTimeout(()=>{const r=anyRiv();if(r&&G.m&&G.m.round===1)rivSay(G.m.riv.indexOf(r),'start');},spoke?300:700);})();}
 }
+/* The goal is said each time you come back to a match, but the log only keeps it once (1.29.1). Before, every Continue added another copy,
+   so goalTidy also clears the extras out of saves that already have them. */
+const goalHead=m=>m.story?STORY[m.story.ch].place+' - ':m.kb?"The King's Board · ":'';
+function goalTidy(m){const h=goalHead(m),seen=new Set();if(!h||!Array.isArray(m.chat))return;
+  m.chat=m.chat.filter(c=>{if(!c||c.k!=='sys'||!String(c.t).startsWith(h))return true;const k=m.story?h:c.t;return !seen.has(k)&&!!seen.add(k);});}
 function enterMatch(b){
   G.board=b||buildBoard(G.m.def);G.busy=false;G.doubles=false;$('rollBtn').disabled=false;$('rollBtn').textContent='ROLL';fixVitals(); // the button is left off when a circuit ends
   if(!G.m.ps)initCards(G.m);G.m.ps.plays=0;G.m.ps.discUsed=false;drawUp(G.m.ps);
   G.toks=[0,1,2,3].map(i=>{const t=G.board.tiles[posOf(i)];return{x:t.x,y:t.y};});
-  save();setScene('board');chat(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:G.m.kb?`The King's Board · ${KB[G.m.kb.stage].n} waits at the end of this round`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn${flickTip()}`,{nolog:!G.m.story&&!G.m.kb,ms:3000});
+  goalTidy(G.m);save();setScene('board');chat(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:G.m.kb?`The King's Board · ${KB[G.m.kb.stage].n} waits at the end of this round`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn${flickTip()}`,{nolog:!(G.m.story||G.m.kb)||!!(G.m.chat&&G.m.chat.length),ms:3000});
 }
 const posOf=i=>i===0?G.m.pos:G.m.riv[i-1].pos;
 async function moveTok(i,steps,dir,delay,warp){
@@ -2788,7 +2837,11 @@ function deckMount(){const p=G.p,y=DK&&$('dkStore')?$('dkStore').scrollLeft:0,hB
   $('dkBot').addEventListener('pointerdown',e=>{if(DK.sel&&DK.sel.z==='s'){if(e.target.closest('#dkGr'))return;const id=DK.sel.id;e.preventDefault();DK.t=performance.now();dkMove('+',id);}else if(e.target.closest('#dkFan'))dkGrabFan(e);});
   [st,fan].forEach(z=>z.addEventListener('click',e=>{const el=e.target.closest('.kc');if((e.detail===0||(z===fan&&SET.dkGrid&&performance.now()-(DK.t||0)>400))&&el)dkTap(z===st?'s':'d',el.dataset.id,+el.dataset.i);})); // keyboard, and any tap in the grid
   $('dkGr').addEventListener('click',e=>{e.stopPropagation();SET.dkGrid=!SET.dkGrid;DK.sel=null;DK.hover=-1;applySet();dkDraw();});
-  dkDraw();st.scrollLeft=y;}
+  dkRoom();dkDraw();st.scrollLeft=y;}
+// The detail box is as tall as the longest of your cards needs, worked out once, so every word shows and the fan below never jumps as you slide along it.
+function dkRoom(){const el=$('dkInfo'),p=G.p,keep=DK.sel;el.style.height='auto';let h=0;
+  for(const id of new Set(Object.keys(CARDS).filter(k=>p.coll[k]>0).concat(p.deck)))for(const z of['s','d']){DK.sel={z,id};dkInfo();h=Math.max(h,el.offsetHeight);}
+  DK.sel=null;dkInfo();h=Math.max(h,el.offsetHeight);DK.sel=keep;el.style.height=Math.ceil(h)+'px';}
 function dkDraw(){const p=G.p,inD=counts(p.deck),n=p.deck.length,bad=deckShort(p),own=Object.keys(CARDS).filter(id=>(p.coll[id]||0)>0),left=own.filter(id=>p.coll[id]>(inD[id]||0)).sort(dkSort);
   const c=$('dkCount');c.className=bad?'bad':'okd';c.firstChild.textContent=`Deck ${n}/${DECKMAX}`;c.lastChild.textContent=n<DECKMIN?`Add ${plural(DECKMIN-n,'more card')}. ${DECKMIN} is the least you can save or play with.`:n===DECKMAX?'Full. Take a card out to fit another.':`Ready to play. Room for ${plural(DECKMAX-n,'more card')}.`;
   $('dkSt').textContent=`${left.reduce((a,id)=>a+p.coll[id]-(inD[id]||0),0)} spare · ${own.length} of ${Object.keys(CARDS).length} kinds found`;
@@ -2810,7 +2863,7 @@ function fanLay(h){const f=$('dkFan'),W=f.clientWidth,H=f.clientHeight,els=f.que
     el.style.setProperty('--x',x.toFixed(1)+'px');el.style.setProperty('--y',y.toFixed(1)+'px');el.style.setProperty('--r',r.toFixed(2)+'deg');el.style.setProperty('--s',s);});}
 function dkInfo(){const s=DK.sel,el=$('dkInfo');if(!s){el.className='';el.style.removeProperty('--rc');el.innerHTML='<div><b>Build your deck</b><p>Drag a card down to add it, or up to take it out. Or tap a card, then tap where it goes.</p></div>';return;}
   const C=CARDS[s.id],p=G.p,inD=counts(p.deck)[s.id]||0,why=s.z==='s'?dkWhy(s.id):'';
-  el.className='on';el.style.setProperty('--rc',RAR[C.r].c);el.innerHTML=`<div><b style="color:${RAR[C.r].c}">${C.n}</b>${cardChips(s.id,`<small>${inD} in deck, ${p.coll[s.id]} owned</small>`)}<p>${why||C.d}</p></div><button class="sm ${why?'':'gold'}" data-act="dkGo" ${why?'disabled':''}>${s.z==='s'?'Add':'Take out'}</button>`;}
+  el.className='on';el.style.setProperty('--rc',RAR[C.r].c);el.innerHTML=`<div><b style="color:${RAR[C.r].c}">${C.n}</b>${cardChips(s.id,`<small>${inD} in deck<s>, ${p.coll[s.id]} owned</s></small>`)}<p>${C.d}</p></div><button class="sm ${why?'':'gold'}" data-act="dkGo" ${why?`disabled title="${why}"`:''}>${why?(p.deck.length>=DECKMAX?'Deck full':CARDS[s.id].r==='L'?'Only 1 allowed':'Only 2 allowed'):s.z==='s'?'Add':'Take out'}</button>`;}
 const dkWhy=id=>{const p=G.p,n=counts(p.deck)[id]||0;return p.deck.length>=DECKMAX?`The deck is full at ${DECKMAX} cards`:n>=copyMax(id)?(CARDS[id].r==='L'?'Only 1 copy of a Legendary per deck':'2 copies of a card at most'):'';};
 function dkTap(z,id,i){const same=DK.sel&&DK.sel.z===z&&DK.sel.id===id&&(z==='s'||DK.hover===i);DK.sel=same?null:{z,id};SND('card_draw',{v:.45,gap:60});
   $('dkStore').querySelectorAll('.kc').forEach(e=>e.classList.toggle('sel',!!DK.sel&&DK.sel.z==='s'&&e.dataset.id===DK.sel.id));fanLay(DK.sel&&z==='d'?i:-1);dkInfo();}
@@ -2935,15 +2988,16 @@ const enArr=w=>w==='w'?G.p.ws:G.p.as;
 function linkTxt(w){const f=linkFx(w),t=[];if(f.el)t.push(`Strikes deal <b style="color:${EL[f.el].c}">${EL[f.el].n}</b> damage`);f.res.forEach(r=>t.push(`Halves <b style="color:${EL[r].c}">${EL[r].n}</b> damage taken`));f.spread.forEach(x=>t.push(`${GEMS[x].n} is spread`));return t.join(' · ');}
 function skyMount(){const p=G.p,w=EN.w,id=w==='w'?p.weapon:p.armour;
   $('menuIn').querySelector('.mbody').innerHTML=`<div class="enT"><button class="${w==='w'?'on':''}" data-act="enW" data-arg="w">${gearIco('weapon',p.weapon)}${wName(p.weapon)}</button><button class="${w==='a'?'on':''}" data-act="enW" data-arg="a">${gearIco('armour',p.armour)}${ARMOUR[p.armour].n}</button></div>
-  <div id="sky"><canvas></canvas><div class="it">${gearIco(w==='w'?'weapon':'armour',id)}</div><div id="skyO"></div></div><div id="enI"></div>`;
+  <div id="sky"><canvas></canvas><div class="it">${gearIco(w==='w'?'weapon':'armour',id)}</div><div id="skyO"></div></div><div id="enB"><div id="enI"></div><div id="enR"></div><div class="enF"><button class="sm" data-act="tab" data-arg="equip">${ic('shield')}Change gear</button></div></div>`;
+  $('enR').addEventListener('click',e=>{const b=e.target.closest('button');if(b)enTapSock(+b.dataset.i);});enRoom();
   const sky=$('sky'),W=sky.clientWidth,H=sky.clientHeight,L=layoutOf(w,id),n=L.reduce((a,b)=>a+b,0);
-  const band=clamp((H-250)/2,62,120),top=band,R=clamp(Math.min((H-band*2-54)/2,W/2-44),62,142),cx=W/2,cy=top+R+16,sz=R<84?46:54;
+  const band=clamp((H-300)/2,62,120),top=band,R=clamp(Math.min((H-band*2-54)/2,W/2-44),62,172),cx=W/2,cy=top+R+16,sz=R<84?46:54;
   // sockets run round the piece, centred underneath: linked pairs sit close, groups stand apart
   const a=[];let t=0;L.forEach((g,gi)=>{for(let j=0;j<g;j++){if(a.length)t+=j?50:72;a.push(t);}});let k=1;if(a.length>1&&t+50>360)k=360/(t+72);const so=a.map(v=>{const q=(90+(v-t/2)*k)*Math.PI/180;return[cx+Math.cos(q)*R,cy+Math.sin(q)*R];});
   const prs=[];let i=0;for(const g of L){if(g===2)prs.push([i,i+1]);i+=g;}
   // each gem has its own place in the sky, above or below the piece
   const ks=Object.keys(GEMS),up=5,yb=cy+R+sz/2+20,bh=Math.max(54,H-yb),home={};ks.forEach((g,j)=>{const U=j<up,m=U?j:j-up,odd=m%2;home[g]=[clamp(W*(m+.5)/5,38,W-38),U?clamp((odd?.72:.32)*top,34,top-8):clamp(yb+(odd?.66:.3)*bh,yb+18,H-34)];});
-  const it=sky.querySelector('.it'),iw=Math.min(R*1.5,210);it.style.cssText=`left:${cx-iw/2}px;top:${cy-iw/2}px;width:${iw}px;height:${iw}px`;
+  const it=sky.querySelector('.it'),iw=Math.min(R*1.5,258);it.style.cssText=`left:${cx-iw/2}px;top:${cy-iw/2}px;width:${iw}px;height:${iw}px`;
   if(SKY)SKY.dead=true;SKY={W,H,cx,cy,R,sz,so,prs,home,n,parts:[],trail:[],cv:sky.querySelector('canvas')};
   {const P=G.p,own={};for(const g of new Set(P.gems))own[g]=gemN(P,g);const seen=P.gemSeen&&typeof P.gemSeen==='object'?P.gemSeen:own;SKY.fc={};for(const g in own)SKY.fc[g]=Math.max(0,gemFree(P,g)-Math.max(0,own[g]-(seen[g]||0)));P.gemSeen=own;if(!G.gs)save();}
   sky.addEventListener('pointerdown',skyDown);sky.addEventListener('click',e=>{if(e.detail===0){const q=e.target.closest('.st,.sk');if(q)q.dataset.g&&q.classList.contains('st')?enTapStar(q.dataset.g):enTapSock(+q.dataset.i);}});
@@ -2962,9 +3016,18 @@ function skyWink(){const s=SKY,p=G.p;if(!s)return;const now={};for(const g of ne
     if(b<a&&b>=1&&CLUS[b-1]&&el){const[x,y,z]=CLUS[b-1],gh=document.createElement('i');gh.className='out';gh.style.cssText=`left:${x}px;top:${y}px;--z:${z}px`;el.appendChild(gh);setTimeout(()=>gh.remove(),700);}
     if(b>a&&b>=2&&el)for(let k=Math.max(a,1)-1;k<Math.min(b,6)-1;k++){const c=el.children[k];if(c)c.classList.add('in');}}
   s.fc=now;}
-function enInfo(){const el=$('enI'),s=EN.sel,arr=enArr(EN.w),g=s&&(s.g||arr[s.i]),oth=EN.w==='w'?'a':'w';
+// Settles the panel under the sky before the sky is measured: the text box takes the height its longest gem needs, so picking gems never moves anything.
+// The sky always keeps at least 300px to drag in: on a short screen the rows go first, then the button.
+function enRoom(){const el=$('enI'),B=$('enB'),arr=enArr(EN.w),keep=EN.sel;let h=0;el.style.height='auto';const see=s=>{EN.sel=s;enInfo();h=Math.max(h,el.offsetHeight);};
+  see(null);new Set(G.p.gems.concat(arr.filter(Boolean))).forEach(g=>see({g}));arr.forEach((g,i)=>see({i}));EN.sel=keep;enInfo();el.style.height=h+'px';B.className='';
+  for(const k of['norow','nobtn'])if($('sky').clientHeight<300)B.classList.add(k);}
+// One row per socket: the gem in it, what it does, and the pink link between a pair. Tapping a row is the same as tapping the socket.
+function enRows(){const p=G.p,w=EN.w,arr=enArr(w),L=layoutOf(w,w==='w'?p.weapon:p.armour),n=L.reduce((a,b)=>a+b,0),s=EN.sel;let i=0;
+  $('enR').className=n>2?'cols':'';$('enR').innerHTML=`<h3>${w==='w'?wName(p.weapon):ARMOUR[p.armour].n}<small>${plural(n,'socket')}, ${arr.slice(0,n).filter(Boolean).length} filled</small></h3><div>`+L.map(g=>Array.from({length:g},(_,j)=>{const k=i++,id=arr[k],X=id&&GEMS[id];
+    return `<button type="button" data-i="${k}" class="${g===2?'pr'+j:''}${X?'':' emp'}${s&&s.i===k?' sel':''}" style="--c:${X?gemCol(id):'#aab6f5'}"><i>${X?starSVG(id):''}</i><span><b>${X?X.n:'Empty socket'}</b><small>${X?(X.kind==='spell'?X.mp+' MP spell':X.kind==='support'?'Support':'Passive'):g===2?'Linked pair':'Takes any gem'}</small><em>${X?X.d:'Tap here, then tap a star.'}</em></span></button>`;}).join('')).join('')+'</div>';}
+function enInfo(){if($('enR'))enRows();const el=$('enI'),s=EN.sel,arr=enArr(EN.w),g=s&&(s.g||arr[s.i]),oth=EN.w==='w'?'a':'w';
   if(g){const X=GEMS[g],P=G.p,n=gemN(P,g),u=gemIn(P,g);el.innerHTML=`<div><b style="color:${gemCol(g)}">${X.n}</b> <small>${X.kind==='spell'?X.mp+' MP spell':X.kind==='support'?'Support, needs a linked pair':'Passive'}${n>1?` · you have ${n}, ${u} in sockets`:''}</small><br>${X.d}${n>1?`<br><small class="cpy">${X.kind==='passive'?'More copies in sockets add less each time: two give 1.5×, three 1.75×.':X.kind==='spell'?'More copies in sockets make the spell stronger: +25% with two, +37% with three.':'Each copy works in its own linked pair.'}</small>`:''}</div>${s.g?'':'<button class="sm gold" data-act="enOut">Take out</button>'}`;return;}
-  if(s){el.innerHTML='<div><b>Empty socket</b><br>Tap a star to place it here.</div>';return;}
+  if(s){el.innerHTML=`<div><b>Empty socket</b><br>${G.p.gems.some(x=>gemFree(G.p,x)>0)?'Tap a star to place it here.':'You have no spare gems. Merchants sell more.'}</div>`;return;}
   const o=enArr(oth).filter(Boolean),t=linkTxt(EN.w),free=G.p.gems.length-o.length-arr.filter(Boolean).length;
   el.innerHTML=`<div><b class="tip">${free?'Drag a star into a socket, or tap a star, then a socket.':'Every gem you own is in a socket. Merchants sell more.'}</b>${t?`<br><b style="font-size:12.5px">Linked:</b> ${t}`:'<br><small>It costs nothing, and you can swap gems any time.</small>'}${o.length?`<br><small>On your ${oth==='w'?'weapon':'armour'}: ${o.map(x=>`<span style="color:${gemCol(x)}">${GEMS[x].n}</span>`).join(', ')}</small>`:''}</div>`;}
 function enPut(g,i,from){const arr=enArr(EN.w),l0=linkTxt(EN.w),fly={};while(arr.length<SKY.n)arr.push(null);const old=arr[i];if(old===g)return;
@@ -2995,6 +3058,7 @@ function skyLoop(s){const cv=s.cv,x=cv.getContext('2d'),D=Math.min(2,devicePixel
 const ACT={
   achTitle(id){const a=loadAll(),s=a.slots[a.cur];if(!s)return;const p=G.p&&G.slot===a.cur?G.p:s.p;p.title=id&&(id==='cp'?p.cpWon>=1:id==='hall'?p.hallW>=1:achGet().u[id])?id:null;if(p!==s.p)s.p.title=p.title;G.p=p;save();renderTitle();},
   roll:()=>doRoll(),
+  limTip(){if(G.scene==='board'&&G.m)chat(G.p.limit>=100?'Your Limit gauge is full. Press LIMIT in a fight to use it':`Limit gauge, ${Math.round(G.p.limit)}%. Hitting foes and taking hits fills it. When it's full, press LIMIT in a fight`,{k:'you',nolog:1,ms:5200});},
   menu(){if(!G.busy)openMenu('hub');},
   async closeMenu(){if(G.menuTab==='deck'&&!await deckLeave())return;closeMenu();if(G.scene==='title')renderTitle();},
   tab(a){G.menuTab=a;G.sel=null;G.hcs=null;if(a==='craft')G.craftKey=null;renderMenu();$('menuIn').scrollTop=0;},
@@ -3210,7 +3274,11 @@ function drawReview(){
   $('card').classList.remove('hidden');
 }
 /* ---------------- 7a. PICTURE MENUS FOR THE TITLE SCREEN (1.17.0) ---------------- */
-function heroesHTML(a,p){return a.slots.map((x,i)=>{const q=x.p,C=CLASSES[q.cls],t=achTitle(q);return `<button class="hrow${i===a.cur?' on':''}" style="--g:${C.c}" data-act="hero" data-arg="${i}"${i===a.cur?' aria-current="true"':''}><img src="art/${q.cls}.webp" alt="" loading="lazy" decoding="async"><span><b>${heroLabel(q)}</b>${t?`<em class="ttl">${t}</em>`:''}<small>${q.gil} Kb · ${(q.deck||[]).length} cards${q.soul&&CLASSES[q.soul]?' · 💠 '+soulSkill(q.soul):''}</small>${miniGear(q)}${x.m?`<small style="color:#8dffb0">${x.m.daily?'Daily':x.m.story?'Story':'Circuit'} in progress, round ${x.m.round}</small>`:''}</span>${i===a.cur?'<em class="sel" style="font-style:normal">Playing</em>':''}</button>`;}).join('')
+const heroGo=x=>x.m?`<small class="go">${x.m.daily?'Daily':x.m.story?'Story':'Circuit'} in progress, round ${x.m.round}</small>`:'';
+// The hero you're playing opens out: the painting takes whatever height is spare, with who they are and what they can do under it (1.29.1).
+function heroBig(x){const q=x.p,C=CLASSES[q.cls],t=achTitle(q),st=S(),xp=q.lvl>=LVMAX?1:q.exp/need(q.lvl);
+  return `<section class="hrow on hbig" style="--g:${C.c}" aria-current="true"><div class="hpic"><img src="art/${q.cls}.webp" alt="${C.n}" decoding="async"><em class="sel">Playing</em><div><b>${heroLabel(q)}</b>${t?`<em class="ttl">${t}</em>`:''}${heroGo(x)}</div></div><p>${C.d}</p>${bar(xp,'#b27c18',q.lvl>=LVMAX?'Max level':`${need(q.lvl)-q.exp} EXP to the next level`)}<div class="hst">${[['Health','heart',st.maxhp,'#FF7A5C'],['MP','drop',st.maxmp,'#5C9BFF'],['Strength','swords',st.str,'#FF8A5C'],['Magic','spark',st.mag,'#B98AFF'],['Defence','shield',st.def,'#6FD3FF']].map(([n,i,v,c])=>`<div style="--g:${c}">${ic(i)}<b>${v}</b><small>${n}</small></div>`).join('')}</div></section>`;}
+function heroesHTML(a,p){return a.slots.map((x,i)=>{const q=x.p,C=CLASSES[q.cls],t=achTitle(q);if(i===a.cur)return heroBig(x);return `<button class="hrow" style="--g:${C.c}" data-act="hero" data-arg="${i}"><img src="art/${q.cls}.webp" alt="" loading="lazy" decoding="async"><span><b>${heroLabel(q)}</b>${t?`<em class="ttl">${t}</em>`:''}<small>${q.gil} Kb · ${(q.deck||[]).length} cards${q.soul&&CLASSES[q.soul]?' · 💠 '+soulSkill(q.soul):''}</small>${miniGear(q)}${heroGo(x)}</span></button>`;}).join('')
   +'<button class="hrow new" style="--g:#22D39A" data-act="newhero"><i>＋</i><span><b>New hero</b><small>Any class, with their own level, gear and deck</small></span></button>';}
 // class picker: how each class compares, on the same scale for all six
 function classBars(k){const C=CLASSES[k],mx=f=>Math.max(...Object.values(CLASSES).map(f)),b=(n,f)=>`<span>${n}</span><u><i style="width:${Math.round(f(C)/mx(f)*100)}%"></i></u>`;
@@ -3279,7 +3347,8 @@ function customLive(v){G.cpath=v;const ok=customCheck(v).ok;$('cmsg').className=
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.29.0','1 January 2027','One look for every panel',[['New','A proper shop. Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows. Tap anything to see what it does, and exactly how it would change your stats, before you buy.'],['New','Fights, bosses and duels show you who you are facing, how tough they are and what they attack with.'],['New','The battle report opens with the one thing worth trying next time.'],['Better','Every panel, menu and button is reframed: colour by occasion, one set of icons, bigger numbers and clearer type.'],['Better','The menus are grouped, Crafting keeps its button in reach, your deck can be laid out as a grid, and achievements show the day you earned them.'],['Fixed','The level badge, chat button and menu text no longer get cut off on phones.']],'art/news.webp'],
+const CHANGES=[['1.29.1','1 January 2027','A tidy-up',[['Fixed','The chat log keeps your goal once, instead of adding it again every time you continue. Saves that already have the repeats are cleaned up.'],['Fixed','Tap a card in the deck editor and you can read every word of what it does.'],['Better','Heroes opens out the hero you are playing: their painting, stats, gear and deck. Enhance lists every socket and the gem in it.'],['Better','Story chapters show your goal under the board, and the board sits in the middle of the space.'],['Better','The Limit gauge next to your K-Buks says what it is. Tap it on the board to read how it works.'],['Better','Small text is bigger across the game, and so are the symbols on the tiles.']]],
+['1.29.0','1 January 2027','One look for every panel',[['New','A proper shop. Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows. Tap anything to see what it does, and exactly how it would change your stats, before you buy.'],['New','Fights, bosses and duels show you who you are facing, how tough they are and what they attack with.'],['New','The battle report opens with the one thing worth trying next time.'],['Better','Every panel, menu and button is reframed: colour by occasion, one set of icons, bigger numbers and clearer type.'],['Better','The menus are grouped, Crafting keeps its button in reach, your deck can be laid out as a grid, and achievements show the day you earned them.'],['Fixed','The level badge, chat button and menu text no longer get cut off on phones.']],'art/news.webp'],
 ['1.28.0','31 December 2026','A new Fate Die',[['New','A twelve-sided crystal drops onto the board, tumbles and turns its number to you. Its glow shows the stakes: gold is kind, blue is an Easy fight, amber a Normal one or a trap, red a Hard one, and if it bursts into flames the fight is Deadly.'],['Better','One line tells you what fate decided. Tap to hurry it along. The odds have not changed.']]],
 ['1.27.0','31 December 2026','Crystal dice you can throw',[['New','Drag your two dice and flick them onto the board, or tap for a quick roll. How hard you throw is just for show: the numbers are picked fairly the moment you let go. Settings has Full tumble, Quick or Off.'],['New','A chat box. Cards played on you, traps, finds and what your rivals say come up at the bottom left and fade away. Tap the chat button to read back through the circuit.'],['Better','Far fewer pop-ups to tap away.']]],
 ['1.26.0','28 December 2026','Windows and Mac',[['New','Both are on the download page (More › Get the app), next to Android and Linux: the same game in its own window, playing offline from the first launch and updating itself. The apps keep their own save, and Back up save in Settings moves your heroes across.']]],
@@ -3326,8 +3395,8 @@ function renderTitle(){
     }else if(v==='custom'){
       h+=back('circuit','Boards')+customHTML();
     }else if(v==='heroes'){
-      h+=back()+'<div class="wcols"><div class="wcol"><h3>Your heroes</h3>'+heroesHTML(a,p)+'</div><div class="wcol"><h3 class="wonly">This hero</h3>'
-        +`<div class="tiles" style="margin-top:12px">${menuTile('heroName',null,'✒️','Name',{g:'#8dffb0',sub:p.name||'Class title'})}${menuTile('deck',null,mi('card-back'),'Deck editor',{g:'#B06BFF',sub:`${p.deck.length} cards`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}</div><button class="big danger" data-act="retire">Retire this hero<small>${p.lvl>=LVMAX?`The final journey: the King's Board, for a ${soulName(p.cls)}`:`Lv ${p.lvl} ${C.n} goes to the Hall for good`}</small></button></div></div>`;
+      h+=back()+'<div class="wcols"><div class="wcol"><h3>Your heroes</h3>'+heroesHTML(a,p)+'</div><div class="wcol"><h3>This hero</h3>'
+        +gearPanel(p)+`<div class="bits l hkd">${kindChips(p.deck)}</div><div class="tiles">${menuTile('heroName',null,'✒️','Name',{g:'#8dffb0',sub:p.name||'Class title'})}${menuTile('deck',null,mi('card-back'),'Deck editor',{g:'#B06BFF',sub:`${p.deck.length} cards`})}${menuTile('view','ach','🏷️','Title',{g:'#FFC93D',sub:achTitle(p)||'None'})}</div><button class="big danger" data-act="retire">Retire this hero<small>${p.lvl>=LVMAX?`The final journey: the King's Board, for a ${soulName(p.cls)}`:`Lv ${p.lvl} ${C.n} goes to the Hall for good`}</small></button></div></div>`;
     }else if(v==='settings'){
       h+=back()+'<h3>Settings</h3>'+settingsHTML(true);
     }else if(v==='controls'){
@@ -3343,11 +3412,11 @@ function renderTitle(){
     }else if(v==='kb'){h+=back('circuit','Circuits')+(kbOpen(p)?kbHTML(p):'<p class="note">This hero has not been invited.</p>');
     }else if(v==='news'){
       const big=CHANGES.filter(c=>c.length>2),old=CHANGES.filter(c=>c.length<3);
-      h+=back()+"<h3>What's new</h3>"+big.map(([v,d,t,l,img],i)=>`<section class="nwz${i?'':' top'}">${i?'':`<img src="${img}" width="960" height="540" alt="" loading="lazy" decoding="async">`}<header><b>${t}</b><small>v${v}${d?' · '+d:''}</small></header><ul>${l.map(([k,x])=>`<li><em class="tg ${k.slice(0,2).toLowerCase()}">${k}</em><span>${x}</span></li>`).join('')}</ul></section>`).join('')
+      h+=back()+"<h3>What's new</h3>"+big.map(([v,d,t,l,img],i)=>`<section class="nwz${i?'':' top'}">${img?`<img src="${img}" width="960" height="540" alt="" loading="lazy" decoding="async">`:''}<header><b>${t}</b><small>v${v}${d?' · '+d:''}</small></header><ul>${l.map(([k,x])=>`<li><em class="tg ${k.slice(0,2).toLowerCase()}">${k}</em><span>${x}</span></li>`).join('')}</ul></section>`).join('')
         +`<details class="nwo"><summary>${ic('down')}Earlier versions</summary><img class="pixart" src="art/lineup-pixel.webp" width="960" height="540" alt="Six heroes on the crystal board" loading="lazy" decoding="async">${old.map(([v,t])=>`<div class="news"><b>v${v}</b><span>${t}</span></div>`).join('')}</details>`;
     }
   }
-  $('tbox').dataset.ac=!s||G.picking?'info':TITLEAC[v]||'info';$('tbox').innerHTML=emo(h);$('title').classList.toggle('home',!s||(v==='main'&&!G.picking)); // title art on the first screen, the board behind the other menus
+  $('tbox').dataset.ac=!s||G.picking?'info':TITLEAC[v]||'info';$('tbox').innerHTML=emo(h);$('title').dataset.v=!s||G.picking?'pick':v;$('title').classList.toggle('home',!s||(v==='main'&&!G.picking)); // title art on the first screen, the board behind the other menus
   
   if($('foeCv'))foePreview($('foeCv'),arenaComp(G.ac),BIOMES.find(b=>b.id===G.ac.biome)||BIOMES[0],FOES[G.ac.foe].labels);
   if(v==='custom'&&$('cpath'))$('cpath').addEventListener('input',e=>customLive(e.target.value));
@@ -3396,7 +3465,7 @@ function chatLog(on){const p=$('chatP');if(on===undefined)on=!chatOpen();if(on==
 function setScene(s){if(QUIET)return;G.sel=null;G.targeting=null;
   if(s!=='battle')$('chud').classList.remove('ui1','ui2'); // a lesson's hidden buttons come back (the layout editor shows them all)
   G.scene=s;const sh=(id,on)=>$(id).classList.toggle('hidden',!on);
-  sh('title',s==='title');sh('top',s!=='title');sh('info',s==='board');sh('bottom',s==='board');sh('plays',s==='board'&&!(G.m&&G.m.story&&!STORY[G.m.story.ch].cards));sh('chud',s==='battle');
+  sh('title',s==='title');sh('top',s!=='title');sh('info',s==='board');sh('bottom',s==='board');{const nh=s==='board'&&noHand();sh('plays',s==='board'&&!nh);sh('goal',nh);document.body.classList.toggle('noh',nh);hc.goal=null;}sh('chud',s==='battle');
   if(s==='title'){G.view=G.retView||'main';G.retView=null;renderTitle();clearTimeout(toastT);$('toast').style.opacity=0;}
 }
 
@@ -3722,6 +3791,10 @@ const STORY=[
   outro:'The registrar reads the ledger. "Galloway." The crowd stirs, expecting Felix. You step forward instead. From a balcony a tall man in dark red, <b>Varek Voss</b>, tilts his head and murmurs to an aide: "Keep an eye on that one." In your hand, Felix\'s crystal pawn glows for the first time.',reward:{tix:1,potion:1}}];
 
 const storyOn=()=>!!(G.m&&G.m.story);
+// Chapters played without cards have no hand at the bottom, so the goal sits there instead and the board moves down into the space (1.29.1).
+const noHand=()=>storyOn()&&!STORY[G.m.story.ch].cards;
+function goalHTML(m){const s=m.story,C=STORY[s.ch],g=C.goal,n=g.wins||g.laps||1,got=Math.min(n,g.wins?s.wins:g.laps?s.laps:s.done?1:0);
+  return `${hx(g.laps?'flag':'swords','#FFC93D')}<div><small>Your goal</small><b>${g.wins?`Win ${g.wins} fights`:g.laps?`Finish ${g.laps} laps`:`Beat ${C.script.title.replace(/^The /,'the ')}`}</b><span>${C.teach}</span></div>${n>1?`<em>${got} of ${n}<span aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<got?'on':''}"></i>`).join('')}</span></em>`:''}`;}
 function storyGoal(m){const s=m.story,g=STORY[s.ch].goal;
   if(g.race){const n=G.board?G.board.n:1,l=d=>Math.min(g.race,Math.max(0,Math.floor(d/n)));return `first to ${g.race} laps · you ${l(m.dist)}, Sable ${l(m.riv[0].dist)}`;}
   if(g.laps)return `goal: ${g.laps} laps (${Math.min(s.laps,g.laps)}/${g.laps})`;
@@ -4588,7 +4661,7 @@ function gemTile(x,X,Y,s,gem,rune,r){
   x.fillStyle=g;x.beginPath();T.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();
   x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;x.beginPath();O.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke();
   x.strokeStyle='rgba(255,255,255,.18)';x.beginPath();for(let k=0;k<8;k++){x.moveTo(O.at(k)[0],O.at(k)[1]);x.lineTo(T.at(k)[0],T.at(k)[1]);}x.stroke();
-  x.save();x.shadowColor=gem.core;x.shadowBlur=5;icon(x,rune,cx,cy,s*.44,gem===THEME.gem.diamond?'#C9971A':'rgba(18,14,58,.55)');x.restore();
+  x.save();x.shadowColor=gem.core;x.shadowBlur=5;icon(x,rune,cx,cy,s*.56,gem===THEME.gem.diamond?'#A87708':'rgba(14,10,48,.74)');x.restore();
 }
 function boardLayer(b,ts,ox,oy){
   const key=[b.def.path,W,H,DPR,ts|0].join('|');if(GFX.bkey===key)return GFX.blay;
@@ -5055,7 +5128,7 @@ function drawBfx(dt){for(const f of G.bfx){f.t-=dt;const k=Math.max(0,f.t/f.T);
   G.bfx=G.bfx.filter(f=>f.t>0);}
 function drawBoard(dt){
   const b=G.board,m=G.m,cur=b.tiles[m.pos];
-  let top=158,bot=H-256,ax=10,aw=W-20,cap=60;if(WIDE.on){const z=WIDE.z;top=Math.round(96*z);bot=H-Math.round(30*z);ax=Math.round(350*z);aw=W-ax-Math.round(500*z);cap=140;}
+  const nh=noHand();let top=nh?136:158,bot=H-(nh?232:256),ax=10,aw=W-20,cap=W>430?76:62;if(WIDE.on){const z=WIDE.z;top=Math.round(96*z);bot=H-Math.round(30*z);ax=Math.round(350*z);aw=W-ax-Math.round(500*z);cap=140;}
   const ah=bot-top,ts=Math.max(10,Math.min(aw/b.cols,ah/b.rows,cap));
   const ox=ax+(aw-ts*b.cols)/2-b.minx*ts,oy=top+(ah-ts*b.rows)/2-b.miny*ts,pad=Math.max(1,ts*.07);
   G.bArea=WIDE.on?{x:ax,y:top,w:aw,h:ah}:{x:4,y:top,w:W-8,h:ah}; // where the dice may tumble
@@ -5085,9 +5158,10 @@ function drawBoard(dt){
   }
   drawBfx(dt);
   const nextBoss=Object.keys(BOSSR).map(Number).find(r=>r>=m.round)||ROUNDS;
-  const L=leaderKey(),face=r=>`<u class="rf" style="--d:${r.duel||0}"${(r.duel||0)>=100?' data-full':''}>${PORTRAITS[r.n]?`<img src="${PORTRAITS[r.n]}" alt="">`:`<i>${r.n[0]}</i>`}</u>`,chip=(col,n,d,g,k)=>`<span class="${k===L?'lead':''}" style="--oc:${col}"><b>${k==='me'?'':face(m.riv[k])}${n}</b><em style="font-style:normal;opacity:.85">${d} tile${d===1?'':'s'} · ${fmt(g)} dmg</em></span>`;
-  const html=`<span class="ln">${b.def.n}${m.cp?` · Circuit+${m.cp}`:''} · Round ${m.round}/${RND(m)} · ${m.story?storyGoal(m):'boss on '+nextBoss} · ${cur.kind==='start'?'Sanctuary':cur.kind==='shop'?"Merchant's Rest":cur.biome.n}</span><div class="sb">${chip('#EEF1FF','You',m.dist,m.dmg,'me')}${m.riv.map((r,k)=>r.out?'':chip(r.col,r.n,r.dist,r.dmg,k)).join('')}</div>`;
-  if(hc.info!==html){hc.info=html;$('info').innerHTML=html;}
+  const L=leaderKey(),face=r=>`<u class="rf" style="--d:${r.duel||0}"${(r.duel||0)>=100?' data-full':''}>${PORTRAITS[r.n]?`<img src="${PORTRAITS[r.n]}" alt="">`:`<i>${r.n[0]}</i>`}</u>`,chip=(col,n,d,g,k)=>`<span class="${k===L?'lead':''}" style="--oc:${col}"><b>${k==='me'?'':face(m.riv[k])}${n}</b><em style="font-style:normal;opacity:.85" role="img" aria-label="${d} tile${d===1?'':'s'}, ${fmt(g)} damage"><u>${ic('flag')}</u>${d}<s> tile${d===1?'':'s'} · </s><u>${ic('swords')}</u>${fmt(g)}<s> dmg</s></em></span>`;
+  const html=`<span class="ln">${b.def.n}${m.cp?` · Circuit+${m.cp}`:''} · Round ${m.round}/${RND(m)} · ${nh?'':(m.story?storyGoal(m):'boss on '+nextBoss)+' · '} ${cur.kind==='start'?'Sanctuary':cur.kind==='shop'?"Merchant's Rest":cur.biome.n}</span><div class="sb">${chip('#EEF1FF','You',m.dist,m.dmg,'me')}${m.riv.map((r,k)=>r.out?'':chip(r.col,r.n,r.dist,r.dmg,k)).join('')}</div>`;
+  if(hc.info!==html){hc.info=html;$('info').innerHTML=html;const sb=$('info').querySelector('.sb');sb.classList.toggle('pic',[...sb.querySelectorAll('em')].some(e=>e.offsetHeight>23||e.parentElement.scrollWidth>e.parentElement.clientWidth));}
+  if(nh){const gh=goalHTML(m);if(hc.goal!==gh){hc.goal=gh;$('goal').innerHTML=gh;}}
   const ps=m.ps,fx=activeFx(ps),pl=ps.hand.map(c=>c.id+(c.t?'*':'')).join()+'|'+ps.plays+ps.discUsed+ps.deck.length+'|'+fx.join()+'|'+G.sel+'|'+!!G.targeting;
   if(hc.pl!==pl){hc.pl=pl;const prev=G.lastHand||[],off=ps.plays>=PLAYMAX;G.lastHand=ps.hand.slice();
     $('plays').innerHTML=`<div class="hi">Plays <b>${'◆'.repeat(ps.plays)}${'◇'.repeat(Math.max(0,PLAYMAX-ps.plays))}</b> ${ps.plays}/${PLAYMAX}${off?' used · discard still free':''} · Deck ${ps.deck.length} · Discard ${ps.disc.length}${fx.length?' · '+fx.join(', '):''}</div><div class="fan">`+ps.hand.map((c,i)=>tarotHTML(c,i,ps.hand.length,off&&CARDS[c.id].k!=='buck',!prev.includes(c))).join('')+'</div>'+actBar();
@@ -5191,7 +5265,7 @@ function updHud(){
   setBar('hpB',p.hp/st.maxhp,`${Math.ceil(p.hp)} / ${st.maxhp}`);setBar('mpB',p.mp/st.maxmp,`${Math.floor(p.mp)} / ${st.maxmp}`);
   const low=p.hp/st.maxhp<.3;if(hc.low!==low){hc.low=low;$('hpB').classList.toggle('low',low);}
   const xp=p.lvl>=LVMAX?100:Math.round(clamp(p.exp/need(p.lvl),0,1)*100);if(hc.xp!==xp){hc.xp=xp;$('xpB').firstElementChild.style.width=xp+'%';}
-  const lm=Math.round(p.limit);if(hc.lm!==lm){hc.lm=lm;const r=$('lmR');r.style.setProperty('--p',lm);r.classList.toggle('full',lm>=100);}
+  const lm=Math.round(p.limit);if(hc.lm!==lm){hc.lm=lm;const r=$('lmR');r.style.setProperty('--p',lm);r.classList.toggle('full',lm>=100);r.firstChild.textContent=lm>=100?'Ready':'Limit';r.setAttribute('aria-label',`Limit gauge, ${lm}%`);}
   if(B){{const u=B.en.some(e=>e.hp>0&&e.st==='ult');if(hc.ult!==u){hc.ult=u;$('bGuard').classList.toggle('ult',u);}}
     {const L=healsLeft(p,B);setT('nPot',L.lo?L.lo+'/'+HEALCAP.lo+(L.hi?' +Hi':''):L.hi?'1 Hi':'—');}setT('nEth','x'+p.ether);
     const rdy=p.limit>=100,lb=$('bLimit');if(lb&&hc.lr!==rdy){hc.lr=rdy;lb.classList.toggle('rdy',rdy);lb.style.opacity=rdy?1:.35;}
@@ -5349,7 +5423,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.29.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.29.1",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
