@@ -27,7 +27,7 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
-### 1.29.0 · 31 December 2026
+### 1.29.0 · 1 January 2027
 - **One look for every panel.** Pop-ups, menus, fights and results share one jewelled frame, with colour by occasion: red for danger, gold for rewards, teal for information, warm amber for story.
 - **A proper shop.** Merchants have a page each for Weapons, Cards, Items, Armour and Accessories. Swipe between them, or use the arrows or the left and right keys. Tap anything to see what it does, and exactly how it would change your stats, before you buy. Stock and prices are unchanged.
 - Fights, bosses and duels show who you're facing, how tough they are and what they attack with. Bosses have a nameplate in the fight.
