@@ -366,6 +366,26 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 1 Jan 2027 · 1.32.0 · Roll, then commit (Luminosity Update, ticket 2 of 8; brief by Kris, via Muse)
+Tests: `tests/commit.cjs`, in the release build. Kris merges every second ticket, so this goes live together with 1.31.0.
+- **Flow:** `doRoll` rolls and sets `m.rolled = [a,b]`; the same button then reads MOVE and calls `commitMove`, which applies `ps.mod`, Slow, Reverse and Warp and walks. Nothing about the dice changed. Rivals still roll and move in one go. No timer.
+- **The light** is on the rolled amount only and never moves, whatever is played (Kris). Slow or Reverse from a rival isn't shown on the board either; it is in the line above the hand ("Slowed -3", "This move +3").
+- **While a roll waits:** the menu works (gear, gems, potions). Only `MOVEK` cards can be played, still two a turn in all. Everything else, discarding too, is locked until the next turn. Traps, battle and hostile cards go before the roll, as before.
+- **No re-rolling:** the roll is saved as the dice land. Coming back to it (`enterMatch`) keeps the plays used and the hand.
+- **Slips:** MOVE ignores presses in the first 0.35 s, and a held key, so a double tap on ROLL can't commit. The dice can't be flicked while a roll waits, and tapping them doesn't move you.
+- The first three rolls explain MOVE in a chat line (`SET.cmt`).
+
+## 1 Jan 2027 · 1.31.0 · Elements and crits (Luminosity Update, ticket 1 of 8; brief by Kris, via Muse)
+Tests: `tests/elements.cjs`, in the release build.
+- **The wheel (`BEATS`):** Fire beats Wind, Wind beats Bolt, Bolt beats Ice, Ice beats Fire. `setEl(e, el)` is the only place a foe's element, weakness (`e.weak`) and resistance (`e.res`) are set; `foeEls` draws the fight cards with it, so card and fight can't disagree. Creatures used to be weak to their own element. Gloop, Brute and most bosses have none, so they take the tile's.
+- **Numbers:** weakness x1.5 (`WEAKX`; spells were x2), resisted x0.5 (`RESX`), same or opposite element x1. Crit (`CRIT`): 10% for everyone, +15% crit weapon, +10% Lucky Coin, cap 40%, damage x1.5 (was x2). Weapon strikes only; spells and foes' hits on you don't crit. Weakness x stagger still stops at `BONUSCAP` 2.5; a crit multiplies on top.
+- **Readings of the brief, told to Kris:** resisted = the foe's element beats yours. Steel resistance and elemental resistance take the worse of the two. The Crystal Tyrant is outside the wheel, no weakness and no resistance. Mage's Meteor is Fire and follows the wheel. Resistance doesn't change stagger.
+- **Not capped yet:** the brief's floor (never below 25% taken) is for elemental resistance, never guarding. Nothing can halve the same hit twice today, so there's no code for it; it's due with fusion gems.
+- **Rivals:** duels use the wheel with the tile's element. `simFight` on the board is unchanged. Retired heroes take their weapon's element, or the arena's.
+- **Spell lesson (chapter 3):** the shells' element is chosen so your own spell is their weakness.
+- **Berserk card removed (Kris, 1 Jan), which frees the name for the Fury + Vigor gem in ticket 6.** `noBerserk` converts old saves, save codes and circuits in progress: Surge first, then Barrier, Second Wind, Windfall where the deck already holds two. The King's Board now offers two blessings out of three.
+- Cups, Gauntlet, Hall and practice have no fight card (the arena is often random), so there the dot by the health bar is the only sign.
+
 ## 1 Jan 2027 · 1.30.2 · The earned Enhance sky (brief by Kris, via Muse)
 Presentation only: socketing, link rules, gem effects and drops are untouched. Code: the "the earned sky" block before `skyLoop`. Tests: `tests/sky.cjs`, in the release build.
 - **The rule:** the sky is drawn from `p.gems` and nothing else, with seeded numbers. Same gems, same sky. Never use `Math.random` in `skBake`, `skDust`, `skFeat` or `skGalaxy`.

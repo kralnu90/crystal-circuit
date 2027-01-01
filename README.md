@@ -27,6 +27,18 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.32.0 · 1 January 2027
+- **Roll, then move.** The tile your roll lands on lights up, and nothing moves until you press MOVE.
+- In between you can change gear and gems, drink a potion, or play a movement card: Haste, Sprint, Pace or Warp. The light shows the roll only; extra tiles are yours to count.
+- A roll is kept if you close the game before moving.
+
+### 1.31.0 · 1 January 2027
+- **Elements that matter.** Fire beats Wind, Wind beats Bolt, Bolt beats Ice, and Ice beats Fire. A weakness hit does 50% more damage; an element that loses to the foe's does half.
+- **Every fight on the board shows each foe's element and weakness** before you start, bosses included.
+- **Crits for everyone.** Every weapon strike has a 10% chance to crit. Crits do 50% more damage instead of double, and gear can raise the chance to 40%.
+- How to Play explains elements and crits.
+- **The Berserk card is gone.** Any copies you had are now other common cards, usually Surge, so no deck comes up short.
+
 ### 1.30.2 · 1 January 2027
 - **The sky in Enhance is earned.** Each kind of gem adds its own nebula, galaxy, cluster or constellation, and it stays. Every copy makes it richer. The same gems always give the same sky.
 - **Completing a set adds something bigger:** all four elements, all three passives, both supports, and all ten.

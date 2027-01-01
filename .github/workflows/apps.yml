@@ -207,6 +207,8 @@ jobs:
           node ../../tests/draw.cjs   # a board can be drawn by finger, mouse or keys, and what you draw is what you play
           node ../../tests/pc.cjs     # on a computer, the boss's bar never covers yours and faces are sharp and whole
           node ../../tests/sky.cjs    # every gem adds to the Enhance sky, the same way each time, and its names stay readable
+          node ../../tests/elements.cjs # elements and crits are worth what they say, and every fight card tells the truth
+          node ../../tests/commit.cjs # nothing moves until MOVE, and a roll can't be taken back
           ls -la dist
 
       - name: Prepare a test desktop (like Ubuntu 24.04 / Pop!_OS 24.04, user namespaces restricted)

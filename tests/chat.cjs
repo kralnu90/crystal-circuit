@@ -57,7 +57,7 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
     for (const n of Object.keys(F)) { const r = await p.evaluate(n => landOn(n), +n);
       if (F[n] === 'fight') ok(/^Encounter!/.test(r.asked), `Fate ${n}, a fight: still a box with Fight!`); else if (F[n] === 'merchant') ok(/^Wandering Merchant/.test(r.asked), `Fate ${n}, a merchant: still a choice`);
       else ok(!r.asked && !r.open && r.log.length >= 1 && r.log[0].startsWith(F[n] === 'trap' ? 'hit|Fate bites' : 'you|Fate ') && !/[<>]|undefined|NaN/.test(r.log.join()), `Fate ${n}: "${r.log[0].split('|')[1]}"`); }
-    const s = await p.evaluate(async () => { fresh(); G.busy = false; G.p.hp = 10; const n = G.board.n; G.m.pos = 0; rollDice = async () => [3, 4]; G.m.traps = []; G.m.pos = (n - 7) % n; restOfRound = async () => {}; const asked = await watchBox(doRoll()); return { asked, log: log(), hp: G.p.hp }; });
+    const s = await p.evaluate(async () => { fresh(); G.busy = false; G.p.hp = 10; const n = G.board.n; G.m.pos = 0; rollDice = async () => [3, 4]; G.m.traps = []; G.m.pos = (n - 7) % n; restOfRound = async () => {}; const asked = await watchBox((async () => { await doRoll(); await new Promise(r => setTimeout(r, 400)); await doRoll(); })()); return { asked, log: log(), hp: G.p.hp }; });
     ok(!s.asked && s.log.some(x => x.startsWith('you|You rest in the crystal')) && s.log.some(x => x === 'you|You roll 3 + 4 = 7') && s.hp > 10, 'the Sanctuary heals you without a tap, and your roll is in the log'); ok(!p.errs.length, 'no script errors ' + p.errs); await p.close();
   }
 

@@ -609,7 +609,7 @@ button.gold{color:var(--bt);background:linear-gradient(var(--b1),var(--b2) 42%,v
 button.gold:disabled{color:#aeb6df;background:linear-gradient(#3b4173,#272c56);text-shadow:none;box-shadow:inset 0 1px 0 #ffffff22,inset 0 0 0 1px #ffffff14}
 button.sm{padding:7px 12px;font-size:14px;min-height:36px}
 @supports (corner-shape:bevel){button.sm,.btns button,.big,#bottom>button:not(#dice),.tile,#menuIn .tile,#tbox .tile,.fgr button,.go button,.btn2 button{corner-shape:bevel}}
-#bottom #rollBtn,.scene button.gold{--b1:#FFEDB0;--b2:#E3AC30;--b3:#96650F;--bt:#1a1200;--ac:#FFC93D}
+#bottom #rollBtn,.scene button.gold{--b1:#FFEDB0;--b2:#E3AC30;--b3:#96650F;--bt:#1a1200;--ac:#FFC93D}#bottom #rollBtn.mv{--b1:#B9FFE4;--b2:#22B98A;--b3:#0B5F49;--bt:#00150e;--ac:#4FE0B0}
 /* icons and medallions */
 .ic{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.24em;flex:none}
 .ic.g1{color:#FFC93D}.ic.g2{color:#DCE3F5}.ic.g3{color:#E39A5C}
@@ -660,7 +660,7 @@ button.sm{padding:7px 12px;font-size:14px;min-height:36px}
 .foe::before{content:'';position:absolute;inset:4% 4%;z-index:-1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--g) 60%,transparent),color-mix(in srgb,var(--g) 16%,#0a0d36) 68%)}
 .foe.big::before{inset:-2% 10%}.foe img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px #000b);transform:scale(1.08)}.foe em{position:absolute;right:12%;bottom:12%;font:700 14px/1 var(--ui);font-style:normal;padding:4px 7px;border-radius:7px;background:linear-gradient(#FFE9A6,#E3AC30);color:#1a1200;box-shadow:0 2px 5px #0009}
 .foe .crest{display:grid;place-items:center;width:62%;height:62%;color:#0a0820;filter:drop-shadow(0 0 1px #b9a8ff) drop-shadow(0 0 9px var(--g))}.foe .crest .ic{width:100%;height:100%}.foe .crest .ic path[fill="#0d1040"]{fill:#e9defF;opacity:.95}
-.npl{position:relative;display:flex;justify-content:center;margin:-10px 0 10px;z-index:1}.npl>span{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 9px;max-width:100%;padding:7px 20px;font:700 16px/1.2 var(--ui);color:#fff;background:linear-gradient(color-mix(in srgb,var(--ac) 45%,#1c2160),color-mix(in srgb,var(--ac) 18%,#0d1040));clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);text-shadow:0 1px 3px #000}.npl i{width:5px;height:5px;transform:rotate(45deg);background:var(--ac)}
+.fel{display:grid;grid-template-columns:auto auto auto auto;justify-content:center;align-items:center;gap:6px 9px;margin:9px 0;font-size:14px}.fel>div{display:contents}.fel b{text-align:right;font-weight:600;color:#fff}.fel span:not(.cp){color:var(--mut)}.npl{position:relative;display:flex;justify-content:center;margin:-10px 0 10px;z-index:1}.npl>span{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 9px;max-width:100%;padding:7px 20px;font:700 16px/1.2 var(--ui);color:#fff;background:linear-gradient(color-mix(in srgb,var(--ac) 45%,#1c2160),color-mix(in srgb,var(--ac) 18%,#0d1040));clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);text-shadow:0 1px 3px #000}.npl i{width:5px;height:5px;transform:rotate(45deg);background:var(--ac)}
 .vsd{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center;margin:2px 0 8px}.vsd>em{font:700 22px var(--se);font-style:normal;color:var(--ac);text-shadow:0 0 12px var(--ac)}.vsd figure{margin:0;display:grid;justify-items:center;gap:5px;font:600 14px/1.2 var(--ui)}.vsd figure span{position:relative;width:86px;height:94px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--g);display:grid;place-items:center}.vsd img{width:80px;height:88px;object-fit:cover;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#0a0c30}.vsd small{display:block}
 .quote{border:0;padding:8px 11px;border-radius:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--qc) 22%,#10143f),#0b0e33);box-shadow:inset 3px 0 0 var(--qc),inset 0 0 0 1px color-mix(in srgb,var(--qc) 45%,transparent)}.quote .pt{flex:0 0 46px;width:46px;height:46px}.quote b{font-size:13.5px}.quote span{font-size:15px}
 .trader{display:flex;align-items:center;gap:12px;text-align:left;margin:2px 0 4px}.trader .tp{flex:none;width:76px;height:84px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 78%,#ffdf9a,#8a4a12 45%,#241238 85%);color:#1b0f2b}.trader .tp .ic{width:62px;height:62px;margin-top:14px}.trader .tp .ic path{opacity:1}.trader .tp .ic path[opacity=".55"]{fill:#2a1740}.trader .tp .ic path:nth-child(2){fill:#0e0818}.trader .tp .ic path[fill="#0d1040"]{fill:#ffe28f}.trader b{display:block;font-size:16px;color:#FFE3A0}
@@ -993,7 +993,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.30.2';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.32.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -1138,11 +1138,16 @@ const ROUNDS=30;
 const LVMAX=30; // level cap: one level per round of the circuit
 const RND=m=>(m&&m.rounds)||ROUNDS; // story chapters are shorter
 const EL={fire:{n:'Fire',c:'#ff7b3a'},ice:{n:'Ice',c:'#7fd8ff'},bolt:{n:'Bolt',c:'#ffe45c'},wind:{n:'Wind',c:'#8dffb0'}};
+// The wheel (1.31.0, Kris 1 Jan 2027): Fire beats Wind, Wind beats Bolt, Bolt beats Ice, Ice beats Fire.
+// A foe is weak to whatever beats its element, and resists the element it beats. Same element, or the opposite one: normal damage.
+const BEATS={fire:'wind',wind:'bolt',bolt:'ice',ice:'fire'},BEATENBY=Object.fromEntries(Object.entries(BEATS).map(([a,b])=>[b,a]));
+const WEAKX=1.5,RESX=.5; // a weakness hit +50%, a resisted one -50%
+function setEl(e,el){e.el=el;e.weak=e.b.noWeak?null:BEATENBY[el]||null;e.res=e.b.noWeak?null:BEATS[el]||null;} // the Crystal Tyrant stands outside the wheel
 const BIOMES=[
- {id:'ember',n:'Ember Reach',el:'fire',opp:'ice', c:'#a8442a',f:'#2b1410',g:'#4a2118'},
- {id:'frost',n:'Frost Hollow',el:'ice', opp:'fire',c:'#2f7ea6',f:'#0e1c2a',g:'#183248'},
- {id:'storm',n:'Storm Shelf', el:'bolt',opp:'wind',c:'#9a8226',f:'#1e1a0c',g:'#3a3216'},
- {id:'gale', n:'Gale Steppe', el:'wind',opp:'bolt',c:'#2d9462',f:'#0d2016',g:'#173a28'}];
+ {id:'ember',n:'Ember Reach',el:'fire',c:'#a8442a',f:'#2b1410',g:'#4a2118'},
+ {id:'frost',n:'Frost Hollow',el:'ice', c:'#2f7ea6',f:'#0e1c2a',g:'#183248'},
+ {id:'storm',n:'Storm Shelf', el:'bolt',c:'#9a8226',f:'#1e1a0c',g:'#3a3216'},
+ {id:'gale', n:'Gale Steppe', el:'wind',c:'#2d9462',f:'#0d2016',g:'#173a28'}];
 
 // Boards are a path string: R/L/U/D + number of tiles. Close the loop back to the start.
 const BOARDS=[
@@ -1191,12 +1196,12 @@ const BOSSR={
  30:{n:'The Crystal Tyrant',d:'The heart of the circuit wakes. This is the final battle.',comp:['tyrant'],off:10,hpm:1,atkm:1.15,p:.48,cost:.4,c:'#ff3b6e',noLvl:1,rwLvl:40}};
 
 const ENEMY={
- gloop: {phys:1,n:'Gloop', hp:38, atk:8, def:1,spd:120, r:18,weak:'fire',c:'#59d98a',exp:10,gil:6},
- wisp:  {phys:.5,el:'ice',n:'Wisp',  hp:26, atk:7, def:0,spd:120,r:14,weak:'ice', c:'#c78bff',exp:12,gil:7},
- dart:  {phys:1,el:'wind',n:'Dart',  hp:30, atk:9, def:0,spd:125,r:13,weak:'wind',c:'#6fd3ff',exp:13,gil:7},
- hexer: {phys:.5,el:'bolt',n:'Hexer', hp:34, atk:10,def:0,spd:85, r:15,weak:'bolt',c:'#ff8ad1',exp:16,gil:10},
- cinder:{phys:1,el:'fire',n:'Cinder',hp:22, atk:10,def:0,spd:140,r:14,weak:'ice', c:'#ff7b3a',exp:11,gil:6},
- brute: {phys:.6,n:'Brute', hp:110,atk:13,def:3,spd:90, r:28,weak:'bolt',c:'#d98a59',exp:28,gil:16},
+ gloop: {phys:1,n:'Gloop', hp:38, atk:8, def:1,spd:120, r:18,c:'#59d98a',exp:10,gil:6},
+ wisp:  {phys:.5,el:'ice',n:'Wisp',  hp:26, atk:7, def:0,spd:120,r:14,c:'#c78bff',exp:12,gil:7},
+ dart:  {phys:1,el:'wind',n:'Dart',  hp:30, atk:9, def:0,spd:125,r:13,c:'#6fd3ff',exp:13,gil:7},
+ hexer: {phys:.5,el:'bolt',n:'Hexer', hp:34, atk:10,def:0,spd:85, r:15,c:'#ff8ad1',exp:16,gil:10},
+ cinder:{phys:1,el:'fire',n:'Cinder',hp:22, atk:10,def:0,spd:140,r:14,c:'#ff7b3a',exp:11,gil:6},
+ brute: {phys:.6,n:'Brute', hp:110,atk:13,def:3,spd:90, r:28,c:'#d98a59',exp:28,gil:16},
  warden:    {phys:.7,n:'Warden',        hp:300,atk:14,def:4,spd:85,r:40,c:'#e04a6a',exp:90, gil:55, boss:true,moves:['slam','ring']},
  gatekeeper:{phys:.5,n:'Gatekeeper',    hp:420,atk:13,def:5,spd:75,r:42,c:'#b9a27a',exp:130,gil:90, boss:true,moves:['slam','charge']},
  hexarch:   {phys:.55,el:'bolt',n:'Storm Hexarch', hp:500,atk:13,def:3,spd:80,r:36,c:'#b06bff',exp:170,gil:120,boss:true,moves:['rain','ring','summon']},
@@ -1219,7 +1224,7 @@ const GEMS={
  elemental:{n:'Elemental',kind:'support',price:250,d:'Link with an element spell. On a weapon: your strikes carry that element. On armour: halves damage from that element.'},
  spread:  {n:'Spread',  kind:'support',price:300,d:'Link with a spell to widen it: Fire and Blizzard split into three shots that seek different foes, bigger blasts, stronger Cure. Costs 50% more MP.'}};
 // Weapons are named "<pre> <class weapon>", e.g. Iron Lance. lvl = level they start appearing in shops.
-// Traits: el = strikes carry that element, drain = heal from hits, crit = 15% double damage, mpkill = restores MP on each kill (MPKILL of max MP), extra MP per hit, stag = staggers faster, limit = Limit fills faster.
+// Traits: el = strikes carry that element, drain = heal from hits, crit = +15% crit chance, mpkill = restores MP on each kill (MPKILL of max MP), extra MP per hit, stag = staggers faster, limit = Limit fills faster.
 const WEAPONS={
  rust:   {pre:"Traveller's",atk:6, mag:0, slots:[2],    price:0,   lvl:0},
  bronze: {pre:'Bronze',     atk:8, mag:1, slots:[1,1],  price:90,  lvl:1},
@@ -1283,14 +1288,14 @@ const ACC={
  boots: {n:'Swift Boots',d:'+15% move speed',spd:1.15,price:260},
  charm: {n:'Guard Charm',d:'Guard blocks 90%. A Guardian\'s Bulwark shield is 35% instead of 25%',guard:0.1,price:300},
  pendant:{n:'Heart Pendant',d:'+12% max HP',hpm:.12,price:280},
- luck:  {n:'Lucky Coin', d:'+10% crit chance on weapon hits (crits do double damage)',crit:.1,price:280},
+ luck:  {n:'Lucky Coin', d:'+10% crit chance on weapon hits (crits do 50% more damage)',crit:.1,price:280},
  bell:  {n:'Limit Bell', d:'Limit fills 25% faster',limit:1.25,price:260},
  glove: {n:"Thief's Glove",d:'+20% K-Buks from foes you beat on the board',kb:.2,price:240}};
 // ---- CARDS ----  k = how it works. Rarity: C common, R rare, E epic, L legendary.
 const CARDS={
- haste:     {n:'Haste',        r:'C',k:'move', v:3, d:'+3 to your next roll.'},
- sprint:    {n:'Sprint',       r:'R',k:'move', v:6, d:'+6 to your next roll.'},
- pace:      {n:'Pace',         r:'C',k:'pace',      d:'Choose now: +2 or -2 to your next roll.'},
+ haste:     {n:'Haste',        r:'C',k:'move', v:3, d:'+3 tiles on your move. Play it before or after you roll.'},
+ sprint:    {n:'Sprint',       r:'R',k:'move', v:6, d:'+6 tiles on your move. Play it before or after you roll.'},
+ pace:      {n:'Pace',         r:'C',k:'pace',      d:'+2 or -2 tiles on your move. Play it before or after you roll.'},
  fate:      {n:'Fate Shift',   r:'C',k:'fate',      d:'Choose now: +1 or -1 to your next Fate Die.'},
  safe:      {n:'Safe Passage', r:'R',k:'self',      d:'Your next Fate Die cannot be an encounter.'},
  hunt:      {n:'Call the Hunt',r:'E',k:'self',      d:'Your next Fate Die is a Hard fight with double rewards.'},
@@ -1299,7 +1304,6 @@ const CARDS={
  windfall:  {n:'Windfall',     r:'C',k:'now',       d:'Gain some K-Buks now.'},
  barrier:   {n:'Barrier',      r:'C',k:'buff',      d:'Your next fight starts with a shield worth 30% of your max HP.'},
  surge:     {n:'Surge',        r:'C',k:'buff',      d:'Your next fight starts with at least half a Limit gauge.'},
- berserk:   {n:'Berserk',      r:'C',k:'buff',      d:'Next fight: deal 30% more damage, take 20% more.'},
  opening:   {n:'Opening',      r:'R',k:'buff',      d:'Next fight: enemies start with their stagger bars half full.'},
  bounty:    {n:'Bounty',       r:'R',k:'buff',      d:'Double EXP and K-Buks from your next fight win.'},
  ward:      {n:'Ward',         r:'C',k:'def',       d:'Cancels the next hostile card played on you.'},
@@ -1477,7 +1481,7 @@ function migrate(p){if(!p.deck){p.deck=STARTER.slice();p.coll=counts(STARTER);de
 // Gear score: extra enemy levels for the kit you carry, so a forged Crystal blade doesn't flatten the same fights as a rusty one.
 // (weapon tier + armour tier) / 3, using their shop levels, + forge levels across both pieces / 4.
 function gearScore(p){const w=WEAPONS[p.weapon],a=ARMOUR[p.armour],wu=p.up[p.weapon]||0,au=p.up[p.armour]||0;return Math.min(GSMAX,Math.floor((w.lvl+a.lvl)/3)+Math.floor((wu+au)/4));}
-const CRIT=.15; // weapon crit chance; the Lucky Coin adds to it
+const CRIT={base:.1,wpn:.15,cap:.4,x:1.5}; // weapon strikes: everyone's chance, what a crit weapon adds (the Lucky Coin has its own), the most it can reach, and what a crit multiplies by
 const GSMAX=10; // gear score cap: past this, better kit is a real edge rather than being cancelled out
 const MPMIN=24; // 1.25.0: every class can afford one Fire (20 MP) from level 1. Only lifts the lowest levels; spell costs are untouched
 function S(){ // derived stats
@@ -1486,7 +1490,7 @@ function S(){ // derived stats
   let maxhp=Math.round((100+18*L)*C.hp)+a.hp+au*6; if(has('vigor'))maxhp=Math.round(maxhp*(1+.2*dimin(gemIn(p,'vigor'))));if(c.hpm)maxhp=Math.round(maxhp*(1+c.hpm));
   let mag=Math.round((8+2*L)*C.mag)+w.mag+wu+(c.mag||0); if(has('focus'))mag=Math.round(mag*(1+.2*dimin(gemIn(p,'focus'))));
   return{cls:C,maxhp,maxmp:Math.max(MPMIN,Math.round((20+4*L)*C.mp))+(c.mp||0)+(a.mp||0),str:Math.round((8+2*L)*C.str)+w.atk+2*wu+(c.str||0),mag,
-    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1+.5*dimin(gemIn(p,'fury')):1)*(w.limit?1.3:1)*(c.limit||1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:(w.crit?CRIT:0)+(c.crit||0),kb:c.kb||0,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p),soul:p.soul&&CLASSES[p.soul]?p.soul:null};
+    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1+.5*dimin(gemIn(p,'fury')):1)*(w.limit?1.3:1)*(c.limit||1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:Math.min(CRIT.cap,CRIT.base+(w.crit?CRIT.wpn:0)+(c.crit||0)),kb:c.kb||0,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p),soul:p.soul&&CLASSES[p.soul]?p.soul:null};
 }
 function fixVitals(){const st=S(),p=G.p;p.hp=clamp(p.hp,0,st.maxhp);p.mp=clamp(p.mp,0,st.maxmp);const fit=(arr,n)=>{arr.length=Math.max(arr.length,0);while(arr.length>n)arr.pop();};fit(p.ws,slotsOf(p.weapon));fit(p.as,aSlotsOf(p.armour));}
 function heal(fh,fm){const st=S(),p=G.p;p.hp=Math.min(st.maxhp,p.hp+Math.round(st.maxhp*fh));p.mp=Math.min(st.maxmp,p.mp+Math.round(st.maxmp*(fm==null?fh:fm)));}
@@ -1494,10 +1498,17 @@ function gainExp(n){const p=G.p,lv0=p.lvl;p.exp+=n;let ups=0;const a=S();while(p
   if(ups){const b=S();p.hp+=b.maxhp-a.maxhp;p.mp+=b.maxmp-a.maxmp;}if(lv0<LVMAX&&p.lvl>=LVMAX&&G.m&&!G.arena)G.m.hit30=1;return ups;} // level-ups no longer fully heal
 // Hero roster: every hero keeps their own class, level, gear, gems, deck and circuit in progress.
 const HSAVE='crystal-circuit-heroes';
+// The Berserk card was removed in 1.31.0 (Kris). Every copy becomes another common Battle or Boon card, the first of these the deck has room for, so no deck comes up short.
+const BSWAP=['surge','barrier','rest','windfall'];
+function noBerserk(x){const p=x.p,fix=c=>{if(c&&c.id==='berserk')c.id='surge';};
+  if(p&&Array.isArray(p.deck)&&p.coll){let own=p.coll.berserk||0;delete p.coll.berserk;const give=k=>{p.coll[k]=(p.coll[k]||0)+1;own--;};
+    p.deck=p.deck.map(id=>{if(id!=='berserk')return id;const n=counts(p.deck),k=BSWAP.find(c=>(n[c]||0)<2)||'surge';p.deck[p.deck.indexOf('berserk')]=k;give(k);return k;});while(own>0)give('surge');}
+  for(let m=x.m,i=0;m&&i<4;i++){for(const q of[m.ps].concat((m.riv||[]).map(r=>r.ps)))if(q){[q.hand,q.deck,q.disc].forEach(a=>(a||[]).forEach(fix));if(q.buf&&q.buf.berserk){delete q.buf.berserk;q.buf.surge=true;}}
+    const b=m.kb||m.daily||m.story;m=b&&b.keep;}} // a circuit parked behind a Daily, a chapter or the King's Board too
 function loadAll(){
   let a=null;try{a=JSON.parse(localStorage.getItem(HSAVE));}catch(e){}
   if(!a){let s=null;try{s=JSON.parse(localStorage.getItem(SAVE));}catch(e){}a={slots:s&&s.p&&s.p.cls?[{p:s.p,m:s.m}]:[],cur:0};} // older single save becomes hero 1
-  a.slots=(a.slots||[]).filter(x=>x&&x.p&&x.p.cls);a.slots.forEach(x=>{migrate(x.p);migrateStory(x);});if(!(a.cur<a.slots.length))a.cur=0;return a;
+  a.slots=(a.slots||[]).filter(x=>x&&x.p&&x.p.cls);a.slots.forEach(x=>{noBerserk(x);migrate(x.p);migrateStory(x);});if(!(a.cur<a.slots.length))a.cur=0;return a;
 }
 function storeAll(a){try{localStorage.setItem(HSAVE,JSON.stringify(a));}catch(e){}}
 function save(){if(!G.p||G.gs||G.arena===true||G.arena==='story'||G.arena==='hall'||G.duel)return;const a=loadAll();if(G.slot==null||G.slot>a.slots.length)G.slot=a.slots.length;a.slots[G.slot]={p:G.dkO?Object.assign({},G.p,{deck:G.dkO}):G.p,m:G.m};a.cur=G.slot;if(ACHD)a.ach=ACHD;storeAll(a);achHero(G.p,a);}
@@ -1716,9 +1727,9 @@ function goalTidy(m){const h=goalHead(m),seen=new Set();if(!h||!Array.isArray(m.
   m.chat=m.chat.filter(c=>{if(!c||c.k!=='sys'||!String(c.t).startsWith(h))return true;const k=m.story?h:c.t;return !seen.has(k)&&!!seen.add(k);});}
 function enterMatch(b){
   G.board=b||buildBoard(G.m.def);G.busy=false;G.doubles=false;$('rollBtn').disabled=false;$('rollBtn').textContent='ROLL';fixVitals(); // the button is left off when a circuit ends
-  if(!G.m.ps)initCards(G.m);G.m.ps.plays=0;G.m.ps.discUsed=false;drawUp(G.m.ps);
+  if(!G.m.ps)initCards(G.m);if(!G.m.rolled){G.m.ps.plays=0;G.m.ps.discUsed=false;drawUp(G.m.ps);}commitShow(); // back to a roll that's waiting: same dice, same plays used
   G.toks=[0,1,2,3].map(i=>{const t=G.board.tiles[posOf(i)];return{x:t.x,y:t.y};});
-  goalTidy(G.m);save();setScene('board');chat(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:G.m.kb?`The King's Board · ${KB[G.m.kb.stage].n} waits at the end of this round`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn${flickTip()}`,{nolog:!(G.m.story||G.m.kb)||!!(G.m.chat&&G.m.chat.length),ms:3000});
+  goalTidy(G.m);save();setScene('board');chat(G.m.story?`${STORY[G.m.story.ch].place} - ${storyGoal(G.m)}`:G.m.kb?`The King's Board · ${KB[G.m.kb.stage].n} waits at the end of this round`:`${G.m.daily?'Daily Circuit · ':G.m.cp?`Circuit+${G.m.cp} · `:''}Round ${G.m.round} of ${RND(G.m)} - your turn${G.m.rolled?`. You rolled ${G.m.rolled[0]+G.m.rolled[1]}: press MOVE when you're ready`:flickTip()}`,{nolog:!(G.m.story||G.m.kb)||!!(G.m.chat&&G.m.chat.length),ms:3000});
 }
 const posOf=i=>i===0?G.m.pos:G.m.riv[i-1].pos;
 async function moveTok(i,steps,dir,delay,warp){
@@ -1740,18 +1751,31 @@ function lapBonus(i){if(G.m.kb)return;const s=G.m.story;if(s){if(i===0)s.laps++;
 }
 // The roll is decided here, the moment the dice are let go (1.27.0). v = the speed of the player's flick, if there was one: it only goes to the show.
 async function rollDice(v){const n=[rnd(1,6),rnd(1,6)];await diceShow(n,{v});return n;}
+/* Roll, then commit (1.32.0, Kris 1 Jan 2027). The dice are rolled, the tile that many steps on lights up, and nothing moves until the player presses MOVE.
+   In between: the menu (gear, gems, potions) and movement cards only. The highlight shows the rolled amount and never changes, whatever is played: extra tiles are the player's to count.
+   m.rolled = [a,b] is the roll waiting to be walked. It is saved as the dice land and cleared as the move starts, so closing the game can't buy another roll. Rivals roll and move in one go, as before. */
+const CALMQ=matchMedia('(prefers-reduced-motion:reduce)');
+const MOVEK=c=>CARDS[c.id].k==='move'||CARDS[c.id].k==='pace'||c.id==='warp';
+function commitShow(){const rb=$('rollBtn'),on=!!(G.m&&G.m.rolled);rb.classList.toggle('mv',on);if(on){G.cmAt=performance.now();G.busy=false;rb.disabled=false;rb.textContent='MOVE';G.sel=null;hc.pl=null;}}
 async function doRoll(v){
   if(G.rivT&&G.scene==='board'){HUR=RUSH;$('rollBtn').textContent='SPEEDING UP';return;} // rivals' turn: hurry them along
-  if(G.busy||G.scene!=='board')return;G.busy=true;$('rollBtn').disabled=true;chatClear();if(!WIDE.on)chatLog(false);const m=G.m,ps=m.ps;turnKey('me');if(!G.doubles)m.d0=m.dist; // d0 = distance before this turn's move (what a lost duel gives up)
-  let[a,b]=await rollDice(v);G.doubles=a===b;let steps=a+b,dir=1;const notes=[],warp=ps.warp;
+  if(G.busy||G.scene!=='board')return;if(G.m.rolled)return commitMove();G.busy=true;$('rollBtn').disabled=true;chatClear();if(!WIDE.on)chatLog(false);const m=G.m;turnKey('me');if(!G.doubles)m.d0=m.dist; // d0 = distance before this turn's move (what a lost duel gives up)
+  const[a,b]=await rollDice(v);m.rolled=[a,b];save();
+  await diceHome({full:v?430:240,quick:240,off:340}[diceMode()],v?160:110);commitShow();
+  if((SET.cmt||0)<3)chat(`You rolled ${a+b}. Get ready if you need to, then press MOVE`,{k:'sys',nolog:1,ms:5200}); // until they've done it three times
+}
+async function commitMove(){
+  if(G.busy||G.scene!=='board'||performance.now()-(G.cmAt||0)<350)return; // a double tap on ROLL is not a decision to move
+  const m=G.m,ps=m.ps,[a,b]=m.rolled;G.busy=true;G.sel=null;hc.pl=null;if((SET.cmt||0)<3){SET.cmt=(SET.cmt||0)+1;applySet();}chatClear();if(!WIDE.on)chatLog(false);
+  G.doubles=a===b;let steps=a+b,dir=1;const notes=[],warp=ps.warp;
   if(ps.warp){steps=toShop(m.pos);notes.push('Warp to the Merchant');}
   else{if(ps.mod)notes.push(`${ps.mod>0?'+':''}${ps.mod}`);if(ps.slow)notes.push(`slowed -${ps.slow}`);steps=Math.max(1,steps+ps.mod-ps.slow);if(ps.rev){dir=-1;notes.push('REVERSED');}}
-  ps.mod=0;ps.slow=0;ps.rev=false;ps.warp=false;
+  ps.mod=0;ps.slow=0;ps.rev=false;ps.warp=false;delete m.rolled;commitShow();$('rollBtn').disabled=true;$('rollBtn').textContent='...';
   if(notes.length)chat(`${notes.join(', ')} - moving ${steps}`,{k:'you',nolog:1}); // the total itself is by the dice; this is only for what a card changed
   chat(`You roll ${a} + ${b} = ${a+b}${notes.length?` (${notes.join(', ')}), moving ${steps}`:''}`,{quiet:1}); // every roll goes in the history
-  await diceHome({full:v?430:240,quick:240,off:340}[diceMode()],v?160:110);await moveTok(0,steps,dir,140,warp);await sleep(200);
+  await moveTok(0,steps,dir,140,warp);await sleep(200);
   const tile=G.board.tiles[m.pos],am=takeAmbush('me');
-  if(am){const T=TIERS[firstCap('hard')];const comp=pick(T.comps);await ambushCard(comp,T);await playerFight({n:'Ambush',comp,off:T.off,drops:T.key,c:T.c},tile,1);}
+  if(am){const T=TIERS[firstCap('hard')];const comp=pick(T.comps);await ambushCard(comp,T,tile);await playerFight({n:'Ambush',comp,off:T.off,drops:T.key,c:T.c},tile,1);}
   else if(m.kb&&tile.kind!=='shop')chat(pick(KBQUIET));
   else if(tile.kind==='start'){heal(.5);chat("You rest in the crystal's light: 50% HP and MP restored",{snd:'Sanctuary'});await sleep(900);}
   else if(tile.kind==='shop'){if(await campCard()==='shop')await shopVisit();}
@@ -1790,7 +1814,7 @@ async function duelWalk(i,n){const m=G.m,N=G.board.n,who=i===0?m:m.riv[i-1];for(
 async function duelCheck(){const m=G.m,p=G.p,k=m.riv.findIndex(r=>!r.out&&(r.duel||0)>=100);if(k<0)return;const r=m.riv[k],L=LINES[r.n],C=CLASSES[r.cls];
   const say=(t,v)=>chatOn()&&L&&L[t]?rquote(r,line(r.n,L[t],v)):quote(r.n,r.col,'You and me. Right now.');
   const mine=duelGain(m),theirs=duelGain(r),can=p.gil>=DUEL.fee;
-  const c=await card(`${r.n} wants a duel!`,`<div class="vsd"><figure style="--g:${CLASSES[p.cls].c}"><span><img src="${PORTRAITS[p.cls]}" alt=""></span>You<small>Lv ${p.lvl} ${CLASSES[p.cls].n}</small></figure><em>vs</em><figure style="--g:${r.col}"><span><img src="${PORTRAITS[r.n]||PORTRAITS[r.cls]}" alt=""></span>${r.n}<small>Lv ${r.lvl} ${C.n}</small></figure></div>${say('grudge',{player:heroCall()})}<div class="bits">${bit('Win: '+DUEL.prize+' Kb','coin','#FFC93D')}${bit('Win: '+theirs+plTile(theirs),'tiles','#4FE0B0')}${bit('Lose: '+mine+plTile(mine),'tiles','#FF5A68')}</div><p class="note">You both start at full health, and yours goes back to where it was afterwards. The loser returns to the start tile and gives up the tiles from their last move (yours: ${mine}, theirs: ${theirs}). Win for ${DUEL.prize} Kb and a normal fight's EXP.</p>${can?`<p class="note">Declining costs ${DUEL.fee} Kb and they calm down to ${DUEL.drop}.</p>`:`<p class="note">You can't pay the ${DUEL.fee} Kb to decline, so there's no backing out.</p>`}`,can?[['Accept','ok','gold'],[`Decline (-${DUEL.fee} Kb)`,'no']]:[['Accept','ok','gold']]);
+  const c=await card(`${r.n} wants a duel!`,`<div class="vsd"><figure style="--g:${CLASSES[p.cls].c}"><span><img src="${PORTRAITS[p.cls]}" alt=""></span>You<small>Lv ${p.lvl} ${CLASSES[p.cls].n}</small></figure><em>vs</em><figure style="--g:${r.col}"><span><img src="${PORTRAITS[r.n]||PORTRAITS[r.cls]}" alt=""></span>${r.n}<small>Lv ${r.lvl} ${C.n}</small></figure></div>${say('grudge',{player:heroCall()})}${foeEls(['h_'+r.cls],G.board.tiles[m.pos].biome)}<div class="bits">${bit('Win: '+DUEL.prize+' Kb','coin','#FFC93D')}${bit('Win: '+theirs+plTile(theirs),'tiles','#4FE0B0')}${bit('Lose: '+mine+plTile(mine),'tiles','#FF5A68')}</div><p class="note">You both start at full health, and yours goes back to where it was afterwards. The loser returns to the start tile and gives up the tiles from their last move (yours: ${mine}, theirs: ${theirs}). Win for ${DUEL.prize} Kb and a normal fight's EXP.</p>${can?`<p class="note">Declining costs ${DUEL.fee} Kb and they calm down to ${DUEL.drop}.</p>`:`<p class="note">You can't pay the ${DUEL.fee} Kb to decline, so there's no backing out.</p>`}`,can?[['Accept','ok','gold'],[`Decline (-${DUEL.fee} Kb)`,'no']]:[['Accept','ok','gold']]);
   if(c==='no'){p.gil-=DUEL.fee;r.duel=DUEL.drop;logIt(`You paid ${r.n} off: no duel`);chat(`You pay ${r.n} ${DUEL.fee} Kb. They'll let it go, for now`);save();await sleep(900);return;}
   const st=S(),keep={hp:p.hp,mp:p.mp,limit:p.limit,dmg:m.dmg};p.hp=st.maxhp;p.mp=st.maxmp;p.limit=0;G.duel=true;
   const res=await battle({n:`Duel: ${r.n} the ${C.n}`,comp:['h_'+r.cls],off:r.lvl-p.lvl,labels:[r.n+' · '+C.n],names:[r.n],react:DUEL.react},G.board.tiles[m.pos],{});
@@ -1952,8 +1976,10 @@ const foeRow=comp=>{let L=foeCount(comp);const b=ENEMY[L[0][0]]&&ENEMY[L[0][0]].
   return `<div class="foes n${L.length}${b?' led':''}">${L.map(([k,n])=>foeFig(k,n,L.length===1||(b&&ENEMY[k]&&ENEMY[k].boss))).join('')}</div>`;};
 const foePlate=comp=>`<div class="npl"><span>${foeCount(comp).map(([k,n])=>ENEMY[k].n+(n>1?' ×'+n:'')).join('<i></i>')}</span></div>`;
 const ELIC={fire:'flame',ice:'snow',bolt:'bolt',wind:'wind'};
-const elChips=a=>[...new Set(a)].filter(Boolean).map(x=>bit(EL[x].n,ELIC[x],EL[x].c,'el')).join('');
 const SPOIL={easy:1,normal:2,hard:3,boss:4};
+// Each foe's element and what beats it, before you agree to the fight (1.31.0). Uses setEl, so the card can never disagree with the fight.
+const foeEls=(comp,biome,o)=>{o=o||{};const L=foeCount(comp),chip=x=>bit(EL[x].n,ELIC[x],EL[x].c,'el');
+  return `<div class="fel">${L.map(([k])=>{const e={b:ENEMY[k]};setEl(e,o.weak?BEATS[o.weak]:e.b.el||biome.el);return `<div><b>${(o.labels&&o.labels[comp.indexOf(k)])||e.b.n}</b>${chip(e.el)}<span>${e.weak?'weak to':'no weakness'}</span>${e.weak?chip(e.weak):'<i></i>'}</div>`;}).join('')}</div>`;};
 const spoils=(t,x2)=>`<span class="cp rwd" aria-label="Spoils ${SPOIL[t]} of 4">Spoils <i class="pp">${[1,2,3,4].map(i=>`<u class="${i<=SPOIL[t]?'on':''}"></u>`).join('')}</i>${x2?' <b>×2</b>':''}</span>`;
 /* How each pop-up looks, from its title: [what the title says, accent, medallion]. The first match wins; card() can also be told with {ac, em}. */
 const LOOKS=[
@@ -1968,7 +1994,7 @@ function popLook(title,html,o){let t=String(title),em=null,ac=null;t=t.replace(n
   return{t,ac:o.ac||ac||'info',em:o.em===undefined?em||'spark':o.em};}
 /* Boxes the turn opens: the merchant's camp (w = a pedlar the Fate Die sent) and an ambush. */
 const campCard=w=>card(w?'Wandering Merchant':"Merchant's Rest",`<div class="trader"><span class="tp">${ic('trader')}</span><div><b>${w?'The Pedlar':'The Merchant'}</b>${w?'A pedlar waves you over.':'A trader has made camp here, anvil and all.'}</div></div><div class="bits">${bit(G.p.gil.toLocaleString()+' Kb','coin','#FFC93D')}</div>`,[['Shop & Forge','shop','gold'],['Leave','ok']]);
-const ambushCard=(comp,T)=>card('Ambush!',foeRow(comp)+foePlate(comp)+`<p>A hidden Ambush springs on you!</p><div class="bits">${bit(T.n,'skull',T.c,'solid')}${spoils(T.key,G.m.ps.buf&&G.m.ps.buf.bounty)}</div>`,[['Fight!','ok','gold']]);
+const ambushCard=(comp,T,tile)=>card('Ambush!',foeRow(comp)+foePlate(comp)+`<p>A hidden Ambush springs on you!</p>${foeEls(comp,tile.biome)}<div class="bits">${bit(T.n,'skull',T.c,'solid')}${spoils(T.key,G.m.ps.buf&&G.m.ps.buf.bounty)}</div>`,[['Fight!','ok','gold']]);
 /* A soft edge and a small arrow at the bottom of anything that scrolls, for as long as there is more below. */
 const CUES='#cardIn .pb,#repIn .pb,#menuIn .mbody,#eqL,#shG,#shT .tb,.fgb';
 function cueOne(el){const p=el.parentElement;if(!p)return;let q=el.nextElementSibling;const more=el.scrollHeight-el.clientHeight-el.scrollTop>10&&getComputedStyle(el).overflowY!=='hidden';
@@ -2000,7 +2026,7 @@ function repLesson(L){const R=L.R,tk=sumO(R.taken)/L.maxhp,pot=L.potLeft.lo+L.po
   if(!R.guards&&tk>.4)return['shield','Use your guard','You took a lot of hits and never guarded. A red ring means a heavy one is coming: hold GUARD until it lands.'];
   if(R.guards>1&&!R.perfect&&tk>.25)return['shield','Guard a touch later',`You blocked ${pl(R.guards,'hit')}, none of them perfect. Tap GUARD just before the red shape fills and the damage all but disappears.`];
   if(!R.skills&&L.t>12)return['spark',`Use ${sk}`,`You never used ${sk}. It costs nothing but its cooldown, so press it whenever it lights up.`];
-  if(!Object.keys(R.casts).length&&(G.p.ws||[]).some(g=>GEMS[g]&&GEMS[g].kind==='spell')&&!R.weak&&L.t>12)return['bolt','Find the weakness','You cast no spells. The coloured dot by a foe\'s health bar is what hurts it most, and a weakness hit staggers it.'];
+  if(!Object.keys(R.casts).length&&(G.p.ws||[]).some(g=>GEMS[g]&&GEMS[g].kind==='spell')&&!R.weak&&L.t>12)return['bolt','Find the weakness','You cast no spells. The coloured dot by a foe\'s health bar is the element that hurts it most, and a weakness hit staggers it.'];
   if(!L.win)return['exp','Level or gear up',`You played it well and it still hit harder. A level, a potion or a stronger piece of armour would close the gap.`];
   if(R.low>.6)return['star','A clean win','You were never in trouble. Nothing to fix here.'];
   return['star','Good work',R.perfect?`${pl(R.perfect,'perfect guard')} did a lot of the work.`:'Solid. A perfect guard or two would have saved you some potions.'];}
@@ -2039,7 +2065,7 @@ async function playerFight(spec,tile,mult){
 // A rival's fight, resolved behind the scenes. They can lose, and wins cost them health.
 function simFight(r,comp,off,pBase,cost,mult){
   const lvl=Math.max(1,r.lvl+off);let hp=0,exp=0;comp.forEach(k=>{const b=ENEMY[k];hp+=Math.round(b.hp*(1+growth().hp*(lvl-1)));exp+=Math.round(b.exp*(1+.3*(lvl-1)));});
-  let bonus=0;const ps=r.ps;if(ps){for(const b of['barrier','surge','berserk','opening'])if(ps.buf[b])bonus+=.08;if(ps.buf.bounty)mult*=2;ps.buf={};}
+  let bonus=0;const ps=r.ps;if(ps){for(const b of['barrier','surge','opening'])if(ps.buf[b])bonus+=.08;if(ps.buf.bounty)mult*=2;ps.buf={};}
   const win=Math.random()<pBase*(.55+.45*r.hpf)+bonus;
   hp=Math.round(hp*1.3);if(win){r.dmg+=hp;r.wins++;r.hpf=Math.max(.05,r.hpf-cost*rf(.6,1.3));rivExp(r,exp*mult);}
   else{r.dmg+=Math.round(hp*rf(.3,.7));r.hpf=.5;r.pos=0;r.sent=true;r.lost=wipeDist(r);r.wipeNew=true;}
@@ -2099,8 +2125,8 @@ async function bossRound(bs){
   const m=G.m,p=G.p,final=m.round>=ROUNDS,off=bs.off+(m.story?0:S().gs);
   const bq=m.story?'':(()=>{const r=anyRiv();return r&&chatOn()?rquote(r,line(r.n+':boss',LINES.boss[m.round],{boss:bs.n,round:m.round,player:heroCall()})):'';})();
   const wq=m.story?'':bs.n==='The Gatekeeper'?whisP(LORE.gate):Math.random()<.3?whisP(whisper()):''; // the Gatekeeper's line, or now and then a whisper before a boss
-  if(final&&p.lvl<LVMAX)await card(`Round ${m.round}`,`${foeRow(['gatekeeper'])}${foePlate(['gatekeeper'])}${bq}<p class="beat">The master of the circuit deems you unworthy!</p><p>The Gatekeeper returns in its place, stronger than before. Beat it twice, back to back, with no rest between.</p><div class="bits">${bit('Boss','boss','#ff9a4a','solid')}${bit('Enemy Lv '+Math.max(1,p.lvl+UNW.off+S().gs+CP.lv*cpOf()),'exp')}</div>${S().gs?`<p><small>Level: +${S().gs} for your gear</small></p>`:''}`,[['Fight!','ok','gold']]);
-  else await card(`Round ${m.round}`,`${foeRow(bs.comp)}<div class="npl"><span>${bs.n}</span></div><div class="bits">${bit('Boss','boss',bs.c,'solid')}${bs.noLvl?'':bit('Enemy Lv '+Math.max(1,p.lvl+off+CP.lv*cpOf()),'exp')}${bs.tough?bit('Tougher than you','warn','#FF5A68'):''}</div>${!bs.noLvl&&(off>bs.off||cpOf())?`<p><small>Level: ${[off>bs.off?`+${off-bs.off} for your gear`:'',cpOf()?`+${CP.lv*cpOf()} Circuit+${cpOf()}`:''].filter(Boolean).join(' · ')}</small></p>`:''}<p>${bs.d}</p>${bq}${wq}`,[['Fight!','ok','gold']]);
+  if(final&&p.lvl<LVMAX)await card(`Round ${m.round}`,`${foeRow(['gatekeeper'])}${foePlate(['gatekeeper'])}${bq}<p class="beat">The master of the circuit deems you unworthy!</p><p>The Gatekeeper returns in its place, stronger than before. Beat it twice, back to back, with no rest between.</p><div class="bits">${bit('Boss','boss','#ff9a4a','solid')}${bit('Enemy Lv '+Math.max(1,p.lvl+UNW.off+S().gs+CP.lv*cpOf()),'exp')}</div>${foeEls(['gatekeeper'],G.board.tiles[m.pos].biome)}${S().gs?`<p><small>Level: +${S().gs} for your gear</small></p>`:''}`,[['Fight!','ok','gold']]);
+  else await card(`Round ${m.round}`,`${foeRow(bs.comp)}<div class="npl"><span>${bs.n}</span></div><div class="bits">${bit('Boss','boss',bs.c,'solid')}${bs.noLvl?'':bit('Enemy Lv '+Math.max(1,p.lvl+off+CP.lv*cpOf()),'exp')}${bs.tough?bit('Tougher than you','warn','#FF5A68'):''}</div>${foeEls(bs.comp,G.board.tiles[m.pos].biome,bs)}${!bs.noLvl&&(off>bs.off||cpOf())?`<p><small>Level: ${[off>bs.off?`+${off-bs.off} for your gear`:'',cpOf()?`+${CP.lv*cpOf()} Circuit+${cpOf()}`:''].filter(Boolean).join(' · ')}</small></p>`:''}<p>${bs.d}</p>${bq}${wq}`,[['Fight!','ok','gold']]);
   if(final&&p.lvl<LVMAX)await unworthy();
   else await playerFight({n:bs.n,comp:bs.comp,labels:bs.labels,rwLvl:bs.rwLvl,hpm:bs.hpm,atkm:bs.atkm,off,drops:'bossround',c:bs.c,final},G.board.tiles[m.pos],1);
   let h='',tw=[],tl=[];for(const r of m.riv){if(r.out)continue;const w=simFight(r,bs.comp,bs.off,bs.p,bs.cost,1);r.sent=false;r.wipeNew=false;(w?tw:tl).push(r);h+=`<div><span>${r.n}</span><span>${w?'<b style="color:#8dffb0">Victory</b>':`<b style="color:#ff7b7b">Defeated, -${r.lost} tiles</b>`}</span></div>`;}
@@ -2111,7 +2137,7 @@ async function bossRound(bs){
 // Unworthy (1.21.0): the Gatekeeper at round 30 strength, twice. Normal boss rewards for each; no Circuit+ unlock, no Tyrant crown.
 async function unworthy(){const m=G.m,p=G.p,off=UNW.off+S().gs,tile=G.board.tiles[m.pos],sp={n:'The Gatekeeper',comp:['gatekeeper'],off,drops:'bossround',c:'#ff9a4a'};
   if(!await playerFight(Object.assign({},sp),tile,1))return;
-  await card('Again',foeRow(['gatekeeper'])+foePlate(['gatekeeper'])+`<p class="beat">The gate grinds shut, and opens again. The Gatekeeper rises a second time.</p>`+gains([gain('heart',`${Math.round(p.hp)}/${S().maxhp}`,'HP','hp txt'),gain('drop',`${Math.round(p.mp)}/${S().maxmp}`,'MP','mp txt')]),[['Fight!','ok','gold']]);
+  await card('Again',foeRow(['gatekeeper'])+foePlate(['gatekeeper'])+`<p class="beat">The gate grinds shut, and opens again. The Gatekeeper rises a second time.</p>`+foeEls(['gatekeeper'],G.board.tiles[m.pos].biome)+gains([gain('heart',`${Math.round(p.hp)}/${S().maxhp}`,'HP','hp txt'),gain('drop',`${Math.round(p.mp)}/${S().maxmp}`,'MP','mp txt')]),[['Fight!','ok','gold']]);
   if(!await playerFight(Object.assign({},sp,{n:'The Gatekeeper, again'}),G.board.tiles[m.pos],1))return;
   achGive('unworthy');
   await card('Unworthy, and still standing',`<p>The Gatekeeper falls twice. The master does not come down, but the circuit saw it.</p><p class="note">Only a level ${LVMAX} hero is worth his time.</p>`,[['Continue','ok','gold']]);}
@@ -2131,7 +2157,7 @@ async function fate(tile){
     const T=storyTier(tier)||(m.story?Object.assign({},TIERS[tier],{off:TIERS[tier].soff,hpm:1}):TIERS[tier]),gs=m.story?0:st.gs,ramp=!m.story&&m.round>=RAMP.from&&m.round<=RAMP.to?RAMP.off:0,lvl=Math.max(1,p.lvl+T.off+gs+ramp+CP.lv*cpOf()),comp=seeded('comp|'+m.round+'|'+m.pos,()=>pick(T.comps)),bk=m.ps.hand.find(c=>c.id==='buck');
     await show(()=>{m.ps.curse=false;return{rung:m.story?FTIER[tier]:fateRung(tier,ramp+CP.lv*cpOf(),1+CP.hp*cpOf()),line:{easy:'Fate stirs: an Easy fight.',normal:'Fate tests you: a Normal fight.',hard:'Fate turns: a Hard fight.',boss:'Fate burns: a Deadly fight.'}[tier],box:true};});
     const btns=[['Fight!','ok','gold']];if(bk&&m.ps.plays<PLAYMAX)btns.push(['Pass the Buck','buck']);
-    const c=await card('Encounter!',foeRow(comp)+foePlate(comp)+`<div class="bits">${bit(T.n,'skull',T.c,'solid')}${bit(`Enemy Lv ${lvl}`,'exp')}${ramp?bit('Tougher than you','warn','#FF5A68'):''}</div>${cursed}${gs||cpOf()||ramp?`<p><small>Level: ${[gs?`+${gs} for your gear`:'',cpOf()?`+${CP.lv*cpOf()} Circuit+${cpOf()}`:'',ramp?`+${ramp}, the heart of the circuit is close`:''].filter(Boolean).join(' · ')}</small></p>`:''}<div class="bits"><span class="lab">Attacks</span>${elChips(comp.map(k=>ENEMY[k].el||tile.biome.el))}${spoils(tier,m.ps.buf&&m.ps.buf.bounty)}</div>`,btns);
+    const c=await card('Encounter!',foeRow(comp)+foePlate(comp)+`<div class="bits">${bit(T.n,'skull',T.c,'solid')}${bit(`Enemy Lv ${lvl}`,'exp')}${ramp?bit('Tougher than you','warn','#FF5A68'):''}</div>${cursed}${gs||cpOf()||ramp?`<p><small>Level: ${[gs?`+${gs} for your gear`:'',cpOf()?`+${CP.lv*cpOf()} Circuit+${cpOf()}`:'',ramp?`+${ramp}, the heart of the circuit is close`:''].filter(Boolean).join(' · ')}</small></p>`:''}${foeEls(comp,tile.biome)}<div class="bits">${spoils(tier,m.ps.buf&&m.ps.buf.bounty)}</div>`,btns);
     let passed=false;
     if(c==='buck'){
       const w=await card('Pass the Buck','<p>Who gets this fight? They earn double rewards if they win. Wary rivals can\'t be targeted this round.</p>',[...m.riv.map((r,i)=>[`${r.n} (${Math.round(r.hpf*100)}% HP)${r.ps.wary===m.round?' - wary':''}`,''+i]).filter((x,i)=>m.riv[i].ps.wary!==m.round&&!m.riv[i].out),['Keep it','x']]);
@@ -2236,8 +2262,8 @@ async function playCard(key,c,tgt,choice){
   const m=G.m,A=AG(key),ps=A.ps,C=CARDS[c.id],me=key==='me',who=me?'You':A.n,ply=me?'play':'plays';
   const i=ps.hand.indexOf(c);if(i<0)return;if(me){achAdd('cards');SND(c.id==='reverse'?'reverse_play':c.id==='skip'?'skip_play':(C.k==='hostile'||C.k==='hostile-all')?'card_cosmic_slam':C.k==='trap'?'card_discard':'card_play');}ps.hand.splice(i,1);if(!c.t)ps.disc.push(c);ps.plays++; // temporary cards are spent for good
   let msg='',atMe=false;const out=[],kind=t=>me?'you':t==='me'?(HOSTRES.blocked||HOSTRES.bounced?'you':'hit'):'riv'; // out = the chat lines: what's played on you stands out, unless a counter stopped it
-  if(C.k==='move'){ps.mod+=C.v;msg=`${who} ${ply} ${C.n}: +${C.v} to the next roll`;}
-  else if(C.k==='pace'){ps.mod+=choice;msg=`${who} ${ply} Pace: ${choice>0?'+':''}${choice} to the next roll`;}
+  if(C.k==='move'){ps.mod+=C.v;msg=`${who} ${ply} ${C.n}: +${C.v} to ${me&&m.rolled?'this':'the next'} move`;}
+  else if(C.k==='pace'){ps.mod+=choice;msg=`${who} ${ply} Pace: ${choice>0?'+':''}${choice} to ${me&&m.rolled?'this':'the next'} move`;}
   else if(C.k==='fate'){ps.fate+=choice;msg=`${who} ${ply} Fate Shift (${choice>0?'+1':'-1'})`;}
   else if(C.k==='self'){ps[c.id]=true;msg=`${who} ${ply} ${C.n}`;}
   else if(C.k==='now'){if(c.id==='rest'){if(me)heal(.2);else A.r.hpf=Math.min(1,A.r.hpf+.2);}else if(me){const g=30+G.p.lvl*8;G.p.gil+=g;msg=`Windfall: +${g} Kb`;}msg=msg||`${who} ${ply} ${C.n}`;}
@@ -2316,7 +2342,7 @@ function giveCard(rich){ // a permanent card for the collection
 }
 function cardDrop(tier){const ch={easy:.05,normal:.08,hard:.15,boss:.25,bossround:1}[tier]||0;return Math.random()<ch?giveCard(tier==='bossround'):null;}
 function vendorStock(){const pool=Object.keys(CARDS).filter(k=>CARDS[k].r==='C'||CARDS[k].r==='R'||(CARDS[k].r==='E'&&Math.random()<.35));return shuffle(pool).slice(0,6);}
-function activeFx(ps){const f=[];if(ps.mod)f.push(`Next roll ${ps.mod>0?'+':''}${ps.mod}`);if(ps.slow)f.push(`Slowed -${ps.slow}`);if(ps.rev)f.push('Reversed');if(ps.skip)f.push('Skipped');if(ps.warp)f.push('Warp');
+function activeFx(ps){const f=[];if(ps.mod)f.push(`${G.m&&G.m.rolled&&ps===G.m.ps?'This':'Next'} move ${ps.mod>0?'+':''}${ps.mod}`);if(ps.slow)f.push(`Slowed -${ps.slow}`);if(ps.rev)f.push('Reversed');if(ps.skip)f.push('Skipped');if(ps.warp)f.push('Warp');
   if(ps.fate)f.push(`Fate ${ps.fate>0?'+':''}${ps.fate}`);if(ps.safe)f.push('Safe Passage');if(ps.hunt)f.push('Hunt');if(ps.curse)f.push('Cursed');if(ps.ward)f.push('Ward');if(ps.mirror)f.push('Mirror');
   for(const b in ps.buf)if(ps.buf[b])f.push(CARDS[b].n);if(ps.wary===G.m.round)f.push('Wary');return f;}
 
@@ -2327,8 +2353,8 @@ function battle(spec,tile,buf){return new Promise(res=>{startBattle(spec,tile,bu
 const GROW={board:{hp:.28,atk:.20},legacy:{hp:.22,atk:.17}};
 const growth=()=>GROW[(G.arena==='cup'||G.arena==='gaunt'||G.arena==='story'||G.arena==='hall'||G.duel||(G.m&&G.m.story))?'legacy':'board'];
 function mkEnemy(type,lvl,x,y,biome){const b=ENEMY[type],k=lvl-1,D=DF(),gr=growth(),hp=Math.round(b.hp*(1+gr.hp*k)*D.hp);
-  return{type,b,lvl,x,y,hp,maxhp:hp,atk:b.atk*1.3*(1+gr.atk*k)*D.atk,def:b.def+k*0.8,r:b.r,weak:b.noWeak?null:(b.weak||biome.opp),el:b.el||biome.el,st:'chase',t:rf(.8,1.8),tr:0,mode:'',mult:1,rec:1,
-    cx:0,cy:0,hit:false,fq:0,sums:0,stag:0,stagT:0,slow:0,hurt:0,kx:0,ky:0,sdir:Math.random()<.5?1:-1,dead:0};}
+  const e={type,b,lvl,x,y,hp,maxhp:hp,atk:b.atk*1.3*(1+gr.atk*k)*D.atk,def:b.def+k*0.8,r:b.r,weak:null,el:null,res:null,st:'chase',t:rf(.8,1.8),tr:0,mode:'',mult:1,rec:1,
+    cx:0,cy:0,hit:false,fq:0,sums:0,stag:0,stagT:0,slow:0,hurt:0,kx:0,ky:0,sdir:Math.random()<.5?1:-1,dead:0};setEl(e,b.el||biome.el);return e;}
 function startBattle(spec,tile,buf){ULTKO=false;
   const lvl=Math.max(1,G.p.lvl+spec.off);fixVitals();
   B={spec,biome:tile.biome,R:430,t:0,heals:{lo:0,hi:0},over:false,win:false,endT:0,lvl,st:S(),cam:{x:0,y:150},shake:0,
@@ -2344,11 +2370,11 @@ function startBattle(spec,tile,buf){ULTKO=false;
   B.en.filter(e=>e.b.hero).forEach((e,i)=>{bark(e,'fightStart');if(e.bark)e.bark.t+=.5+i*2;});
   if(spec.final)B.en.forEach(e=>{if(e.type==='tyrant'){e.keepOff=1;e.prof=tyrProf(G.p.cls,B.st.sig);}}); // only the round 30 Tyrant (and its Shadow) fights at range; Story, Cup and practice Tyrants are unchanged
   {const fl=B.en.filter(e=>FLANKERS[e.type]);if(!spec.duo&&B.en.length>=2&&fl.length)(fl[1]||fl[0]).flank=true;} // one of them cuts you off instead of queueing behind the rest
-  B.shield=buf.barrier?Math.round(B.st.maxhp*.3):0;if(buf.surge)G.p.limit=Math.max(G.p.limit,50);B.dmgMul=buf.berserk?1.3:1;B.takeMul=buf.berserk?1.2:1;if(buf.opening)B.en.forEach(e=>e.stag=50);
+  B.shield=buf.barrier?Math.round(B.st.maxhp*.3):0;if(buf.surge)G.p.limit=Math.max(G.p.limit,50);if(buf.opening)B.en.forEach(e=>e.stag=50);
   B.rep={dmg:{},heal:{},taken:{},shield:{},mpGain:{},items:{},casts:{},blocked:0,guards:0,perfect:0,dodges:0,crit:0,weak:0,stag:0,kills:0,skills:0,mpUse:0,hp:[],ev:[],low:1,under:0,ts:0,cata:[]};B.rsrc=null;REPCARD=false;
   B.cardFx=Object.keys(buf).filter(k=>buf[k]).map(k=>CARDS[k].n);
   setTimeout(applyLayout,0);$('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellLv(g,B.st)?'Lv '+spellLv(g,B.st):spellMp(g,B.st)+' MP'}</small></button>`).join('');
-  $('bSkill').textContent=B.st.cls.skill.n;{const so=B.st.soul,b=$('bSoul');b.classList.toggle('hidden',!so);if(so)b.innerHTML=`${CLASSES[so].skill.n}<small>soul</small>`;}hc.lr=undefined;coachStart(spec);if(!G.p.tips&&!spec.duo&&!spec.coach){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, use magic. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
+  $('bSkill').textContent=B.st.cls.skill.n;{const so=B.st.soul,b=$('bSoul');b.classList.toggle('hidden',!so);if(so)b.innerHTML=`${CLASSES[so].skill.n}<small>soul</small>`;}hc.lr=undefined;coachStart(spec);if(!G.p.tips&&!spec.duo&&!spec.coach){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, try another element. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
   inp.atk=inp.guard=inp.dodgeP=false;inp.joy=null;B.obj=null;$('obj').classList.add('hidden');storyBattle(spec);
   setScene('battle');if(G.arena)SND('fight_bell',{v:.6});if(B.en.some(e=>e.b.boss))SND('enemy_roar',{d:.25});toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
 }
@@ -2417,11 +2443,12 @@ function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (element
   if(e.hp>0&&el&&B.rsrc&&GEMS[B.rsrc])coachEv('spell'); // an attack spell landing (the spell lesson)
   if(e.hp<=0)return;let d=Math.max(1,raw-e.def*0.5);const st=B.st;let crit=false;
   if(e.b.hero){if(e.airT>0)return;if(e.dgT>0){floater(e.x,e.y-e.r-10,'MISS','#cfd6ff');return;}stag*=.55;if(e.gT>0&&e.stagT<=0){d*=.3;stag*=.35;e.t=Math.min(e.t,.15);floater(e.x,e.y-e.r-24,'GUARD','#9fd0ff');}}
-  if(wep){if(st.crit&&Math.random()<st.crit){d*=2;crit=true;}stag*=st.stagB;}const weak=!!el&&el===e.weak&&!(wep&&locked()&&B.lock.need==='spell'),res=(!el||wep)&&!weak&&e.stagT<=0&&e.b.phys<1;
-  if(e.bd&&el&&!weak&&e.bd.st.res.includes(el))d*=.5; // their armour resists it
-  if(res){d*=e.b.phys;stag*=.6;}if(weak)stag*=wep?2.5:4;d*=Math.min(BONUSCAP,(weak?(wep?1.5:2):1)*(e.stagT>0?2:1));d=Math.round(d*(B.dmgMul||1));if(locked()){const cap=Math.max(0,e.hp-Math.ceil(e.maxhp*B.lock.floor));stag*=.2;if(d>cap){d=cap;if(!(e.brT>B.t)){e.brT=B.t+.8;floater(e.x,e.y-e.r-26,B.lock.w,'#cfd6ff',true);}}}if(crit)floater(e.x,e.y-e.r-30,'CRIT','#ffd84a',true);if(wep&&st.drain&&G.p.hp>0)healHP('drain',Math.max(1,Math.round(d*.06)));if(G.m)G.m.dmg+=Math.min(d,e.hp);{const R=B.rep;repAdd(R.dmg,B.rsrc||'attack',Math.min(d,e.hp));if(crit)R.crit++;if(weak)R.weak++;}objEv('hit');if(weak)objEv('weak');e.hp-=d;e.hurt=.12;if(e.type==='lockwarden')wardenMash(e);
+  if(wep){if(Math.random()<st.crit){d*=CRIT.x;crit=true;}stag*=st.stagB;}const weak=!!el&&el===e.weak&&!(wep&&locked()&&B.lock.need==='spell'),res=(!el||wep)&&!weak&&e.stagT<=0&&e.b.phys<1;
+  const eres=!!el&&!weak&&(el===e.res||!!(e.bd&&e.bd.st.res.includes(el))); // their element, or their armour, resists it
+  if(res||eres)d*=Math.min(res?e.b.phys:1,eres?RESX:1);if(res)stag*=.6; // shrugs off steel and resists the element too: the worse of the two, never both
+  if(weak)stag*=wep?2.5:4;d*=Math.min(BONUSCAP,(weak?WEAKX:1)*(e.stagT>0?2:1));d=Math.round(d);if(locked()){const cap=Math.max(0,e.hp-Math.ceil(e.maxhp*B.lock.floor));stag*=.2;if(d>cap){d=cap;if(!(e.brT>B.t)){e.brT=B.t+.8;floater(e.x,e.y-e.r-26,B.lock.w,'#cfd6ff',true);}}}if(crit)floater(e.x,e.y-e.r-30,'CRIT','#ffd84a',true);if(wep&&st.drain&&G.p.hp>0)healHP('drain',Math.max(1,Math.round(d*.06)));if(G.m)G.m.dmg+=Math.min(d,e.hp);{const R=B.rep;repAdd(R.dmg,B.rsrc||'attack',Math.min(d,e.hp));if(crit)R.crit++;if(weak)R.weak++;}objEv('hit');if(weak)objEv('weak');e.hp-=d;e.hurt=.12;if(e.type==='lockwarden')wardenMash(e);
   if(kb&&!e.b.boss){const f=e.b.hero?.25:1;e.kx+=kx*kb*f;e.ky+=ky*kb*f;}
-  SFX.hit(weak||crit);if(d>0)floater(e.x,e.y-e.r-10,d,weak?'#ffd84a':res?'#8a93b8':el?EL[el].c:'#fff',weak);spark(e.x,e.y,el?EL[el].c:'#fff',5,160);
+  SFX.hit(weak||crit);if(d>0)floater(e.x,e.y-e.r-10,eres?d+' resist':d,weak?'#ffd84a':res||eres?'#8a93b8':el?EL[el].c:'#fff',weak);spark(e.x,e.y,el?EL[el].c:'#fff',5,160);
   if(e.stagT<=0&&e.hp>0){e.stag+=stag;if(e.stag>=100){e.stag=0;e.stagT=e.b.boss?3:(e.b.hero?2.5:4);if(e.st!=='ult'){e.st='chase';e.t=1;}e.gT=0;objEv('stagger');B.rep.stag++;floater(e.x,e.y-e.r-28,'STAGGER','#ff9df0',true);}}
   if(e.hp>0&&e.b.hero)bark(e,'hurt',.2);
   if(e.hp<=0){e.hp=0;e.dead=.4;SND('enemy_die',{v:.8,jit:.1});if(e.b.hero){e.bark=null;bark(e,'defeat');}B.rep.kills++;coachEv('kill');B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(Math.min(st.maxmp*MPKILL,st.maxmp-G.p.mp));repAdd(B.rep.mpGain,'kill',m);G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
@@ -2433,9 +2460,9 @@ function hurtPlayer(raw,src,el,ranged){
   if(p.guard&&B.t-p.gStart<.25){ // PERFECT GUARD: tapped guard just before the hit
     objEv('guard');B.rep.perfect++;SND('guard_block',{r:1.3});floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);p.inv=.25;
     if(src&&src.hp>0){src.stag+=src.b.boss?25:45;if(st.cls.reflect){B.rsrc='counter';hitEnemy(src,raw*2+st.def,null,30,300,0,0);B.rsrc=null;}}return;}
-  const rs=el&&st.res.includes(el);if(rs)d*=.5;
+  const rs=el&&st.res.includes(el);if(rs)d*=RESX;
   if(p.guard){objEv('guard');B.rep.guards++;SND('guard_block',{v:.8,gap:80});B.rep.blocked+=Math.round(d*(1-st.guard));d*=st.guard;floater(p.x,p.y-34,'GUARD','#9fd0ff');if(st.cls.reflect&&src&&src.hp>0){B.rsrc='counter';hitEnemy(src,raw*1.5+st.def,null,22,300,0,0);B.rsrc=null;}}
-  d=Math.max(1,Math.round(d*(B.takeMul||1)*(B.prayT>0?PRAY.take:1)));
+  d=Math.max(1,Math.round(d*(B.prayT>0?PRAY.take:1)));
   if(B.bulT>0){const h=Math.round(d*BULW.heal);if(h>0){healHP('bulwark',h);floater(p.x+18,p.y-30,'+'+h,'#8dffb0');}
     if(B.bulS>0){const ab=Math.min(B.bulS,d);B.bulS-=ab;d-=ab;repAdd(B.rep.shield,'bulS',ab);floater(p.x,p.y-46,'-'+ab+' bulwark','#7fe3ff');if(d<=0){p.inv=.18;return;}}}
   if(B.shield>0){const ab=Math.min(B.shield,d);B.shield-=ab;d-=ab;repAdd(B.rep.shield,'barrier',ab);floater(p.x,p.y-46,'-'+ab+' shield','#7fe3ff');if(d<=0){p.inv=.18;return;}}
@@ -2638,7 +2665,7 @@ function cataclysm(e){const p=B.pl,st=B.st,P=G.p;if(B.over)return;
   B.rep.ev.push([B.t,'cata']);if(p.jumpT>0||(p.chi&&p.dodgeT>0)){B.rep.cata.push(['Avoided',0]);floater(p.x,p.y-34,'AVOIDED','#ffffff',true);return;}
   if(p.guard&&B.t-p.gStart<.25){objEv('guard');floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',16,220);gainLimit(8);p.inv=.25; // a perfect guard still leaves you on half health at most
     const pd=Math.max(0,Math.round(P.hp-st.maxhp*ULT.perfect));B.rep.perfect++;B.rep.cata.push(['Perfect guard',Math.round(pd)]);repAdd(B.rep.taken,'cata',pd);if(pd>0){SFX.hurt();B.taken=(B.taken||0)+pd;P.hp-=pd;p.hurt=.3;floater(p.x,p.y-14,pd,'#ff6b6b',true);}return;}
-  let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?(st.sig?ULT.sigGuard:ULT.guard):1)*(B.takeMul||1)*(B.prayT>0?PRAY.take:1));
+  let d=Math.round(st.maxhp*(.75*(DF()===DIFF.hard?ULT.hard:ULT.mult)-st.def/1000)*(p.guard?(st.sig?ULT.sigGuard:ULT.guard):1)*(B.prayT>0?PRAY.take:1));
   const floor=Math.ceil(st.maxhp*.01); // a survivable Cataclysm leaves you on 1% at worst
   if(p.guard){objEv('guard');d=Math.max(0,Math.min(d,P.hp-floor));floater(p.x,p.y-46,'GUARD','#9fd0ff',true);}
   else if(st.sig)d=Math.max(0,Math.min(d,P.hp-floor)); // Circuit-forged steel holds: unguarded, you're left on 1%
@@ -2775,7 +2802,7 @@ function shopVisit(n){SH={c:0,sel:null,t:0,sw:0};G.shopN=n||"Merchant's Rest";G.
 function openMenu(tab){G.menuTab=tab||'hub';renderMenu();$('menu').classList.remove('hidden');}
 function closeMenu(){$('menu').classList.add('hidden');G.shop=false;fixVitals();save();if(menuClose){const r=menuClose;menuClose=null;r();}}
 const btn=(label,act,arg,dis,cls)=>`<button class="sm ${cls||''}" data-act="${act}" data-arg="${arg}" ${dis?'disabled':''}>${label}</button>`;
-const wTr=w=>[w.el?`${EL[w.el].n} strikes`:'',w.drain?'heals from hits':'',w.crit?'15% crits':'',w.mpkill?'MP on kill':'',w.stag?'staggers faster':'',w.limit?'Limit fills faster':''].filter(Boolean);
+const wTr=w=>[w.el?`${EL[w.el].n} strikes`:'',w.drain?'heals from hits':'',w.crit?'+15% crits':'',w.mpkill?'MP on kill':'',w.stag?'staggers faster':'',w.limit?'Limit fills faster':''].filter(Boolean);
 function wDesc(id){const w=wOf(id,G.p.cls),u=G.p.up[id]||0,t=wTr(w);return `ATK ${w.atk+2*u} · MAG ${w.mag+u} · sockets ${sockTxt(layoutOf('w',id))}${t.length?' · <b style="color:#ffd66d">'+t.join(', ')+'</b>':''}`;}
 const aTr=a=>[a.res?`halves ${EL[a.res].n}`:'',a.mp?`+${a.mp} MP`:'',a.regen?'regenerates in fights':'',a.thorns?'thorns':'',a.dodge?'faster dodge':'',a.guard?'guard blocks 85%':''].filter(Boolean);
 function aDesc(id){const a=ARMOUR[id],u=G.p.up[id]||0,t=aTr(a);return `DEF ${a.def+2*u} · HP +${a.hp+6*u} · sockets ${sockTxt(layoutOf('a',id))}${t.length?' · <b style="color:#ffd66d">'+t.join(', ')+'</b>':''}`;}
@@ -3236,12 +3263,12 @@ const ACT={
     if(G.busy||G.scene!=='board')return;i=+i;G.sel=G.sel===i?null:i;hc.pl=null;},
   cardClose(){if(G.targeting)return ACT.cardCancel();G.sel=null;hc.pl=null;},
   cardCancel(){G.targeting=null;G.busy=false;hc.pl=null;},
-  cardDisc(){const ps=G.m.ps,c=ps.hand[G.sel];if(!c||ps.discUsed)return;const n=discardDraw(ps,c);toast(`Discarded ${CARDS[c.id].n}${n?`, drew ${CARDS[n.id].n}`:''}`);G.sel=null;hc.pl=null;save();},
+  cardDisc(){const ps=G.m.ps,c=ps.hand[G.sel];if(!c||ps.discUsed||G.m.rolled)return;const n=discardDraw(ps,c);toast(`Discarded ${CARDS[c.id].n}${n?`, drew ${CARDS[n.id].n}`:''}`);G.sel=null;hc.pl=null;save();},
   async cardPlay(){
     const m=G.m,ps=m.ps,i=G.sel,c=ps.hand[i];if(!c||G.busy)return;const C=CARDS[c.id];if(cardWhy(c))return;
     if(C.k==='hostile'){G.targeting={i,c,cands:m.riv.map((r,k)=>k).filter(k=>m.riv[k].ps.wary!==m.round&&!m.riv[k].out)};G.busy=true;hc.pl=null;return;}
     let ch=0;G.busy=true;
-    if(C.k==='pace'||C.k==='fate'){const v=C.k==='pace'?2:1,x=await card(C.n,'<p>Lock it in now - you can\'t change it after you roll.</p>',[[`+${v}`,'+','gold'],[`-${v}`,'-','gold'],['Cancel','x']]);if(x==='x'){G.busy=false;return;}ch=x==='+'?v:-v;}
+    if(C.k==='pace'||C.k==='fate'){const v=C.k==='pace'?2:1,x=await card(C.n,`<p>Lock it in now: you can't change it ${C.k==='pace'?'once you choose':'after you roll'}.</p>`,[[`+${v}`,'+','gold'],[`-${v}`,'-','gold'],['Cancel','x']]);if(x==='x'){G.busy=false;return;}ch=x==='+'?v:-v;}
     const me=G.tokPos[0],to=C.k==='hostile-all'?[W/2,H*.42]:me?[me[0],me[1]]:[W/2,H/2];
     await flyCard(i,to,tcol(c.id));await playCard('me',c,null,ch);G.sel=null;G.busy=false;hc.pl=null;save();
   },
@@ -3443,14 +3470,16 @@ const DGM=(()=>{const hex=(x,c,t,extra)=>`<g transform="translate(${x} 0)"><path
 const HOW=()=>({board:['🎲','Board',[
   ['📖','New here?','Play <b>Story · Felix\'s Journal</b> from the main menu. Six short chapters teach everything here, one piece at a time.'],
   ['🏁','The goal',`A circuit is ${ROUNDS} rounds against three AI rivals. At the end, prizes go to the top three for <b>distance travelled</b> and for <b>damage dealt</b>. Bosses arrive on rounds 10, 20, 25 and 30.`],
-  ['🎲','Your turn','Play up to 2 cards from your hand, then roll two dice and move. Flick them onto the board, or tap them for a quick roll: how you throw never changes the numbers. Doubles roll again.'],
+  ['🎲','Your turn','Play up to 2 cards from your hand, then roll two dice. Flick them onto the board, or tap them for a quick roll: how you throw never changes the numbers. Doubles roll again.'],
+  ['👣','Roll, then move','The tile your roll lands on lights up. Before you press MOVE you can change your gear and gems, drink a potion, or play a movement card: Haste, Sprint, Pace or Warp. Those tiles are added to your roll, but the light doesn\'t move, so count them yourself. Once you press MOVE, you live with where you land.'],
   ['🎲','The Fate Die','Land on a normal tile and the 12-sided Fate Die decides what happens: 1, 4, 8 and 12 are fights (1 easiest, 12 hardest). Its glow shows the stakes. Enemies match your level and your gear, so better kit keeps fights fair rather than easy.',DGM.fate],
   ['💬','The chat box',`What happens on the board comes up at the bottom left, then fades. A red line is something played against you. Tap the chat button${FINGERS()?'':' or press '+keyName(km().chat[0])} to read back through the circuit.`],
   ['🤺','Duels',`The red ring round a rival's face is their duel gauge. Hostile cards (+20), Pickpocket and Pass the Buck (+25), traps that catch them (+10) and blocking their cards (+10) all fill it. At 100 they challenge you at the start of your next turn. Win for ${DUEL.prize} Kb, EXP and the tiles from their last move. Lose and they take yours, and you go back to the start tile. You can pay ${DUEL.fee} Kb to decline.`]]],
  battle:['⚔️','Battle',[
   ['⚔️','Fights','Drag anywhere to move. Attack, Guard, Dodge, your class Skill and spells are on the right; you can resize and move them in Settings. Tap Guard just before a hit for a PERFECT guard.'],
   ['🔴','Red shapes','They show where an enemy attack will land: a circle, a line or a lane fills up, and the hit comes when it\'s full.',DGM.ring],
-  ['🎯','Weaknesses','Grey damage numbers mean the enemy resists your weapon: use magic, or hit its weakness (the coloured dot by its health bar).',DGM.weak],
+  ['🎯','Elements','<b>Fire beats Wind, Wind beats Bolt, Bolt beats Ice, and Ice beats Fire.</b> Hit a weakness for 50% more damage and a faster stagger. The fight card shows it, and so does the coloured dot by a foe\'s health bar. Grey numbers mean resisted: some foes shrug off steel, and an element that loses to theirs does half.',DGM.weak],
+  ['💠','Crits','Every weapon strike has a 10% chance to do 50% more damage. Some weapons and the Lucky Coin raise it, up to 40%. Spells don\'t crit.'],
   ['🧪','Healing and MP','Each fight you can drink up to 4 Potions and 1 Hi-Potion. Spells cost MP, and nothing refills it during a fight except Ethers, so save some for Cure. The Mage slowly regains MP and pays less for spells.'],
   ['💔','Losing a fight','It sends you back to the Sanctuary with 25% less K-Buks and 20% less distance.']]],
  cards:['🃏','Cards',[
@@ -3621,7 +3650,9 @@ function cbMount(){const c=$('cbC');if(!c)return;c.addEventListener('pointerdown
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.30.2','1 January 2027','A sky you earn',[['New','Your gems build the sky in Enhance. Each kind adds its own nebula, galaxy or constellation, every copy makes it richer, and completing a set adds something bigger.'],['New','A new kind of gem is born into your sky the next time you open Enhance. Tap to skip.'],['Better','Gems in sockets are cut crystals that glow from inside, and a working link shines with a slow pulse along it.']]],
+const CHANGES=[['1.32.0','1 January 2027','Roll, then move',[['New','Roll the dice and the tile you\'ll land on lights up. Nothing moves until you press MOVE.'],['New','Before you move you can change gear and gems, drink a potion, or play Haste, Sprint, Pace or Warp.'],['New','The light shows your roll only. Extra tiles from cards are yours to count.']]],
+['1.31.0','1 January 2027','Elements that matter',[['New','Every element beats another: Fire beats Wind, Wind beats Bolt, Bolt beats Ice, and Ice beats Fire. Hit a weakness for 50% more damage. Hit a foe whose element you lose to and you do half.'],['New','Every fight on the board shows each foe\'s element and its weakness before you start.'],['New','Every weapon strike has a 10% chance to crit. Crits now do 50% more damage instead of double, and gear can raise the chance to 40%.'],['Better','The Berserk card is gone. Any copies you had are now other common cards, usually Surge.']]],
+['1.30.2','1 January 2027','A sky you earn',[['New','Your gems build the sky in Enhance. Each kind adds its own nebula, galaxy or constellation, every copy makes it richer, and completing a set adds something bigger.'],['New','A new kind of gem is born into your sky the next time you open Enhance. Tap to skip.'],['Better','Gems in sockets are cut crystals that glow from inside, and a working link shines with a slow pulse along it.']]],
 ['1.30.1','1 January 2027','Fixes for big screens',[['Fixed','In boss fights on a computer, the boss\'s health bar no longer covers yours. They sit side by side.'],['Fixed','Practice fights on a computer show your hero\'s face on the fight card, for all six classes.'],['Better','The class portraits in the Colosseum are sharp on big screens.']]],
 ['1.30.0','1 January 2027','Draw your own board',[['New','Custom boards are drawn now, not typed. Drag with a finger or the mouse, or use the arrow keys, and watch the regions and merchants fall into place as the path grows. Go back along it to rub it out.'],['New','Three grids to draw on: Cosy, Grand and Ridiculous. When your path gets back to the start, the start glows gold: tap it to close the circuit and play.'],['Better','The examples load onto the grid, ready to redraw. Board codes still work, tucked away under Advanced, so you can share a board or paste one in.'],['Fixed','On tall boards, the top row no longer slips under the standings.']],'art/news.webp'],
 ['1.29.1','1 January 2027','A tidy-up',[['Fixed','The chat log keeps your goal once, instead of adding it again every time you continue. Saves that already have the repeats are cleaned up.'],['Fixed','Tap a card in the deck editor and you can read every word of what it does.'],['Better','Heroes opens out the hero you are playing: their painting, stats, gear and deck. Enhance lists every socket and the gem in it.'],['Better','Story chapters show your goal under the board, and the board sits in the middle of the space.'],['Better','The Limit gauge next to your K-Buks says what it is. Tap it on the board to read how it works.'],['Better','Small text is bigger across the game, and so are the symbols on the tiles.']]],
@@ -3855,12 +3886,13 @@ const bestGear=(T,l)=>Object.keys(T).filter(k=>k!=='sig'&&T[k].lvl<=l).sort((a,b
 function applyBuild(e,q){const C=CLASSES[q.cls],st=statOf(q),ex=statOf(Object.assign({},q,{weapon:bestGear(WEAPONS,q.lvl),armour:bestGear(ARMOUR,q.lvl),acc:null,up:{},bore:{},ws:[],as:[]})); // their real kit, measured against plain shop gear for their level
   const f=mkEnemy('h_'+q.cls,q.lvl,e.x,e.y,B.biome),m=q.cls==='mage'?'mag':'str',T=TEND[tendOf(q)];
   e.lvl=q.lvl;e.hp=e.maxhp=Math.round(f.maxhp*clamp(st.maxhp/ex.maxhp,.6,1.5));e.atk=f.atk*clamp(st[m]/ex[m],.6,1.6);e.def=Math.max(0,f.def+clamp((st.def-ex.def)*.5,-q.lvl*.4,q.lvl*.8));
-  e.el=st.wEl;if(st.res.includes(e.weak))e.weak=null;e.react=T.react;e.bd={st,mp:st.maxmp,gap:T.gap,spells:[...new Set((q.ws||[]).concat(q.as||[]).filter(g=>g&&GEMS[g]&&GEMS[g].kind==='spell'))].slice(0,4)};}
+  setEl(e,st.wEl||B.biome.el);if(st.res.includes(e.weak))e.weak=null; // their weapon's element if it has one, or the arena's
+  e.react=T.react;e.bd={st,mp:st.maxmp,gap:T.gap,spells:[...new Set((q.ws||[]).concat(q.as||[]).filter(g=>g&&GEMS[g]&&GEMS[g].kind==='spell'))].slice(0,4)};}
 // A hero foe's attack lands: on you, or on the other retired hero.
 function foeHit(e,raw,el,ranged){const t=e.foe;if(!t){hurtPlayer(raw,e);return;}
   if(t.hp<=0||t.airT>0)return;if(t.dgT>0){floater(t.x,t.y-t.r-10,'MISS','#cfd6ff');return;}
-  el=el||e.el;let d=Math.max(1,raw*HALL.foeMul*HALL.even[e.b.hero]*e.form-t.def*.5)*rf(.9,1.1);const weak=!!el&&el===t.weak;if(weak)d*=1.4;else if(el&&t.bd.st.res.includes(el))d*=.5;
-  if(e.bd.st.crit&&!ranged&&Math.random()<e.bd.st.crit){d*=2;floater(t.x,t.y-t.r-30,'CRIT','#ffd84a',true);}
+  el=el||e.el;let d=Math.max(1,raw*HALL.foeMul*HALL.even[e.b.hero]*e.form-t.def*.5)*rf(.9,1.1);const weak=!!el&&el===t.weak;if(weak)d*=WEAKX;else if(el&&(el===t.res||t.bd.st.res.includes(el)))d*=RESX;
+  if(!ranged&&Math.random()<e.bd.st.crit){d*=CRIT.x;floater(t.x,t.y-t.r-30,'CRIT','#ffd84a',true);}
   if(t.gT>0){d*=.3;floater(t.x,t.y-t.r-24,'GUARD','#9fd0ff');}
   d=Math.min(t.hp,Math.round(d));t.hp-=d;t.hurt=.12;SFX.hit(weak);floater(t.x,t.y-t.r-10,d,weak?'#ffd84a':el?EL[el].c:'#fff',weak);spark(t.x,t.y,el?EL[el].c:'#fff',5,160);
   if(e.bd.st.drain)e.hp=Math.min(e.maxhp,e.hp+d*.06);
@@ -4023,7 +4055,7 @@ const STORY=[
   pages:["Little one,<br>If you're reading this, you've nicked my journal again. Fine. Keep it. Lesson one: the dice don't care how badly you want it. Roll, move, breathe. Don't chase doubles. They'll come when they come, and when they do, go again before the board notices.",
    "Every tile hums. Put your hand on one and you'll feel it. The D12 is just the Circuit's way of asking what the ley wants to give you today. Low is gentle, high is trouble. 1, 4, 8, 12, those are the ones that bite. Twelve once took two of my teeth.",
    "When the ley pulls you in, you'll be somewhere else. Small, closed off, just you and whatever crawled out of the crack. Move first, then hit. Don't stand there swinging at air like you did at the harvest fair. Everyone saw."], // Felix's three original pages, kept in full in the journal
-  how:'Tap <b>ROLL</b> to move. Each tile you land on rolls the <b>Fate Die</b>: a find, a trap or a fight.',
+  how:'Tap <b>ROLL</b>, see where you\'ll land, then tap <b>MOVE</b>. Each tile you land on rolls the <b>Fate Die</b>: a find, a trap or a fight.',
   outro:'The last wisp bursts into glittering dust. It isn\'t ash. It\'s fine grains of amber glass, warm to the touch. You pinch some into a twist of paper and pocket it. At home, the Hearthstone in the hearth is flickering the same sickly amber. Felix coughs into his sleeve and waves it off.',reward:{gil:110,potion:1,ether:1}},
  {t:'Stand Your Ground',ico:'🛡️',place:'Millbrook Lock',path:'R5 D3 L5 U3',rounds:12,noShop:1,goal:{script:1},
   fmap:{1:{t:'spring'},3:{t:'gil'},4:{t:'item'},8:{t:'exp'},12:{t:'gil'}},
@@ -4088,9 +4120,9 @@ function storyTier(tier){const s=G.m&&G.m.story;if(!s)return null;const C=STORY[
 function storyLesson(t){const s=G.m&&G.m.story;if(!s||!STORY[s.ch].lessons||s.seen[t]||!LESSON[t])return;s.seen[t]=1;chat(LESSON[t],{k:'sys',ms:5200});}
 // Landing on a plain tile in a story chapter: the chapter's opening or scripted fight, if it's still to come.
 async function storyLand(tile){const s=G.m.story,C=STORY[s.ch];
-  if((C.first&&!s.tipped)||(C.script&&!s.done)){const op=C.first&&!s.tipped,sc=op?C.first:C.script;s.tipped=1;await card(sc.title,foeRow(sc.comp)+foePlate(sc.comp)+`<div class="bits">${ENEMY[sc.comp[0]].boss?bit('Boss','boss',sc.c,'solid'):''}${elChips(sc.comp.map(k=>ENEMY[k].el))}</div><p class="beat">${sc.d}</p>`,[['Fight!','ok','gold']],null,{ac:'danger',em:null});
-    const spec={n:sc.n,comp:sc.comp.slice(),off:sc.off||0,drops:sc.drops||'normal',c:sc.c,script:!op,coach:sc.coach,lock:sc.lock,ui:sc.ui,lesson:sc.lesson};
-    if(sc.spellWeak){const el=G.p.ws.concat(G.p.as).map(g=>g&&GEMS[g]).find(g=>g&&g.kind==='spell'&&g.el);if(el)spec.weak=el.el;else{spec.weak='fire';spec.extra=['fire'];}}
+  if((C.first&&!s.tipped)||(C.script&&!s.done)){const op=C.first&&!s.tipped,sc=op?C.first:C.script;s.tipped=1;const spell=sc.spellWeak&&G.p.ws.concat(G.p.as).map(g=>g&&GEMS[g]).find(g=>g&&g.kind==='spell'&&g.el),weak=sc.spellWeak?(spell?spell.el:'fire'):null; // the spell lesson: weak to a spell you can cast
+    await card(sc.title,foeRow(sc.comp)+foePlate(sc.comp)+`<div class="bits">${ENEMY[sc.comp[0]].boss?bit('Boss','boss',sc.c,'solid'):''}</div>${foeEls(sc.comp,tile.biome,{weak})}<p class="beat">${sc.d}</p>`,[['Fight!','ok','gold']],null,{ac:'danger',em:null});
+    const spec={n:sc.n,comp:sc.comp.slice(),off:sc.off||0,drops:sc.drops||'normal',c:sc.c,script:!op,coach:sc.coach,lock:sc.lock,ui:sc.ui,lesson:sc.lesson};if(weak){spec.weak=weak;if(!spell)spec.extra=['fire'];}
     if(spec.lesson){const st=S();G.p.hp=st.maxhp;while(!await playerFight(spec,tile,1));}else await playerFight(spec,tile,1); // a lesson runs until it's learnt
     return true;}
   return false;}
@@ -4098,7 +4130,7 @@ async function storyLand(tile){const s=G.m.story,C=STORY[s.ch];
 function storyBattle(spec){
   if(spec.hpMul)B.en.forEach(e=>{e.hp=e.maxhp=Math.round(e.maxhp*spec.hpMul);});
   if(spec.atkMul)B.en.forEach(e=>{e.atk*=spec.atkMul;});
-  if(spec.weak)B.en.forEach(e=>{if(!e.b.noWeak)e.weak=spec.weak;});
+  if(spec.weak)B.en.forEach(e=>setEl(e,BEATS[spec.weak])); // weak to a spell you can cast
   if(spec.obj){B.obj={id:spec.obj,st:'live',n:0};objDraw();}}
 // The Lock Warden punishes button-mashing: four hits in quick succession and it counter-slams.
 function wardenMash(e){if(e.hp<=0||e.stagT>0||e.st==='wind')return;const now=B.t;e.mash=(e.mash||[]).filter(t=>now-t<1.4);e.mash.push(now);
@@ -4199,7 +4231,7 @@ async function starterStart(){const p=G.p;
     const spec={n:'Practice fight',comp:['lockwarden'],off:0,hpm:.8,drops:'easy',c:'#7a9bb0',ui:2,coach:[CO_MOVE,CO_HIT].concat(CO_GUARD),lock:LK_GUARD,lesson:'It steps back and lowers its fists. That was only practice.'};
     while(!await playerFight(spec,G.board.tiles[0],1));
     const st=S();p.hp=st.maxhp;p.mp=st.maxmp;p.limit=0;m.dmg=0;save();}
-  await card('Your starter circuit',`<div class="how"><b>Roll</b> to move. Each tile rolls the <b>Fate Die</b>: a find, a trap or a fight.<br><br><b>Cards</b> are extra help. Tap one to see what it does, and play up to ${PLAYMAX} before you roll. You can ignore them for now.<br><br><b>To win,</b> travel furthest or deal the most damage in ${DROUNDS} rounds. There's a boss on round ${DROUNDS}, so rest at the white Sanctuary tile and drink your potions.</div>`,[["Let's go",'ok','gold']],null,{top:1});
+  await card('Your starter circuit',`<div class="how"><b>Roll</b>, see where you'll land, then <b>Move</b>. Each tile rolls the <b>Fate Die</b>: a find, a trap or a fight.<br><br><b>Cards</b> are extra help. Tap one to see what it does, and play up to ${PLAYMAX} before you roll. You can ignore them for now.<br><br><b>To win,</b> travel furthest or deal the most damage in ${DROUNDS} rounds. There's a boss on round ${DROUNDS}, so rest at the white Sanctuary tile and drink your potions.</div>`,[["Let's go",'ok','gold']],null,{top:1});
   G.busy=false;$('rollBtn').disabled=false;const r=anyRiv();if(r)rivSay(m.riv.indexOf(r),'start');}
 async function starterEnd(){const m=G.m,p=G.p,race=standings('dist'),dmg=standings('dmg'),k=(1+p.lvl*.05)*DROUNDS/ROUNDS;let gil=0; // K-Buks pro-rated like the Daily
   const pod=(list,unit)=>'<div class="pod">'+list.map((e,i)=>{let pr='-';if(i<3){const g=Math.round(PRIZE[i]*k/10)*10;pr=g+' Kb';if(e.me)gil+=g;}return `<div class="${e.me?'me':''}"><span>${i+1}. ${e.n} <small>(${fmt(e.v)} ${unit})</small></span><span>${pr}</span></div>`;}).join('')+'</div>';
@@ -4305,7 +4337,7 @@ async function bkDecode(txt){const s=String(txt||'').replace(/\s+/g,'');if(!s)re
   if(bkNewer(o.v,GAME_VERSION))return{error:'That copy is from a newer version of the game. Update the game first, then try again.'};
   o=bkClean(o);return bkCheck(o)?{pack:o}:{error:'That save has something in it this game can\'t read, so nothing was changed.'};}
 function bkCheck(o){const keep=G.p;try{const h=o.d.heroes;if(!h||!Array.isArray(h.slots))return false;
-    for(const x of h.slots){const p=x&&x.p;if(!p||!Object.hasOwn(CLASSES,p.cls)||!(p.lvl>=1&&p.lvl<=LVMAX))return false;migrate(p);
+    for(const x of h.slots){const p=x&&x.p;if(!p||!Object.hasOwn(CLASSES,p.cls)||!(p.lvl>=1&&p.lvl<=LVMAX))return false;noBerserk(x);migrate(p);
       if(!p.deck.every(c=>CARDS[c])||!p.ws.concat(p.as,p.gems).every(g=>!g||GEMS[g])||(p.acc&&!ACC[p.acc]))return false;
       G.p=p;const st=S();if(!(st.maxhp>0&&st.maxmp>0))return false;
       if(x.m&&!(x.m.def&&buildBoard(x.m.def)&&Array.isArray(x.m.riv)&&x.m.ps))return false;}
@@ -4403,7 +4435,7 @@ addEventListener('keydown',e=>{
     else if(A('sp1'))cast(0);else if(A('sp2'))cast(1);else if(A('sp3'))cast(2);else if(A('sp4'))cast(3);else if(A('potion'))useItem('potion');else if(A('ether'))useItem('ether');else if(A('limit'))limitBreak();
     if(k===' '||k.startsWith('arrow')||KEYACTS.some(a=>a[2]!=='board'&&keyIs(a[0],k)))e.preventDefault();}
   else if(FD.on){if(keyIs('roll',k)||k==='enter'||k===' '||k==='escape'){e.preventDefault();fateSkip();}}
-  else if(G.scene==='board'&&keyIs('roll',k)&&$('card').classList.contains('hidden')&&$('menu').classList.contains('hidden')){e.preventDefault();doRoll();}
+  else if(G.scene==='board'&&keyIs('roll',k)&&$('card').classList.contains('hidden')&&$('menu').classList.contains('hidden')){e.preventDefault();if(!e.repeat)doRoll();}
   else if(G.scene==='board'&&keyIs('chat',k)&&!e.ctrlKey&&!e.metaKey&&!boxOpen()){e.preventDefault();chatLog();}
 });
 addEventListener('keydown',e=>{ // 1.22.0: arrow keys move focus to the nearest button that way; Enter or Space presses it
@@ -4815,7 +4847,7 @@ function kbLeave(k){const p=G.p,st=S();G.m=k.keep||null;
   G.busy=false;save();G.retView='kb';setScene('title');document.getElementById('title').scrollTop=0;}
 // One member of the court. No EXP, K-Buks, drops or Boss Cores here: the King's Board is for the honour.
 async function kbFight(){const m=G.m,k=m.kb,i=k.stage,bs=KB[i],p=G.p,gs=S().gs,off=bs.off+gs;
-  await card(`The court · ${i+1} of ${KB.length}`,`${foeRow(bs.comp)}<div class="npl"><span>${bs.n}</span></div><div class="bits">${bit('Court','crown',bs.c,'solid')}${bs.final?'':bit('Enemy Lv '+(p.lvl+off),'exp')}</div>${!bs.final&&gs?`<p><small>Level: +${gs} for your gear</small></p>`:''}<p>${bs.d}</p>`,[['Fight!','ok','gold']]);
+  await card(`The court · ${i+1} of ${KB.length}`,`${foeRow(bs.comp)}<div class="npl"><span>${bs.n}</span></div><div class="bits">${bit('Court','crown',bs.c,'solid')}${bs.final?'':bit('Enemy Lv '+(p.lvl+off),'exp')}</div>${foeEls(bs.comp,G.board.tiles[m.pos].biome,bs)}${!bs.final&&gs?`<p><small>Level: +${gs} for your gear</small></p>`:''}<p>${bs.d}</p>`,[['Fight!','ok','gold']]);
   const ps=m.ps,buf=ps.buf||{};ps.buf={};
   const res=await battle({n:bs.n,comp:bs.comp.slice(),labels:bs.labels,hpm:bs.hpm,atkm:bs.atkm,off,drops:'kb',c:bs.c,final:!!bs.final,kb:1},G.board.tiles[m.pos],buf);
   if(res.win&&achOK())achGive('first');
@@ -4824,7 +4856,7 @@ async function kbFight(){const m=G.m,k=m.kb,i=k.stage,bs=KB[i],p=G.p,gs=S().gs,o
 async function kbRound(){const m=G.m,k=m.kb;
   if(!await kbFight()){await kbEnd(false);return true;}
   if(k.stage>=KB.length-1){await kbEnd(true);return true;}
-  k.stage++;save();const nx=KB[k.stage],st=S(),p=G.p,opts=shuffle(['barrier','surge','berserk','opening']).slice(0,2);
+  k.stage++;save();const nx=KB[k.stage],st=S(),p=G.p,opts=shuffle(['barrier','surge','opening']).slice(0,2);
   const c=await card('The court gives you a moment',`<p>${nx.ico} <b>${nx.n}</b> is next. Rest, or take a blessing into that fight.</p>`+gains([gain('heart',`${Math.round(p.hp)}/${st.maxhp}`,'HP','hp txt'),gain('drop',`${Math.round(p.mp)}/${st.maxmp}`,'MP','mp txt'),gain('flask',p.potion,'Potions','found'),gain('vial',p.ether,'Ethers','mp')])
     +opts.map(id=>`<p class="note"><b>${CARDS[id].n}:</b> ${CARDS[id].d}</p>`).join(''),[[`Mend · +${KBHEAL*100}% HP and MP`,'heal','gold'],...opts.map(id=>[`Blessing: ${CARDS[id].n}`,id])]);
   if(c==='heal'){heal(KBHEAL);toast('You catch your breath');}else{m.ps.buf=Object.assign({},m.ps.buf,{[c]:true});toast(`${CARDS[c].n} will be with you against ${nx.n}`);}
@@ -5140,7 +5172,7 @@ const diceArea=()=>{const a=G.bArea||{x:10,y:158,w:W-20,h:H-414,ts:40};return{x:
 const diceSize=()=>WIDE.on?Math.round(62*WIDE.z):clamp(Math.round(W*.135),46,58);
 function diceTray(now){if(DICE.tray&&!now&&G.time-DICE.trayT<.5)return DICE.tray;const r=$('dice').getBoundingClientRect();DICE.trayT=G.time;if(!r.width)return DICE.tray;
   const s=Math.min(r.height*.74,r.width*.37);return DICE.tray={s,p:[0,1].map(k=>({x:r.left+r.width*(k?.75:.25),y:r.top+r.height*.5+s*.32,q:k?.16:-.2}))};}
-const diceReady=()=>G.scene==='board'&&!G.busy&&!!G.m&&!$('rollBtn').disabled&&$('card').classList.contains('hidden')&&$('menu').classList.contains('hidden');
+const diceReady=()=>G.scene==='board'&&!G.busy&&!!G.m&&!G.m.rolled&&!$('rollBtn').disabled&&$('card').classList.contains('hidden')&&$('menu').classList.contains('hidden');
 const restQ=(n,k,T)=>qMul(qAx(0,0,1,T.p[k].q),DUP[n]);
 // Puts both dice in the tray showing n (no movement)
 function diceRest(n,pal){const T=diceTray(true);DICE.key=null;DICE.st='rest';DICE.run=null;DICE.pal=pal;if(!T)return;DICE.d.forEach((d,k)=>Object.assign(d,{n:n[k],x:T.p[k].x,y:T.p[k].y,z:0,s:T.s,q:restQ(n[k],k,T)}));}
@@ -5202,7 +5234,7 @@ $('dice').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.butto
       if(!diceReady()||(Math.hypot(v.vx,v.vy)<DDROP&&off<T.s*2.2)){diceBack();return;} // picked up and put back: nothing is rolled
       if(!SET.flk){SET.flk=1;applySet();}doRoll(v);},
     tap(){if(diceReady())doRoll();},cancel(){diceBack();}});});
-$('dice').addEventListener('click',e=>{if(!e.detail)doRoll();}); // Enter or Space on the focused dice (a finger or mouse is handled above)
+$('dice').addEventListener('click',e=>{if(!e.detail&&!(G.m&&G.m.rolled))doRoll();}); // Enter or Space on the focused dice (a finger or mouse is handled above)
 /* ---------------- THE FATE DIE (1.28.0, brief by Kris and Muse) ----------------
    A twelve-sided crystal that drops onto the board, tumbles through all three axes and turns its result to you. No box: only the die, its aura and one line.
    FAIRNESS: fateRoll() decides, as always. While the die tumbles the aura is the same plain light for everything, and nothing is paid, lost or written
@@ -5354,7 +5386,7 @@ function fateFrame(){const now=performance.now(),dt=Math.min(.1,(now-(FD.now||no
 /* ---------------- 7c. COSMIC TAROT CARDS ---------------- */
 const CARD_TYPE={move:'move',pace:'move',fate:'fate',self:'fate',now:'now',buff:'buff',def:'def',hostile:'hostile','hostile-all':'hostile',trap:'trap',buck:'trap'};
 const tcol=id=>THEME.cardType[CARD_TYPE[CARDS[id].k]];
-const CARD_GLYPH={haste:'»',sprint:'⇶',pace:'⇅',safe:'☽',hunt:'✠',warp:'✧',rest:'✚',windfall:'◎',surge:'⚡',berserk:'⚔',opening:'◇',bounty:'✪',ward:'⛨',mirror:'◐',slow:'⧗',skip:'⊘',curse:'☉',sap:'❦',pickpocket:'✋',sticky:'✶',snare:'✳',ambush:'⚑',buck:'⇄',timestop:'⌛'};
+const CARD_GLYPH={haste:'»',sprint:'⇶',pace:'⇅',safe:'☽',hunt:'✠',warp:'✧',rest:'✚',windfall:'◎',surge:'⚡',opening:'◇',bounty:'✪',ward:'⛨',mirror:'◐',slow:'⧗',skip:'⊘',curse:'☉',sap:'❦',pickpocket:'✋',sticky:'✶',snare:'✳',ambush:'⚑',buck:'⇄',timestop:'⌛'};
 GFX.art={};
 function cardArt(id){ // full-art emblem for a card, drawn once and kept as an image
   if(GFX.art[id])return GFX.art[id];
@@ -5381,9 +5413,9 @@ function cardArt(id){ // full-art emblem for a card, drawn once and kept as an i
   for(let i=0;i<3;i++){const a=i*2.1+.4;crystal(68+Math.cos(a)*54,70+Math.sin(a)*54,4,a,col);}
   GFX.art[id]=c.toDataURL('image/png');return GFX.art[id];
 }
-function cardWhy(c){const m=G.m,ps=m.ps,C=CARDS[c.id];if(ps.plays>=PLAYMAX)return `${PLAYMAX}/${PLAYMAX} plays used`;if(C.k==='buck')return 'Play it when you roll an encounter';if(C.k==='trap'&&!canTrap(m.pos))return 'Needs an empty normal tile';if(C.k.startsWith('hostile')&&!m.riv.some(r=>r.ps.wary!==m.round))return 'Every rival is Wary';return '';}
+function cardWhy(c){const m=G.m,ps=m.ps,C=CARDS[c.id];if(ps.plays>=PLAYMAX)return `${PLAYMAX}/${PLAYMAX} plays used`;if(m.rolled&&!MOVEK(c))return 'Movement cards only, until you move';if(C.k==='buck')return 'Play it when you roll an encounter';if(C.k==='trap'&&!canTrap(m.pos))return 'Needs an empty normal tile';if(C.k.startsWith('hostile')&&!m.riv.some(r=>r.ps.wary!==m.round))return 'Every rival is Wary';return '';}
 function actBar(){const ps=G.m.ps,c=ps.hand[G.sel];if(G.busy&&!G.targeting)return '';if(G.targeting)return `<div class="act glass"><small>Tap a glowing rival on the board</small><button class="sm" data-act="cardList">List</button><button class="sm" data-act="cardCancel">✕</button></div>`;
-  if(!c)return '';const why=cardWhy(c);return `<div class="act glass">${why?`<small>${why}</small>`:`<button class="gold sm" data-act="cardPlay">Play</button>`}${ps.discUsed?'':'<button class="sm" data-act="cardDisc">Discard & draw</button>'}<button class="sm" data-act="cardClose">✕</button></div>`;}
+  if(!c)return '';const why=cardWhy(c);return `<div class="act glass">${why?`<small>${why}</small>`:`<button class="gold sm" data-act="cardPlay">Play</button>`}${ps.discUsed||G.m.rolled?'':'<button class="sm" data-act="cardDisc">Discard & draw</button>'}<button class="sm" data-act="cardClose">✕</button></div>`;}
 function flyCard(i,to,col){return new Promise(res=>{const el=document.querySelector(`#plays .tc[data-arg="${i}"]`);if(!el){res();return;}const r=el.getBoundingClientRect(),f=document.createElement('div');
   f.className='flycard';f.style.cssText+=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background-image:${el.style.backgroundImage};border:2px solid ${col};box-shadow:0 0 18px ${col}`;el.style.visibility='hidden';document.body.appendChild(f);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${to[0]-r.left-r.width/2}px,${to[1]-r.top-r.height/2}px) scale(.2) rotate(25deg)`;f.style.opacity='.7';}));
@@ -5415,6 +5447,11 @@ function drawBoard(dt){
     const T=b.tiles[m.pos],X=ox+T.x*ts+pad,Y=oy+T.y*ts+pad,sz=ts-pad*2,k=.5+.5*Math.sin(G.time*4);
     ctx.save();ctx.shadowColor='#EEF1FF';ctx.shadowBlur=10+10*k;ctx.strokeStyle=`rgba(255,255,255,${.55+.45*k})`;ctx.lineWidth=2;ctx.beginPath();const c0=sz*.18;ctx.moveTo(X+c0,Y-1);ctx.lineTo(X+sz-c0,Y-1);ctx.lineTo(X+sz+1,Y+c0);ctx.lineTo(X+sz+1,Y+sz-c0);ctx.lineTo(X+sz-c0,Y+sz+1);ctx.lineTo(X+c0,Y+sz+1);ctx.lineTo(X-1,Y+sz-c0);ctx.lineTo(X-1,Y+c0);ctx.closePath();ctx.stroke();ctx.restore();
   }
+  if(m.rolled){ // where the roll lands: the rolled amount only, whatever cards say
+    const T=b.tiles[(m.pos+m.rolled[0]+m.rolled[1])%b.n],X=ox+T.x*ts+pad,Y=oy+T.y*ts+pad,sz=ts-pad*2,k=CALMQ.matches?.6:.5+.5*Math.sin(G.time*3.2),c0=sz*.18,g=3+k*3*Math.min(1,ts/40);
+    ctx.save();ctx.fillStyle=`rgba(255,221,110,${.2+.16*k})`;ctx.strokeStyle='#FFE08A';ctx.shadowColor='#FFC93D';ctx.shadowBlur=14+12*k;ctx.lineWidth=Math.max(2.5,ts*.06);ctx.beginPath();
+    for(const[x,y]of[[c0,-g],[sz-c0,-g],[sz+g,c0],[sz+g,sz-c0],[sz-c0,sz+g],[c0,sz+g],[-g,sz-c0],[-g,c0]])ctx.lineTo(X+x,Y+y);ctx.closePath();ctx.fill();ctx.stroke();ctx.stroke();
+    const ay=Y-g-ts*.1-(CALMQ.matches?0:Math.abs(Math.sin(G.time*3.2))*ts*.1),aw2=ts*.17;ctx.shadowBlur=6;ctx.shadowColor='#000';ctx.fillStyle='#FFE08A';ctx.beginPath();ctx.moveTo(X+sz/2-aw2,ay-aw2*1.2);ctx.lineTo(X+sz/2+aw2,ay-aw2*1.2);ctx.lineTo(X+sz/2,ay);ctx.closePath();ctx.fill();ctx.restore();}
   for(const t of m.traps)if(t.owner==='me'){const T=b.tiles[t.pos],cx=ox+(T.x+.5)*ts,cy=oy+(T.y+.5)*ts,rr2=ts*.3;ctx.save();ctx.strokeStyle='#FF8AD1';ctx.lineWidth=1.5;ctx.shadowColor='#FF8AD1';ctx.shadowBlur=6;ctx.beginPath();for(let k=0;k<6;k++){const a=G.time*1.57+k*Math.PI/3;ctx.lineTo(cx+Math.cos(a)*rr2,cy+Math.sin(a)*rr2);}ctx.closePath();ctx.stroke();ctx.restore();}
   const live=[0,1,2,3].filter(i=>!(i>0&&m.riv[i-1].out)),grp={};for(const i of live){const q=posOf(i);(grp[q]=grp[q]||[]).push(i);}
   const tkey=(m.turnKey||'').split(':')[0],act=G.busy?(tkey==='me'?0:/^r\d$/.test(tkey)?+tkey.slice(1)+1:-1):0,mine=!G.busy&&act===0&&!G.targeting;G.toff=G.toff||[];
@@ -5439,9 +5476,9 @@ function drawBoard(dt){
   const html=`<span class="ln">${b.def.n}${m.cp?` · Circuit+${m.cp}`:''} · Round ${m.round}/${RND(m)} · ${nh?'':(m.story?storyGoal(m):'boss on '+nextBoss)+' · '} ${cur.kind==='start'?'Sanctuary':cur.kind==='shop'?"Merchant's Rest":cur.biome.n}</span><div class="sb">${chip('#EEF1FF','You',m.dist,m.dmg,'me')}${m.riv.map((r,k)=>r.out?'':chip(r.col,r.n,r.dist,r.dmg,k)).join('')}</div>`;
   if(hc.info!==html){hc.info=html;$('info').innerHTML=html;const sb=$('info').querySelector('.sb');sb.classList.toggle('pic',[...sb.querySelectorAll('em')].some(e=>e.offsetHeight>23||e.parentElement.scrollWidth>e.parentElement.clientWidth));}
   if(nh){const gh=goalHTML(m);if(hc.goal!==gh){hc.goal=gh;$('goal').innerHTML=gh;}}
-  const ps=m.ps,fx=activeFx(ps),pl=ps.hand.map(c=>c.id+(c.t?'*':'')).join()+'|'+ps.plays+ps.discUsed+ps.deck.length+'|'+fx.join()+'|'+G.sel+'|'+!!G.targeting;
+  const ps=m.ps,fx=activeFx(ps),pl=ps.hand.map(c=>c.id+(c.t?'*':'')).join()+'|'+ps.plays+ps.discUsed+!!m.rolled+ps.deck.length+'|'+fx.join()+'|'+G.sel+'|'+!!G.targeting;
   if(hc.pl!==pl){hc.pl=pl;const prev=G.lastHand||[],off=ps.plays>=PLAYMAX;G.lastHand=ps.hand.slice();
-    $('plays').innerHTML=`<div class="hi">Plays <b>${'◆'.repeat(ps.plays)}${'◇'.repeat(Math.max(0,PLAYMAX-ps.plays))}</b> ${ps.plays}/${PLAYMAX}${off?' used · discard still free':''} · Deck ${ps.deck.length} · Discard ${ps.disc.length}${fx.length?' · '+fx.join(', '):''}</div><div class="fan">`+ps.hand.map((c,i)=>tarotHTML(c,i,ps.hand.length,off&&CARDS[c.id].k!=='buck',!prev.includes(c))).join('')+'</div>'+actBar();
+    $('plays').innerHTML=`<div class="hi">Plays <b>${'◆'.repeat(ps.plays)}${'◇'.repeat(Math.max(0,PLAYMAX-ps.plays))}</b> ${ps.plays}/${PLAYMAX}${off?` used${m.rolled||ps.discUsed?'':' · discard still free'}`:''} · Deck ${ps.deck.length} · Discard ${ps.disc.length}${fx.length?' · '+fx.join(', '):''}</div><div class="fan">`+ps.hand.map((c,i)=>tarotHTML(c,i,ps.hand.length,(off&&CARDS[c.id].k!=='buck')||(m.rolled&&!MOVEK(c)),!prev.includes(c))).join('')+'</div>'+actBar();
     $('plays').querySelector('.fan').classList.toggle('picking',G.sel!=null);}
 }
 
@@ -5700,7 +5737,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.30.2",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.32.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
