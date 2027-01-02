@@ -8,6 +8,9 @@
 //   and refuses a file that isn't a Crystal Circuit release → a website link leaves the app for the browser →
 //   in airplane mode, after a full restart, it still loads and plays, with the save kept.
 // Screenshots and logcat go to smoke/. Exits 1 on any failure.
+// The emulator itself sometimes dies or drops its connection (about 1 run in 7). smoke/state.txt tells that apart from a
+// problem in the app: 'failed' = a check failed with the phone still there, 'ok' = all passed, 'running' = the phone was
+// lost. apps.yml starts a fresh emulator once for 'running', never for 'failed', and only 'ok' ever passes.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 
@@ -15,15 +18,27 @@ const APK = process.argv[2];
 const PKG = 'com.kralnugames.crystalcircuit';
 const VERSION = JSON.parse(readFileSync('version.json', 'utf8')).version;
 mkdirSync('smoke', { recursive: true });
-const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 64 << 20 });
+const state = s => writeFileSync('smoke/state.txt', s);
+state('running');
+const raw = (a, o) => execFileSync('adb', a, { maxBuffer: 64 << 20, timeout: a[0] === 'install' ? 240000 : 60000, ...o });
+const here = () => { try { return raw(['shell', 'getprop', 'sys.boot_completed'], { encoding: 'utf8', timeout: 15000, stdio: ['ignore', 'pipe', 'ignore'] }).trim() === '1'; } catch (e) { return false; } };
+function lost(why) { console.log('  ! the emulator was lost (' + String(why).split('\n')[0] + '): not a result either way'); process.exit(75); }
+// A command that fails while the phone answers is tried once more, then counts. If the phone doesn't answer, it's lost.
+function run(a, o) { try { return raw(a, o); } catch (e) { if (!here()) lost(e.message); return raw(a, o); } }
+const adb = (...a) => run(a, { encoding: 'utf8' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-let passed = 0, failed = 0;
+const AWAY = 'lost touch with the page';
+let passed = 0, failed = 0, appPid = '';
 async function step(name, fn) {
   try { await fn(); passed++; console.log('  ✓ ' + name); }
-  catch (e) { failed++; console.log('  ✗ ' + name + '\n     ' + (e && e.stack || e)); }
+  catch (e) {
+    if (!here()) lost(e.message);
+    if (e.message === AWAY && appPid && run(['shell', `pidof ${PKG} || true`], { encoding: 'utf8' }).trim() === appPid) lost('the line to the page dropped while the app kept running'); // if the app had crashed, this would be a real failure
+    failed++; state('failed'); console.log('  ✗ ' + name + '\n     ' + (e && e.stack || e));
+  }
 }
 const assert = (c, m) => { if (!c) throw new Error(m || 'assertion failed'); };
-const shot = n => writeFileSync(`smoke/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64 << 20 }));
+const shot = n => writeFileSync(`smoke/${n}.png`, run(['exec-out', 'screencap', '-p']));
 
 // --- talking to the game inside the WebView
 let ws, seq = 0;
@@ -31,19 +46,23 @@ const pending = new Map();
 async function connect() {
   const pid = adb('shell', 'pidof', PKG).trim();
   assert(pid, 'the app is not running (crashed on start?)');
+  appPid = pid;
   const sock = `webview_devtools_remote_${pid}`;
   for (let i = 0; i < 30 && !adb('shell', 'cat', '/proc/net/unix').includes('@' + sock); i++) await sleep(1000);
   adb('forward', 'tcp:9222', `localabstract:${sock}`);
   let page;
-  for (let i = 0; i < 20 && !page; i++) { try { page = (await (await fetch('http://127.0.0.1:9222/json')).json()).find(t => t.type === 'page'); } catch (e) { /* not yet */ } if (!page) await sleep(1000); }
+  for (let i = 0; i < 20 && !page; i++) { try { page = (await (await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(5000) })).json()).find(t => t.type === 'page'); } catch (e) { /* not yet */ } if (!page) await sleep(1000); }
   assert(page, 'no debuggable page');
   ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } };
+  const mine = ws; // if the page goes away, whatever was waiting on it fails at once instead of hanging
+  ws.onclose = () => { if (ws === mine) { for (const r of pending.values()) r({ closed: 1 }); pending.clear(); } };
 }
-const send = (method, params = {}) => new Promise(r => { const i = ++seq; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const send = (method, params = {}) => new Promise(r => { const i = ++seq; pending.set(i, r); if (ws.readyState !== 1) { pending.delete(i); return r({ closed: 1 }); } ws.send(JSON.stringify({ id: i, method, params })); });
 async function js(expr) {
   const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true, userGesture: true });
+  if (r.closed) throw new Error(AWAY);
   if (r.result && r.result.exceptionDetails) throw new Error('page: ' + JSON.stringify(r.result.exceptionDetails).slice(0, 400));
   return r.result && r.result.result ? r.result.result.value : undefined;
 }
@@ -69,7 +88,7 @@ await step('asks only for INTERNET and REQUEST_INSTALL_PACKAGES', async () => {
   assert(perms.includes('android.permission.INTERNET') && perms.includes('android.permission.REQUEST_INSTALL_PACKAGES') && !extra.length, 'unexpected: ' + extra.join(', '));
 });
 
-await launch();
+await step('starts', launch);
 await step(`opens at v${VERSION} as the Android app`, async () => {
   const r = await js(`({v:GAME_VERSION,app:window.CCAPP,url:location.href,cls:document.documentElement.className,native:!!(window.Capacitor&&Capacitor.isNativePlatform())})`);
   assert(r.v === VERSION && r.app === 'android' && r.native && /cc-app/.test(r.cls), JSON.stringify(r));
@@ -157,4 +176,5 @@ writeFileSync('smoke/logcat.txt', adb('logcat', '-d'));
 const crash = /FATAL EXCEPTION[\s\S]{0,400}/.exec(readFileSync('smoke/logcat.txt', 'utf8'));
 if (crash && crash[0].includes(PKG)) { failed++; console.log('  ✗ the app crashed:\n' + crash[0]); }
 console.log(`\n${passed} passed, ${failed} failed`);
+state(failed ? 'failed' : 'ok');
 process.exit(failed ? 1 : 0);

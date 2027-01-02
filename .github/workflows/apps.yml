@@ -154,7 +154,12 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # The emulator sometimes dies partway, with nothing wrong in the app. Then, and only then, a fresh one tries again, once.
+      # smoke.mjs writes 'failed' when a check really failed: that is never retried.
       - name: Run on an Android 15 emulator
+        id: emu
+        continue-on-error: true
+        timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -163,6 +168,28 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: node apps/android/scripts/smoke.mjs smoke-test.apk
+
+      - name: How did it go?
+        id: went
+        run: |
+          s=$(cat smoke/state.txt 2>/dev/null || echo 'no emulator'); echo "state=$s" | tee -a "$GITHUB_OUTPUT"
+          if [ "$s" = failed ]; then echo '::error::A check failed in the app. See the emulator step above.'; exit 1; fi
+          if [ "$s" != ok ]; then rm -rf smoke; adb kill-server || true; pkill -f qemu-system || true; fi
+
+      - name: Run again on a fresh emulator (the first one was lost)
+        if: steps.went.outputs.state != 'ok'
+        timeout-minutes: 12
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: node apps/android/scripts/smoke.mjs smoke-test.apk
+
+      - name: Every check passed
+        run: test "$(cat smoke/state.txt)" = ok
 
       - uses: actions/upload-artifact@v4
         if: always()
