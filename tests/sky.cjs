@@ -55,6 +55,17 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
   ok(g.light[0] < .05 && g.light[1] > g.light[0] && g.light[2] > g.light[1] && g.light[3] > g.light[2] && g.light[4] === g.light[3] && g.light[4] < .4, `near-dark with one gem, brighter as it grows, capped at eight copies, never white (average brightness ${g.light.map(v => Math.round(v * 100) + '%').join(', ')})`);
   ok(g.sets.join('|') === '|river|veil|heart|river,veil,heart,galaxy', `a full set adds its own larger feature (${g.sets.join(' | ')})`);
 
+  const u = await p.evaluate(async () => { const o = {}, ks = Object.keys(GEMS), L = n => skLum({ fire: n }); o.up = [...Array(60)].every((_, i) => i < 1 || L(i + 1) >= L(i)); o.ends = [L(3), L(20), L(50), L(500)];
+    show(ks.slice(0, 10)); skBirthEnd(SKY); const before = SKY.lum; G.p.gems.pop(); closeMenu(); openMenu('gems'); o.less = SKY.lum < before;
+    show(['fire', 'cure', 'elemental', 'aero'], { weapon: 'rust', ws: [] }); skBirthEnd(SKY); o.n = SKY.orb.length; const go = async () => { const a = SKY.oa; await nap(400); return SKY.oa - a; }; await nap(300); o.run = await go();
+    const at = () => [...document.querySelectorAll('#skyO .st')].map(e => e.style.left + e.style.top).join(); o.homes = at(); await nap(200); o.homes = o.homes === at();
+    const e = document.querySelector('#skyO .sk:not(.full)'); o.sock = getComputedStyle(e).backgroundImage; const q = document.querySelector('#skyO .st[data-g=cure]').getBoundingClientRect(); o.at = [q.left + 36, q.top + 20]; return o; });
+  const turn = () => p.evaluate(async () => { const a = SKY.oa; await nap(300); return SKY.oa - a; });
+  await p.mouse.move(...u.at); await p.mouse.down(); await p.waitForTimeout(40); u.held = await turn(); await p.mouse.up(); await p.evaluate(() => { EN.sel = null; }); await p.waitForTimeout(300); u.again = await turn();
+  ok(u.up && u.ends[0] < .4 && u.ends[1] > .6 && u.ends[1] < 1 && u.ends[2] === 1 && u.ends[3] === 1, `the whole sky is dim with three gems and full at fifty (${u.ends.map(v => Math.round(v * 100) + '%').join(', ')})`); ok(u.less, 'giving a gem up dims it');
+  ok(u.n === 4 && u.run > 0 && u.homes, `one small gem for each kind circles your gear, and the stars you tap stay put (${u.n}, ${u.run.toFixed(2)})`); ok(u.held === 0 && u.again > 0, `they stop the moment you touch a gem, then carry on (${u.held}, ${u.again.toFixed(2)})`);
+  ok(/rgba\(0, 0, 0, 0\)|transparent/.test(u.sock), 'an empty socket is a faint ring you can see the sky through');
+
   console.log('a new gem');
   const b = await p.evaluate(async () => {
     const o = {}, t0 = () => performance.now(), ends = async () => { const t = t0(); while (SKY.birth && t0() - t < 4000) await nap(16); return t0() - t; }; closeMenu(); delete G.p.skyBorn; delete G.p.gemSeen;
@@ -73,7 +84,7 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
 
   console.log('reduced motion');
   const c = await open({ ...SIZES.phone, reducedMotion: 'reduce' });
-  const still = await c.evaluate(async () => { const o = {}; delete G.p.skyBorn; show(['fire', 'cure', 'elemental', 'aero'], { weapon: 'rust', ws: ['fire', 'elemental'] }); const t = performance.now(); o.im = !!SKY.birth.im; while (SKY.birth && performance.now() - t < 3000) await nap(16); o.ms = performance.now() - t; await nap(100); const u = () => SKY.cv.toDataURL(), a = u(); await nap(700); o.same = a === u(); o.moving = document.getAnimations().filter(a => a.effect.target && a.effect.target.closest('#sky') && a.playState === 'running').length; skyFlare([50, 50], '#ffffff'); o.parts = SKY.parts.length; return o; });
+  const still = await c.evaluate(async () => { const o = {}; delete G.p.skyBorn; show(['fire', 'cure', 'elemental', 'aero'], { weapon: 'rust', ws: ['fire', 'elemental'] }); const t = performance.now(); o.im = !!SKY.birth.im; while (SKY.birth && performance.now() - t < 3000) await nap(16); o.ms = performance.now() - t; await nap(100); const u = () => SKY.cv.toDataURL(), a = u(); await nap(700); o.same = a === u() && !SKY.oa; o.moving = document.getAnimations().filter(a => a.effect.target && a.effect.target.closest('#sky') && a.playState === 'running').length; skyFlare([50, 50], '#ffffff'); o.parts = SKY.parts.length; return o; });
   const A = await c.evaluate(() => { const b = document.querySelector('#skyO .st[data-g=cure]').getBoundingClientRect(); return [b.left + 36, b.top + 20]; }); await c.mouse.move(...A); await c.mouse.down(); await c.mouse.move(A[0] - 40, A[1] + 60, { steps: 6 }); const tr = await c.evaluate(() => [!!SKY.drag, SKY.trail.length]); await c.mouse.up();
   ok(!still.im && still.ms < 900, `a new gem is a plain fade (${Math.round(still.ms)} ms)`); ok(still.same && !still.moving && !still.parts && tr[0] && !tr[1], `then nothing moves: no twinkle, drift, pulse, sparks or trail ${JSON.stringify([still.same, still.moving, still.parts, tr])}`);
   ok(!errs.length, 'no script errors ' + [...new Set(errs)].join(' | '));

@@ -366,6 +366,13 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 2 Jan 2027 · 1.38.0 · The brightening sky (Luminosity Update, ticket 8 of 8; brief by Kris, via Muse)
+Released together with 1.37.0. Tests: `tests/sky.cjs`.
+- **Brightness** (`skLum`, `SKFULL`): 36% with the three gems a hero starts with, 74% at 20, 100% at 50, by square root so early gems show most. It counts what `gemEver` counts: a fusion never dims the sky, Void does. At 50 and over the sky is exactly the 1.30.2 one. It is a dark wash in `skBake` under the name dust, and a dimmer on the stars, galaxy and links' sparkle. Names keep their full contrast.
+- **Gems in orbit** (`skOrbits`, `skMote`): one small crystal per kind owned, on three tilted rings round the piece, behind it on `.sl` and in front on `.of`. Different from the brief, which has the gems themselves orbit: the stars you tap and the sockets stay put, because each star sits in its own nebula, clear of the others' names, and a moving target is hard to tap. They stop while a finger is down, while a gem is chosen and during a birth. Reduced motion: drawn, still.
+- **Empty sockets** are see-through rings, the link between them stops at the rim, and the oval glow under the piece dims with the sky.
+- **Small phones** (`hush`): the fused stars no longer drift, as they stand 36 px apart, and each socket's name sits on the rim of its own crystal. Two linked names could cross over before.
+
 ## 2 Jan 2027 · 1.37.0 · Star and Eclipse (Luminosity Update, ticket 7 of 8; brief by Kris, via Muse)
 Held so it goes live together with ticket 8. Tests: `tests/fusion.cjs`.
 - **Star, the cost** (`STARN`, `STARC`, `STARKB`): five spare copies of each of the ten gems, 3 Boss Cores, 3 Court Cores, and 100 Kb for every gem owned, fused ones and those in sockets included. The fifty go into `p.fusedOf`, so the sky keeps them. It doesn't use up the free first fusion.

@@ -27,6 +27,11 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.38.0 · 2 January 2027
+- **New:** the sky in Enhance brightens as you collect. It starts almost dark, with three faint stars, and shines in full once you own 50 gems.
+- **New:** small gems circle your gear, one for each kind you have. They stop when you touch a gem.
+- **Better:** empty sockets are faint rings, so you can see the sky through them.
+
 ### 1.37.0 · 2 January 2027
 - **New:** Star, a great meteor that falls in colours from your own sky. It takes five of each gem, 3 Boss Cores, 3 Court Cores, and 100 Kb for every gem you own. Your sky keeps every place they earned.
 - **New:** Eclipse, made from Void and Star for 3 Boss Cores. Once a fight it takes 1% of a foe's full health for every gem you own, up to 50%, and costs the same number in MP.
