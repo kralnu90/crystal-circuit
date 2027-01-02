@@ -374,7 +374,7 @@ Held so it goes live together with ticket 8. Tests: `tests/fusion.cjs`.
 - **Eclipse and the round 30 Tyrant** (`eclGate`): down to his next Cataclysm threshold (66%, then 33%) and no further; below 33% it takes its full share. If he is already at a threshold and the Cataclysm hasn't begun, it waits for it. He is the only foe with thresholds, so every other boss takes it in full.
 - **Practice** lends Eclipse at 50% (`p.lent`).
 - **A hero's Star and Eclipse:** a red circle for 1.25 s and 1.6 s first; walk out, or stagger the caster. Their Eclipse is once a fight too, counts their own gems, and can be guarded.
-- **Sky:** `prism` and `corona`; Eclipse sits behind the piece itself. Star placement goes round four times. With 11 or more kinds of fused gem, the list of sockets gives its room to the sky on a phone.
+- **Sky:** `prism` and `corona`; Eclipse sits behind the piece itself. Star placement goes round four times. With 11 or more kinds of fused gem, the list of sockets gives its room to the sky on a phone. If the sky is still under 380 px high (`hush`, small phones), the fused gems show their names only when tapped.
 - Void's ten gems never include a Star or an Eclipse.
 
 ## 2 Jan 2027 · 1.36.0 · Deadeye, Berserk, Serenity, Void (Luminosity Update, ticket 6 of 8; brief by Kris, via Muse)
