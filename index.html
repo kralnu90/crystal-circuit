@@ -542,7 +542,7 @@ html.wide #tbox .kmap{grid-template-columns:1fr 1fr;column-gap:28px}html.wide #t
 .st .cmp i.out{animation:cwout .6s ease-in forwards}@keyframes cwout{0%{transform:scale(1.4);opacity:1;box-shadow:0 0 14px #fff}100%{transform:scale(0);opacity:0}}
 .sk .rr{position:absolute;inset:-15%;width:130%;height:130%;pointer-events:none;animation:skr 48s linear infinite;opacity:.85}.sk .cr{position:relative;width:82%;height:82%;filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 12px var(--c))}.sk .cl{animation:crl 4.5s ease-in-out infinite}@keyframes crl{50%{opacity:.55}}
 .sk.full{background:radial-gradient(circle,color-mix(in srgb,var(--c) 42%,#0a0c30),#070922 72%);border-width:1.5px;box-shadow:0 0 22px 2px color-mix(in srgb,var(--c) 75%,transparent),inset 0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}.sk .nm{top:calc(100% + 5px)!important;z-index:2}
-.st .dr .sv{filter:drop-shadow(0 0 4px var(--c));width:30px;height:30px}.st .nm,.sk .nm{padding:1px 7px;border-radius:9px;background:rgba(3,4,20,.42);box-shadow:0 0 8px 3px rgba(3,4,20,.42)}.st .nm{position:relative;z-index:1;margin-top:4px}.sk.up .nm{top:auto!important;bottom:calc(100% + 5px)}
+.st .dr .sv{filter:drop-shadow(0 0 4px var(--c));width:30px;height:30px}.st .nm,.sk .nm{padding:1px 7px;border-radius:9px;background:rgba(3,4,20,.42);box-shadow:0 0 8px 3px rgba(3,4,20,.42)}.st .nm{position:relative;z-index:1;margin-top:4px}.sk.up .nm{top:auto!important;bottom:calc(100% + 5px)}.sk .nm{background:rgba(3,4,20,.6);box-shadow:0 0 8px 3px rgba(3,4,20,.6)}
 .st .xn{display:block;font:700 10.5px/1.1 Signika,system-ui,sans-serif;color:var(--c);text-shadow:0 1px 3px #000;opacity:.95}
 #enI .cpy{opacity:.85}
 .st.drag .cmp,.st.drag .xn{display:none}
@@ -3313,7 +3313,7 @@ function skBake(s,o,D){const{W,H}=s,c=mkC(W*D,H*D),x=c.getContext('2d'),n=Object
   if(sets.includes('veil'))lay(130,Math.round(130/A),['#8a5a2a','#ffd66d','#fff6da'],(u,v)=>{const y=-.62+.16*Math.sin(u*3.1+.6)+(N(u*.35+.6,.2)-.5)*.5,h=v-y,ray=.35+.9*Math.pow(N(u*1.4+v*.1,.7),1.5);return[h<0?Math.exp(h*3.6)*ray*.5:Math.exp(-h*h*150)*ray*.5,.3+.25*ray];});
   if(sets.includes('heart')){const r=s.R*1.75;x.globalCompositeOperation='screen';x.drawImage(skCloud(80,80,['#7a1e9a','#ff8fdc','#ffe9fa'],(u,v,q)=>{const m=N(u*.4+.4+N(u*.3,v*.3)*.3,v*.4+.9),e=1-sst(.25,1,q+(m-.5)*.5);return[e*sst(.3,.75,m)*.72,.15+.5*e*m];}),s.cx-r,s.cy-r,r*2,r*2);x.globalCompositeOperation='source-over';}
   for(const g in SKF)if(o[g])skFeat(x,g,o[g],...s.at[g],s.FR*skBig(g));
-  for(const g in SKF)if(o[g]){const[a,b]=s.home[g],k=x.createRadialGradient(0,0,8,0,0,42);k.addColorStop(0,'rgba(3,4,20,.62)');k.addColorStop(.6,'rgba(3,4,20,.42)');k.addColorStop(1,'rgba(3,4,20,0)');x.save();x.translate(clamp(a,58,W-58),clamp(b,48,H-48)+21);x.scale(1,.58);x.fillStyle=k;x.fillRect(-42,-42,84,84);x.restore();} // a wisp of dark dust behind each name
+  for(const g in SKF)if(o[g]){const[a,b]=s.home[g],k=x.createRadialGradient(0,0,8,0,0,42);k.addColorStop(0,'rgba(3,4,20,.62)');k.addColorStop(.6,'rgba(3,4,20,.42)');k.addColorStop(1,'rgba(3,4,20,0)');x.save();x.translate((clamp(a,58,W-58)+W*.02)/1.04,(clamp(b,48,H-48)+21+H*.02)/1.04);x.scale(1,.58);x.fillStyle=k;x.fillRect(-42,-42,84,84);x.restore();} // a wisp of dark dust behind each name. The layer is shown at 104%, so this undoes that and the dust sits under the name
   return c;}
 // small stars: a few at the start, more with every gem. Each keeps its place for good, so the sky only ever gains.
 function skDust(s,o,D){const{W,H}=s,c=mkC(W*D,H*D),x=c.getContext('2d'),r=mulberry(2027),t=Object.keys(o).length,all=Object.values(o).reduce((a,b)=>a+b,0),n=Math.round((t?8+t*16+Math.min(SKDUST,(all-t)*3):0)*clamp(W*H/150000,1,3));c.className='sf';x.setTransform(c.width/W,0,0,c.height/H,0,0);x.globalCompositeOperation='lighter';
@@ -3323,7 +3323,7 @@ const skGalaxy=()=>SKGAL||(SKGAL=(()=>{const c=mkC(560),x=c.getContext('2d'),r=m
   x.globalCompositeOperation='lighter';for(let i=0;i<190;i++){const q=.14+Math.sqrt(r())*.76,t=Math.log(q+.05)*2.3+(r()<.5?0:Math.PI)+(r()-.5)*.6,k=r();skStar(x,280+Math.cos(t)*q*280,280+Math.sin(t)*q*280,.5+k*.9,k<.5?'#c9d4ff':k<.8?'#ffd9f4':'#ffe9b8',.85);}return c;})());
 let SKLAST=null,SKQ=0; // the last sky baked (so switching weapon and armour is free), and how far quality has stepped down on this device
 // Puts the layers in place. was = the collection as last seen: what is new since then is born now, once, in under two seconds.
-function skySet(s,was){const sky=$('sky'),o=skOwn(),sets=skSets(o),D=SKQ?.75:Math.min(1.5,devicePixelRatio||1),key=[s.W,s.H,D,JSON.stringify(Object.keys(SKF).map(g=>o[g]||0))].join();
+function skySet(s,was){const sky=$('sky'),o=skOwn(),sets=skSets(o),D=SKQ?.75:Math.min(1.5,devicePixelRatio||1),key=[s.W,s.H,D,JSON.stringify(Object.keys(SKF).map(g=>o[g]?[o[g]].concat(GEMS[g].fus?s.home[g].map(Math.round):[]):0))].join();
   if(!SKLAST||SKLAST.key!==key)SKLAST={key,sd:skBake(s,o,D),sf:skDust(s,o,SKQ?1:Math.min(2,devicePixelRatio||1))};
   s.own=o;s.sets=sets;s.cv.before(SKLAST.sd);SKLAST.sd.style.cssText='';
   if(sets.includes('galaxy')){const g=document.createElement('div'),z=Math.min(s.R*3.5,s.W*1.15);g.className='gg';g.style.cssText=`left:${s.cx-z/2}px;top:${s.cy-z/2}px;width:${z}px;height:${z}px`;g.appendChild(skGalaxy());s.cv.before(g);}
