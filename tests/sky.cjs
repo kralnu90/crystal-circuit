@@ -67,7 +67,7 @@ const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : ' 
   const l = await p.evaluate(async () => { const o = {}; show(['fire', 'cure', 'elemental', 'vigor'], { weapon: 'rust' }); skBirthEnd(SKY); enPut('fire', 0); o.half = SKY.live.join() + SKY.pulse.join(); enPut('elemental', 1); o.on = SKY.live.join(); o.pulse = SKY.pulse[0] > 0; await nap(1200); o.done = !SKY.pulse[0]; o.cut = document.querySelectorAll('#skyO .sk .cr').length; o.el = S().wEl; o.feat = Object.keys(SKY.own).join(); enOutAt(0); o.back = G.p.ws.join(); o.gems = G.p.gems.length; return o; });
   ok(l.half === 'false' && l.on === 'true' && l.pulse && l.done, 'making a link sends one pulse down it'); ok(l.cut === 2 && l.el === 'fire' && l.back === ',elemental' && l.gems === 4, 'crystals in both sockets, the link works as before, and taking a gem out is free');
   const pr = await p.evaluate(async () => { closeMenu(); G.p.gems = ['fire', 'cure', 'elemental']; G.p.skyBorn = { fire: 1, cure: 1, elemental: 1 }; const q = Object.assign(newPlayer('mage'), { gems: Object.keys(GEMS) }); openGear({ p: q, tab: 'gems', back: 'Practice', free: true }); const o = { own: Object.keys(SKY.own).length, stars: document.querySelectorAll('#skyO .st').length, birth: !!SKY.birth }; gearClose(); o.born = Object.keys(G.p.skyBorn).length; return o; });
-  ok(pr.own === 3 && pr.stars === 13 - 3 && !pr.birth && pr.born === 3, `Practice lends every gem, but the sky is still the one you earned (${JSON.stringify(pr)})`);
+  ok(pr.own === 3 && pr.stars === 16 - 3 && !pr.birth && pr.born === 3, `Practice lends every gem, but the sky is still the one you earned (${JSON.stringify(pr)})`);
   await p.context().close();
 
   console.log('reduced motion');

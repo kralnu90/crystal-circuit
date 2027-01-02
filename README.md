@@ -27,6 +27,9 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.35.0 · 2 January 2027
+- **Three more fused spells**, so every pair of elements makes one: Tempest (Blizzard + Thunder, a spinning storm that chases foes), Hailstorm (Blizzard + Aero, eight shards of ice across a wide circle, in a different pattern each time) and Storm (Thunder + Aero, lightning in eight directions at once). They link like the first three, and each adds its own feature to the Enhance sky.
+
 ### 1.34.0 · 2 January 2027
 - **The Celestial Forge.** A new place in the menu that fuses two gems into one. A fused gem takes a single socket and carries both elements. Your first fusion is free; after that each costs a Boss Core and 1,500 Kb.
 - Three fused spells: Steam (Fire + Blizzard, a lingering cloud), Plasma (Fire + Thunder, a beam through everything in line) and Wildfire (Fire + Aero, a cone of flame up close). Elemental links carry both elements, Spread makes each one wider, and each adds its own feature to the Enhance sky.

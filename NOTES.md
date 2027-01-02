@@ -366,6 +366,15 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 2 Jan 2027 · 1.35.0 · Tempest, Hailstorm, Storm (Luminosity Update, ticket 5 of 8; brief by Kris, via Muse)
+Kris merges every second ticket, so this goes live together with ticket 6. Tests: `tests/fusion.cjs`.
+- **Numbers:** Tempest 45 MP, 9 s, power 3.0 over 8 hits; Hailstorm 45, 9 s, 8 shards of 0.6; Storm 40, 8 s, 2.4 in one hit. Forged like the others: 1 Boss Core + 1,500 Kb.
+- **Tempest** (`disc`): leaves the caster and drifts after the nearest foe at 125 px a second (a hero's: 106, and only after its warning), so you can outrun it.
+- **Hailstorm** (`hail`): `hailAt` picks a ring, a spiral, a sweep or a scatter each cast. Every other shard falls by a foe inside the circle, so a lone foe takes at least half of the total. A hero's shards each show a red circle 0.75 s before they land.
+- **Storm** (`rays`): one ray always points at the target; a foe is hit once, however many rays touch it. Ray length 235 (Spread 320). The gaps between rays are safe.
+- **Sky:** the six fused gems have fixed places for their feature (`FH` in `skyMount`); the star steps aside if the piece has a socket, another star or the piece itself there. Features: `cyclone`, `shower`, `crown`.
+- The Prologue still offers only the three pairs made with Fire.
+
 ## 2 Jan 2027 · 1.34.0 · The Celestial Forge (Luminosity Update, ticket 4 of 8; brief by Kris, via Muse)
 - **Fused gems** are `GEMS` entries with `fus:[a,b]`, `els:[x,y]` and `shape`. `BASEG` = the ten you can find (drops, shop, sky sets), `FUSED` = the ones you forge. They never drop and are never sold. Steam 40 MP, 8 s, power 3.0; Plasma 45, 8 s, 3.2; Wildfire 35, 6 s, 2.6.
 - **Two elements:** an element can be an array anywhere in the hit code. `elPick` uses a weakness first, then whichever isn't resisted. Elemental + a fused gem: `S().wHit` carries both on strikes, `S().res` gets both on armour. Resistances still don't stack, so the most armour can take off an element is half: the brief's 25% floor can't be reached and needed no code.
