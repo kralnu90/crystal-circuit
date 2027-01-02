@@ -27,6 +27,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.37.0 · 2 January 2027
+- **New:** Star, a great meteor that falls in colours from your own sky. It takes five of each gem, 3 Boss Cores, 3 Court Cores, and 100 Kb for every gem you own. Your sky keeps every place they earned.
+- **New:** Eclipse, made from Void and Star for 3 Boss Cores. Once a fight it takes 1% of a foe's full health for every gem you own, up to 50%, and costs the same number in MP.
+
 ### 1.36.0 · 2 January 2027
 - **Fused passives.** Deadeye (Fury + Focus), Berserk (Fury + Vigor) and Serenity (Focus + Vigor): each does the work of both gems from one socket, for 2 Boss Cores and 2,500 Kb.
 - **Void,** a black fireball that homes in on the nearest foe and has no element, so nothing is weak to it and nothing resists it. It is made by giving up ten gems of any kind, and the sky loses the light they gave it.

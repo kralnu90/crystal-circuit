@@ -366,6 +366,17 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 2 Jan 2027 · 1.37.0 · Star and Eclipse (Luminosity Update, ticket 7 of 8; brief by Kris, via Muse)
+Held so it goes live together with ticket 8. Tests: `tests/fusion.cjs`.
+- **Star, the cost** (`STARN`, `STARC`, `STARKB`): five spare copies of each of the ten gems, 3 Boss Cores, 3 Court Cores, and 100 Kb for every gem owned, fused ones and those in sockets included. The fifty go into `p.fusedOf`, so the sky keeps them. It doesn't use up the free first fusion.
+- **Star, the spell:** 60 MP, 12 s, power 6, radius 130 (Spread 185). It lands after 0.8 s and follows its target most of the way down. Element `star`, hidden in `EL` like `void`: never weak or resisted, and steel-proof foes take it in full. The five colours are drawn at random from `gemEver`, new ones each cast.
+- **Eclipse** (`eclPct`): 1% of the target's full health for every gem owned, fused ones included, 50 at most, and the same number in MP. `solo` on the gem means no link, extra copy, class discount, weakness, stagger, armour or steel-proofing changes it, and it can't be dodged by a hero. 3 Boss Cores, no Kb. One target, once a fight.
+- **Eclipse and the round 30 Tyrant** (`eclGate`): down to his next Cataclysm threshold (66%, then 33%) and no further; below 33% it takes its full share. If he is already at a threshold and the Cataclysm hasn't begun, it waits for it. He is the only foe with thresholds, so every other boss takes it in full.
+- **Practice** lends Eclipse at 50% (`p.lent`).
+- **A hero's Star and Eclipse:** a red circle for 1.25 s and 1.6 s first; walk out, or stagger the caster. Their Eclipse is once a fight too, counts their own gems, and can be guarded.
+- **Sky:** `prism` and `corona`; Eclipse sits behind the piece itself. Star placement goes round four times. With 11 or more kinds of fused gem, the list of sockets gives its room to the sky on a phone.
+- Void's ten gems never include a Star or an Eclipse.
+
 ## 2 Jan 2027 · 1.36.0 · Deadeye, Berserk, Serenity, Void (Luminosity Update, ticket 6 of 8; brief by Kris, via Muse)
 Released together with 1.35.0. Tests: `tests/fusion.cjs`.
 - **Fused passives** have `fus` but no `els`. `pasN` counts them as one copy of each gem they hold, so Berserk + Vigor is two Vigors (1.5x), not a separate bonus. Cost: `FUSEP` = 2 Boss Cores + 2,500 Kb. The free first fusion can be one of these.
