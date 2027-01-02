@@ -1,0 +1,80 @@
+// Tests for the Celestial Forge (1.34.0): what fusing costs and gives, how Steam, Plasma and Wildfire hit, their links, the warnings when a hero casts them at you, and the Prologue scene.
+// Run from the repository root:  node tests/fusion.cjs     (needs Playwright, e.g. `npm ci` in apps/desktop, and Google Chrome). SHOTS=<folder> keeps screenshots.
+const path = require('node:path'), http = require('node:http'), fs = require('node:fs');
+const { chromium } = require(require.resolve('playwright', { paths: [path.resolve(__dirname, '../apps/desktop'), __dirname, ...module.paths] }));
+const ROOT = path.resolve(__dirname, '..'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ogg': 'audio/ogg', '.woff2': 'font/woff2' };
+const SIZES = { phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, 'small-phone': { viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, pc: { viewport: { width: 1920, height: 1080 } } };
+const FONTS = `@font-face{font-family:Cinzel;font-weight:600 700;src:url(/apps/shared/fonts/Cinzel.woff2)}@font-face{font-family:Signika;font-weight:300 700;src:url(/apps/shared/fonts/Signika.woff2)}`;
+const SHOTS = process.env.SHOTS; let bad = 0, good = 0;
+const ok = (c, m) => { if (c) good++; else bad++; console.log((c ? '  ✓ ' : '  ✗ ') + m); };
+
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); });
+  await new Promise(r => srv.listen(0, r)); const URL0 = `http://localhost:${srv.address().port}`;
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome' }), errs = [];
+  const open = async dev => {
+    const c = await browser.newContext({ ...dev, serviceWorkers: 'block' }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
+    await p.route(/^https:/, r => /fonts\.googleapis/.test(r.request().url()) ? r.fulfill({ contentType: 'text/css', body: FONTS.replace(/url\(/g, `url(${URL0}`) }) : r.abort());
+    await p.goto(URL0 + '/'); await p.waitForFunction(() => typeof SPL !== 'undefined' && (SPL.ready || !SPL.on), null, { timeout: 60000 }); await p.mouse.click(5, 5); await p.waitForTimeout(900); await p.addStyleTag({ content: '#achT{display:none!important}' });
+    await p.evaluate(() => { G.p = newPlayer('warrior'); G.p.matches = 3; G.p.story = 99; G.p.storyV = 2; G.p.tips = 1; G.slot = 0; G.m = null; while (G.p.lvl < 12) gainExp(need(G.p.lvl)); save(); newMatch(BOARDS[1]); }); await p.waitForTimeout(500); return p;
+  };
+
+  const p0 = await open(SIZES.phone);
+  const r = await p0.evaluate(async () => {
+    const o = {}, P = () => G.p, tile = G.board.tiles[1], gems = (g, ws, as) => { P().gems = g; P().ws = ws || []; P().as = as || []; }, fight = (comp, spec) => { B = null; battle(Object.assign({ n: 'x', comp, off: 0 }, spec), tile, {}); B.en.forEach(e => { e.hp = e.maxhp = 1e6; e.spd = 0; e.stag = -1e9; }); upEnemies = () => {}; B.pl.x = 0; B.pl.y = 0; return B.en; }, run = t => { for (let i = 0; i < t * 60; i++) upBattle(1 / 60); };
+    const real = upEnemies, still = () => { upEnemies = () => {}; };
+    // the gems themselves
+    let fused = 0; for (let i = 0; i < 20000; i++) if (GEMS[rollGem({ fire: 4 })].fus) fused++; for (let i = 0; i < 3000; i++) if (rollStock().gems.some(g => GEMS[g].fus)) fused++; o.never = fused === 0 && BASEG.length === 10 && FUSED.join() === 'steam,plasma,wildfire';
+    o.pick = [elPick(['fire', 'ice'], 'ice', () => false), elPick(['fire', 'ice'], 'bolt', x => x === 'fire'), elPick(['fire', 'ice'], null, () => true), elPick('wind', 'ice', () => true), elPick(null, 'ice', () => true)].join();
+    // links
+    gems(BASEG.concat(FUSED), ['elemental', 'steam'], ['elemental', 'plasma']); P().armour = 'leather'; P().armour = Object.keys(ARMOUR).find(k => ARMOUR[k].slots[0] === 2 && !ARMOUR[k].res) || P().armour; const st = S(); o.links = [[].concat(st.wHit).join('+'), st.res.join('+')].join(); o.txt = linkTxt('w').replace(/<[^>]+>/g, '') + ' | ' + linkTxt('a').replace(/<[^>]+>/g, '');
+    const er = Object.keys(ARMOUR).find(k => ARMOUR[k].res === 'fire' && ARMOUR[k].slots[0] === 2); P().armour = er; gems(BASEG.concat(FUSED), ['elemental', 'steam'], ['elemental', 'plasma']);
+    fight(['brute']); still(); const take = el => { G.p.hp = B.st.maxhp; B.pl.inv = 0; B.pl.guard = false; hurtPlayer(100 + B.st.def * .5, null, el); return Math.round(B.st.maxhp - G.p.hp); }; o.take = [take('wind'), take('fire'), take('bolt'), take(['fire', 'bolt']), take(['fire', 'wind'])].join();
+    // strikes with two elements
+    const strike = (weak, res) => { const e = B.en[0]; e.weak = weak; e.res = res; e.def = 0; const C0 = CRIT.wpn; B.st.crit = 0; const h = e.hp; hitEnemy(e, 100, B.st.wHit, 0, 0, 0, 0, true); return h - e.hp; }; B.en[0].stagT = 1e9; B.en[0].b = Object.assign({}, B.en[0].b, { phys: 1 }); B.en[0].stagT = 0; o.strike = [strike('fire', null), strike('ice', null), strike('bolt', 'fire'), strike('bolt', 'wind')].join();
+    // spells: who is hit, for how much, MP, recharge. Foe A is ahead, B further along the same line, C off to one side.
+    const cast1 = (g, sp, def) => { gems(BASEG.concat(FUSED, ['spread']), sp ? ['spread', g] : [g, null]); const E = fight(['brute', 'brute', 'brute']); still(); [[0, -100], [0, -330], [200, -60]].forEach(([x, y], i) => { E[i].x = x; E[i].y = y; E[i].weak = E[i].res = null; E[i].def = def || 0; }); G.p.mp = 500; const i = B.spells.indexOf(g), m = G.p.mp; B.st.crit = 0; cast(i); const cd = B.pl.cds[g]; run(3.5); return { d: E.map(e => 1e6 - e.hp), mp: m - G.p.mp, cd, left: B.hz.length, want: B.st.mag * GEMS[g].pow * (B.st.cls.spell || 1) * 1.6, cst: B.st.cls.mpCost || 1 }; };
+    P().weapon = Object.keys(WEAPONS).find(k => WEAPONS[k].slots[0] === 2 && !WEAPONS[k].el); for (const g of FUSED) { o[g] = cast1(g); o[g + '+'] = cast1(g, 1); o[g + 'd'] = cast1(g, 0, 40); }
+    // spread reaches further: a foe just outside the plain shape
+    const edge = (g, x, y) => { const f = sp => { gems(BASEG.concat(FUSED), sp ? ['spread', g] : [g, null]); const E = fight(['brute', 'brute']); still(); E[0].x = 0; E[0].y = -60; E[1].x = x; E[1].y = y; E.forEach(e => { e.r = 15; e.weak = e.res = null; e.def = 0; }); G.p.mp = 500; cast(B.spells.indexOf(g)); run(3.5); return E[1].hp < 1e6 ? 1 : 0; }; return f(0) + '' + f(1); }; o.edge = [edge('steam', 0, 80), edge('plasma', 55, -200), edge('wildfire', 0, -215)].join();
+    // a resisting foe, and a weak one
+    const vs = (weak, res) => { gems(FUSED.slice(), ['steam', null]); const [e] = fight(['brute']); still(); e.x = 0; e.y = -80; e.weak = weak; e.res = res; e.def = 0; G.p.mp = 500; cast(0); run(3.5); return 1e6 - e.hp; }, base = vs(null, null); o.vs = [vs('fire', 'wind') / base, vs('ice', 'fire') / base, vs('bolt', 'fire') / base].map(x => x.toFixed(1)).join();
+    // a hero casts them at you: warned first, and you can walk out
+    const foe = (g, move, stag) => { gems([], []); const q = newPlayer('mage'); q.lvl = 12; q.gems = [g]; q.ws = [g]; const [e] = fight(['h_mage'], { builds: [q] }); still(); e.x = 0; e.y = -90; G.p.hp = B.st.maxhp; B.st.regen = 0; e.cst = g; heroCast(e, B.pl); const z = B.hz[0], W = z.w; run(W * .9); const early = B.st.maxhp - G.p.hp; if (stag) e.stagT = 2; if (move) { B.pl.x = 250; B.pl.y = 120; } run(3.5); return [early, Math.round(B.st.maxhp - G.p.hp), +W.toFixed(2), e.bd.spells.join()]; };
+    o.foe = {}; for (const g of FUSED) o.foe[g] = [foe(g), foe(g, 1)[1], foe(g, 0, 1)[1]]; upEnemies = real;
+    // retired heroes use them on each other, and every bout ends
+    const mk = (c, g) => { const q = newPlayer(c); q.lvl = 20; q.gems = [g, 'elemental']; q.ws = [g]; return { n: c, p: q }; }; let w = ''; for (const g of FUSED) for (const c of ['mage', 'warrior']) w += simDuo(mk(c, g), mk('ranger', g)); o.duo = /^[01]{6}$/.test(w); gems(BASEG.slice()); setScene('board');
+    // the forge
+    let said = []; const ans = {}; card = async (t, h, b) => { said.push(t + ' ' + h.replace(/<[^>]+>/g, ' ') + b.map(x => x[0]).join()); for (const k in ans) if (t.startsWith(k)) return ans[k]; return b[0][1]; }; openMenu('hub');
+    const snap = () => [P().gems.length, P().gil, matN(P(), 'core'), P().fused || 0].join(); gems(['elemental', 'fire', 'fire', 'blizzard', 'thunder', 'aero'], ['fire']); delete P().fused; delete P().fusedOf; P().mats = { core: 1 }; P().gil = 2000; const sky0 = skSets(gemEver(P())).join(); o.tile = /Your first fusion is free/.test($('menuIn').innerText);
+    ACT.tab('cforge'); ans.Fuse = 'no'; await ACT.fuse('steam'); const a0 = snap(); delete ans.Fuse; await ACT.fuse('steam'); const a1 = snap(); G.menuTab = 'cforge'; renderMenu(); o.why = [fuseWhy(P(), 'plasma')]; await ACT.fuse('plasma'); const a2 = snap(); P().ws = []; said = []; await ACT.fuse('plasma'); const a3 = snap(); o.warn = /needs a Boss Core too/.test(said[0]) && /1,500 Kb/.test(said[0]); P().gems.push('fire'); o.why.push(fuseWhy(P(), 'wildfire')); P().mats.core = 1; o.why.push(fuseWhy(P(), 'wildfire')); o.sky = sky0 === 'river' && skSets(gemEver(P())).join() === 'river' && gemEver(P()).fire === 3 && !P().gems.includes('thunder'); P().gems = P().gems.filter(g => g !== 'aero'); o.why.push(fuseWhy(P(), 'wildfire')); o.forge = [a0, a1, a2, a3].join(' ');
+    save(); const L = loadAll().slots[loadAll().cur].p; o.saved = L.fused + L.fusedOf.join() + L.gems.includes('steam');
+    // the Prologue
+    o.story = []; for (const f of FUSED) { gems(['elemental', 'fire', 'cure'], ['fire']); delete P().fused; delete P().fusedOf; P().gil = 30; P().mats = {}; said = []; ans.What = f; ans.You = 'no'; await storyFusion(); o.story.push([P().gems.slice().sort().join('+'), P().gil, P().fused, said.length].join(':')); } o.words = said.join(' '); const g0 = G.m; G.m = Object.assign({}, g0, { story: { ch: 3 } }); const after = cfOpen(P()); delete P().fused; o.gate = after && !cfOpen(P()); G.m = g0; o.gate = o.gate && cfOpen(P());
+    return o; });
+  const near = (a, b, t) => Math.abs(a - b) <= b * (t || .03);
+  ok(r.never, 'fused gems never drop and are never sold'); ok(r.pick === 'ice,ice,fire,wind,', `two elements: the weakness first, then whichever isn't resisted (${r.pick})`);
+  ok(r.links === 'fire+ice,fire+bolt', `Elemental with a fused gem carries both (${r.txt})`); ok(r.take === '100,50,50,50,100', `armour halves each of the two and never more than half, and a two-element hit needs both resisted (${r.take})`); ok(r.strike === '150,150,100,100', `strikes find either weakness (${r.strike})`);
+  ok(near(r.steam.d[0], r.steam.want) && !r.steam.d[1] && !r.steam.d[2], `Steam: ${r.steam.d} of ${Math.round(r.steam.want)}, only inside the cloud`); ok(near(r.plasma.d[0], r.plasma.want) && near(r.plasma.d[1], r.plasma.want) && !r.plasma.d[2], `Plasma: ${r.plasma.d}, everything in line`); ok(near(r.wildfire.d[0], r.wildfire.want) && !r.wildfire.d[1] && !r.wildfire.d[2], `Wildfire: ${r.wildfire.d}, close in front only`);
+  ok(['steam', 'plasma', 'wildfire'].every(g => near(r[g].d[0] - r[g + 'd'].d[0], 20, .25)), 'armour counts once a cast, not once a hit');
+  ok(['steam', 'plasma', 'wildfire'].every((g, i) => r[g].mp === Math.round([40, 45, 35][i] * r[g].cst) && r[g].cd === [8, 8, 6][i] && r[g + '+'].mp === Math.round([40, 45, 35][i] * 1.5 * r[g].cst) && !r[g].left), `MP ${[r.steam.mp, r.plasma.mp, r.wildfire.mp]}, with Spread ${[r['steam+'].mp, r['plasma+'].mp, r['wildfire+'].mp]}`); ok(r.edge === '01,01,01', `Spread widens all three (${r.edge})`); ok(r.vs === '1.5,1.5,1.0', `weak to either: +50%; resisting one: full damage (${r.vs})`);
+  for (const g in r.foe) { const [[early, hit, w, sp], gone, st] = r.foe[g]; ok(early === 0 && hit > 0 && gone === 0 && st === 0 && w >= .7 && sp.startsWith(g), `a hero's ${g}: ${w} s of warning, ${hit} damage if you stay, ${gone} if you leave, ${st} if you stagger them (${early}, ${sp})`); } ok(r.duo, 'retired heroes use them on each other');
+  ok(r.forge === '6,2000,1,0 5,2000,1,1 5,2000,1,1 4,500,0,2', `first fusion free, the next costs a core and 1,500 Kb (${r.forge})`); ok(r.why.join('|') === 'Take Fire out of its socket first|You need a Boss Core|You need 1,000 more Kb|You need Aero', r.why.join(' · ')); ok(r.warn, 'warned when it uses the core your signature weapon needs'); ok(r.sky, 'the sky keeps every star that was fused'); ok(r.saved === '2fire,blizzard,fire,thundertrue', 'saved with the hero');
+  ok(r.story.join('|') === 'cure+elemental+fire+steam:30:1:3|cure+elemental+fire+plasma:30:1:3|cure+elemental+fire+wildfire:30:1:3', `the Prologue gives the pair you pick and leaves your own gems alone (${r.story[0]})`); ok(r.gate && !/Voss|Tyrant|\bhe's\b|\bshe\b/i.test(r.words), 'the Celestial Forge waits for the lesson in a Prologue chapter; nothing given away');
+  await p0.context().close();
+
+  await Promise.all(Object.entries(SIZES).map(async ([n, dev]) => {
+    const p = await open(dev), shot = async x => { await p.waitForTimeout(450); if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `fusion-${n}-${x}.png`) }); };
+    const fit = () => p.evaluate(() => { const c = $('card').classList.contains('hidden') ? $('menuIn') : $('cardIn'); const W = c.getBoundingClientRect(); return [...c.querySelectorAll('b,span,small,button,p')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.left < W.left - 1 || q.right > W.right + 1 || e.scrollWidth > e.clientWidth + 2 && e.clientWidth && !e.matches('.sk') && getComputedStyle(e).display !== 'inline'); }).map(e => e.outerHTML.slice(0, 90)).join(' ; '); });
+    const a = []; await p.evaluate(() => { G.p.gems = ['elemental', 'fire', 'fire', 'blizzard', 'thunder', 'cure']; G.p.ws = ['elemental', 'fire']; openMenu('hub'); }); await shot('menu'); a.push(await fit()); await p.evaluate(() => ACT.tab('cforge')); await shot('forge'); a.push(await fit());
+    await p.evaluate(() => { G.p.gems = BASEG.concat(BASEG, FUSED, ['plasma']); G.p.ws = ['elemental', 'plasma']; G.p.skyBorn = Object.fromEntries(Object.keys(GEMS).map(g => [g, 1])); delete G.p.gemSeen; ACT.tab('gems'); }); await shot('sky'); a.push(await fit());
+    const hit = await p.evaluate(() => { const q = [...document.querySelectorAll('#skyO .st')].map(e => [e.dataset.g, e.querySelector('.sv').getBoundingClientRect()]); let n = 0; q.forEach(([, a], i) => q.slice(i + 1).forEach(([, b]) => { if (Math.hypot(a.x - b.x, a.y - b.y) < 34) n++; })); return n + '/' + q.length; });
+    await p.evaluate(() => { closeMenu(); delete G.p.fused; storyFusion(); }); await shot('scene1'); a.push(await fit()); await p.evaluate(() => ACT.card('plasma')); await shot('scene2'); a.push(await fit()); await p.evaluate(() => ACT.card('ok')); await p.waitForTimeout(1800); await shot('scene3'); a.push(await fit());
+    await p.evaluate(() => { ACT.card('no'); G.p.ws = ['steam', 'plasma']; G.p.as = ['wildfire']; upEnemies = () => {}; battle({ n: 'Fire spirits', comp: ['brute', 'cinder', 'cinder'], off: 0 }, G.board.tiles[1], {}); B.en.forEach((e, i) => { e.hp = e.maxhp = 1e5; e.x = [0, -70, 75][i]; e.y = [-20, 40, -60][i]; }); });
+    await p.waitForTimeout(600); for (const [i, w] of [[0, 700], [1, 60], [2, 350]]) { await p.evaluate(i => { G.p.mp = 500; B.hz = []; B.pl.gcd = 0; cast(i); }, i); await p.waitForTimeout(w); if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `fusion-${n}-spell${i}.png`) }); }
+    ok(a.every(x => !x), `${n}: menu, forge, sky and scene fit ${a.filter(Boolean)}`); ok(hit.startsWith('0/'), `${n}: no two stars sit on each other (${hit})`); await p.context().close();
+  }));
+
+  ok(!errs.length, `no errors on the page ${errs.slice(0, 3)}`);
+  await browser.close(); srv.close(); console.log(`\n${good} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
+})();
