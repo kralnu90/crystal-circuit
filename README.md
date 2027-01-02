@@ -27,6 +27,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.36.0 · 2 January 2027
+- **Fused passives.** Deadeye (Fury + Focus), Berserk (Fury + Vigor) and Serenity (Focus + Vigor): each does the work of both gems from one socket, for 2 Boss Cores and 2,500 Kb.
+- **Void,** a black fireball that homes in on the nearest foe and has no element, so nothing is weak to it and nothing resists it. It is made by giving up ten gems of any kind, and the sky loses the light they gave it.
+
 ### 1.35.0 · 2 January 2027
 - **Three more fused spells**, so every pair of elements makes one: Tempest (Blizzard + Thunder, a spinning storm that chases foes), Hailstorm (Blizzard + Aero, eight shards of ice across a wide circle, in a different pattern each time) and Storm (Thunder + Aero, lightning in eight directions at once). They link like the first three, and each adds its own feature to the Enhance sky.
 

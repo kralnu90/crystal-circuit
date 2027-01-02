@@ -366,6 +366,14 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 2 Jan 2027 · 1.36.0 · Deadeye, Berserk, Serenity, Void (Luminosity Update, ticket 6 of 8; brief by Kris, via Muse)
+Released together with 1.35.0. Tests: `tests/fusion.cjs`.
+- **Fused passives** have `fus` but no `els`. `pasN` counts them as one copy of each gem they hold, so Berserk + Vigor is two Vigors (1.5x), not a separate bonus. Cost: `FUSEP` = 2 Boss Cores + 2,500 Kb. The free first fusion can be one of these.
+- **Void:** 50 MP, 8 s, power 4.5, one target, 330 px a second and homing. Its element is `void`, a hidden entry in `EL`: outside the wheel, so never weak or resisted, and not steel either, so foes that shrug off steel (`phys`) take it in full. Elemental does nothing with it; Spread splits it into three like Fire.
+- **Sacrifice:** ten spare gems of any kind except Void, fused ones too, chosen one by one (`CFP`, `voidPickHTML`). Gems in sockets are never offered. They don't go into `p.fusedOf`, so the sky really loses them. It doesn't use up the free first fusion. `p.sacd` stops `migrate` from handing back a sacrificed Elemental.
+- **A hero's Void:** gathers over their head for 1 s while a red ring marks the target (`orb` in `B.hz`), then hunts them at 240 px a second for 3 s, turning slowly. Dodge through it, guard it or reflect it. Staggering the hero while it gathers stops it.
+- **Sky:** `scope`, `claws`, `ripple`, `hole`. Fused gems you don't have no longer take up room for stars.
+
 ## 2 Jan 2027 · 1.35.0 · Tempest, Hailstorm, Storm (Luminosity Update, ticket 5 of 8; brief by Kris, via Muse)
 Kris merges every second ticket, so this goes live together with ticket 6. Tests: `tests/fusion.cjs`.
 - **Numbers:** Tempest 45 MP, 9 s, power 3.0 over 8 hits; Hailstorm 45, 9 s, 8 shards of 0.6; Storm 40, 8 s, 2.4 in one hit. Forged like the others: 1 Boss Core + 1,500 Kb.

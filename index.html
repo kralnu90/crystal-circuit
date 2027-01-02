@@ -855,7 +855,11 @@ html:not(.wide) #title[data-v=craft] .sgf{flex:1 0 auto;display:flex;flex-direct
 .cfx{position:relative;height:132px;margin:0 0 6px;border-radius:13px;overflow:hidden;background:radial-gradient(1.2px 1.2px at 12% 24%,#fff,transparent),radial-gradient(1px 1px at 84% 18%,#cfe0ff,transparent),radial-gradient(1.3px 1.3px at 72% 78%,#fff,transparent),radial-gradient(1px 1px at 26% 82%,#ffe6c4,transparent),radial-gradient(60% 90% at 50% 50%,color-mix(in srgb,var(--c) 30%,transparent),transparent),linear-gradient(#0c0d3c,#05061f)}.cfx i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px}.cfx svg{width:100%;height:100%;filter:drop-shadow(0 0 9px #fff8)}.cfx .z{width:92px;height:92px;margin:-46px;animation:cfz 1.9s both}.cfx .a{opacity:0;animation:cfo 1.2s ease-in both}.cfx .b{opacity:0;animation:cfp 1.2s ease-in both }.cfx .w{border-radius:50%;box-shadow:0 0 0 3px var(--c),0 0 24px var(--c);opacity:0;animation:cfw 1.9s both}
 @keyframes cfo{0%{opacity:0;transform:rotate(0) translateX(-120px) rotate(0)}15%{opacity:1}100%{opacity:1;transform:rotate(540deg) translateX(0) rotate(-540deg)}}@keyframes cfp{0%{opacity:0;transform:rotate(0) translateX(120px) rotate(0)}15%{opacity:1}100%{opacity:1;transform:rotate(540deg) translateX(0) rotate(-540deg)}}@keyframes cfz{0%,58%{opacity:0;transform:scale(.2) rotate(-60deg)}74%{opacity:1;transform:scale(1.25) rotate(8deg)}100%{opacity:1;transform:none}}@keyframes cfw{0%,58%{opacity:0;transform:scale(.3)}64%{opacity:1}100%{opacity:0;transform:scale(4.2)}}
 .cfx .a,.cfx .b{animation-fill-mode:backwards}
-@media (prefers-reduced-motion:reduce){.cfx .a,.cfx .b,.cfx .w{display:none}.cfx .z{animation:none}}
+.cfr.void .cfl{grid-template-columns:1fr}.cfr.void .cfl::before{display:none}.cfr .warn{font-size:13.5px}
+.vps{display:grid;gap:7px;margin:12px 0}.vp{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:#12144a;box-shadow:inset 0 0 0 1px #ffffff1f}.vp.on{box-shadow:inset 0 0 0 1.5px var(--c)}.vp>svg{width:32px;height:32px;flex:none}.vp>span{flex:1;min-width:0;display:flex;flex-direction:column}.vp b{color:var(--c);font-size:16px}.vp small{font-size:13px;color:#cfd6f5}.vp small.w{color:#FF9AA0}.vp em{font:700 18px/1 var(--ui);font-style:normal;min-width:20px;text-align:center}#menuIn .vp button{width:44px;height:44px;min-height:0;padding:0;margin:0;font-size:22px;flex:none}
+.vpf{position:sticky;bottom:-26px;margin:0 -6px -26px;padding:16px 6px 26px;background:linear-gradient(transparent,#0b0d3a 14px)}.vpd{display:flex;justify-content:center;gap:7px;margin:4px 0 10px}.vpd i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #a77bff99}.vpd i.on{background:#a77bff;box-shadow:0 0 9px #a77bff}.vpf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#menuIn .vpf .two button{margin:0;width:100%}
+.cfx.vd .v{width:34px;height:34px;margin:-17px;animation:cfv 1.15s ease-in var(--dl) both}@keyframes cfv{from{transform:rotate(var(--a)) translate(118px) scale(1);opacity:0}25%{opacity:1}to{transform:rotate(calc(var(--a) + 200deg)) translate(0) scale(.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cfx .a,.cfx .b,.cfx .w,.cfx .v{display:none}.cfx .z{animation:none}}
 html.wide #menuIn[data-t=gems] .mbody{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr)}html.wide #menuIn[data-t=gems] .enT{grid-column:1/3}html.wide #enB{min-height:0;box-shadow:inset 1.5px 0 0 #ffffff2e;padding-top:6px}html.wide #enR{flex:1;min-height:0;overflow-y:auto}html.wide #enR.cols>div,html.wide #enR>div{grid-template-columns:1fr}html.wide #enR em,html.wide #enR.cols em{display:block}html.wide #enR .pr0::after,html.wide #enR.cols .pr0::after{display:none}html.wide #enR .pr0 i::after,html.wide #enR.cols .pr0 i::after{display:block;left:50%;right:auto;top:100%;width:4px;height:36px;margin-left:-2px}
 .gain small{letter-spacing:.02em;white-space:nowrap}.rvs{display:grid!important;grid-template-columns:auto auto;justify-content:start;gap:2px 18px}#tbox .crng{display:table;margin:6px auto 0}.pick6 button{letter-spacing:-.25px;padding-left:0;padding-right:0}
 /* the smallest labels, a step up */
@@ -1003,7 +1007,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.35.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.36.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -1147,7 +1151,7 @@ const fmt=n=>n>=10000?(n/1000).toFixed(0)+'k':n>=1000?(n/1000).toFixed(1)+'k':''
 const ROUNDS=30;
 const LVMAX=30; // level cap: one level per round of the circuit
 const RND=m=>(m&&m.rounds)||ROUNDS; // story chapters are shorter
-const EL={fire:{n:'Fire',c:'#ff7b3a'},ice:{n:'Ice',c:'#7fd8ff'},bolt:{n:'Bolt',c:'#ffe45c'},wind:{n:'Wind',c:'#8dffb0'}};
+const EL={fire:{n:'Fire',c:'#ff7b3a'},ice:{n:'Ice',c:'#7fd8ff'},bolt:{n:'Bolt',c:'#ffe45c'},wind:{n:'Wind',c:'#8dffb0'}};Object.defineProperty(EL,'void',{value:{n:'Void',c:'#a77bff'}}); // hidden from lists of elements: outside the wheel, but not steel either, so foes that shrug off steel still feel it
 // The wheel (1.31.0, Kris 1 Jan 2027): Fire beats Wind, Wind beats Bolt, Bolt beats Ice, Ice beats Fire.
 // A foe is weak to whatever beats its element, and resists the element it beats. Same element, or the opposite one: normal damage.
 const BEATS={fire:'wind',wind:'bolt',bolt:'ice',ice:'fire'},BEATENBY=Object.fromEntries(Object.entries(BEATS).map(([a,b])=>[b,a]));
@@ -1239,7 +1243,12 @@ const GEMS={
  wildfire:{n:'Wildfire',kind:'spell',el:'fire',els:['fire','wind'],fus:['fire','aero'],    shape:'cone', c:'#ff6058',mp:35,pow:2.6,cd:6,d:'A roaring cone of flame, close in front of you.'},
  tempest: {n:'Tempest', kind:'spell',el:'ice', els:['ice','bolt'], fus:['blizzard','thunder'],shape:'disc',c:'#6da4ff',mp:45,pow:3.0,cd:9,d:'A spinning storm that leaves you and chases foes for 3 seconds, hitting all it touches.'},
  hailstorm:{n:'Hailstorm',kind:'spell',el:'ice',els:['ice','wind'],fus:['blizzard','aero'],shape:'hail',c:'#a4f4ec',mp:45,pow:4.8,cd:9,d:'Eight great shards of ice fall across a wide circle, in a different pattern each time.'},
- storm:   {n:'Storm',   kind:'spell',el:'bolt',els:['bolt','wind'],fus:['thunder','aero'],shape:'rays',c:'#dcf06a',mp:40,pow:2.4,cd:8,d:'Lightning bursts out of you in eight directions at once.'}};
+ storm:   {n:'Storm',   kind:'spell',el:'bolt',els:['bolt','wind'],fus:['thunder','aero'],shape:'rays',c:'#dcf06a',mp:40,pow:2.4,cd:8,d:'Lightning bursts out of you in eight directions at once.'},
+ // 1.36.0: fused passives count as one of each of their gems. Void has no element and isn't fused from a pair: ten gems of any kind are given up for it.
+ deadeye: {n:'Deadeye', kind:'passive',fus:['fury','focus'], c:'#ffab4a',d:'Fury and Focus in one socket: Limit gauge fills 50% faster, and +20% Magic.'},
+ berserk: {n:'Berserk', kind:'passive',fus:['fury','vigor'], c:'#ff5470',d:'Fury and Vigor in one socket: Limit gauge fills 50% faster, and +20% max HP.'},
+ serenity:{n:'Serenity',kind:'passive',fus:['focus','vigor'],c:'#a9c4ff',d:'Focus and Vigor in one socket: +20% Magic, and +20% max HP.'},
+ void:    {n:'Void',    kind:'spell',el:null,fus:[],sac:10,c:'#a77bff',mp:50,pow:4.5,cd:8,d:'A black fireball that hunts the nearest foe. It has no element, so nothing is weak to it and nothing resists it.'}};
 const BASEG=Object.keys(GEMS).filter(g=>!GEMS[g].fus),FUSED=Object.keys(GEMS).filter(g=>GEMS[g].fus); // the ten gems you can find, and the ones you forge
 const elsOf=g=>GEMS[g].els||(GEMS[g].el?[GEMS[g].el]:[]);
 // An attack with two elements uses the better one: a weakness first, then one that isn't resisted.
@@ -1498,7 +1507,7 @@ function linkFx(where){ // what each linked pair does
     if(sup==='elemental'&&sp.el){if(where==='w'){out.el=sp.el;out.hit=sp.els||sp.el;out.c=gemCol(e[1]);}else out.res.push(...elsOf(e[1]));}
     if(sup==='spread')out.spread.push(e[1]);
   }return out;}
-function migrate(p){if(!p.deck){p.deck=STARTER.slice();p.coll=counts(STARTER);delete p.cards;}if(!p.ws){p.ws=(p.slotted||[]).slice();p.as=[];delete p.slotted;}if(!p.gems.includes('elemental'))p.gems.push('elemental');if(p.sig&&!p.weapons.includes('sig'))p.weapons.push('sig');if(p.cpWon==null&&p.crowns>0&&p.lvl>=LVMAX)p.cpWon=0;return p;}
+function migrate(p){if(!p.deck){p.deck=STARTER.slice();p.coll=counts(STARTER);delete p.cards;}if(!p.ws){p.ws=(p.slotted||[]).slice();p.as=[];delete p.slotted;}if(!p.gems.includes('elemental')&&!p.sacd)p.gems.push('elemental');if(p.sig&&!p.weapons.includes('sig'))p.weapons.push('sig');if(p.cpWon==null&&p.crowns>0&&p.lvl>=LVMAX)p.cpWon=0;return p;}
 // Gear score: extra enemy levels for the kit you carry, so a forged Crystal blade doesn't flatten the same fights as a rusty one.
 // (weapon tier + armour tier) / 3, using their shop levels, + forge levels across both pieces / 4.
 function gearScore(p){const w=WEAPONS[p.weapon],a=ARMOUR[p.armour],wu=p.up[p.weapon]||0,au=p.up[p.armour]||0;return Math.min(GSMAX,Math.floor((w.lvl+a.lvl)/3)+Math.floor((wu+au)/4));}
@@ -1507,11 +1516,11 @@ const GSMAX=10; // gear score cap: past this, better kit is a real edge rather t
 const MPMIN=24; // 1.25.0: every class can afford one Fire (20 MP) from level 1. Only lifts the lowest levels; spell costs are untouched
 function S(){ // derived stats
   const p=G.p,C=CLASSES[p.cls],w=wOf(p.weapon,p.cls),a=ARMOUR[p.armour],c=ACC[p.acc]||{},wu=p.up[p.weapon]||0,au=p.up[p.armour]||0,L=p.lvl-1;
-  const has=g=>p.ws.includes(g)||p.as.includes(g),lw=linkFx('w'),la=linkFx('a');
-  let maxhp=Math.round((100+18*L)*C.hp)+a.hp+au*6; if(has('vigor'))maxhp=Math.round(maxhp*(1+.2*dimin(gemIn(p,'vigor'))));if(c.hpm)maxhp=Math.round(maxhp*(1+c.hpm));
-  let mag=Math.round((8+2*L)*C.mag)+w.mag+wu+(c.mag||0); if(has('focus'))mag=Math.round(mag*(1+.2*dimin(gemIn(p,'focus'))));
+  const has=g=>pasN(p,g)>0,lw=linkFx('w'),la=linkFx('a');
+  let maxhp=Math.round((100+18*L)*C.hp)+a.hp+au*6; if(has('vigor'))maxhp=Math.round(maxhp*(1+.2*dimin(pasN(p,'vigor'))));if(c.hpm)maxhp=Math.round(maxhp*(1+c.hpm));
+  let mag=Math.round((8+2*L)*C.mag)+w.mag+wu+(c.mag||0); if(has('focus'))mag=Math.round(mag*(1+.2*dimin(pasN(p,'focus'))));
   return{cls:C,maxhp,maxmp:Math.max(MPMIN,Math.round((20+4*L)*C.mp))+(c.mp||0)+(a.mp||0),str:Math.round((8+2*L)*C.str)+w.atk+2*wu+(c.str||0),mag,
-    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1+.5*dimin(gemIn(p,'fury')):1)*(w.limit?1.3:1)*(c.limit||1),wEl:lw.el||w.el||null,wHit:lw.hit||w.el||null,wC:lw.c||(w.el?EL[w.el].c:null),res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:Math.min(CRIT.cap,CRIT.base+(w.crit?CRIT.wpn:0)+(c.crit||0)),kb:c.kb||0,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p),soul:p.soul&&CLASSES[p.soul]?p.soul:null};
+    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1+.5*dimin(pasN(p,'fury')):1)*(w.limit?1.3:1)*(c.limit||1),wEl:lw.el||w.el||null,wHit:lw.hit||w.el||null,wC:lw.c||(w.el?EL[w.el].c:null),res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:Math.min(CRIT.cap,CRIT.base+(w.crit?CRIT.wpn:0)+(c.crit||0)),kb:c.kb||0,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p),soul:p.soul&&CLASSES[p.soul]?p.soul:null};
 }
 function fixVitals(){const st=S(),p=G.p;p.hp=clamp(p.hp,0,st.maxhp);p.mp=clamp(p.mp,0,st.maxmp);const fit=(arr,n)=>{arr.length=Math.max(arr.length,0);while(arr.length>n)arr.pop();};fit(p.ws,slotsOf(p.weapon));fit(p.as,aSlotsOf(p.armour));}
 function heal(fh,fm){const st=S(),p=G.p;p.hp=Math.min(st.maxhp,p.hp+Math.round(st.maxhp*fh));p.mp=Math.min(st.maxmp,p.mp+Math.round(st.maxmp*(fm==null?fh:fm)));}
@@ -2204,6 +2213,7 @@ async function fate(tile){
    p.gems is the collection (one entry per copy). Copies in sockets stack with diminishing returns: dimin(n) = 1, 1.5, 1.75, 1.875… of one copy's effect. */
 const gemN=(p,g)=>p.gems.reduce((a,x)=>a+(x===g),0);
 const gemIn=(p,g)=>p.ws.concat(p.as).reduce((a,x)=>a+(x===g),0);
+const pasN=(p,g)=>p.ws.concat(p.as).reduce((a,x)=>a+(x===g||!!x&&GEMS[x].kind==='passive'&&!!GEMS[x].fus&&GEMS[x].fus.includes(g)),0); // copies of a passive in sockets, counting the fused gems that hold it
 const gemEver=p=>{const o={};for(const g of(p.gems||[]).concat(p.fusedOf||[]))if(GEMS[g])o[g]=(o[g]||0)+1;return o;}; // every gem this hero has had, with the ones that went into fusions: the sky never forgets a star
 const gemFree=(p,g)=>Math.max(0,gemN(p,g)-gemIn(p,g));
 const dimin=n=>n<=0?0:2-Math.pow(.5,n-1);
@@ -2543,8 +2553,8 @@ function cast(i){
   else if(id==='thunder'){if(!e){B.rsrc=null;return;}B.fx.push({k:'bolt',x:e.x,y:e.y,t:.25,T:.25});B.shake=4;aoe(e.x,e.y,spr?150:70,st.mag*pw,'bolt',12,0);}
   else{let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
     const a0=Math.atan2(dy,dx),used=new Set([e]);for(const o of spr?[-.35,0,.35]:[0]){let tgt=e;if(spr&&o){tgt=B.en.filter(q=>q.hp>0&&!used.has(q)).sort((a,b)=>Math.abs(Math.atan2(a.y-p.y,a.x-p.x)-a0-o)-Math.abs(Math.atan2(b.y-p.y,b.x-p.x)-a0-o))[0]||e;used.add(tgt);}
-      B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard',rs:id});}}
-  if(g.shape)fuseSnd(g.shape);else SND(id==='cure'?'heal_spell':g.el==='fire'?'fire_spell':g.el==='ice'?'ice_beam':g.el==='bolt'?'lightning_spell':g.el==='wind'?'whoosh':'spell_cast',{v:.85});B.rsrc=null;B.rep.mpUse+=mp;repAdd(B.rep.casts,id,1);P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
+      B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard',rs:id,...(id==='void'?{r:15,el:'void',vd:1,sp:330,life:3}:{})});}}
+  if(g.shape)fuseSnd(g.shape);else SND(id==='void'?'charged_special':id==='cure'?'heal_spell':g.el==='fire'?'fire_spell':g.el==='ice'?'ice_beam':g.el==='bolt'?'lightning_spell':g.el==='wind'?'whoosh':'spell_cast',{v:.85});B.rsrc=null;B.rep.mpUse+=mp;repAdd(B.rep.casts,id,1);P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
 }
 /* ---- the fused spells (1.34.0, 1.35.0): B.hz holds what they leave in the arena ----
    cloud: stays put · beam: one flash through a line · cone: flames that follow whoever breathes them.
@@ -2556,7 +2566,7 @@ const HAZOWN={beam:1,cone:1,rays:1}; // these come out of the caster, who stands
 const fuseSnd=(k,v)=>{v=v||.85;if(k==='cloud'){SND('ice_beam',{v:v*.6,r:.7});SND('fire_spell',{v:v*.7,r:.75});}else if(k==='beam'){SND('charged_special',{v:v*.8,r:1.25});SND('lightning_spell',{v:v,r:.8});}else if(k==='disc'){SND('whoosh',{v,r:.6});SND('lightning_spell',{v:v*.5,r:1.3,d:.15});}else if(k==='hail'){SND('ice_beam',{v,r:.8});SND('whoosh',{v:v*.6,r:.6});}else if(k==='rays'){SND('lightning_spell',{v,r:1.1});SND('charged_special',{v:v*.6,r:1.5});}else{SND('fire_spell',{v,r:.85});SND('whoosh',{v:v*.7,r:.7,d:.12});}};
 function haz(id,at,a,dmg,spr,o){const g=GEMS[id],H=HAZ[g.shape];B.hz.push(Object.assign({k:g.shape,x:at.x,y:at.y,a,dmg,n:H.n,i:0,nx:0,gap:H.gap,t:H.T,T:H.T,w:0,r:spr?H.sr:H.r,hw:spr?H.shw:H.hw,L:spr&&H.sL||H.L,cos:spr?H.scos:H.cos,els:g.els,c:g.c,rs:id,sz:spr?H.ss:H.s,sh:[],pt:Math.random()*4|0},o));}
 const RAYS=[0,1,2,3,4,5,6,7].map(i=>i*Math.PI/4);
-function hazIn0(z,x,y,r){const dx=x-z.x,dy=y-z.y,d=Math.hypot(dx,dy);if(z.k==='cloud'||z.k==='disc'||z.k==='hail')return d<z.r+r;if(z.k==='rays')return d<z.r+r||RAYS.some(b=>{const u=dx*Math.cos(z.a+b)+dy*Math.sin(z.a+b);return u>0&&u<z.L+r&&Math.abs(dy*Math.cos(z.a+b)-dx*Math.sin(z.a+b))<z.hw+r;});const u=dx*Math.cos(z.a)+dy*Math.sin(z.a);
+function hazIn0(z,x,y,r){if(z.k==='orb')return false;const dx=x-z.x,dy=y-z.y,d=Math.hypot(dx,dy);if(z.k==='cloud'||z.k==='disc'||z.k==='hail')return d<z.r+r;if(z.k==='rays')return d<z.r+r||RAYS.some(b=>{const u=dx*Math.cos(z.a+b)+dy*Math.sin(z.a+b);return u>0&&u<z.L+r&&Math.abs(dy*Math.cos(z.a+b)-dx*Math.sin(z.a+b))<z.hw+r;});const u=dx*Math.cos(z.a)+dy*Math.sin(z.a);
   if(z.k==='beam')return u>-r&&u<z.L+r&&Math.abs(dy*Math.cos(z.a)-dx*Math.sin(z.a))<z.hw+r;return d<z.L+r&&(d<r+16||u/d>z.cos||Math.acos(clamp(u/d,-1,1))-Math.acos(z.cos)<Math.asin(clamp(r/d,0,1)));}
 const hazIn=hazIn0,HAZKB={cloud:0,beam:260,cone:90,disc:0,hail:0,rays:420}; // how hard each pushes
 // Hail picks one of four patterns (ring, spiral, sweep, scatter). Every other shard falls by a foe inside the circle, so it's never wasted.
@@ -2567,6 +2577,7 @@ function hazHit(z,sh){const part=z.dmg/z.n,k=.5*(1-1/z.n),s=z.src,hazIn=(z,x,y,r
   else if(s.foe){const f=s.foe;if(f.hp>0&&hazIn(z,f.x,f.y,8))foeHit(s,part+f.def*k/(HALL.foeMul*HALL.even[s.b.hero]*s.form),z.els,true);}
   else if(hazIn(z,B.pl.x,B.pl.y,8))hurtPlayer(part+B.st.def*k,null,z.els);}
 function upHaz(dt){for(const z of B.hz){const s=z.src;if(s&&(s.hp<=0||(z.w>0&&s.stagT>0))){z.t=0;continue;} // a staggered caster loses the spell, and it all ends with them
+    if(z.k==='orb'){const o=s.foe||B.pl;z.x=o.x;z.y=o.y;z.w-=dt;if(z.w>0)continue;z.t=0;SND('charged_special',{v:.7,r:.6});const a=Math.atan2(o.y-s.y,o.x-s.x);for(const f of z.spr?[-.6,0,.6]:[0])B.pr.push({x:s.x,y:s.y-26,vx:Math.cos(a+f)*240,vy:Math.sin(a+f)*240,r:13,from:'e',el:'void',c:z.c,vd:1,sp:240,tn:2.4,home:o,life:3,dmg:z.dmg*(z.spr?.45:1),src:s});continue;}
     if(HAZOWN[z.k]||(z.k==='disc'&&z.w>0)){const o=s||B.pl;z.x=o.x;z.y=o.y;}
     if(z.w>0){z.w-=dt;if(z.w>0)continue;z.w=0;fuseSnd(z.k,.7);if(z.k==='beam'||z.k==='rays')B.shake=6;}
     if(z.k==='disc'){const e=s?s.foe||B.pl:nearest();if(e){const dx=e.x-z.x,dy=e.y-z.y,d=Math.hypot(dx,dy);if(d>6){const v=Math.min(d,HAZ.disc.sp*(s?.85:1)*dt);z.x+=dx/d*v;z.y+=dy/d*v;}}}
@@ -2577,13 +2588,17 @@ function upHaz(dt){for(const z of B.hz){const s=z.src;if(s&&(s.hp<=0||(z.w>0&&s.
 // soft round light, one small picture per colour
 const PUFF={},puff=c=>PUFF[c]||(PUFF[c]=(()=>{const k=mkC(64),y=k.getContext('2d'),g=y.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,c+'ff');g.addColorStop(.45,c+'88');g.addColorStop(1,c+'00');y.fillStyle=g;y.fillRect(0,0,64,64);return k;})());
 function hazPath(z){ctx.beginPath();if(z.k==='rays'){for(const b of RAYS){const c=Math.cos(z.a+b),n=Math.sin(z.a+b),h=z.hw;ctx.moveTo(z.x-n*h,z.y+c*h);ctx.lineTo(z.x+c*z.L-n*h,z.y+n*z.L+c*h);ctx.lineTo(z.x+c*z.L+n*h,z.y+n*z.L-c*h);ctx.lineTo(z.x+n*h,z.y-c*h);ctx.closePath();}ctx.moveTo(z.x+z.r,z.y);ctx.arc(z.x,z.y,z.r,0,6.3);}
-  else if(z.k==='cloud'||z.k==='disc'||z.k==='hail')ctx.arc(z.x,z.y,z.r,0,6.3);else if(z.k==='cone'){const h=Math.acos(z.cos);ctx.moveTo(z.x,z.y);ctx.arc(z.x,z.y,z.L,z.a-h,z.a+h);ctx.closePath();}
+  else if(z.k==='cloud'||z.k==='disc'||z.k==='hail'||z.k==='orb')ctx.arc(z.x,z.y,z.r,0,6.3);else if(z.k==='cone'){const h=Math.acos(z.cos);ctx.moveTo(z.x,z.y);ctx.arc(z.x,z.y,z.L,z.a-h,z.a+h);ctx.closePath();}
   else{const c=Math.cos(z.a),n=Math.sin(z.a),h=z.hw;ctx.moveTo(z.x-n*h,z.y+c*h);ctx.lineTo(z.x+c*z.L-n*h,z.y+n*z.L+c*h);ctx.lineTo(z.x+c*z.L+n*h,z.y+n*z.L-c*h);ctx.lineTo(z.x+n*h,z.y-c*h);ctx.closePath();}}
 function drawHazLow(){for(const z of B.hz){const foe=z.from!=='p';if(z.w>0){const k=clamp(1-z.w/z.W,0,1);hazPath(z);ctx.fillStyle='#ff3b3b26';ctx.fill();ctx.strokeStyle='#ff4a4a';ctx.lineWidth=2.5;ctx.setLineDash([9,6]);ctx.stroke();ctx.setLineDash([]); // the same red every other warning uses, filling up as it gets close
       hazPath(Object.assign({},z,{r:z.r*k,hw:z.hw*k,L:z.k==='cone'?z.L*k:z.L}));ctx.fillStyle='#ff3b3b4a';ctx.fill();}
     else if(z.k!=='beam'&&z.k!=='rays'){hazPath(z);ctx.globalAlpha=Math.min(1,z.t*3);ctx.fillStyle=foe?'#ff3b3b24':z.c+'1c';ctx.fill();ctx.strokeStyle=foe?'#ff5a5a':z.c+'99';ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
       for(const h of z.sh)if(h.t>0){const q=1-h.t/h.T;ctx.beginPath();ctx.arc(h.x,h.y,z.sz,0,6.3);ctx.strokeStyle=foe?'#ff4a4a':z.c;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(h.x,h.y,z.sz*q,0,6.3);ctx.fillStyle=foe?'#ff3b3b55':z.c+'40';ctx.fill();}}}}
-function drawHazTop(){for(const z of B.hz){if(z.w>0)continue;const A=clamp(z.t*3,0,1)*clamp((z.T-z.t)*6+.25,0,1);ctx.save();
+// Void: a hole in the light, with what it has swallowed still going round it
+function drawVoid(x,y,r,a){ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.75*a;ctx.drawImage(puff('#7a3cff'),-r*2.7,-r*2.7,r*5.4,r*5.4);ctx.lineCap='round';
+  for(let i=0;i<5;i++){const t=B.t*(4+i*.5)+i*1.257;ctx.globalAlpha=a*.8;ctx.strokeStyle=i%2?'#d9c2ff':'#8f5bff';ctx.lineWidth=r*.16;ctx.beginPath();ctx.arc(0,0,r*(1.2+.13*i),t,t+1.5);ctx.stroke();}
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=a;ctx.fillStyle='#05010d';ctx.beginPath();ctx.arc(0,0,r,0,6.3);ctx.fill();ctx.strokeStyle='#e6d6ff';ctx.lineWidth=Math.max(1.2,r*.12);ctx.stroke();ctx.restore();}
+function drawHazTop(){for(const z of B.hz){if(z.k==='orb'){if(z.src)drawVoid(z.src.x,z.src.y-26,16*(1-z.w/z.W)+2,1);continue;}if(z.w>0)continue;const A=clamp(z.t*3,0,1)*clamp((z.T-z.t)*6+.25,0,1);ctx.save();
     if(z.k==='cloud'){const P=puff('#eaf3ff'),Q=puff('#ffb48a');for(let i=0;i<20;i++){const u=(i*.618+B.t*(.22+i%3*.05))%1,a=i*2.4+Math.sin(B.t*.7+i)*.25,d=Math.sqrt((i+.5)/20)*z.r*.86,s=z.r*(.36+.3*u),f=Math.sin(u*Math.PI);ctx.globalAlpha=A*f*.5;ctx.drawImage(i%5===4?Q:P,z.x+Math.cos(a)*d-s,z.y+Math.sin(a)*d*.9-u*34-s,s*2,s*2);}}
     else if(z.k==='beam'){const c=Math.cos(z.a),n=Math.sin(z.a),k=clamp(z.t/z.T,0,1);ctx.globalCompositeOperation='lighter';ctx.lineCap='round';const x0=z.x+c*20,y0=z.y+n*20,x1=z.x+c*z.L,y1=z.y+n*z.L;
       for(const[w,q,a]of[[2.3,'#7a2cff',.28],[1.6,z.c,.5],[.9,'#ff9a5a',.5],[.5,'#fff',1]]){ctx.globalAlpha=a*Math.min(1,k*1.6);ctx.strokeStyle=q;ctx.lineWidth=z.hw*w*(.35+.65*k);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();}
@@ -2717,7 +2732,8 @@ function heroAI(e,dt,d,ux,uy,sp){const k=e.b.hero,p=e.foe||B.pl,ranged=!HREACH[k
     else if(k==='monk'){windup(e,'flurry',.34,62,.42,.9);e.fq=5;}
     else if(k==='lancer'){windup(e,'charge',.5,0,1.3,.9);e.cx=ux;e.cy=uy;e.dsp=560;e.dur=.3;}
     else windup(e,'slam',.7,84,1.35,1.1);}}
-function heroCast(e,p){const g=e.cst,G1=GEMS[g],pw=e.atk*G1.pow*.75,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,sp=e.bd.st.spread.includes(g);floater(e.x,e.y-e.r-22,G1.n,G1.el?EL[G1.el].c:'#8dffb0');
+function heroCast(e,p){const g=e.cst,G1=GEMS[g],pw=e.atk*G1.pow*.75,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,sp=e.bd.st.spread.includes(g);floater(e.x,e.y-e.r-22,G1.n,G1.el?EL[G1.el].c:g==='void'?G1.c:'#8dffb0');
+  if(g==='void'){B.hz.push({k:'orb',x:p.x,y:p.y,r:34,w:1,W:1,t:1,T:1,n:0,i:0,a:0,sh:[],from:'e',src:e,dmg:pw,spr:sp,c:G1.c});SND('gem_fill_up',{v:.6,r:.7});e.st='rec';e.t=1.2;return;} // it gathers over their head for a second, and a red ring marks who it's for
   if(g==='cure'){const h=Math.round(e.maxhp*(sp?.2:.13));e.hp=Math.min(e.maxhp,e.hp+h);floater(e.x,e.y-e.r-6,'+'+h,'#8dffb0',true);spark(e.x,e.y,'#8dffb0',14,140);SND('heal_spell',{v:.7});return;}
   if(G1.shape){const k=G1.shape,w=HAZ[k].w;haz(g,k==='cloud'||k==='hail'?p:e,Math.atan2(dy,dx),pw,sp,{from:'e',src:e,w,W:w});SND('gem_fill_up',{v:.5});if(HAZOWN[k]){e.st='rec';e.t=w+HAZ[k].T+.15;}return;} // always warned first: a red shape on the ground, then the spell
   if(g==='thunder')B.zn.push({x:p.x,y:p.y,r:sp?110:66,t:.6,T:.6,dmg:pw,from:'e',el:'bolt',src:e});
@@ -2866,7 +2882,7 @@ function upProjectiles(dt){
   const p=B.pl;
   for(const q of B.pr){
     q.life-=dt;
-    if(q.home&&q.home.hp>0){const dx=q.home.x-q.x,dy=q.home.y-q.y,d=Math.hypot(dx,dy)||1;q.vx+=(dx/d*440-q.vx)*Math.min(1,dt*7);q.vy+=(dy/d*440-q.vy)*Math.min(1,dt*7);}
+    if(q.home&&(q.home===p?G.p:q.home).hp>0){const dx=q.home.x-q.x,dy=q.home.y-q.y,d=Math.hypot(dx,dy)||1;const v=q.sp||440,t=Math.min(1,dt*(q.tn||7));q.vx+=(dx/d*v-q.vx)*t;q.vy+=(dy/d*v-q.vy)*t;}
     q.x+=q.vx*dt;q.y+=q.vy*dt;
     if(Math.hypot(q.x,q.y)>B.R+30)q.life=0;
     if(q.from==='p'){B.rsrc=q.rs||null;for(const e of B.en){if(e.hp>0&&Math.hypot(e.x-q.x,e.y-q.y)<e.r+q.r){if(q.pierce){const hs=q.hs||(q.hs=new Set());if(!hs.has(e)){hs.add(e);const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,7,120,q.vx/s,q.vy/s);}continue;}const s=Math.hypot(q.vx,q.vy)||1;hitEnemy(e,q.dmg,q.el,q.basic?7:12,q.basic?120:200,q.vx/s,q.vy/s,q.basic);if(q.slow)e.slow=3;if(q.basic){gainLimit(2);}q.life=0;break;}}B.rsrc=null;}
@@ -2874,6 +2890,7 @@ function upProjectiles(dt){
     else if(B.reflT>0&&Math.hypot(p.x-q.x,p.y-q.y)<q.r+42){q.vx*=-1.3;q.vy*=-1.3;q.from='p';q.rs='reflect';q.dmg*=1.5;q.home=null;q.c='#ffe9a8';q.life=2;spark(q.x,q.y,'#ffe9a8',6,160);}
     else if(!B.over&&Math.hypot(p.x-q.x,p.y-q.y)<q.r+12){if(p.inv<=0&&p.jumpT<=0){hurtPlayer(q.dmg,q.src,q.el||null,true);q.life=0;}}
   }
+  for(const q of B.pr)if(q.vd&&q.life<=0){B.fx.push({k:'ring',x:q.x,y:q.y,r:70,t:.4,T:.4,c:'#a77bff'});spark(q.x,q.y,'#c9a8ff',16,230);B.shake=Math.max(B.shake||0,5);SND('enemy_die',{v:.5,r:.6,gap:60});}
   B.pr=B.pr.filter(q=>q.life>0);
 }
 
@@ -3136,8 +3153,8 @@ function statusHTML(p,m,st){const C=st.cls,xp=p.lvl>=LVMAX?1:p.exp/need(p.lvl);
 
 /* ---- enhance: gems are stars, pluck them into the sockets ---- */
 const gemCol=g=>{const X=GEMS[g];return X.c?X.c:X.el?EL[X.el].c:X.kind==='passive'?'#ffd66d':X.kind==='support'?'#ff9df0':'#9dffb5';};
-const gemFill=g=>GEMS[g].fus?`url(#fu${g})`:gemCol(g),gemGrad=g=>GEMS[g].fus?`<defs><linearGradient id="fu${g}"><stop offset=".2" stop-color="${EL[GEMS[g].els[0]].c}"/><stop offset=".5" stop-color="${gemCol(g)}"/><stop offset=".8" stop-color="${EL[GEMS[g].els[1]].c}"/></linearGradient></defs>`:''; // a fused gem shows both its elements, one each side
-const starSVG=g=>`<svg class="sv" viewBox="-20 -20 40 40" aria-hidden="true">${gemGrad(g)}<path d="M0-19C1.6-5 5-1.6 19 0 5 1.6 1.6 5 0 19-1.6 5-5 1.6-19 0-5-1.6-1.6-5 0-19Z" fill="${gemFill(g)}"/><path d="M0-11C1-3 3-1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z" fill="#fff" opacity=".9" transform="rotate(45) scale(.75)"/><circle r="3.4" fill="#fff"/></svg>`;
+const gemFill=g=>GEMS[g].fus?`url(#fu${g})`:gemCol(g),gemDuo=g=>{const X=GEMS[g];return X.els?X.els.map(e=>EL[e].c):X.sac?['#d9c2ff','#d9c2ff']:X.fus.map(gemCol);},gemGrad=g=>GEMS[g].fus?`<defs><linearGradient id="fu${g}"><stop offset=".2" stop-color="${gemDuo(g)[0]}"/><stop offset=".5" stop-color="${GEMS[g].sac?'#5a2bc4':gemCol(g)}"/><stop offset=".8" stop-color="${gemDuo(g)[1]}"/></linearGradient></defs>`:''; // a fused gem shows both its elements, one each side
+const starSVG=g=>`<svg class="sv" viewBox="-20 -20 40 40" aria-hidden="true">${gemGrad(g)}<path d="M0-19C1.6-5 5-1.6 19 0 5 1.6 1.6 5 0 19-1.6 5-5 1.6-19 0-5-1.6-1.6-5 0-19Z" fill="${gemFill(g)}"/><path d="M0-11C1-3 3-1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z" fill="#fff" opacity=".9" transform="rotate(45) scale(.75)"/>${GEMS[g].sac?'<circle r="6.2" fill="#07020f" stroke="#e6d6ff" stroke-width="1.3"/>':'<circle r="3.4" fill="#fff"/>'}</svg>`;
 let EN={w:'w',sel:null},SKY=null;
 const enArr=w=>w==='w'?G.p.ws:G.p.as;
 function linkTxt(w){const f=linkFx(w),t=[];if(f.el)t.push(`Strikes deal ${[].concat(f.hit).map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(' or ')} damage${Array.isArray(f.hit)?', whichever is better':''}`);f.res.forEach(r=>t.push(`Halves <b style="color:${EL[r].c}">${EL[r].n}</b> damage taken`));f.spread.forEach(x=>t.push(`${GEMS[x].n} is spread`));return t.join(' · ');}
@@ -3153,10 +3170,11 @@ function skyMount(){const p=G.p,w=EN.w,id=w==='w'?p.weapon:p.armour;
   // each gem has its own place in the sky, above or below the piece
   const ks=BASEG,up=5,yb=cy+R+sz/2+20,bh=Math.max(54,H-yb),home={};ks.forEach((g,j)=>{const U=j<up,m=U?j:j-up,odd=m%2;home[g]=[clamp(W*(m+.5)/5,38,W-38),U?clamp((odd?.72:.32)*top,34,top-8):clamp(yb+(odd?.66:.3)*bh,yb+18,H-34)];});
   // Fused gems have a place too, beside the piece and just over it. SKY.at keeps it for their feature in the sky; the star itself steps aside if this piece has a socket there.
-  const FH={steam:[.1,top+16+.5*R],plasma:[.5,top+6],wildfire:[.9,top+16+.5*R],tempest:[.1,cy+.5*R],hailstorm:[.27,cy-.25*R],storm:[.9,cy+.5*R]},at0={},pc=Math.min(R*1.5,258)*.34;
-  FUSED.forEach(g=>{const x0=clamp(W*FH[g][0],38,W-38),y0=clamp(FH[g][1],home.fire[1]+56,H-40);at0[g]=[x0,y0];let b=1e9;
-    for(let x=34;x<=W-34;x+=8)for(let y=Math.round(top*.3);y<=H-40;y+=8){let c=Math.hypot(x-x0,y-y0);if(c>=b)continue;for(const k in home){const dx=Math.abs(x-home[k][0]),dy=Math.abs(y-home[k][1]);if(dx<66&&dy<46)c+=(66-dx)*(46-dy)*.5;}
-      for(const[a,z]of so){const d=Math.hypot(x-a,y+8-z-6);if(d<sz/2+40)c+=(sz/2+40-d)*14;}if(Math.abs(x-cx)<pc&&Math.abs(y-cy)<pc*1.9)c+=400;if(c<b){b=c;home[g]=[x,y];}}});
+  const FH={steam:[.1,top+16+.5*R],plasma:[.5,top+6],wildfire:[.9,top+16+.5*R],tempest:[.1,cy+.5*R],hailstorm:[.27,cy-.25*R],storm:[.9,cy+.5*R],deadeye:[.27,cy+.27*R],berserk:[.73,cy-.25*R],serenity:[.27,cy+.85*R],void:[.73,cy+.27*R]},at0={},pc=Math.min(R*1.5,258)*.34;
+  FUSED.forEach(g=>{const x0=clamp(W*FH[g][0],38,W-38),y0=clamp(FH[g][1],home.fire[1]+56,H-40);at0[g]=[x0,y0];if(!p.gems.includes(g))return;let b=1e9;
+    const bx=(k,x,y)=>{const n=GEMS[k].n.length*4+2;return[[x-11,y-26,x+11,y+4],[x-n,y+8,x+n,y+(gemN(p,k)>1?32:28)]];},busy=Object.keys(home).flatMap(k=>bx(k,...home[k])).concat(so.map(([a,z])=>[a-sz/2-3,z-sz/2-3,a+sz/2+3,z+sz/2+3]));
+    for(let x=38;x<=W-38;x+=6)for(let y=30;y<=H-34;y+=6){let c=Math.hypot(x-x0,y-y0);if(c>=b)continue;for(const A of bx(g,x,y))for(const Z of busy){const w=Math.min(A[2],Z[2])-Math.max(A[0],Z[0])+4,h=Math.min(A[3],Z[3])-Math.max(A[1],Z[1])+2;if(w>0&&h>0)c+=60+w*h*3;}
+      if(Math.abs(x-cx)<pc&&Math.abs(y-cy)<pc*1.9)c+=250;if(c<b){b=c;home[g]=[x,y];}}});FUSED.forEach(g=>home[g]=home[g]||at0[g]); // one you don't have takes no room
   const it=sky.querySelector('.it'),iw=Math.min(R*1.5,258);it.style.cssText=`left:${cx-iw/2}px;top:${cy-iw/2}px;width:${iw}px;height:${iw}px`;sky.querySelector('.pool').style.cssText=`left:${cx-iw*.55}px;top:${cy+iw*.3}px;width:${iw*1.1}px;height:${iw*.34}px`;
   if(SKY)SKY.dead=true;SKY={W,H,cx,cy,R,sz,so,prs,home,n,parts:[],trail:[],pulse:[],dirty:1,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,FR:clamp(Math.min(W*.2,H*.25),62,170),cv:sky.querySelector('.sl')};
   SKY.at={};Object.keys(home).forEach(g=>{const[a,b]=at0[g]||home[g];SKY.at[g]=[clamp(a,SKY.FR*.8,W-SKY.FR*.8),clamp(b-4,SKY.FR*.72,H-SKY.FR*.72)];});let was=null;
@@ -3189,7 +3207,7 @@ function enRows(){const p=G.p,w=EN.w,arr=enArr(w),L=layoutOf(w,w==='w'?p.weapon:
   $('enR').className=n>2?'cols':'';$('enR').innerHTML=`<h3>${w==='w'?wName(p.weapon):ARMOUR[p.armour].n}<small>${plural(n,'socket')}, ${arr.slice(0,n).filter(Boolean).length} filled</small></h3><div>`+L.map(g=>Array.from({length:g},(_,j)=>{const k=i++,id=arr[k],X=id&&GEMS[id];
     return `<button type="button" data-i="${k}" class="${g===2?'pr'+j:''}${X?'':' emp'}${s&&s.i===k?' sel':''}" style="--c:${X?gemCol(id):'#aab6f5'}"><i>${X?starSVG(id):''}</i><span><b>${X?X.n:'Empty socket'}</b><small>${X?(X.kind==='spell'?X.mp+' MP spell':X.kind==='support'?'Support':'Passive'):g===2?'Linked pair':'Takes any gem'}</small><em>${X?X.d:'Tap here, then tap a star.'}</em></span></button>`;}).join('')).join('')+'</div>';}
 function enInfo(){if($('enR'))enRows();const el=$('enI'),s=EN.sel,arr=enArr(EN.w),g=s&&(s.g||arr[s.i]),oth=EN.w==='w'?'a':'w';
-  if(g){const X=GEMS[g],P=G.p,n=gemN(P,g),u=gemIn(P,g);el.innerHTML=`<div><b style="color:${gemCol(g)}">${X.n}</b> <small>${X.kind==='spell'?X.mp+' MP '+(X.fus?'fused spell':'spell'):X.kind==='support'?'Support, needs a linked pair':'Passive'}${n>1?` · you have ${n}, ${u} in sockets`:''}</small><br>${X.d}${X.fus?' '+fuseEls(g):''}${n>1?`<br><small class="cpy">${X.kind==='passive'?'More copies in sockets add less each time: two give 1.5×, three 1.75×.':X.kind==='spell'?'More copies in sockets make the spell stronger: +25% with two, +37% with three.':'Each copy works in its own linked pair.'}</small>`:''}</div>${s.g?'':'<button class="sm gold" data-act="enOut">Take out</button>'}`;return;}
+  if(g){const X=GEMS[g],P=G.p,n=gemN(P,g),u=gemIn(P,g);el.innerHTML=`<div><b style="color:${gemCol(g)}">${X.n}</b> <small>${X.kind==='spell'?X.mp+' MP '+(X.fus?'fused spell':'spell'):X.kind==='support'?'Support, needs a linked pair':'Passive'}${n>1?` · you have ${n}, ${u} in sockets`:''}</small><br>${X.d}${X.fus?' '+fuseEls(g):''}${X.fus&&X.kind==='passive'?`<br><small class="cpy">Counts as one ${GEMS[X.fus[0]].n} and one ${GEMS[X.fus[1]].n}. More copies of either add less each time.</small>`:n>1?`<br><small class="cpy">${X.kind==='passive'?'More copies in sockets add less each time: two give 1.5×, three 1.75×.':X.kind==='spell'?'More copies in sockets make the spell stronger: +25% with two, +37% with three.':'Each copy works in its own linked pair.'}</small>`:''}</div>${s.g?'':'<button class="sm gold" data-act="enOut">Take out</button>'}`;return;}
   if(s){el.innerHTML=`<div><b>Empty socket</b><br>${G.p.gems.some(x=>gemFree(G.p,x)>0)?'Tap a star to place it here.':'You have no spare gems. Win fights to find more.'}</div>`;return;}
   const o=enArr(oth).filter(Boolean),t=linkTxt(EN.w),free=G.p.gems.length-o.length-arr.filter(Boolean).length;
   el.innerHTML=`<div><b class="tip">${free?'Drag a star into a socket, or tap a star, then a socket.':'Every gem you own is in a socket. Win fights to find more.'}</b>${t?`<br><b style="font-size:12.5px">Linked:</b> ${t}`:'<br><small>It costs nothing, and you can swap gems any time.</small>'}${o.length?`<br><small>On your ${oth==='w'?'weapon':'armour'}: ${o.map(x=>`<span style="color:${gemCol(x)}">${GEMS[x].n}</span>`).join(', ')}</small>`:''}</div>`;}
@@ -3215,9 +3233,9 @@ function skyFlare([x,y],c){if(SKY.calm)return;for(let i=0;i<26;i++){const a=rf(0
    SKM: what completing a set adds. Layers, back to front: .sd (nebulae, still, baked once), .gg (the great galaxy), .sf (stars, baked once), .sl (the only one redrawn).
    In Practice the gems are lent, so the sky behind them is your own hero's. */
 const SKCAP=8,SKDUST=300;
-const SKF={fire:'nebula',blizzard:'cluster',thunder:'bolt',aero:'spiral',cure:'ring',vigor:'globe',focus:'eye',fury:'burst',elemental:'cross',spread:'fan',steam:'mist',plasma:'jet',wildfire:'comet',tempest:'cyclone',hailstorm:'shower',storm:'crown'};
+const SKF={fire:'nebula',blizzard:'cluster',thunder:'bolt',aero:'spiral',cure:'ring',vigor:'globe',focus:'eye',fury:'burst',elemental:'cross',spread:'fan',steam:'mist',plasma:'jet',wildfire:'comet',tempest:'cyclone',hailstorm:'shower',storm:'crown',deadeye:'scope',berserk:'claws',serenity:'ripple',void:'hole'};
 const SKM={river:['fire','blizzard','thunder','aero'],veil:['vigor','focus','fury'],heart:['elemental','spread'],galaxy:BASEG};
-const SKC={fire:['#c01a20','#ff6a1e','#ffd070'],blizzard:['#1f4be0','#4cc0ff','#d8f4ff'],thunder:['#c07800','#ffc81e','#fff08a'],aero:['#00867a','#3dffa0','#d2ffe2'],cure:['#0a8f6e','#4dff9a','#ccffdc'],vigor:['#c8641a','#ffae2e','#ffe9a8'],focus:['#8a3ad0','#ffb43a','#ffe9a8'],fury:['#d0202a','#ff9020','#ffdf90'],elemental:['#6a22e0','#ff6ae8','#ffd2f8'],spread:['#c0148a','#ff62d8','#ffd2f8'],steam:['#5a6fa8','#c2d6f2','#ffe6d4'],plasma:['#5a1ee0','#c070ff','#fff0c8'],wildfire:['#c81434','#ff5a30','#d8ffb0'],tempest:['#1a34c8','#5a9cff','#eaf4ff'],hailstorm:['#0e6a94','#7ff0ea','#ffffff'],storm:['#4a8a10','#d4ee50','#fbffd8']}; // cloud colours: richer than the gem's own, so they stay vivid when thin
+const SKC={fire:['#c01a20','#ff6a1e','#ffd070'],blizzard:['#1f4be0','#4cc0ff','#d8f4ff'],thunder:['#c07800','#ffc81e','#fff08a'],aero:['#00867a','#3dffa0','#d2ffe2'],cure:['#0a8f6e','#4dff9a','#ccffdc'],vigor:['#c8641a','#ffae2e','#ffe9a8'],focus:['#8a3ad0','#ffb43a','#ffe9a8'],fury:['#d0202a','#ff9020','#ffdf90'],elemental:['#6a22e0','#ff6ae8','#ffd2f8'],spread:['#c0148a','#ff62d8','#ffd2f8'],steam:['#5a6fa8','#c2d6f2','#ffe6d4'],plasma:['#5a1ee0','#c070ff','#fff0c8'],wildfire:['#c81434','#ff5a30','#d8ffb0'],tempest:['#1a34c8','#5a9cff','#eaf4ff'],hailstorm:['#0e6a94','#7ff0ea','#ffffff'],storm:['#4a8a10','#d4ee50','#fbffd8'],deadeye:['#a8500a','#ffa63a','#fff0c0'],berserk:['#a00a2c','#ff4a5c','#ffd9a0'],serenity:['#3a56c8','#a4c0ff','#ffffff'],void:['#3a0e8a','#a060ff','#ffe9ff']}; // cloud colours: richer than the gem's own, so they stay vivid when thin
 const skOwn=()=>{const q=G.gs?G.gs.keep:G.p;return q?gemEver(q):{};};
 const skSets=o=>Object.keys(SKM).filter(k=>SKM[k].every(g=>o[g]));
 const skBig=g=>g==='plasma'?1.5:1; // its jets reach out past the piece on both sides
@@ -3256,11 +3274,16 @@ function skCloudOf(g,n){const k=Math.min(n,SKCAP),id=g+k;if(SKI[id])return SKI[i
     cyclone(u,v,r){const s=smoke(u,v,.6),arm=Math.pow(.5+.5*Math.cos(3*(Math.atan2(v,u)-Math.log(r+.06)*1.5)+(s-.5)*2),1.6),f=1-sst(.5,.98,r),eye=sst(.07,.14,r),w=Math.exp(-((r-.2)**2)/.012);return[(f*(arm*(.3+.9*s)*1.2+.12)+w*.55)*eye*pw*.8,.2+.45*arm*s+w*.4];},
     shower(u,v,r){const x=u*.82+v*.57,y=-u*.57+v*.82,s=smoke(x*.35,y*1.3,.9),l=Math.pow(1-Math.abs(2*N(x*.09+o,y*1.15)-1),7),e=1-sst(.5,1,r);return[e*(l*(.55+.8*s)+s*s*.32)*pw*.95,.25+.6*l*e];},
     crown(u,v,r){const t=Math.atan2(v,u)+(smoke(u,v,.8)-.5)*.35,ray=Math.pow(Math.abs(Math.cos(t*4)),14),s=smoke(u,v,.7),f=1-sst(.55,1,r);return[(ray*f*(.35+.7*s)+Math.exp(-r*r*30)*.9+Math.exp(-((r-.62)**2)/.01)*.22*s)*pw*.8,.25+.5*ray*f+Math.exp(-r*r*24)*.7];},
+    scope(u,v,r){const s=smoke(u,v,.7),q=r+(s-.5)*.05,b=Math.exp(-((q-.62)**2)/.0016)+Math.exp(-((q-.3)**2)/.0012)*.6,x=Math.exp(-Math.min(u*u,v*v)*900)*sst(.34,.42,r)*(1-sst(.78,.92,r));return[(b*(.4+.6*s)+x*.55+Math.exp(-r*r*40)*.9+Math.exp(-r*r*4)*.16*s)*pw*.85*(1-sst(.9,1,r)),.3+b*.3+Math.exp(-r*r*26)*.6];},
+    claws(u,v,r){const s=smoke(u,v,.7);let q=0;for(const i of[-1,0,1]){const a=.62,x=u*Math.cos(a)+v*Math.sin(a)-i*.34,y=-u*Math.sin(a)+v*Math.cos(a),L=i?.62:.8,w=.075*Math.max(0,1-(y/L)**2),c=x+.16*y*y;q+=w>0?Math.exp(-((c/(w+.012))**2)):0;}return[(q*(.5+.7*s)+Math.exp(-r*r*5)*.2*s)*pw*.95*(1-sst(.88,1,r)),.2+.6*q*s];},
+    ripple(u,v,r){const y=v*1.7,q=Math.hypot(u,y),s=smoke(u,v,.6),w=Math.pow(.5+.5*Math.cos(q*22),3)*(1-sst(.3,.98,q));return[(w*(.35+.6*s)*.8+Math.exp(-q*q*34)*.95+Math.exp(-q*q*3)*.14)*pw*.85*(1-sst(.9,1,r)),.25+.35*w+Math.exp(-q*q*26)*.7];},
+    hole(u,v,r){const a=-.35,x=u*Math.cos(a)-v*Math.sin(a),y=(u*Math.sin(a)+v*Math.cos(a))*2.6,q=Math.hypot(x,y),s=smoke(q*.6,Math.atan2(y,x)*.25,1.1),disc=sst(.3,.42,q)*(1-sst(.5,.95,q))*(.45+.8*s)*(1+.35*x),ph=Math.exp(-((r-.27)**2)/.0007),hid=r<.25&&y<.12?0:1;return[(disc*hid*.95+ph)*pw*.95*(1-sst(.9,1,r)),.2+.5*disc+ph*.6];},
     fan(u,v,r){const t=Math.atan2(u,-v+.55),R=Math.hypot(u,v-.55),p=Math.pow(Math.abs(Math.cos(t*3)),3)*(Math.abs(t)<1.55?1:0),s=smoke(u,v,.55),e=p*(1-sst(.7,1.45,R))*sst(0,.25,R);return[(e*(.3+.95*s)+Math.exp(-R*R*30)*.9)*pw*(1-sst(.86,1,r)),.2+.45*e*s+Math.exp(-R*R*30)*.7];}
   }[SKF[g]];return SKI[id]=skCloud(100,100,C,F);}
 const SKB=[[-.5,-.78],[.12,-.36],[-.2,-.06],[.34,.24],[.02,.42],[.3,.82]],SKX=[[0,-.74],[.74,0],[0,.74],[-.74,0]]; // the lightning, and the four elements
 // one gem's feature: its cloud, then its own crisp stars and constellation lines. R = half its size.
 function skFeat(x,g,n,cx,cy,R){const k=Math.min(n,SKCAP),d=skDeep(k),c=gemCol(g),r=mulberry(501+Object.keys(SKF).indexOf(g)*97),z=clamp(R/110,.75,1.35),P=(u,v)=>[cx+u*R,cy+v*R];R*=.86+.14*d;
+  if(g==='void'){const q=x.createRadialGradient(cx,cy,R*.1,cx,cy,R);q.addColorStop(0,'rgba(2,1,10,.95)');q.addColorStop(.35,'rgba(2,1,10,.8)');q.addColorStop(1,'rgba(2,1,10,0)');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle=q;x.fillRect(cx-R,cy-R,R*2,R*2);} // the one thing in the sky that takes light away
   x.globalCompositeOperation='screen';x.globalAlpha=1;x.imageSmoothingQuality='high';x.drawImage(skCloudOf(g,n),cx-R,cy-R,R*2,R*2);x.globalCompositeOperation='lighter';
   const star=(u,v,s,a,f)=>skStar(x,...P(u,v),s*z,c,a,f?f*z:0),line=(a,b)=>{x.globalAlpha=.4+.45*d;x.strokeStyle=c;x.lineWidth=(.9+.9*d)*z;x.beginPath();x.moveTo(...P(...a));x.lineTo(...P(...b));x.stroke();x.globalAlpha=1;},many=(m,f)=>{for(let i=0;i<m;i++)f(r(),r(),r(),i);};
   const K=SKF[g];
@@ -3274,6 +3297,10 @@ function skFeat(x,g,n,cx,cy,R){const k=Math.min(n,SKCAP),d=skDeep(k),c=gemCol(g)
   else if(K==='cyclone')many(12+k*6,(a,b,s,i)=>{const q=.2+b*.68,t=Math.log(q+.06)*1.5+(i%3)*2.094+(s-.5)*.5;star(Math.cos(t)*q,Math.sin(t)*q,.45+s*.7,.85,i<2+d*3?7+6*s:0);});
   else if(K==='shower')many(7+k,(a,b,s,i)=>{const X=(a-.5)*1.5,Y=(b-.5)*1.4,l=.14+.2*s;if(X*X+Y*Y>.8)return;x.strokeStyle=c;x.lineWidth=1.1*z;for(let j=0;j<4;j++){x.globalAlpha=.55*(1-j/4);x.beginPath();x.moveTo(...P(X-l*.82*j/4,Y-l*.57*j/4));x.lineTo(...P(X-l*.82*(j+1)/4,Y-l*.57*(j+1)/4));x.stroke();}x.globalAlpha=1;star(X,Y,.9+s*.7,1,i<3+d*3?6+5*s:0);});
   else if(K==='crown'){for(let i=0;i<8;i++){const t=i*.7854,q=(m,o)=>[Math.cos(t)*m-Math.sin(t)*o,Math.sin(t)*m+Math.cos(t)*o],L=i%2?.62:.82;line([0,0],q(L*.35,.05));line(q(L*.35,.05),q(L*.65,-.05));line(q(L*.65,-.05),q(L,0));star(...q(L,0),i%2?1.1:1.5,1,(i%2?5:9)*(.7+.6*d));}star(0,0,2.1,1,16*(.7+.6*d));many(k*2,(a,b,s)=>star(a*1.5-.75,b*1.5-.75,.4+s*.5,.6));}
+  else if(K==='scope'){for(let i=0;i<4;i++){const t=i*1.5708,a=[Math.cos(t),Math.sin(t)];line(a.map(q=>q*.42),a.map(q=>q*.82));star(a[0]*.82,a[1]*.82,1.3,1,7*(.7+.6*d));}star(0,0,1.9,1,15*(.7+.6*d));many(k*2,(a,b,s)=>star(a*1.5-.75,b*1.5-.75,.4+s*.5,.6));}
+  else if(K==='claws')many(14+k*4,(a,b,s,i)=>{const j=i%3-1,y=(b*2-1)*(j?.58:.75),X=j*.34-.16*y*y+(a-.5)*.07,c0=Math.cos(.62),s0=Math.sin(.62);star(X*c0-y*s0,X*s0+y*c0,.5+s*.7,.9,i<3+d*3?7+5*s:0);});
+  else if(K==='ripple'){star(0,0,1.9,1,13*(.7+.6*d));many(8+k*4,(a,b,s,i)=>{const t=a*6.283,q=.286*(1+i%3);star(Math.cos(t)*q,Math.sin(t)*q/1.7,.5+s*.6,.85,i<d*4?6:0);});}
+  else if(K==='hole')many(8+k*4,(a,b,s)=>{const t=a*6.283,q=.45+b*.42,X=Math.cos(t)*q,Y=Math.sin(t)*q/2.6,w=.35;star(X*Math.cos(w)-Y*Math.sin(w),X*Math.sin(w)+Y*Math.cos(w),.45+s*.6,.85);});
   else if(K==='comet'){const c0=Math.cos(.7),s0=Math.sin(.7),q=(x,y)=>{const X=x*1.6-.78;return[X*c0+y*s0,-X*s0+y*c0];};star(...q(.03,0),2.2,1,17*(.7+.6*d));many(8+k*4,(a,b,s)=>{const t=.12+a*.8;star(...q(t,(b-.5)*(.1+t*.95)),.45+s*.7,.85*(1.15-t));});}
   else{many(5+k*3,(a,b,s)=>{const t=a*6.283,q=Math.sqrt(b)*.85;star(Math.cos(t)*q,Math.sin(t)*q,.4+s*.6,.75);});if(K!=='eye'&&K!=='mist')star(0,0,K==='ring'?1.5:2.2,1,(K==='ring'?8:18)*(.7+.6*d));}
   x.globalCompositeOperation='source-over';x.globalAlpha=1;}
@@ -3344,7 +3371,7 @@ const ACT={
   limTip(){if(G.scene==='board'&&G.m)chat(G.p.limit>=100?'Your Limit gauge is full. Press LIMIT in a fight to use it':`Limit gauge, ${Math.round(G.p.limit)}%. Hitting foes and taking hits fills it. When it's full, press LIMIT in a fight`,{k:'you',nolog:1,ms:5200});},
   menu(){if(!G.busy)openMenu('hub');},
   async closeMenu(){if(G.menuTab==='deck'&&!await deckLeave())return;closeMenu();if(G.scene==='title')renderTitle();},
-  tab(a){G.menuTab=a;G.sel=null;G.hcs=null;if(a==='craft')G.craftKey=null;renderMenu();$('menuIn').scrollTop=0;},
+  tab(a){CFP=null;G.menuTab=a;G.sel=null;G.hcs=null;if(a==='craft')G.craftKey=null;renderMenu();$('menuIn').scrollTop=0;},
   gsBack(){const s=G.gs;if(!s)return;if(G.menuTab!==s.home)ACT.tab(s.home);else gearClose();},
   fgSlot(k){FG=k;forgeMount();},
   hcard(i){G.hcs=G.hcs===+i?null:+i;const y=$('menuIn').querySelector('.mbody').scrollTop,z=$('menuIn').scrollTop;renderMenu();$('menuIn').querySelector('.mbody').scrollTop=y;$('menuIn').scrollTop=z;},
@@ -3405,9 +3432,15 @@ const ACT={
   aTab(t){G.aTab=t;ACT.view('arena');},
   craftOpen(from){G.craftBack=from;G.craftKey=null;if(G.p){G.p.craftSeen=true;G.p.craftHint=false;save();}ACT.view('craft');},
   craft(){const p=G.p,sg=SIGS[p.cls];if(p.sig)return;if(!Object.entries(sg.need).every(([k,n])=>matN(p,k)>=n))return;for(const [k,n] of Object.entries(sg.need))p.mats[k]-=n;p.sig=true;if(!p.weapons.includes('sig'))p.weapons.push('sig');save();SND('crafting_success');toast(sg.n+' crafted!'+(p.lvl<WEAPONS.sig.lvl?` Equip it at Lv ${WEAPONS.sig.lvl}.`:''));ACT.reCraft();},
-  async fuse(id){const p=G.p;if(!FUSED.includes(id)||fuseWhy(p,id))return;const X=GEMS[id],[a,b]=X.fus,c=fuseCost(p),short=c.core&&!p.sig&&matN(p,'core')-c.core<SIGS[p.cls].need.core;
-    if(await card(`Fuse ${GEMS[a].n} and ${GEMS[b].n}?`,`<p>One ${GEMS[a].n} and one ${GEMS[b].n} become <b style="color:${X.c}">${X.n}</b>. This can't be undone.</p><p>${c.core?`It costs <b>${plural(c.core,MATS.core.n)}</b> and <b class="gilc">${c.gil.toLocaleString()} Kb</b>.`:'Your first fusion is free. After this one, each costs a Boss Core and '+FUSE.gil.toLocaleString()+' Kb.'}</p>${short?`<p class="warn">Your ${SIGS[p.cls].n} needs a ${MATS.core.n} too, and this uses your last.</p>`:''}`,[['Fuse them','go','gold'],['Not yet','no']],'no')!=='go'||fuseWhy(p,id))return;
+  async fuse(id){const p=G.p;if(!FUSED.includes(id)||!GEMS[id].fus.length||fuseWhy(p,id))return;const X=GEMS[id],[a,b]=X.fus,c=fuseCost(p,id),short=c.core&&!p.sig&&matN(p,'core')-c.core<SIGS[p.cls].need.core;
+    if(await card(`Fuse ${GEMS[a].n} and ${GEMS[b].n}?`,`<p>One ${GEMS[a].n} and one ${GEMS[b].n} become <b style="color:${X.c}">${X.n}</b>. This can't be undone.</p><p>${c.core?`It costs <b>${plural(c.core,MATS.core.n)}</b> and <b class="gilc">${c.gil.toLocaleString()} Kb</b>.`:`Your first fusion is free. After this one, a spell costs ${needN(FUSE.core,MATS.core.n)} and ${FUSE.gil.toLocaleString()} Kb, and a passive ${needN(FUSEP.core,MATS.core.n)} and ${FUSEP.gil.toLocaleString()} Kb.`}</p>${short?`<p class="warn">Your ${SIGS[p.cls].n} needs a ${MATS.core.n} too, and this won't leave you one.</p>`:''}`,[['Fuse them','go','gold'],['Not yet','no']],'no')!=='go'||fuseWhy(p,id))return;
     fuseGems(p,id);renderMenu();fuseSound();const r=await card(`You made ${X.n}`,fuseArt(id)+`<p>${X.d} ${fuseEls(id)}${fuseLv(id)}</p>`,[['See it in Enhance','go','gold'],['Done','no']],'no');if(r==='go')ACT.tab('gems');},
+  voidPick(){CFP={};renderMenu();$('menuIn').scrollTop=0;},
+  voidBack(){CFP=null;renderMenu();},
+  voidN(a){const[g,d]=a.split(':'),n=(CFP[g]||0)+ +d;if(!CFP||n<0||n>gemFree(G.p,g)||(+d>0&&voidSum()>=VOIDN))return;CFP[g]=n;const y=$('menuIn').scrollTop;renderMenu();$('menuIn').scrollTop=y;const b=$('menuIn').querySelector(`[data-arg="${a}"]:not([disabled])`);if(b)b.focus({preventScroll:true});},
+  async voidGo(){const p=G.p;if(!CFP||voidSum()!==VOIDN)return;const gone=Object.keys(CFP).filter(g=>CFP[g]&&CFP[g]===gemN(p,g)).map(g=>GEMS[g].n);
+    if(await card('Give up ten gems?',`<p><b>${voidList()}</b></p><p>They are destroyed to make <b style="color:${GEMS.void.c}">Void</b>, and your sky loses the light they gave it. This can't be undone.</p>${gone.length?`<p class="warn">You'll have no ${gone.join(', ').replace(/, ([^,]*)$/,' or $1')} left.</p>`:''}`,[['Give them up','go','gold'],['Keep them','no']],'no')!=='go'||!CFP||voidSum()!==VOIDN||!Object.keys(CFP).every(g=>CFP[g]<=gemFree(p,g)))return;
+    const o=CFP;voidMake(p);renderMenu();SND('gem_fill_up',{v:.7,r:.6});SND('charged_special',{d:1.05,v:.7,r:.6});const r=await card('You made Void',voidArt(o)+`<p>${GEMS.void.d}${fuseLv('void')}</p>`,[['See it in Enhance','go','gold'],['Done','no']],'no');if(r==='go')ACT.tab('gems');},
   sigEquip(){const p=G.p;if(!p.weapons.includes('sig')||p.lvl<WEAPONS.sig.lvl)return;p.weapon='sig';fixVitals();save();toast(SIGS[p.cls].n+' equipped');ACT.reCraft();},
   reCraft(){if(!$('menu').classList.contains('hidden'))renderMenu();else{const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;}},
   gauntLocked(){toast('Win the Silver Cup to unlock the Gauntlet');},
@@ -3604,7 +3637,7 @@ const HOW=()=>({board:['🎲','Board',[
   ['🗡️','Equip','Swap your weapon, armour and accessory. You see the change before you commit.'],
   [mi('star-gem'),'Enhance','Your gems are stars: drag one into a socket, or tap it and then the socket. Sockets joined by a line are linked: link Elemental with an element spell to add it to your strikes, or to resist it on armour. Link Spread with a spell to split it into three smaller shots that seek different foes, or to widen a blast or a Cure.',DGM.link],
   ['💎','Finding gems','Any fight you win on a circuit can drop a gem, and hidden caches and prizes hold them too. The ground you fight on matters: Ice country gives Ice gems more often. Copies are never wasted.'],
-  [FUICO,'Celestial Forge','Fuses two gems into one. A fused gem takes a single socket, carries both elements, and counts as whichever is better against the foe. Each fusion costs a Boss Core and 1,500 Kb, but your first is free.'],
+  [FUICO,'Celestial Forge','Fuses two gems into one that takes a single socket. Two element spells make a new spell that carries both elements and counts as whichever is better against the foe, for a Boss Core and 1,500 Kb. Two passives make one that does the work of both, for 2 Boss Cores and 2,500 Kb. Your first fusion is free. Void is different: it asks for ten gems of any kind, and they are destroyed.'],
   ['🛒','Merchants','Their stock changes every visit. Now and then one has a gem, at a high price.'],
   [mi('forge-anvil'),'The Forge','Merchants have a <b>Forge</b>. It makes the gear you\'re wearing stronger and can bore an extra gem socket.'],
   ['🔨','Crafting','This is separate from the Forge. It\'s where you make your class\'s <b>signature weapon</b>, from ingredients won against bosses, in cups and in the Gauntlet.']]],
@@ -3765,7 +3798,8 @@ function cbMount(){const c=$('cbC');if(!c)return;c.addEventListener('pointerdown
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.35.0','2 January 2027','Three more fusions',[['New','Three more fused spells at the Celestial Forge, so every pair of elements now makes one.'],['New','Blizzard and Thunder make Tempest, a spinning storm that chases your foes. Blizzard and Aero make Hailstorm, shards of ice across a wide circle. Thunder and Aero make Storm, lightning in eight directions at once.'],['New','Each has its own place in your sky.']]],
+const CHANGES=[['1.36.0','2 January 2027','Passives and Void',[['New','Fuse your passives at the Celestial Forge. Fury and Focus make Deadeye, Fury and Vigor make Berserk, and Focus and Vigor make Serenity. Each does the work of both gems from one socket, for 2 Boss Cores and 2,500 Kb.'],['New','Void, a black fireball that hunts the nearest foe. It has no element, so nothing is weak to it and nothing resists it.'],['New','Void costs no cores and no Kb. It asks for ten of your gems, and your sky loses the light they gave it.']]],
+['1.35.0','2 January 2027','Three more fusions',[['New','Three more fused spells at the Celestial Forge, so every pair of elements now makes one.'],['New','Blizzard and Thunder make Tempest, a spinning storm that chases your foes. Blizzard and Aero make Hailstorm, shards of ice across a wide circle. Thunder and Aero make Storm, lightning in eight directions at once.'],['New','Each has its own place in your sky.']]],
 ['1.34.0','2 January 2027','The Celestial Forge',[['New','A new place in the menu: the Celestial Forge fuses two gems into one. A fused gem takes a single socket and carries both elements.'],['New','Three fused spells. Fire and Blizzard make Steam, a cloud that lingers. Fire and Thunder make Plasma, a beam through everything in its path. Fire and Aero make Wildfire, a cone of flame up close.'],['New','Every hero\'s first fusion is free. After that each costs a Boss Core and 1,500 Kb. New heroes make theirs in chapter 4 of the Prologue.'],['New','Link Elemental with a fused gem to strike with both elements, or to halve both on your armour.'],['New','Each fused gem has its own place in your sky, and the gems you fuse keep theirs.']]],
 ['1.33.0','2 January 2027','Win your gems',[['New','Any fight you win on a circuit can drop a gem, whatever its difficulty. The ground you fight on matters: Ice country gives Ice gems more often.'],['New','The King\'s Board now drops essences and, more rarely, Court Cores.'],['Better','Gems are won, not bought. Merchants no longer stock them as standard, but now and then one has a single gem at a high price.'],['Better','Boss Cores are a real find now: a boss drops one sometimes, not every time.']]],
 ['1.32.0','1 January 2027','Roll, then move',[['New','Roll the dice and the tile you\'ll land on lights up. Nothing moves until you press MOVE.'],['New','Before you move you can change gear and gems, drink a potion, or play Haste, Sprint, Pace or Warp.'],['New','The light shows your roll only. Extra tiles from cards are yours to count.']]],
@@ -4116,22 +4150,34 @@ function craftHTML(p){const sg=SIGS[p.cls],C=CLASSES[p.cls],L=WEAPONS.sig.lvl,sw
 
 /* ---------------- THE CELESTIAL FORGE (1.34.0): fuses two gems into one ----------------
    The Forge strengthens gear, Crafting makes things, this fuses stars. A hero's very first fusion costs only the two gems. */
-const FUSE={core:1,gil:1500};
+const FUSE={core:1,gil:1500},FUSEP={core:2,gil:2500},VOIDN=10; // spells, passives, and the gems Void takes
 const FUICO='<svg class="ic" style="width:31px;height:31px" viewBox="-20 -22 40 40" aria-hidden="true"><path d="M-12 9L0-9L12 9" fill="none" stroke="#C9B6FF" stroke-width="1.8"/><g fill="#fff"><circle cx="-12" cy="9" r="3.6" fill="#FF8A5C"/><circle cx="12" cy="9" r="3.6" fill="#7FD8FF"/><path d="M0-20C1.3-11 3-9.300 11-8 3-6.700 1.300-5 0 4-1.300-5-3-6.700-11-8-3-9.300-1.300-11 0-20Z"/></g></svg>';
 const cfOpen=p=>!G.gs&&!(G.m&&G.m.story&&!p.fused); // not in Practice, and not before the lesson in a Prologue chapter
-const fuseEls=g=>`Counts as ${GEMS[g].els.map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(' or ')}, whichever is better.`;
-const fuseLv=id=>{const l=spellLv(id,S());return l?` You'll have the MP for it at <b>Lv ${l}</b>.`:'';}; // a young hero may not be able to cast it yet, so say when
-const fuseCost=p=>p.fused?FUSE:{core:0,gil:0};
-function fuseWhy(p,id){const c=fuseCost(p),f=GEMS[id].fus,no=f.filter(g=>!gemN(p,g)),so=f.filter(g=>gemN(p,g)&&!gemFree(p,g)),nm=a=>a.map(g=>GEMS[g].n).join(' and ');
-  return no.length?`You need ${nm(no)}`:so.length?`Take ${nm(so)} out of ${so.length>1?'their sockets':'its socket'} first`:matN(p,'core')<c.core?`You need a ${MATS.core.n}`:p.gil<c.gil?`You need ${(c.gil-p.gil).toLocaleString()} more Kb`:'';}
-function fuseGems(p,id){const c=fuseCost(p);for(const g of GEMS[id].fus){p.gems.splice(p.gems.indexOf(g),1);(p.fusedOf=p.fusedOf||[]).push(g);}if(c.core)p.mats.core-=c.core;p.gil-=c.gil;p.gems.push(id);p.fused=(p.fused||0)+1;save();}
+const fuseEls=g=>!GEMS[g].els?'':`Counts as ${GEMS[g].els.map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(' or ')}, whichever is better.`;
+const fuseLv=id=>{if(GEMS[id].kind!=='spell')return'';const l=spellLv(id,S());return l?` You'll have the MP for it at <b>Lv ${l}</b>.`:'';}; // a young hero may not be able to cast it yet, so say when
+const fuseCost=(p,id)=>!p.fused?{core:0,gil:0}:GEMS[id].kind==='passive'?FUSEP:FUSE;
+const needN=(n,M)=>n===1?`a ${M}`:`${n} ${M}s`;
+function fuseWhy(p,id){const c=fuseCost(p,id),f=GEMS[id].fus,no=f.filter(g=>!gemN(p,g)),so=f.filter(g=>gemN(p,g)&&!gemFree(p,g)),nm=a=>a.map(g=>GEMS[g].n).join(' and ');
+  return no.length?`You need ${nm(no)}`:so.length?`Take ${nm(so)} out of ${so.length>1?'their sockets':'its socket'} first`:matN(p,'core')<c.core?`You need ${needN(c.core,MATS.core.n)}`:p.gil<c.gil?`You need ${(c.gil-p.gil).toLocaleString()} more Kb`:'';}
+function fuseGems(p,id){const c=fuseCost(p,id);for(const g of GEMS[id].fus){p.gems.splice(p.gems.indexOf(g),1);(p.fusedOf=p.fusedOf||[]).push(g);}if(c.core)p.mats.core-=c.core;p.gil-=c.gil;p.gems.push(id);p.fused=(p.fused||0)+1;save();}
 const fuseArt=id=>`<div class="cfx" style="--c:${gemCol(id)}" aria-hidden="true"><i class="a">${starSVG(GEMS[id].fus[0])}</i><i class="b">${starSVG(GEMS[id].fus[1])}</i><i class="w"></i><i class="z">${starSVG(id)}</i></div>`;
 const fuseSound=()=>{SND('gem_fill_up',{v:.7});SND('gem_link',{d:1.05,v:.9});SND('gem_socket',{d:1.15});};
-function cforgeHTML(p){const c=fuseCost(p),cores=matN(p,'core');if(!p.cfSeen){p.cfSeen=true;save();}
-  let h=`<div class="cfi"><p>Two gems go in and one comes out. It takes a <b>single socket</b> and carries <b>both elements</b>.</p><div class="bits">${p.fused?bit(`${plural(cores,MATS.core.n)}`,'gem',cores?'#C78BFF':'#FF9AA0')+bit(p.gil.toLocaleString()+' Kb','coin','#FFC93D'):bit('Your first fusion is free','spark','#8dffb0','solid')}</div></div><div class="cfs">`;
-  h+=FUSED.map(id=>{const X=GEMS[id],[a,b]=X.fus,why=fuseWhy(p,id),n=gemN(p,id),I=g=>{const f=gemFree(p,g),t=gemN(p,g);return `<span class="${f?'':'no'}" style="--c:${gemCol(g)}">${starSVG(g)}<b>${GEMS[g].n}</b><small>${f?`${f} spare`:t?'in a socket':'none yet'}</small></span>`;};
-    return `<section class="cfr${why?'':' can'}" style="--c:${X.c}"><div class="cfl">${I(a)}<span class="z">${starSVG(id)}<b>${X.n}</b>${n?`<small>you have ${n}</small>`:''}</span>${I(b)}</div><p>${X.d} ${fuseEls(id)}</p><div class="bits">${bit(X.mp+' MP','drop','#5C9BFF')}${bit(X.cd+' s recharge','glass')}</div><button class="${why?'':'gold '}big" data-act="fuse" data-arg="${id}"${why?' disabled':''}>${why||`Fuse ${GEMS[a].n} and ${GEMS[b].n}`}<small>${c.core?`${plural(c.core,MATS.core.n)} and ${c.gil.toLocaleString()} Kb`:'Free, this once'}</small></button></section>`;}).join('');
-  return h+`</div><p class="note">Fusing uses up both gems and can't be undone. The places they earned in your sky stay lit. Spare copies come from fights, caches and prizes.</p>`;}
+function cforgeHTML(p){const cores=matN(p,'core');if(!p.cfSeen){p.cfSeen=true;save();}if(CFP)return voidPickHTML(p);
+  let h=`<div class="cfi"><p>Two gems go in and one comes out. It takes a <b>single socket</b> and does the work of <b>both</b>.</p><div class="bits">${p.fused?bit(`${plural(cores,MATS.core.n)}`,'gem',cores?'#C78BFF':'#FF9AA0')+bit(p.gil.toLocaleString()+' Kb','coin','#FFC93D'):bit('Your first fusion is free','spark','#8dffb0','solid')}</div></div>`;
+  const one=id=>{const X=GEMS[id],[a,b]=X.fus,c=fuseCost(p,id),why=fuseWhy(p,id),n=gemN(p,id),I=g=>{const f=gemFree(p,g),t=gemN(p,g);return `<span class="${f?'':'no'}" style="--c:${gemCol(g)}">${starSVG(g)}<b>${GEMS[g].n}</b><small>${f?`${f} spare`:t?'in a socket':'none yet'}</small></span>`;};
+    return `<section class="cfr${why?'':' can'}" style="--c:${X.c}"><div class="cfl">${I(a)}<span class="z">${starSVG(id)}<b>${X.n}</b>${n?`<small>you have ${n}</small>`:''}</span>${I(b)}</div><p>${X.d} ${fuseEls(id)}</p>${X.mp?`<div class="bits">${bit(X.mp+' MP','drop','#5C9BFF')}${bit(X.cd+' s recharge','glass')}</div>`:''}<button class="${why?'':'gold '}big" data-act="fuse" data-arg="${id}"${why?' disabled':''}>${why||`Fuse ${GEMS[a].n} and ${GEMS[b].n}`}<small>${c.core?`${plural(c.core,MATS.core.n)} and ${c.gil.toLocaleString()} Kb`:'Free, this once'}</small></button></section>`;},pair=k=>FUSED.filter(g=>GEMS[g].fus.length&&GEMS[g].kind===k).map(one).join('');
+  const V=GEMS.void,sp=voidSpare(p).reduce((a,g)=>a+gemFree(p,g),0),vn=gemN(p,'void');
+  h+=`<h3>Spells</h3><div class="cfs">${pair('spell')}</div><h3>Passives</h3><div class="cfs">${pair('passive')}</div><p class="note">Fusing uses up both gems and can't be undone. The places they earned in your sky stay lit. Spare copies come from fights, caches and prizes.</p>`;
+  return h+`<h3>Sacrifice</h3><div class="cfs"><section class="cfr void${sp<VOIDN?'':' can'}" style="--c:${V.c}"><div class="cfl"><span class="z">${starSVG('void')}<b>Void</b>${vn?`<small>you have ${vn}</small>`:''}</span></div><p>${V.d}</p><div class="bits">${bit(V.mp+' MP','drop','#5C9BFF')}${bit(V.cd+' s recharge','glass')}</div><p class="warn">Void asks for ten gems of any kind. They are destroyed, and your sky loses the light they gave it.</p><button class="big" data-act="voidPick"${sp<VOIDN?' disabled':''}>${sp<VOIDN?`You have ${sp} of ${VOIDN} spare gems`:'Choose ten gems'}<small>No cores, no Kb</small></button></section></div>`;}
+// Void (1.36.0, brief): "Star costs abundance, Void costs loss." CFP = the gems picked so far (gem -> how many), only while choosing. Gems in sockets can't be picked.
+let CFP=null;
+const voidSpare=p=>Object.keys(GEMS).filter(g=>g!=='void'&&gemFree(p,g)>0),voidSum=()=>Object.values(CFP||{}).reduce((a,b)=>a+b,0);
+function voidPickHTML(p){const t=voidSum(),full=t>=VOIDN;
+  return `<div class="cfi"><p>Choose <b>ten gems</b> to give up. They are destroyed for good.</p></div><div class="vps">${voidSpare(p).map(g=>{const f=gemFree(p,g),n=CFP[g]||0,all=n>0&&n===gemN(p,g),u=gemIn(p,g);return `<div class="vp${n?' on':''}" style="--c:${gemCol(g)}">${starSVG(g)}<span><b>${GEMS[g].n}</b><small${all?' class="w"':''}>${all?'None left after this':`${f} spare${u?`, ${u} in ${u>1?'sockets':'a socket'}`:''}`}</small></span><button data-act="voidN" data-arg="${g}:-1" aria-label="One ${GEMS[g].n} fewer"${n?'':' disabled'}>−</button><em>${n}</em><button data-act="voidN" data-arg="${g}:1" aria-label="One more ${GEMS[g].n}"${n<f&&!full?'':' disabled'}>+</button></div>`;}).join('')}</div>
+  <div class="vpf"><div class="vpd" role="img" aria-label="${t} of ${VOIDN} chosen">${Array.from({length:VOIDN},(_,i)=>`<i${i<t?' class="on"':''}></i>`).join('')}</div><div class="two"><button class="sm" data-act="voidBack">Keep my gems</button><button class="sm gold" data-act="voidGo"${full?'':' disabled'}>${full?'Give them up':`${t} of ${VOIDN}`}</button></div></div>`;}
+function voidMake(p){for(const g in CFP)for(let i=0;i<CFP[g];i++)p.gems.splice(p.gems.indexOf(g),1);p.sacd=(p.sacd||0)+1;p.gems.push('void');CFP=null;save();}
+const voidList=()=>Object.keys(CFP).filter(g=>CFP[g]).map(g=>`${CFP[g]} ${GEMS[g].n}`).join(', ');
+const voidArt=o=>{const l=Object.keys(o).flatMap(g=>Array(o[g]).fill(g)).slice(0,VOIDN);return `<div class="cfx vd" style="--c:${GEMS.void.c}" aria-hidden="true">${l.map((g,i)=>`<i class="v" style="--a:${i*36}deg;--dl:${(i*.07).toFixed(2)}s">${starSVG(g)}</i>`).join('')}<i class="w"></i><i class="z">${starSVG('void')}</i></div>`;};
 
 /* ---------------- GAUNTLET: ten duels against the classes ---------------- */
 const GOFF=[0,0,1,1,1,2,2,3,2,3],GHEAL=.2;
@@ -5691,7 +5737,7 @@ function drawBattle(){
       if((e.b.boss||e.b.hero)&&B.plate!==e){ctx.font='700 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(e.label||e.b.n,e.x,by-9);}}
   }
   ctx.globalAlpha=1;
-  for(const q of B.pr){const c=q.c||(q.el?EL[q.el].c:'#fff');q.tr=q.tr||[];q.tr.push(q.x,q.y);if(q.tr.length>12)q.tr.splice(0,2);ctx.strokeStyle=c;ctx.lineCap='round';for(let i=2;i<q.tr.length;i+=2){ctx.globalAlpha=i/q.tr.length*.5;ctx.lineWidth=q.r*1.4*i/q.tr.length;ctx.beginPath();ctx.moveTo(q.tr[i-2],q.tr[i-1]);ctx.lineTo(q.tr[i],q.tr[i+1]);ctx.stroke();}ctx.globalAlpha=1;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.3);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(q.x,q.y,q.r*.45,0,6.3);ctx.fill();}
+  for(const q of B.pr){const c=q.c||(q.el?EL[q.el].c:'#fff');q.tr=q.tr||[];q.tr.push(q.x,q.y);if(q.tr.length>12)q.tr.splice(0,2);ctx.strokeStyle=c;ctx.lineCap='round';for(let i=2;i<q.tr.length;i+=2){ctx.globalAlpha=i/q.tr.length*.5;ctx.lineWidth=q.r*1.4*i/q.tr.length;ctx.beginPath();ctx.moveTo(q.tr[i-2],q.tr[i-1]);ctx.lineTo(q.tr[i],q.tr[i+1]);ctx.stroke();}ctx.globalAlpha=1;if(q.vd){drawVoid(q.x,q.y,q.r,1);continue;}ctx.shadowColor=c;ctx.shadowBlur=12;ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.3);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(q.x,q.y,q.r*.45,0,6.3);ctx.fill();}
   for(const f of B.fx){const k=f.t/f.T;
     if(f.k==='arc'){const c=f.c||(f.fin?'#ffe9a8':'#ffffff');ctx.strokeStyle=c;ctx.lineCap='round';for(const [w,a] of[[f.fin?18:12,.18],[f.fin?10:6,.45],[2.5,1]]){ctx.globalAlpha=k*a;ctx.lineWidth=w;ctx.beginPath();ctx.arc(f.x,f.y,f.r*.8,f.a-f.w*(.4+.6*(1-k)),f.a+f.w*(.4+.6*(1-k)));ctx.stroke();}ctx.globalAlpha=1;}
     else if(f.k==='p'){ctx.globalAlpha=clamp(k,0,1);ctx.strokeStyle=f.c;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x-f.vx*.03,f.y-f.vy*.03);ctx.stroke();ctx.globalAlpha=1;}
@@ -5886,7 +5932,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.35.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.36.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
