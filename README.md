@@ -27,6 +27,10 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.33.0 · 2 January 2027
+- **Gems are won, not bought.** Any won fight on a circuit can drop a gem, more often in the element of the ground you fight on. Merchants only now and then have one, at a high price.
+- Boss Cores drop sometimes, not every time. The King's Board drops essences and, rarely, Court Cores.
+
 ### 1.32.0 · 1 January 2027
 - **Roll, then move.** The tile your roll lands on lights up, and nothing moves until you press MOVE.
 - In between you can change gear and gems, drink a potion, or play a movement card: Haste, Sprint, Pace or Warp. The light shows the roll only; extra tiles are yours to count.

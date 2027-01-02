@@ -366,6 +366,16 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 2 Jan 2027 · 1.33.0 · Drops (Luminosity Update, ticket 3 of 8; brief by Kris, via Muse)
+Tests: `tests/drops.cjs`, in the release build. Goes live together with ticket 4.
+- **Chance + hidden guarantee** (`DROP`, `dropHit`, `p.dry` on the hero; never shown, as Kris asked): gem 22% a win, always by the 6th (one every 3.5). Boss Core 25% a boss round, always by the 5th (one every 3.1). Essence 40% a King's Board win, always by the 3rd. Court Core 5/10/15/20/25% through the five court fights (`KBCORE`), always by the 8th. The chance grows so the first court fight isn't the one to farm.
+- **Gems:** every won board fight rolls once, boss rounds, ambushes and passed fights included, whatever the tier. It replaces the old gem chances of Hard, Deadly and boss fights; Deadly and boss fights keep their 40% for an accessory you don't own. Hidden caches, finishing prizes, cups and Story rewards still give gems (Kris, 2 Jan).
+- **Which gem** (`rollGem`): one you don't own is 3x as likely (as before); the ground's element 4x, another foe's element there 2x. With every kind owned, Ice country gives Ice about 31% of the time instead of 10%.
+- **Story:** at most one gem a chapter, and only before its reward is claimed. Practice fights give none.
+- **Shop** (`GEMSHOP`): one gem in about a third of visits, 4x the old price (480 to 1,200 Kb), copies included.
+- **Court Core** is a new material, separate from the Boss Core. Nothing uses it until Star (ticket 7), and its description says so.
+- Star and the Forge are not in this version. Signature weapons still need one Boss Core.
+
 ## 1 Jan 2027 · 1.32.0 · Roll, then commit (Luminosity Update, ticket 2 of 8; brief by Kris, via Muse)
 Tests: `tests/commit.cjs`, in the release build. Kris merges every second ticket, so this goes live together with 1.31.0.
 - **Flow:** `doRoll` rolls and sets `m.rolled = [a,b]`; the same button then reads MOVE and calls `commitMove`, which applies `ps.mod`, Slow, Reverse and Warp and walks. Nothing about the dice changed. Rivals still roll and move in one go. No timer.

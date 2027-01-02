@@ -993,7 +993,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.32.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.33.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -2050,7 +2050,7 @@ async function playerFight(spec,tile,mult){
   const res=await battle(spec,tile,buf);if(res.win&&spec.drops==='bossround'&&G.m&&G.m.daily)G.m.daily.t=Math.round(res.t*10)/10; // daily ranking: boss kill time
   if(res.win){
     let exp=0,gil=0;res.en.forEach(e=>{const lv=Math.min(e.lvl,spec.rwLvl||e.lvl),k=1+0.3*(lv-1);exp+=Math.round(e.b.exp*k);gil+=Math.round(e.b.gil*(1+.12*(lv-1))*rf(.8,1.2));});exp=Math.round(exp*mult*DF().rw);gil=Math.round(gil*mult*DF().rw*(1+CP.kb*cp)*(1+S().kb));
-    const drops=rollDrops(spec.drops),cd=cardDrop(spec.drops);if(spec.drops==='bossround'){addMat(p,'core');drops.push('🔮 Boss Core');}if(cd)drops.push('New '+cd);p.gil+=gil;p.wins++;if(G.m&&G.m.story){G.m.story.wins++;if(spec.script)G.m.story.done=true;}let cpLine='';if(spec.final){p.crowns++;cpLine=cpWin(p,lv0,cp);}const ups=gainExp(exp);
+    const drops=rollDrops(spec.drops),cd=cardDrop(spec.drops);const fg=fightGem(spec,res.en,tile);if(fg)drops.push(fg);if(spec.drops==='bossround'&&dropHit('core')){addMat(p,'core');drops.push('🔮 Boss Core');}if(cd)drops.push('New '+cd);p.gil+=gil;p.wins++;if(G.m&&G.m.story){G.m.story.wins++;if(spec.script)G.m.story.done=true;}let cpLine='';if(spec.final){p.crowns++;cpLine=cpWin(p,lv0,cp);}const ups=gainExp(exp);
     await card(spec.final?'The Tyrant Falls!':'Victory!',gains([gain('exp','+'+exp,'EXP'+(mult>1?' ×2':''),'ex'),gain('coin','+'+gil,'K-Buks'+(mult>1?' ×2':''),'kb'),...drops.map(d=>gain(foundIco(d),d.replace('🔮 ',''),'Found','found txt'))])+`${ups?`<div class="lvup">${ic('exp')}Level up! Now Lv ${p.lvl}</div>`:''}${cpLine}${craftNews(p)}`,OK);
     if(achOK()){achGive('first');if(spec.drops==='bossround'&&G.m&&!G.m.story){achGive('boss');if(spec.final)achGive('tyrant');}}
   }else if(spec.lesson){const st=S();p.hp=st.maxhp;p.mp=st.maxmp;await card('Nearly',`<p class="beat">${spec.lesson}</p><p>You're patched up and ready to go again.</p>`,[['Try again','ok','gold']]); // a lesson costs nothing to lose
@@ -2186,16 +2186,26 @@ const gemIn=(p,g)=>p.ws.concat(p.as).reduce((a,x)=>a+(x===g),0);
 const gemFree=(p,g)=>Math.max(0,gemN(p,g)-gemIn(p,g));
 const dimin=n=>n<=0?0:2-Math.pow(.5,n-1);
 const gemBoost=(p,g)=>{const n=gemIn(p,g);return n<=1?1:1+.5*(dimin(n)-1);}; // a spell in n sockets: +25%, +37.5%, +43.75%… power
-// Drops and finds: a gem you don't own yet is three times as likely as another copy of one you do (finds never run dry now)
-function giveGem(){const p=G.p,ks=Object.keys(GEMS),wt=ks.map(k=>p.gems.includes(k)?1:3);let r=Math.random()*wt.reduce((a,b)=>a+b,0),k=ks[0];for(let i=0;i<ks.length;i++){r-=wt[i];if(r<=0){k=ks[i];break;}}
-  p.gems.push(k);const n=gemN(p,k);return GEMS[k].n+' Gem'+(n>1?` (×${n} in your sky)`:'');}
+/* Drops (1.33.0, Luminosity Update ticket 3). Each kind has a chance per win and a hidden guarantee: p.dry counts wins without one, and nothing on screen ever shows it.
+   ch = chance, by = always by this win in a row. court's chance grows through the King's Board (KBCORE), so its first fight isn't the one to farm. */
+const DROP={gem:{ch:.22,by:6},core:{ch:.25,by:5},ess:{ch:.4,by:3},court:{by:8}},KBCORE=[.05,.1,.15,.2,.25],BOSSACC=.4;
+function dropHit(k,ch){const p=G.p,D=DROP[k],d=p.dry=p.dry||{};if(Math.random()<(ch==null?D.ch:ch)||(d[k]||0)+1>=D.by){d[k]=0;return true;}d[k]=(d[k]||0)+1;return false;}
+/* Which gem: one you don't own yet is three times as likely as another copy of one you do. els = the elements of the fight it came from:
+   the element of the ground counts four times over, and that of any other foe there twice. */
+function rollGem(els){const p=G.p,ks=Object.keys(GEMS),wt=ks.map(k=>(p.gems.includes(k)?1:3)*((els||{})[GEMS[k].el]||1));let r=Math.random()*wt.reduce((a,b)=>a+b,0);for(let i=0;i<ks.length;i++){r-=wt[i];if(r<=0)return ks[i];}return ks[0];}
+function giveGem(els){const p=G.p,k=rollGem(els);p.gems.push(k);const n=gemN(p,k);return GEMS[k].n+' Gem'+(n>1?` (×${n} in your sky)`:'');}
+// A won fight's gem. Practice never pays, and each Story chapter pays at most one, the first time round, so an easy chapter can't be farmed.
+function fightGem(spec,en,tile){const p=G.p,s=G.m&&G.m.story;if(spec.lesson)return null;
+  if(s&&((p.storyR||[]).includes(s.ch)||(p.storyG||[]).includes(s.ch)))return null;
+  if(!dropHit('gem'))return null;if(s)(p.storyG=p.storyG||[]).push(s.ch);
+  const els={};en.forEach(e=>{if(e.el)els[e.el]=2;});if(tile&&tile.biome)els[tile.biome.el]=4;return giveGem(els);}
 function giveAcc(){const un=Object.keys(ACC).filter(k=>!G.p.accs.includes(k));if(!un.length)return null;const k=pick(un);G.p.accs.push(k);return ACC[k].n;}
 function giveRare(){let g=Math.random()<.6?giveGem()||giveAcc():giveAcc()||giveGem();if(!g){G.p.gil+=150;g='150 Kb';}return g;}
 function rollDrops(tier){const p=G.p,out=[],r=Math.random();
   if(tier==='easy'){if(r<.2){p.potion++;out.push('Potion');}}
   else if(tier==='normal'){if(r<.35){p.potion++;out.push('Potion');}else if(r<.5){p.ether++;out.push('Ether');}}
-  else if(tier==='hard'){if(r<.6){p.potion++;out.push('Potion');}else{p.ether++;out.push('Ether');}if(Math.random()<.3){const g=giveGem();if(g)out.push(g);}}
-  else{p.potion++;p.ether++;out.push('Potion','Ether',giveRare());}
+  else if(tier==='hard'){if(r<.6){p.potion++;out.push('Potion');}else{p.ether++;out.push('Ether');}}
+  else{p.potion++;p.ether++;out.push('Potion','Ether');const a=Math.random()<BOSSACC&&giveAcc();if(a)out.push(a);}
   return out;}
 
 
@@ -2795,8 +2805,9 @@ function openDeck(){G.menuTab='deck';renderMenu();$('menu').classList.remove('hi
 function gearStock(tbl,owned,n){ // shop gear rolls from your level band, favouring kit near your level
   const L=G.p.lvl,pool=Object.keys(tbl).filter(k=>tbl[k].price>0&&tbl[k].lvl<=L+3&&!owned.includes(k));
   return shuffle(pool).sort((a,b)=>Math.abs(tbl[a].lvl-L-1)-Math.abs(tbl[b].lvl-L-1)+rf(-2.5,2.5)).slice(0,n);}
+const GEMSHOP={ch:1/3,x:4},gemPrice=k=>GEMS[k].price*GEMSHOP.x; // 1.33.0: gems are won, not bought. Now and then a merchant has one, dear
 function rollStock(){const p=G.p;return{cards:vendorStock().slice(0,4),weapons:gearStock(WEAPONS,p.weapons,4),armour:gearStock(ARMOUR,p.armours,4),
-  gems:shuffle(Object.keys(GEMS).filter(k=>!p.gems.includes(k))).slice(0,3),accs:shuffle(Object.keys(ACC).filter(k=>!p.accs.includes(k))).slice(0,2),
+  gems:Math.random()<GEMSHOP.ch?[rollGem()]:[],accs:shuffle(Object.keys(ACC).filter(k=>!p.accs.includes(k))).slice(0,2),
   items:['potion','ether',...shuffle(['hipot','elixir']).slice(0,1+(Math.random()<.5))]};}
 function shopVisit(n){SH={c:0,sel:null,t:0,sw:0};G.shopN=n||"Merchant's Rest";G.stock=seeded('shop|'+(G.m?G.m.round+'|'+G.m.pos:''),rollStock);G.shop=true;openMenu('hub');return new Promise(r=>{menuClose=r;});}
 function openMenu(tab){G.menuTab=tab||'hub';renderMenu();$('menu').classList.remove('hidden');}
@@ -3003,7 +3014,7 @@ const VSY={warrior:24,monk:12,mage:31,ranger:14,lancer:20,guardian:12}; // how f
 // Material icons, drawn so each reads at a glance: a crystal per essence, an orb, three laurels and a seal.
 function matIco(k){const M=MATS[k],c=M.c,S0='<svg viewBox="0 0 40 40" aria-hidden="true">';
   if(M.ess)return S0+`<path d="M20 2 33 13 20 38 7 13Z" fill="${c}" opacity=".45"/><path d="M20 2 26 14 20 38 14 14Z" fill="${c}"/><path d="M7 13h26M20 2l-6 12 6 24 6-24Z" fill="none" stroke="#fff" stroke-opacity=".7"/><text x="20" y="23" text-anchor="middle" font-size="13" fill="#0a0c30" font-weight="700">${CLASS_GLYPH[k.slice(4)]}</text></svg>`;
-  if(k==='core')return S0+`<circle cx="20" cy="20" r="16" fill="${c}" opacity=".3"/><circle cx="20" cy="20" r="12" fill="${c}"/><circle cx="16" cy="15" r="4" fill="#fff" opacity=".75"/><path d="M20 10l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#fff" opacity=".55"/><circle cx="20" cy="20" r="16" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4"/></svg>`;
+  if(k==='core'||k==='court')return S0+`<circle cx="20" cy="20" r="16" fill="${c}" opacity=".3"/><circle cx="20" cy="20" r="12" fill="${c}"/><circle cx="16" cy="15" r="4" fill="#fff" opacity=".75"/><path d="M20 10l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#fff" opacity=".55"/><circle cx="20" cy="20" r="16" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4"/></svg>`;
   if(k==='seal')return S0+`<path d="M13 24 9 38l6-3 4 4 2-12ZM27 24l4 14-6-3-4 4-2-12Z" fill="#FF3D5A"/><circle cx="20" cy="16" r="13" fill="${c}"/><circle cx="20" cy="16" r="9.5" fill="none" stroke="#7a4a00" stroke-width="1.3"/><path d="M20 8.5l2.2 5 5.3.5-4 3.6 1.2 5.2L20 20l-4.7 2.8 1.2-5.2-4-3.6 5.3-.5Z" fill="#7a4a00"/></svg>`;
   let l='';for(let i=0;i<6;i++){const a=(200-i*27)*Math.PI/180,x=20+Math.cos(a)*13,y=20-Math.sin(a)*13;for(const m of[1,-1])l+=`<ellipse cx="${(20+(x-20)*m).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.7" ry="5.2" transform="rotate(${((i*27-62)*m).toFixed(0)} ${(20+(x-20)*m).toFixed(1)} ${y.toFixed(1)})" fill="${c}"/>`;}
   return S0+l+`<circle cx="20" cy="20" r="4.5" fill="${c}" stroke="#fff" stroke-opacity=".6"/></svg>`;}
@@ -3093,9 +3104,9 @@ function enRows(){const p=G.p,w=EN.w,arr=enArr(w),L=layoutOf(w,w==='w'?p.weapon:
     return `<button type="button" data-i="${k}" class="${g===2?'pr'+j:''}${X?'':' emp'}${s&&s.i===k?' sel':''}" style="--c:${X?gemCol(id):'#aab6f5'}"><i>${X?starSVG(id):''}</i><span><b>${X?X.n:'Empty socket'}</b><small>${X?(X.kind==='spell'?X.mp+' MP spell':X.kind==='support'?'Support':'Passive'):g===2?'Linked pair':'Takes any gem'}</small><em>${X?X.d:'Tap here, then tap a star.'}</em></span></button>`;}).join('')).join('')+'</div>';}
 function enInfo(){if($('enR'))enRows();const el=$('enI'),s=EN.sel,arr=enArr(EN.w),g=s&&(s.g||arr[s.i]),oth=EN.w==='w'?'a':'w';
   if(g){const X=GEMS[g],P=G.p,n=gemN(P,g),u=gemIn(P,g);el.innerHTML=`<div><b style="color:${gemCol(g)}">${X.n}</b> <small>${X.kind==='spell'?X.mp+' MP spell':X.kind==='support'?'Support, needs a linked pair':'Passive'}${n>1?` · you have ${n}, ${u} in sockets`:''}</small><br>${X.d}${n>1?`<br><small class="cpy">${X.kind==='passive'?'More copies in sockets add less each time: two give 1.5×, three 1.75×.':X.kind==='spell'?'More copies in sockets make the spell stronger: +25% with two, +37% with three.':'Each copy works in its own linked pair.'}</small>`:''}</div>${s.g?'':'<button class="sm gold" data-act="enOut">Take out</button>'}`;return;}
-  if(s){el.innerHTML=`<div><b>Empty socket</b><br>${G.p.gems.some(x=>gemFree(G.p,x)>0)?'Tap a star to place it here.':'You have no spare gems. Merchants sell more.'}</div>`;return;}
+  if(s){el.innerHTML=`<div><b>Empty socket</b><br>${G.p.gems.some(x=>gemFree(G.p,x)>0)?'Tap a star to place it here.':'You have no spare gems. Win fights to find more.'}</div>`;return;}
   const o=enArr(oth).filter(Boolean),t=linkTxt(EN.w),free=G.p.gems.length-o.length-arr.filter(Boolean).length;
-  el.innerHTML=`<div><b class="tip">${free?'Drag a star into a socket, or tap a star, then a socket.':'Every gem you own is in a socket. Merchants sell more.'}</b>${t?`<br><b style="font-size:12.5px">Linked:</b> ${t}`:'<br><small>It costs nothing, and you can swap gems any time.</small>'}${o.length?`<br><small>On your ${oth==='w'?'weapon':'armour'}: ${o.map(x=>`<span style="color:${gemCol(x)}">${GEMS[x].n}</span>`).join(', ')}</small>`:''}</div>`;}
+  el.innerHTML=`<div><b class="tip">${free?'Drag a star into a socket, or tap a star, then a socket.':'Every gem you own is in a socket. Win fights to find more.'}</b>${t?`<br><b style="font-size:12.5px">Linked:</b> ${t}`:'<br><small>It costs nothing, and you can swap gems any time.</small>'}${o.length?`<br><small>On your ${oth==='w'?'weapon':'armour'}: ${o.map(x=>`<span style="color:${gemCol(x)}">${GEMS[x].n}</span>`).join(', ')}</small>`:''}</div>`;}
 function enPut(g,i,from){const arr=enArr(EN.w),l0=linkTxt(EN.w),fly={};while(arr.length<SKY.n)arr.push(null);const old=arr[i];if(old===g)return;
   if(from!=null){arr[from]=old||null;}else if(old)fly[old]=SKY.so[i];arr[i]=g;EN.sel=null;fixVitals();save();SND('gem_socket');const l1=linkTxt(EN.w);if(l1&&l1!==l0)SND('gem_link',{d:.15,v:.8});skyFlare(SKY.so[i],gemCol(g));skyDraw(fly);}
 function enOutAt(i,pt){const arr=enArr(EN.w),g=arr[i];if(!g)return;arr[i]=null;EN.sel=null;fixVitals();save();SND('card_discard',{v:.7});skyDraw({[g]:pt||SKY.so[i]});}
@@ -3252,7 +3263,8 @@ const ACT={
   buy(a){const p=G.p,[k,id]=a.split(':');
     if(k==='item'){if(p.gil<ITEMS[id].price)return;p.gil-=ITEMS[id].price;p[id]=(p[id]||0)+1;toast('Bought '+ITEMS[id].n);}
     else if(k==='card'){const pr=RAR[CARDS[id].r].price;if(p.gil<pr)return;p.gil-=pr;const ps=G.m.ps;ps.deck.splice(rnd(0,ps.deck.length),0,{id,t:true});toast(`${CARDS[id].n} shuffled into your deck`);}
-    else{const tbl={weapon:WEAPONS,armour:ARMOUR,acc:ACC,gem:GEMS}[k],own={weapon:p.weapons,armour:p.armours,acc:p.accs,gem:p.gems}[k];
+    else if(k==='gem'){const pr=gemPrice(id),i=G.stock.gems.indexOf(id);if(i<0||p.gil<pr)return;p.gil-=pr;G.stock.gems.splice(i,1);p.gems.push(id);toast(`Bought ${GEMS[id].n}. It's in your sky`);}
+    else{const tbl={weapon:WEAPONS,armour:ARMOUR,acc:ACC}[k],own={weapon:p.weapons,armour:p.armours,acc:p.accs}[k];
       if(p.gil<tbl[id].price||own.includes(id))return;if((k==='weapon'||k==='armour')&&tbl[id].lvl>p.lvl){toast('Requires Lv '+tbl[id].lvl);return;}p.gil-=tbl[id].price;own.push(id);if(k==='weapon'&&(id==='dragon'||id==='star'))toast(`Bought ${wName(id)}. The merchant runs a thumb down the edge. "Fine steel. Fine for anywhere but the heart of the Circuit…"`,5200);else toast('Bought '+(k==='weapon'?wName(id):tbl[id].n));}
     renderMenu();},
   forge(k){const p=G.p;
@@ -3366,12 +3378,12 @@ const ACT={
    Five pages in a loop: Weapons, Cards, Items, Armour, Accessories. Swipe on a touch screen; arrows or the left and right keys on a computer.
    A tap on a tile only ever opens its details; buying is a second button down there, and it ignores taps for a moment after it appears.
    What is in stock, the prices and the rules are the same ACT.buy, ACT.trim and rollStock() as before. This is only how they are shown.
-   Gems for sockets live on the Items page, and removing a temporary card lives on the Cards page. */
+   A rare gem, when there is one, lives on the Items page, and removing a temporary card lives on the Cards page. */
 const SHC=[['weapon','Weapons','sword','#FF9A6B'],['card','Cards','card','#C78BFF'],['item','Items','flask','#4FE0B0'],['armour','Armour','armour','#7FB8FF'],['acc','Accessories','ring','#FFD66D']];
 const GEMC={C:'#8FA4F2',R:'#45BDF2',E:'#B586FF',L:'#FFC93D'}; // the gem a tile is cut from, by rarity or level band
 let SH={c:0,sel:null,t:0,sw:0};
 const shIdx=n=>(n+SHC.length)%SHC.length;
-const shSay=()=>{const ps=G.m.ps,n=ps.deck.length+ps.disc.length+ps.hand.length;return{weapon:'“New stock every visit. The ones above your level? So you know what to aim for.”',card:`“For this circuit only. You carry ${n} cards, and every extra one makes the card you want harder to draw.”`,item:'“Bottles for the road, gems for your sockets.”',armour:'“Better plate, tougher foes. That\'s how the circuit likes it.”',acc:'“One at a time. Pick the one that suits you.”'}[SHC[SH.c][0]];};
+const shSay=()=>{const ps=G.m.ps,n=ps.deck.length+ps.disc.length+ps.hand.length;return{weapon:'“New stock every visit. The ones above your level? So you know what to aim for.”',card:`“For this circuit only. You carry ${n} cards, and every extra one makes the card you want harder to draw.”`,item:`${G.stock.gems.length?'“Bottles for the road. And a gem. I don\'t get many.”':'“Bottles for the road. Gems? You win those, I don\'t stock them.”'}`,armour:'“Better plate, tougher foes. That\'s how the circuit likes it.”',acc:'“One at a time. Pick the one that suits you.”'}[SHC[SH.c][0]];};
 // Everything on one page: {h, l} = a heading and its tiles
 function shPages(c){const p=G.p,m=G.m,SK=G.stock,ps=m.ps;
   const gear=(kind,ids,tbl,own,on,name,face)=>{const L=[on,...ids.filter(id=>id!==on)].filter(Boolean);return L.map(id=>{const T=kind==='weapon'?wOf(id,p.cls):tbl[id],lk=kind!=='acc'&&T.lvl>p.lvl,has=own.includes(id);
@@ -3380,7 +3392,7 @@ function shPages(c){const p=G.p,m=G.m,SK=G.stock,ps=m.ps;
   if(c==='armour')return[{l:gear('armour',SK.armour,ARMOUR,p.armours,p.armour,id=>ARMOUR[id].n,(a,id)=>`DEF ${a.def+2*(p.up[id]||0)} · HP +${a.hp+6*(p.up[id]||0)}`)}];
   if(c==='acc')return[{l:gear('acc',SK.accs,ACC,p.accs,p.acc,id=>ACC[id].n,a=>a.d.split(/[.,(]| that| from| on /)[0])}];
   if(c==='item')return[{h:'Potions',l:SK.items.map(k=>({key:'item:'+k,kind:'item',id:k,n:ITEMS[k].n,ico:ic(foundIco(ITEMS[k].n)),f:ITEMI[k][2],price:ITEMS[k].price,st:p.gil>=ITEMS[k].price?'can':'poor',cnt:p[k]||0,g:ITEMI[k][1]}))},
-    {h:'Gems for sockets',l:SK.gems.map(k=>{const has=p.gems.includes(k);return{key:'gem:'+k,kind:'gem',id:k,n:GEMS[k].n,ico:starSVG(k),f:{spell:`Spell · ${GEMS[k].mp} MP`,passive:'Always on',support:'Needs a linked pair'}[GEMS[k].kind],price:has?null:GEMS[k].price,st:has?'own':p.gil>=GEMS[k].price?'can':'poor',g:gemCol(k)};})}];
+...(SK.gems.length?[{h:'A rare gem',l:SK.gems.map(k=>({key:'gem:'+k,kind:'gem',id:k,n:GEMS[k].n,ico:starSVG(k),f:{spell:`Spell · ${GEMS[k].mp} MP`,passive:'Always on',support:'Needs a linked pair'}[GEMS[k].kind],price:gemPrice(k),st:p.gil>=gemPrice(k)?'can':'poor',cnt:gemN(p,k),g:gemCol(k)}))}]:[])];
   const inD=id=>[...ps.deck,...ps.disc,...ps.hand].filter(x=>x.id===id).length,tl=[...ps.deck.map((x,i)=>({c:x,w:'deck',i})),...ps.disc.map((x,i)=>({c:x,w:'disc',i}))].filter(x=>x.c.t);
   const cd=(id,o)=>Object.assign({id,n:CARDS[id].n,ico:`<span class="shc" style="${KCLASS(id)}"></span>`,f:`${RAR[CARDS[id].r].n} · ${kindOf(id)[0]}`,g:GEMC[CARDS[id].r]},o);
   return[{l:SK.cards.map((id,i)=>cd(id,{key:'card:'+id,kind:'card',price:RAR[CARDS[id].r].price,st:p.gil>=RAR[CARDS[id].r].price?'can':'poor',cnt:inD(id)}))},
@@ -3393,7 +3405,7 @@ function shTipHTML(){const p=G.p,t=SH.sel&&shAll().find(x=>x.key===SH.sel);if(!t
   const gear=EQK[t.kind],short=t.price!=null?t.price-p.gil:0,own=t.st==='own'||t.st==='worn';let d='',act='';
   if(gear){const on=p[EQK[t.kind]];d=`<p>${t.kind==='weapon'?wDesc(t.id):t.kind==='armour'?aDesc(t.id):ACC[t.id].d}</p>`+(t.st==='worn'?'<p class="dlb">This is what you have on. Tap another to compare.</p>':`<h3>${on?`Instead of ${eqName(t.kind,on)}${t.kind!=='acc'&&p.up[on]?' +'+p.up[on]:''}`:'With nothing on now'}</h3>${deltaHTML(t.kind,t.id)}`);}
   else if(t.kind==='card'||t.kind==='trim')d=`<p>${CARDS[t.id].d}</p>${t.kind==='card'?'<p class="dlb">Shuffled into your deck, this circuit only.</p>':'<p class="dlb">This takes the card out of your circuit deck.</p>'}`;
-  else if(t.kind==='gem')d=`<p>${GEMS[t.id].d}</p><p class="dlb">${own?'Place it in Enhance, on the menu.':'Goes in a gem socket on your weapon or armour.'}</p>`;
+  else if(t.kind==='gem')d=`<p>${GEMS[t.id].d}</p><p class="dlb">${t.cnt?`You have ${t.cnt}. Another copy adds to your sky, and copies in sockets stack.`:'Goes in a gem socket on your weapon or armour.'}</p>`;
   else{const st=S(),I=t.id,full=(I==='potion'||I==='hipot')&&p.hp>=st.maxhp;d=`<p>${ITEMS[t.id].d}</p><p class="dlb">You have ${p[t.id]||0}.</p>`;}
   if(t.st==='worn')act='';else if(t.st==='own'&&gear)act=`<button class="gold" data-act="shEquip" data-arg="${t.key}">Equip it now</button>`;else if(t.st==='own')act='';
   else if(t.st==='lk')act=`<button class="gold" disabled>${ic('lock')} Needs Lv ${t.lvl}</button>`;
@@ -3490,7 +3502,8 @@ const HOW=()=>({board:['🎲','Board',[
  gear:['🛡️','Gear',[
   ['🗡️','Equip','Swap your weapon, armour and accessory. You see the change before you commit.'],
   [mi('star-gem'),'Enhance','Your gems are stars: drag one into a socket, or tap it and then the socket. Sockets joined by a line are linked: link Elemental with an element spell to add it to your strikes, or to resist it on armour. Link Spread with a spell to split it into three smaller shots that seek different foes, or to widen a blast or a Cure.',DGM.link],
-  ['🛒','Merchants','Their stock changes every visit.'],
+  ['💎','Finding gems','Any fight you win on a circuit can drop a gem, and hidden caches and prizes hold them too. The ground you fight on matters: Ice country gives Ice gems more often. Copies are never wasted.'],
+  ['🛒','Merchants','Their stock changes every visit. Now and then one has a gem, at a high price.'],
   [mi('forge-anvil'),'The Forge','Merchants have a <b>Forge</b>. It makes the gear you\'re wearing stronger and can bore an extra gem socket.'],
   ['🔨','Crafting','This is separate from the Forge. It\'s where you make your class\'s <b>signature weapon</b>, from ingredients won against bosses, in cups and in the Gauntlet.']]],
  modes:['🏛️','Modes',[
@@ -3650,7 +3663,8 @@ function cbMount(){const c=$('cbC');if(!c)return;c.addEventListener('pointerdown
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.32.0','1 January 2027','Roll, then move',[['New','Roll the dice and the tile you\'ll land on lights up. Nothing moves until you press MOVE.'],['New','Before you move you can change gear and gems, drink a potion, or play Haste, Sprint, Pace or Warp.'],['New','The light shows your roll only. Extra tiles from cards are yours to count.']]],
+const CHANGES=[['1.33.0','2 January 2027','Win your gems',[['New','Any fight you win on a circuit can drop a gem, whatever its difficulty. The ground you fight on matters: Ice country gives Ice gems more often.'],['New','The King\'s Board now drops essences and, more rarely, Court Cores.'],['Better','Gems are won, not bought. Merchants no longer stock them as standard, but now and then one has a single gem at a high price.'],['Better','Boss Cores are a real find now: a boss drops one sometimes, not every time.']]],
+['1.32.0','1 January 2027','Roll, then move',[['New','Roll the dice and the tile you\'ll land on lights up. Nothing moves until you press MOVE.'],['New','Before you move you can change gear and gems, drink a potion, or play Haste, Sprint, Pace or Warp.'],['New','The light shows your roll only. Extra tiles from cards are yours to count.']]],
 ['1.31.0','1 January 2027','Elements that matter',[['New','Every element beats another: Fire beats Wind, Wind beats Bolt, Bolt beats Ice, and Ice beats Fire. Hit a weakness for 50% more damage. Hit a foe whose element you lose to and you do half.'],['New','Every fight on the board shows each foe\'s element and its weakness before you start.'],['New','Every weapon strike has a 10% chance to crit. Crits now do 50% more damage instead of double, and gear can raise the chance to 40%.'],['Better','The Berserk card is gone. Any copies you had are now other common cards, usually Surge.']]],
 ['1.30.2','1 January 2027','A sky you earn',[['New','Your gems build the sky in Enhance. Each kind adds its own nebula, galaxy or constellation, every copy makes it richer, and completing a set adds something bigger.'],['New','A new kind of gem is born into your sky the next time you open Enhance. Tap to skip.'],['Better','Gems in sockets are cut crystals that glow from inside, and a working link shines with a slow pulse along it.']]],
 ['1.30.1','1 January 2027','Fixes for big screens',[['Fixed','In boss fights on a computer, the boss\'s health bar no longer covers yours. They sit side by side.'],['Fixed','Practice fights on a computer show your hero\'s face on the fight card, for all six classes.'],['Better','The class portraits in the Colosseum are sharp on big screens.']]],
@@ -3965,9 +3979,9 @@ function trnHome(p){const all=hallLoad().heroes,n=all.length;
   return h+`<button class="big" data-act="trnGo" data-arg="watch">Just watch<small>Retired heroes only</small></button>`;}
 
 /* ---------------- CRAFTING: materials and class signature items ---------------- */
-const MATS={core:{n:'Boss Core',ico:'🔮',c:'#C23AFF',from:'Beat a boss round (10, 20, 25 or 30) on the board'},laurel_bronze:{n:'Bronze Laurel',ico:'🥉',c:'#d9925a',from:'Win the Bronze Cup'},
+const MATS={core:{n:'Boss Core',ico:'🔮',c:'#C23AFF',from:'Sometimes dropped by the bosses of rounds 10, 20, 25 and 30'},court:{n:'Court Core',ico:'🔮',c:'#FFC93D',from:"Rarely dropped by the court on the King's Board. Nothing needs one yet, so keep it safe"},laurel_bronze:{n:'Bronze Laurel',ico:'🥉',c:'#d9925a',from:'Win the Bronze Cup'},
  laurel_silver:{n:'Silver Laurel',ico:'🥈',c:'#cfd6ff',from:'Win the Silver Cup'},laurel_crystal:{n:'Crystal Laurel',ico:'💎',c:'#6FD3FF',from:'Win the Crystal Cup'},seal:{n:'Gauntlet Seal',ico:'🏵️',c:'#FFC93D',from:'Clear all 10 Gauntlet fights'}};
-for(const k in CLASSES)MATS['ess_'+k]={n:CLASSES[k].n+' Essence',get ico(){return CLASS_GLYPH[k];},c:CLASSES[k].c,ess:1,from:`Complete the objective against a ${CLASSES[k].n} in the Gauntlet`};
+for(const k in CLASSES)MATS['ess_'+k]={n:CLASSES[k].n+' Essence',get ico(){return CLASS_GLYPH[k];},c:CLASSES[k].c,ess:1,from:`Complete the objective against a ${CLASSES[k].n} in the Gauntlet. The King's Board drops essences too`};
 // Signature weapons: main stat / other stat (Mages swap them). Every one crits, staggers faster and fills Limit faster.
 const SIGSTAT={main:55,minor:33,crit:1,stag:1,limit:1,drain:0};
 const SIGS={
@@ -4036,8 +4050,8 @@ function gauntEnd(how){const R=G.gaunt,p=G.p,lines=[];
    Progress lives on the hero: p.story = chapters open past, p.storyR = chapters already rewarded, p.storyDid = chapters finished by playing.
    Lessons: a script can carry a coach, a lock and a lesson line (see Battle coach). Losing a lesson costs nothing and starts it again. */
 const FELIX=t=>`<div class="parch">${t}<span class="sig">— F.</span></div>`;
-const LESSON={gil:'K-Buks buy gear, gems and cards from merchants.',item:'Potions heal HP and Ethers restore MP. Use them in battle.',spring:'Healing springs top you up between fights.',
- trap:'Fate traps sting, but they never finish you off.',merchant:'Merchants sell gear, gems and cards. Their stock changes every visit.',exp:"A Hero's Echo is free EXP towards your next level.",
+const LESSON={gil:'K-Buks buy gear, cards and potions from merchants.',item:'Potions heal HP and Ethers restore MP. Use them in battle.',spring:'Healing springs top you up between fights.',
+ trap:'Fate traps sting, but they never finish you off.',merchant:'Merchants sell gear, cards and potions. Their stock changes every visit.',exp:"A Hero's Echo is free EXP towards your next level.",
  rare:'Hidden caches hold gems and accessories.',fight:'Encounters: 1 is easy, 4 normal, 8 hard, 12 deadly. The higher, the bigger the reward.',card:'Cards you find are temporary: they last until the board ends.'};
 const SABLE_DECK=['sticky','snare','skip','reverse','slow','slow','ward','haste','haste','curse','sap','reverse','sticky','snare','ward'];
 const HALLN=['Wren','Corvin','Hask'];
@@ -4845,19 +4859,21 @@ async function kbStart(journey){const p=G.p;if(!p||p.lvl<LVMAX)return;if(deckSho
 function kbLeave(k){const p=G.p,st=S();G.m=k.keep||null;
   if(k.keep&&k.keepV){p.hp=clamp(k.keepV.hp,1,st.maxhp);p.mp=clamp(k.keepV.mp,0,st.maxmp);p.limit=k.keepV.limit||0;}else{p.hp=st.maxhp;p.mp=st.maxmp;p.limit=0;}
   G.busy=false;save();G.retView='kb';setScene('title');document.getElementById('title').scrollTop=0;}
-// One member of the court. No EXP, K-Buks, drops or Boss Cores here: the King's Board is for the honour.
+// One member of the court. No EXP or K-Buks here. Since 1.33.0 a win can drop an essence or, more rarely, a Court Core (k.got, shown on the next card).
 async function kbFight(){const m=G.m,k=m.kb,i=k.stage,bs=KB[i],p=G.p,gs=S().gs,off=bs.off+gs;
   await card(`The court · ${i+1} of ${KB.length}`,`${foeRow(bs.comp)}<div class="npl"><span>${bs.n}</span></div><div class="bits">${bit('Court','crown',bs.c,'solid')}${bs.final?'':bit('Enemy Lv '+(p.lvl+off),'exp')}</div>${foeEls(bs.comp,G.board.tiles[m.pos].biome,bs)}${!bs.final&&gs?`<p><small>Level: +${gs} for your gear</small></p>`:''}<p>${bs.d}</p>`,[['Fight!','ok','gold']]);
   const ps=m.ps,buf=ps.buf||{};ps.buf={};
   const res=await battle({n:bs.n,comp:bs.comp.slice(),labels:bs.labels,hpm:bs.hpm,atkm:bs.atkm,off,drops:'kb',c:bs.c,final:!!bs.final,kb:1},G.board.tiles[m.pos],buf);
   if(res.win&&achOK())achGive('first');
+  k.got=[];if(res.win&&!(k.journey&&bs.final)){if(dropHit('ess')){const e='ess_'+pick(Object.keys(CLASSES).filter(x=>x!==p.cls));addMat(p,e);k.got.push(MATS[e].n);}if(dropHit('court',KBCORE[i])){addMat(p,'court');k.got.push(MATS.court.n);}}
   return res.win;}
+const kbGot=k=>k.got&&k.got.length?gains(k.got.map(n=>gain(foundIco(n),n,'Found','found txt')))+craftNews(G.p):'';
 // End of a round on the King's Board: the court fights you. true = the run is over (kbEnd has run).
 async function kbRound(){const m=G.m,k=m.kb;
   if(!await kbFight()){await kbEnd(false);return true;}
   if(k.stage>=KB.length-1){await kbEnd(true);return true;}
   k.stage++;save();const nx=KB[k.stage],st=S(),p=G.p,opts=shuffle(['barrier','surge','opening']).slice(0,2);
-  const c=await card('The court gives you a moment',`<p>${nx.ico} <b>${nx.n}</b> is next. Rest, or take a blessing into that fight.</p>`+gains([gain('heart',`${Math.round(p.hp)}/${st.maxhp}`,'HP','hp txt'),gain('drop',`${Math.round(p.mp)}/${st.maxmp}`,'MP','mp txt'),gain('flask',p.potion,'Potions','found'),gain('vial',p.ether,'Ethers','mp')])
+  const c=await card('The court gives you a moment',`<p>${nx.ico} <b>${nx.n}</b> is next. Rest, or take a blessing into that fight.</p>`+kbGot(k)+gains([gain('heart',`${Math.round(p.hp)}/${st.maxhp}`,'HP','hp txt'),gain('drop',`${Math.round(p.mp)}/${st.maxmp}`,'MP','mp txt'),gain('flask',p.potion,'Potions','found'),gain('vial',p.ether,'Ethers','mp')])
     +opts.map(id=>`<p class="note"><b>${CARDS[id].n}:</b> ${CARDS[id].d}</p>`).join(''),[[`Mend · +${KBHEAL*100}% HP and MP`,'heal','gold'],...opts.map(id=>[`Blessing: ${CARDS[id].n}`,id])]);
   if(c==='heal'){heal(KBHEAL);toast('You catch your breath');}else{m.ps.buf=Object.assign({},m.ps.buf,{[c]:true});toast(`${CARDS[c].n} will be with you against ${nx.n}`);}
   fixVitals();save();return false;}
@@ -4866,7 +4882,7 @@ async function kbEnd(win){const m=G.m,k=m.kb,p=G.p,C=CLASSES[p.cls];
     if(k.journey){
       await card('The court bows',`<p class="beat">The whole court has fallen. ${p.name?p.name+"'s":'The '+C.n+"'s"} final journey is complete.</p><p>👑 ${p.name||'They'} ${p.name?'goes':'go'} to the <b>Hall of Heroes</b> with the crown of the King's Board, and their <b>${soulName(p.cls)}</b> crystallises: give it to another hero to grant ${soulSkill(p.cls)} as a second skill.</p>`,[['Enshrine them','ok','gold']]);
       G.m=null;G.busy=false;save();retireDo(true);setScene('title');SFX.win();return;}
-    await card('Crowned by the court',`<p class="beat">The court has fallen, every one of them. 👑</p><p>The King's Board gives nothing you can spend. ${p.name||'Your '+C.n} carries its crown instead${p.kbWon>1?` (${p.kbWon} clears)`:''}.</p>`,[['Leave the throne room','ok','gold']]);
+    await card('Crowned by the court',`<p class="beat">The court has fallen, every one of them. 👑</p><p>${p.name||'Your '+C.n} carries the crown of the King's Board${p.kbWon>1?` (${p.kbWon} clears)`:''}.</p>${kbGot(k)}`,[['Leave the throne room','ok','gold']]);
   }else{
     const hint=ULTKO?`<p><i>${CATAHINT}</i></p>`:'';
     await card('The court dismisses you',`${hint}<p>You fall to ${KB[k.stage].n}, ${k.stage+1} of ${KB.length}. The run is over.</p><p>${k.journey?`${p.name||'Your '+C.n} comes back to you, unbroken. The final journey can be tried again whenever you're ready.`:"There's no penalty here. Present yourself again when you're ready: the court always starts from the gate."}</p>`,[['Leave','ok','gold']]);
@@ -4876,7 +4892,7 @@ async function kbEnd(win){const m=G.m,k=m.kb,p=G.p,C=CLASSES[p.cls];
 function kbHTML(p){const cur=G.m,run=cur&&cur.kb;
   let h=`<h3>👑 The King's Board</h3><p class="note">By invitation of the master of the circuit. Five fights, one after another, against the whole court. A short board with no rivals, no Fate Die and no springs: the Merchant is the only stop.</p>`;
   h+='<div class="achl">'+KB.map((b,i)=>`<div class="ach on"><span class="ai"><span>${b.ico}</span></span><div><b>${i+1}. ${b.n}</b><small>${b.d}</small></div></div>`).join('')+'</div>';
-  h+=`<p class="note">After each fight, rest (+${KBHEAL*100}% HP and MP) or take a blessing into the next. Potions work as usual. Nothing else heals you. Fall, and the run is over: the court always starts from the gate.</p><p class="note">No K-Buks, EXP or loot. A crown for the hero who clears it.</p>`;
+  h+=`<p class="note">After each fight, rest (+${KBHEAL*100}% HP and MP) or take a blessing into the next. Potions work as usual. Nothing else heals you. Fall, and the run is over: the court always starts from the gate.</p><p class="note">No K-Buks or EXP. The court sometimes drops an essence and, more rarely, a Court Core. A crown for the hero who clears it.</p>`;
   h+=`<div class="ares ${p.kbWon?'w':''}"><b>${p.kbWon?`👑 Cleared ${p.kbWon} time${p.kbWon>1?'s':''} by this hero`:'Not cleared yet by this hero'}</b></div>`;
   if(run)h+=`<button class="gold big" data-act="cont">${run.journey?'Continue the final journey':'Continue the run'}<small>Court ${run.stage+1} of ${KB.length}: ${KB[run.stage].n}</small></button>`;
   else if(cur&&cur.daily)h+=`<p class="warn">Your daily run is in progress. Starting the King's Board drops it.</p>`;
@@ -5737,7 +5753,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.32.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.33.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
