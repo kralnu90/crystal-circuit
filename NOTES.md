@@ -366,6 +366,16 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 2 Jan 2027 · 1.38.1 · Sky polish (brief by Kris, via Muse)
+Tests: `tests/sky.cjs`, `tests/fusion.cjs`.
+- **The sky shows what you hold** (`gemHeld`, in sockets or not). This replaces the 1.34.0 rule that fused gems keep their place. `p.fusedOf` is still saved: Star takes its colours from it (`gemEver`) and `migrate` reads it. A kind you don't hold has no star, name or nebula. Making a Star uses fifty gems, so it dims the sky a lot; the Forge says so first.
+- **Going out:** `p.skyBorn` holds the kinds lit at the last visit. One that has gone since flares and dies at the next visit, once.
+- **Supply:** clouds run from 42% to full strength and stars from 72% to 105% size, between one copy and eight. Sockets keep their size: they are what you tap, and a gem in one is in use, not in supply.
+- **Counts** show on tap, hover or keyboard focus only ("3 spare, 1 in use").
+- **The dull oval:** the dark patch behind each name was painted into the sky, so it stayed when the gem went into a socket. It belongs to the star now and goes with it.
+- **Calm Sky** (`SET.calmSky`, off by default): clouds at 45% colour and under half the light, small stars untouched, no twinkle, sparks or bending light, and a plain fade for new gems.
+- **Void** (`skVoid`): a wide orbit, 42 s a lap, behind the names and sockets. The bending redraws a small patch of the still layers as 32 nested discs, about 6 ms a frame with no graphics card. It is dropped by Calm Sky, reduced motion and the first step of `SKQ` (slow devices). The stars you tap are not bent, so they stay where you aim.
+
 ## 2 Jan 2027 · 1.38.0 · The brightening sky (Luminosity Update, ticket 8 of 8; brief by Kris, via Muse)
 Released together with 1.37.0. Tests: `tests/sky.cjs`.
 - **Brightness** (`skLum`, `SKFULL`): 36% with the three gems a hero starts with, 74% at 20, 100% at 50, by square root so early gems show most. It counts what `gemEver` counts: a fusion never dims the sky, Void does. At 50 and over the sky is exactly the 1.30.2 one. It is a dark wash in `skBake` under the name dust, and a dimmer on the stars, galaxy and links' sparkle. Names keep their full contrast.
