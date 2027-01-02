@@ -366,6 +366,15 @@ Presentation only: odds, movement, tiles, Fate Die and turn order are unchanged.
   - Text is only ever drawn as text (`textContent`), because a hero's name or a restored save could hold anything. Tests: `tests/chat.cjs` (63 checks), in the release build.
 - Tested headless: `tests/dice.cjs` (42 checks, including real mouse and touch input); a bot through a full circuit in each dice setting, the Long Coil on a desktop screen, Daily, Circuit+2, starter, King's Board and a story chapter, no script errors. **Not yet flicked on a real phone:** flick weight, settle time and readability are Kris's call.
 
+## 2 Jan 2027 · 1.34.0 · The Celestial Forge (Luminosity Update, ticket 4 of 8; brief by Kris, via Muse)
+- **Fused gems** are `GEMS` entries with `fus:[a,b]`, `els:[x,y]` and `shape`. `BASEG` = the ten you can find (drops, shop, sky sets), `FUSED` = the ones you forge. They never drop and are never sold. Steam 40 MP, 8 s, power 3.0; Plasma 45, 8 s, 3.2; Wildfire 35, 6 s, 2.6.
+- **Two elements:** an element can be an array anywhere in the hit code. `elPick` uses a weakness first, then whichever isn't resisted. Elemental + a fused gem: `S().wHit` carries both on strikes, `S().res` gets both on armour. Resistances still don't stack, so the most armour can take off an element is half: the brief's 25% floor can't be reached and needed no code.
+- **Shapes:** `HAZ` (sizes, timing), `haz()`, `upHaz()`, `B.hz`. Damage is a total over n hits with the foe's armour taken off once. Spread widens the shape for +50% MP. Foes' versions (retired heroes) show a red shape for 0.7 to 1 s first, and staggering the caster cancels it.
+- **Celestial Forge:** menu tab `cforge`, also from Enhance. `FUSE` = 1 Boss Core + 1,500 Kb. `p.fused` counts fusions; the first is free for every hero, old ones too. Only spare copies can be used. Hidden in Practice (which lends all fused gems) and in Prologue chapters until the hero has fused once.
+- **Sky:** `p.fusedOf` remembers the gems used up, and `gemEver` counts them, so fusing never takes anything out of the sky. Features: `mist`, `jet`, `comet`.
+- **Prologue:** `storyFusion()` in chapter 4, after the fire spirits. The Fire gem and the chosen second gem come from the fight, so the hero's own gems aren't touched. Approved by Kris 2 Jan 2027; only for a hero who has never fused.
+- Tests: `tests/fusion.cjs`.
+
 ## 2 Jan 2027 · 1.33.0 · Drops (Luminosity Update, ticket 3 of 8; brief by Kris, via Muse)
 Tests: `tests/drops.cjs`, in the release build. Goes live together with ticket 4.
 - **Chance + hidden guarantee** (`DROP`, `dropHit`, `p.dry` on the hero; never shown, as Kris asked): gem 22% a win, always by the 6th (one every 3.5). Boss Core 25% a boss round, always by the 5th (one every 3.1). Essence 40% a King's Board win, always by the 3rd. Court Core 5/10/15/20/25% through the five court fights (`KBCORE`), always by the 8th. The chance grows so the first court fight isn't the one to farm.

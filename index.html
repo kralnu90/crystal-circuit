@@ -844,8 +844,18 @@ html:not(.wide) #title[data-v=craft] .sgf{flex:1 0 auto;display:flex;flex-direct
 #enR i{flex:none;position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#070a30;box-shadow:inset 0 0 0 2px var(--c),0 0 10px -2px var(--c)}#enR i svg{width:34px;height:34px}#enR span{min-width:0}#enR b{font:700 16px/1.2 var(--ui);color:var(--c)}#enR button.emp b{color:#dfe5ff}#enR small{display:inline;margin-left:8px;font-size:13px;color:var(--mut)}#enR em{display:block;font-style:normal;font-size:13.5px;color:#e6eaff}
 #enR.cols small{display:block;margin:1px 0 0}#enR.cols em{display:none}#enR .pr0 i::after{content:'';position:absolute;z-index:1;left:50%;top:100%;width:4px;height:36px;margin-left:-2px;border-radius:2px;background:#ff9df0;box-shadow:0 0 8px #ff9df0}#enR.cols .pr0 i::after{left:auto;right:calc(-1*((50vw) - 41px));top:50%;width:0;height:0}
 #enR.cols .pr0::after{content:'';position:absolute;z-index:1;right:-12px;top:50%;width:16px;height:4px;margin-top:-2px;border-radius:2px;background:#ff9df0;box-shadow:0 0 8px #ff9df0}#enR.cols .pr0 i::after{display:none}
-.enF{padding:10px 13px 13px}.enF button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px}.enF .ic{width:18px;height:18px}.st .nm,.sk .nm{font-size:13px}
+.enF{padding:10px 13px 13px;display:flex;gap:9px}.enF button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px}.enF .ic{width:18px;height:18px}.st .nm,.sk .nm{font-size:13px}
 @media (max-height:700px){#enR em{display:none}#enR button{min-height:50px;padding:5px 9px}#enR i{width:36px;height:36px}#enR i svg{width:29px;height:29px}#enR>div{grid-template-columns:1fr 1fr}#enR small{display:block;margin:0}#enR .pr0 i::after{display:none}#enR .pr0::after{content:'';position:absolute;z-index:1;right:-12px;top:50%;width:16px;height:4px;margin-top:-2px;border-radius:2px;background:#ff9df0;box-shadow:0 0 8px #ff9df0}#enI{padding:7px 13px 4px}.enF{padding:7px 13px 9px}.enF button{min-height:44px}}
+/* the Celestial Forge: three small constellations, two gems either side of what they make */
+#menuIn .tiles.one{grid-template-columns:1fr;margin-top:7px}.cfi{text-align:center}.cfi p{margin:2px 0 8px;font-size:15px;line-height:1.4}.cfs{display:grid;gap:11px;margin:12px 0}html.wide .cfr{display:grid;grid-template-columns:230px 1fr;column-gap:16px;padding:10px 14px}html.wide .cfr .cfl{grid-row:1/4;align-self:center}html.wide .cfr p{text-align:left;margin:0 0 7px}html.wide .cfr .bits{justify-content:flex-start}html.wide .cfr button.big{margin-top:8px}
+.cfr{display:flex;flex-direction:column;position:relative;padding:12px 12px 11px;border-radius:14px;background:radial-gradient(1.2px 1.2px at 14% 20%,#fff,transparent),radial-gradient(1px 1px at 82% 12%,#cfe0ff,transparent),radial-gradient(1.3px 1.3px at 68% 46%,#fff,transparent),radial-gradient(1px 1px at 30% 52%,#ffe6c4,transparent),radial-gradient(1px 1px at 93% 58%,#fff,transparent),radial-gradient(70% 90px at 50% 46px,color-mix(in srgb,var(--c) 34%,transparent),transparent),linear-gradient(168deg,#171250,#080a30);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent),0 2px 6px #0007}.cfr.can{box-shadow:inset 0 0 0 2px var(--c),0 0 16px -4px var(--c)}
+.cfl{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;position:relative}.cfl::before{content:'';position:absolute;left:17%;right:17%;top:32px;height:1.5px;background:linear-gradient(90deg,transparent,#ffffff8c 20%,#ffffff8c 80%,transparent)}.cfl span{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}.cfl svg{width:40px;height:40px;margin:12px 0 6px;filter:drop-shadow(0 0 7px var(--c))}.cfl .z{--c:inherit}.cfl .z svg{width:64px;height:64px;margin:0}.cfl b{font:700 15px/1.2 var(--ui);color:var(--c)}.cfl .z b{font-size:19px}.cfl small{font-size:13px;color:#cfd6f5}.cfl .no svg{filter:grayscale(.8) brightness(.6)}.cfl .no small{color:#FF9AA0}
+.cfr p{margin:8px 0;font-size:14px;line-height:1.4;text-align:center;flex:1}.cfr .bits{justify-content:center}.cfr button.big{width:100%;margin:10px 0 0}
+.btns .fw{flex:1 0 100%;grid-column:1/-1;width:100%}.btns .fw small{display:block;margin-top:2px}
+.cfx{position:relative;height:132px;margin:0 0 6px;border-radius:13px;overflow:hidden;background:radial-gradient(1.2px 1.2px at 12% 24%,#fff,transparent),radial-gradient(1px 1px at 84% 18%,#cfe0ff,transparent),radial-gradient(1.3px 1.3px at 72% 78%,#fff,transparent),radial-gradient(1px 1px at 26% 82%,#ffe6c4,transparent),radial-gradient(60% 90% at 50% 50%,color-mix(in srgb,var(--c) 30%,transparent),transparent),linear-gradient(#0c0d3c,#05061f)}.cfx i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px}.cfx svg{width:100%;height:100%;filter:drop-shadow(0 0 9px #fff8)}.cfx .z{width:92px;height:92px;margin:-46px;animation:cfz 1.9s both}.cfx .a{opacity:0;animation:cfo 1.2s ease-in both}.cfx .b{opacity:0;animation:cfp 1.2s ease-in both }.cfx .w{border-radius:50%;box-shadow:0 0 0 3px var(--c),0 0 24px var(--c);opacity:0;animation:cfw 1.9s both}
+@keyframes cfo{0%{opacity:0;transform:rotate(0) translateX(-120px) rotate(0)}15%{opacity:1}100%{opacity:1;transform:rotate(540deg) translateX(0) rotate(-540deg)}}@keyframes cfp{0%{opacity:0;transform:rotate(0) translateX(120px) rotate(0)}15%{opacity:1}100%{opacity:1;transform:rotate(540deg) translateX(0) rotate(-540deg)}}@keyframes cfz{0%,58%{opacity:0;transform:scale(.2) rotate(-60deg)}74%{opacity:1;transform:scale(1.25) rotate(8deg)}100%{opacity:1;transform:none}}@keyframes cfw{0%,58%{opacity:0;transform:scale(.3)}64%{opacity:1}100%{opacity:0;transform:scale(4.2)}}
+.cfx .a,.cfx .b{animation-fill-mode:backwards}
+@media (prefers-reduced-motion:reduce){.cfx .a,.cfx .b,.cfx .w{display:none}.cfx .z{animation:none}}
 html.wide #menuIn[data-t=gems] .mbody{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr)}html.wide #menuIn[data-t=gems] .enT{grid-column:1/3}html.wide #enB{min-height:0;box-shadow:inset 1.5px 0 0 #ffffff2e;padding-top:6px}html.wide #enR{flex:1;min-height:0;overflow-y:auto}html.wide #enR.cols>div,html.wide #enR>div{grid-template-columns:1fr}html.wide #enR em,html.wide #enR.cols em{display:block}html.wide #enR .pr0::after,html.wide #enR.cols .pr0::after{display:none}html.wide #enR .pr0 i::after,html.wide #enR.cols .pr0 i::after{display:block;left:50%;right:auto;top:100%;width:4px;height:36px;margin-left:-2px}
 .gain small{letter-spacing:.02em;white-space:nowrap}.rvs{display:grid!important;grid-template-columns:auto auto;justify-content:start;gap:2px 18px}#tbox .crng{display:table;margin:6px auto 0}.pick6 button{letter-spacing:-.25px;padding-left:0;padding-right:0}
 /* the smallest labels, a step up */
@@ -993,7 +1003,7 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const GAME_VERSION='1.33.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
+const GAME_VERSION='1.34.0';window.kgBuild=GAME_VERSION; // the update notice reads this, so it always matches the game version
 // Design tokens from the visual overhaul spec.
 const THEME = {
   void: { abyss: '#05061A', night: '#120E3A', violet: '#6B2FD6', teal: '#1FB5C9' },
@@ -1221,8 +1231,16 @@ const GEMS={
  vigor:   {n:'Vigor',   kind:'passive',price:200,d:'+20% max HP.'},
  focus:   {n:'Focus',   kind:'passive',price:200,d:'+20% Magic.'},
  fury:    {n:'Fury',    kind:'passive',price:260,d:'Limit gauge fills 50% faster.'},
- elemental:{n:'Elemental',kind:'support',price:250,d:'Link with an element spell. On a weapon: your strikes carry that element. On armour: halves damage from that element.'},
- spread:  {n:'Spread',  kind:'support',price:300,d:'Link with a spell to widen it: Fire and Blizzard split into three shots that seek different foes, bigger blasts, stronger Cure. Costs 50% more MP.'}};
+ elemental:{n:'Elemental',kind:'support',price:250,d:'Link with an element spell. On a weapon: your strikes carry that element. On armour: halves damage from that element. A fused spell counts as both its elements.'},
+ spread:  {n:'Spread',  kind:'support',price:300,d:'Link with a spell to widen it: Fire and Blizzard split into three shots that seek different foes, bigger blasts, stronger Cure. Costs 50% more MP.'},
+ // Fused gems (1.34.0): made at the Celestial Forge from two others, never found or sold. They carry both elements and count as whichever does better against the foe.
+ steam:   {n:'Steam',   kind:'spell',el:'fire',els:['fire','ice'], fus:['fire','blizzard'],shape:'cloud',c:'#dbe8f7',mp:40,pow:3.0,cd:8,d:'A cloud of scalding steam. It hangs in the air for 3 seconds and hurts every foe inside.'},
+ plasma:  {n:'Plasma',  kind:'spell',el:'fire',els:['fire','bolt'],fus:['fire','thunder'], shape:'beam', c:'#c78bff',mp:45,pow:3.2,cd:8,d:'A huge beam that goes straight through every foe in its path.'},
+ wildfire:{n:'Wildfire',kind:'spell',el:'fire',els:['fire','wind'],fus:['fire','aero'],    shape:'cone', c:'#ff6058',mp:35,pow:2.6,cd:6,d:'A roaring cone of flame, close in front of you.'}};
+const BASEG=Object.keys(GEMS).filter(g=>!GEMS[g].fus),FUSED=Object.keys(GEMS).filter(g=>GEMS[g].fus); // the ten gems you can find, and the ones you forge
+const elsOf=g=>GEMS[g].els||(GEMS[g].el?[GEMS[g].el]:[]);
+// An attack with two elements uses the better one: a weakness first, then one that isn't resisted.
+const elPick=(el,weak,res)=>Array.isArray(el)?el.find(x=>x===weak)||el.find(x=>!res(x))||el[0]:el;
 // Weapons are named "<pre> <class weapon>", e.g. Iron Lance. lvl = level they start appearing in shops.
 // Traits: el = strikes carry that element, drain = heal from hits, crit = +15% crit chance, mpkill = restores MP on each kill (MPKILL of max MP), extra MP per hit, stag = staggers faster, limit = Limit fills faster.
 const WEAPONS={
@@ -1471,10 +1489,10 @@ function aSlotsOf(id){return layoutOf('a',id).reduce((a,b)=>a+b,0);}
 function pairs(where){const p=G.p,L=layoutOf(where,where==='w'?p.weapon:p.armour),arr=where==='w'?p.ws:p.as,out=[];let i=0;for(const g of L){if(g===2)out.push([arr[i],arr[i+1]]);i+=g;}return out;}
 const partner=(pr,kind)=>{const[a,b]=pr;if(a&&GEMS[a].kind===kind)return[a,b];if(b&&GEMS[b].kind===kind)return[b,a];return null;};
 function linkFx(where){ // what each linked pair does
-  const out={el:null,res:[],spread:[]};
+  const out={el:null,hit:null,c:null,res:[],spread:[]}; // hit: the strikes' element, or both of a fused spell's
   for(const pr of pairs(where)){
     const e=partner(pr,'support');if(!e||!e[1])continue;const sup=e[0],sp=GEMS[e[1]];if(sp.kind!=='spell')continue;
-    if(sup==='elemental'&&sp.el){if(where==='w')out.el=sp.el;else out.res.push(sp.el);}
+    if(sup==='elemental'&&sp.el){if(where==='w'){out.el=sp.el;out.hit=sp.els||sp.el;out.c=gemCol(e[1]);}else out.res.push(...elsOf(e[1]));}
     if(sup==='spread')out.spread.push(e[1]);
   }return out;}
 function migrate(p){if(!p.deck){p.deck=STARTER.slice();p.coll=counts(STARTER);delete p.cards;}if(!p.ws){p.ws=(p.slotted||[]).slice();p.as=[];delete p.slotted;}if(!p.gems.includes('elemental'))p.gems.push('elemental');if(p.sig&&!p.weapons.includes('sig'))p.weapons.push('sig');if(p.cpWon==null&&p.crowns>0&&p.lvl>=LVMAX)p.cpWon=0;return p;}
@@ -1490,7 +1508,7 @@ function S(){ // derived stats
   let maxhp=Math.round((100+18*L)*C.hp)+a.hp+au*6; if(has('vigor'))maxhp=Math.round(maxhp*(1+.2*dimin(gemIn(p,'vigor'))));if(c.hpm)maxhp=Math.round(maxhp*(1+c.hpm));
   let mag=Math.round((8+2*L)*C.mag)+w.mag+wu+(c.mag||0); if(has('focus'))mag=Math.round(mag*(1+.2*dimin(gemIn(p,'focus'))));
   return{cls:C,maxhp,maxmp:Math.max(MPMIN,Math.round((20+4*L)*C.mp))+(c.mp||0)+(a.mp||0),str:Math.round((8+2*L)*C.str)+w.atk+2*wu+(c.str||0),mag,
-    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1+.5*dimin(gemIn(p,'fury')):1)*(w.limit?1.3:1)*(c.limit||1),wEl:lw.el||w.el||null,res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:Math.min(CRIT.cap,CRIT.base+(w.crit?CRIT.wpn:0)+(c.crit||0)),kb:c.kb||0,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p),soul:p.soul&&CLASSES[p.soul]?p.soul:null};
+    def:Math.round((4+L)*C.def)+a.def+2*au,spd:(c.spd||1)*C.spd,guard:Math.min(c.guard||.3,C.guard||.3,a.guard?.15:.3),slots:slotsOf(p.weapon),limitRate:(has('fury')?1+.5*dimin(gemIn(p,'fury')):1)*(w.limit?1.3:1)*(c.limit||1),wEl:lw.el||w.el||null,wHit:lw.hit||w.el||null,wC:lw.c||(w.el?EL[w.el].c:null),res:la.res.concat(a.res?[a.res]:[]),drain:w.drain,crit:Math.min(CRIT.cap,CRIT.base+(w.crit?CRIT.wpn:0)+(c.crit||0)),kb:c.kb||0,mpkill:w.mpkill,acc:p.acc,stagB:w.stag?1.5:1,regen:a.regen,thorns:a.thorns,dodgeB:a.dodge?.7:1,spread:lw.spread.concat(la.spread),sig:p.weapon==='sig',gs:gearScore(p),soul:p.soul&&CLASSES[p.soul]?p.soul:null};
 }
 function fixVitals(){const st=S(),p=G.p;p.hp=clamp(p.hp,0,st.maxhp);p.mp=clamp(p.mp,0,st.maxmp);const fit=(arr,n)=>{arr.length=Math.max(arr.length,0);while(arr.length>n)arr.pop();};fit(p.ws,slotsOf(p.weapon));fit(p.as,aSlotsOf(p.armour));}
 function heal(fh,fm){const st=S(),p=G.p;p.hp=Math.min(st.maxhp,p.hp+Math.round(st.maxhp*fh));p.mp=Math.min(st.maxmp,p.mp+Math.round(st.maxmp*(fm==null?fh:fm)));}
@@ -2183,6 +2201,7 @@ async function fate(tile){
    p.gems is the collection (one entry per copy). Copies in sockets stack with diminishing returns: dimin(n) = 1, 1.5, 1.75, 1.875… of one copy's effect. */
 const gemN=(p,g)=>p.gems.reduce((a,x)=>a+(x===g),0);
 const gemIn=(p,g)=>p.ws.concat(p.as).reduce((a,x)=>a+(x===g),0);
+const gemEver=p=>{const o={};for(const g of(p.gems||[]).concat(p.fusedOf||[]))if(GEMS[g])o[g]=(o[g]||0)+1;return o;}; // every gem this hero has had, with the ones that went into fusions: the sky never forgets a star
 const gemFree=(p,g)=>Math.max(0,gemN(p,g)-gemIn(p,g));
 const dimin=n=>n<=0?0:2-Math.pow(.5,n-1);
 const gemBoost=(p,g)=>{const n=gemIn(p,g);return n<=1?1:1+.5*(dimin(n)-1);}; // a spell in n sockets: +25%, +37.5%, +43.75%… power
@@ -2192,7 +2211,7 @@ const DROP={gem:{ch:.22,by:6},core:{ch:.25,by:5},ess:{ch:.4,by:3},court:{by:8}},
 function dropHit(k,ch){const p=G.p,D=DROP[k],d=p.dry=p.dry||{};if(Math.random()<(ch==null?D.ch:ch)||(d[k]||0)+1>=D.by){d[k]=0;return true;}d[k]=(d[k]||0)+1;return false;}
 /* Which gem: one you don't own yet is three times as likely as another copy of one you do. els = the elements of the fight it came from:
    the element of the ground counts four times over, and that of any other foe there twice. */
-function rollGem(els){const p=G.p,ks=Object.keys(GEMS),wt=ks.map(k=>(p.gems.includes(k)?1:3)*((els||{})[GEMS[k].el]||1));let r=Math.random()*wt.reduce((a,b)=>a+b,0);for(let i=0;i<ks.length;i++){r-=wt[i];if(r<=0)return ks[i];}return ks[0];}
+function rollGem(els){const p=G.p,ks=BASEG,wt=ks.map(k=>(p.gems.includes(k)?1:3)*((els||{})[GEMS[k].el]||1));let r=Math.random()*wt.reduce((a,b)=>a+b,0);for(let i=0;i<ks.length;i++){r-=wt[i];if(r<=0)return ks[i];}return ks[0];}
 function giveGem(els){const p=G.p,k=rollGem(els);p.gems.push(k);const n=gemN(p,k);return GEMS[k].n+' Gem'+(n>1?` (×${n} in your sky)`:'');}
 // A won fight's gem. Practice never pays, and each Story chapter pays at most one, the first time round, so an easy chapter can't be farmed.
 function fightGem(spec,en,tile){const p=G.p,s=G.m&&G.m.story;if(spec.lesson)return null;
@@ -2369,7 +2388,7 @@ function startBattle(spec,tile,buf){ULTKO=false;
   const lvl=Math.max(1,G.p.lvl+spec.off);fixVitals();
   B={spec,biome:tile.biome,R:430,t:0,heals:{lo:0,hi:0},over:false,win:false,endT:0,lvl,st:S(),cam:{x:0,y:150},shake:0,
     pl:{x:0,y:150,fx:0,fy:-1,atkT:0,atkCd:0,combo:0,comboT:0,atkHit:true,dodgeT:0,dodgeCd:0,inv:0,dx:0,dy:0,lungeT:0,hurt:0,cds:{},gcd:0,guard:false,gStart:-9,skCd:0,soCd:0,jumpT:0,jx:0,jy:0,chi:null},
-    en:[],pr:[],fx:[],fl:[],zn:[],spells:(spec.extra||[]).concat(G.p.ws,G.p.as).filter((g,i,a)=>g&&GEMS[g].kind==='spell'&&a.indexOf(g)===i).slice(0,4)};
+    en:[],pr:[],fx:[],fl:[],zn:[],hz:[],spells:(spec.extra||[]).concat(G.p.ws,G.p.as).filter((g,i,a)=>g&&GEMS[g].kind==='spell'&&a.indexOf(g)===i).slice(0,4)};
   spec.comp.forEach((type,i)=>{const a=-Math.PI/2+(i-(spec.comp.length-1)/2)*0.55;B.en.push(mkEnemy(type,lvl,Math.cos(a)*240,Math.sin(a)*240+30,tile.biome));});
   if(spec.hpm&&spec.hpm!==1)B.en.forEach(e=>{e.hp=e.maxhp=Math.round(e.maxhp*spec.hpm);});
   if(spec.atkm&&spec.atkm!==1)B.en.forEach(e=>{e.atk*=spec.atkm;});
@@ -2383,7 +2402,7 @@ function startBattle(spec,tile,buf){ULTKO=false;
   B.shield=buf.barrier?Math.round(B.st.maxhp*.3):0;if(buf.surge)G.p.limit=Math.max(G.p.limit,50);if(buf.opening)B.en.forEach(e=>e.stag=50);
   B.rep={dmg:{},heal:{},taken:{},shield:{},mpGain:{},items:{},casts:{},blocked:0,guards:0,perfect:0,dodges:0,crit:0,weak:0,stag:0,kills:0,skills:0,mpUse:0,hp:[],ev:[],low:1,under:0,ts:0,cata:[]};B.rsrc=null;REPCARD=false;
   B.cardFx=Object.keys(buf).filter(k=>buf[k]).map(k=>CARDS[k].n);
-  setTimeout(applyLayout,0);$('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${GEMS[g].el?EL[GEMS[g].el].c:'#9dffb5'}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellLv(g,B.st)?'Lv '+spellLv(g,B.st):spellMp(g,B.st)+' MP'}</small></button>`).join('');
+  setTimeout(applyLayout,0);$('spells').innerHTML='<button class="cb" id="bLimit" data-lim="1">LIMIT</button>'+B.spells.map((g,i)=>`<button class="cb" data-sp="${i}" style="border-color:${gemCol(g)}">${GEMS[g].n}${B.st.spread.includes(g)?'+':''}<small>${spellLv(g,B.st)?'Lv '+spellLv(g,B.st):spellMp(g,B.st)+' MP'}</small></button>`).join('');
   $('bSkill').textContent=B.st.cls.skill.n;{const so=B.st.soul,b=$('bSoul');b.classList.toggle('hidden',!so);if(so)b.innerHTML=`${CLASSES[so].skill.n}<small>soul</small>`;}hc.lr=undefined;coachStart(spec);if(!G.p.tips&&!spec.duo&&!spec.coach){G.p.tips=1;setTimeout(()=>toast('Tip: grey numbers = resisted, try another element. Tap Guard just before a hit for a PERFECT guard.'),2200/SPD);}
   inp.atk=inp.guard=inp.dodgeP=false;inp.joy=null;B.obj=null;$('obj').classList.add('hidden');storyBattle(spec);
   setScene('battle');if(G.arena)SND('fight_bell',{v:.6});if(B.en.some(e=>e.b.boss))SND('enemy_roar',{d:.25});toast(`${spec.n} - ${tile.biome.n}${B.cardFx.length?' · '+B.cardFx.join(', '):''}`);
@@ -2451,7 +2470,7 @@ const MPKILL=.15; // Sage's and Heartstone weapons: 15% of max MP back for each 
 const BONUSCAP=2.5; // weakness x stagger together never multiply damage by more than this
 function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (elemental or not)
   if(e.hp>0&&el&&B.rsrc&&GEMS[B.rsrc])coachEv('spell'); // an attack spell landing (the spell lesson)
-  if(e.hp<=0)return;let d=Math.max(1,raw-e.def*0.5);const st=B.st;let crit=false;
+  if(e.hp<=0)return;el=elPick(el,e.weak,x=>x===e.res||!!(e.bd&&e.bd.st.res.includes(x)));let d=Math.max(1,raw-e.def*0.5);const st=B.st;let crit=false;
   if(e.b.hero){if(e.airT>0)return;if(e.dgT>0){floater(e.x,e.y-e.r-10,'MISS','#cfd6ff');return;}stag*=.55;if(e.gT>0&&e.stagT<=0){d*=.3;stag*=.35;e.t=Math.min(e.t,.15);floater(e.x,e.y-e.r-24,'GUARD','#9fd0ff');}}
   if(wep){if(Math.random()<st.crit){d*=CRIT.x;crit=true;}stag*=st.stagB;}const weak=!!el&&el===e.weak&&!(wep&&locked()&&B.lock.need==='spell'),res=(!el||wep)&&!weak&&e.stagT<=0&&e.b.phys<1;
   const eres=!!el&&!weak&&(el===e.res||!!(e.bd&&e.bd.st.res.includes(el))); // their element, or their armour, resists it
@@ -2464,8 +2483,8 @@ function hitEnemy(e,raw,el,stag,kb,kx,ky,wep){ // wep = a weapon strike (element
   if(e.hp<=0){e.hp=0;e.dead=.4;SND('enemy_die',{v:.8,jit:.1});if(e.b.hero){e.bark=null;bark(e,'defeat');}B.rep.kills++;coachEv('kill');B.limKill=!!B.inLimit;spark(e.x,e.y,e.b.c,16,260);if(st.mpkill&&G.p.mp<st.maxmp){const m=Math.round(Math.min(st.maxmp*MPKILL,st.maxmp-G.p.mp));repAdd(B.rep.mpGain,'kill',m);G.p.mp=Math.min(st.maxmp,G.p.mp+m);floater(B.pl.x,B.pl.y-30,'+'+m+' MP','#7fb8ff');}}
 }
 function hurtPlayer(raw,src,el,ranged){
-  el=el||(src&&src.el);
-  const p=B.pl,st=B.st;if(B.over||p.inv>0||p.jumpT>0)return;
+  const p=B.pl,st=B.st;el=elPick(el||(src&&(src.hitEl||src.el)),null,x=>st.res.includes(x)); // a two-element attack is only halved if you resist both
+  if(B.over||p.inv>0||p.jumpT>0)return;
   let d=Math.max(1,raw-st.def*0.5);
   if(p.guard&&B.t-p.gStart<.25){ // PERFECT GUARD: tapped guard just before the hit
     objEv('guard');B.rep.perfect++;SND('guard_block',{r:1.3});floater(p.x,p.y-34,'PERFECT','#ffffff',true);spark(p.x,p.y,'#bfe9ff',12,200);gainLimit(8);p.inv=.25;
@@ -2485,9 +2504,9 @@ function swingHit(){
   const p=B.pl,st=B.st,A=st.cls.atk,fin=p.combo===A.hits,reach=A.reach+(fin?16:0),cosA=A.cos-(fin?.45:0);let any=false;
   for(const e of B.en){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>reach+e.r)continue;
     const dot=d<e.r?1:(dx*p.fx+dy*p.fy)/d;if(dot<cosA)continue;
-    hitEnemy(e,st.str*A.dmg*(fin?1.7:1)*rf(.9,1.1),st.wEl,fin?16:8*A.dmg,fin?600:250,p.fx,p.fy,true);any=true;}
+    hitEnemy(e,st.str*A.dmg*(fin?1.7:1)*rf(.9,1.1),st.wHit,fin?16:8*A.dmg,fin?600:250,p.fx,p.fy,true);any=true;}
   if(any){gainLimit(fin?6:3*A.dmg);if(fin)B.shake=5;SND(fin?'sword_slash':'sword_strike',{v:.75,jit:.1,max:2});}else SND('whoosh',{v:.45,jit:.15,max:2});
-  B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(p.fy,p.fx),r:reach,w:Math.acos(clamp(cosA,-1,1)),t:.16,T:.16,fin,c:st.wEl?EL[st.wEl].c:null});
+  B.fx.push({k:'arc',x:p.x,y:p.y,a:Math.atan2(p.fy,p.fx),r:reach,w:Math.acos(clamp(cosA,-1,1)),t:.16,T:.16,fin,c:st.wC});
 }
 function aoe(x,y,r,dmg,el,stag,kb){for(const q of B.en){const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy)||1;if(d<r+q.r)hitEnemy(q,dmg,el,stag,kb,dx/d,dy/d);}}
 function skill(soul){ // soul = the Hero Soul skill (1.14.0): another class's skill, double cooldown, never boosted by your own signature weapon
@@ -2517,12 +2536,46 @@ function cast(i){
   const e=nearest();
   B.rsrc=id;if(id==='cure'){if(P.hp>=st.maxhp){B.rsrc=null;return;}const h=Math.round((st.maxhp*.18+st.mag*2)*(spr?1.6:1)*gb);healHP('cure',h);B.rep.ev.push([B.t,'heal']);floater(p.x,p.y-30,'+'+h,'#8dffb0',true);spark(p.x,p.y,'#8dffb0',14,140);}
   else if(id==='aero'){const ar=spr?210:135;B.fx.push({k:'ring',x:p.x,y:p.y,r:ar,t:.3,T:.3,c:EL.wind.c});aoe(p.x,p.y,ar,st.mag*pw,'wind',12,900);}
+  else if(g.shape){if(!e){B.rsrc=null;return;}const a=Math.atan2(e.y-p.y,e.x-p.x);p.fx=Math.cos(a);p.fy=Math.sin(a);if(g.shape==='beam')B.shake=7;haz(id,g.shape==='cloud'?e:p,a,st.mag*pw,spr,{from:'p'});}
   else if(id==='thunder'){if(!e){B.rsrc=null;return;}B.fx.push({k:'bolt',x:e.x,y:e.y,t:.25,T:.25});B.shake=4;aoe(e.x,e.y,spr?150:70,st.mag*pw,'bolt',12,0);}
   else{let dx=p.fx,dy=p.fy;if(e){dx=e.x-p.x;dy=e.y-p.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;p.fx=dx;p.fy=dy;}
     const a0=Math.atan2(dy,dx),used=new Set([e]);for(const o of spr?[-.35,0,.35]:[0]){let tgt=e;if(spr&&o){tgt=B.en.filter(q=>q.hp>0&&!used.has(q)).sort((a,b)=>Math.abs(Math.atan2(a.y-p.y,a.x-p.x)-a0-o)-Math.abs(Math.atan2(b.y-p.y,b.x-p.x)-a0-o))[0]||e;used.add(tgt);}
       B.pr.push({x:p.x+dx*18,y:p.y+dy*18,vx:Math.cos(a0+o)*440,vy:Math.sin(a0+o)*440,r:9,from:'p',el:g.el,dmg:st.mag*pw/(spr?3:1),home:tgt,life:2,slow:id==='blizzard',rs:id});}}
-  SND(id==='cure'?'heal_spell':g.el==='fire'?'fire_spell':g.el==='ice'?'ice_beam':g.el==='bolt'?'lightning_spell':g.el==='wind'?'whoosh':'spell_cast',{v:.85});B.rsrc=null;B.rep.mpUse+=mp;repAdd(B.rep.casts,id,1);P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
+  if(g.shape)fuseSnd(g.shape);else SND(id==='cure'?'heal_spell':g.el==='fire'?'fire_spell':g.el==='ice'?'ice_beam':g.el==='bolt'?'lightning_spell':g.el==='wind'?'whoosh':'spell_cast',{v:.85});B.rsrc=null;B.rep.mpUse+=mp;repAdd(B.rep.casts,id,1);P.mp-=mp;p.cds[id]=g.cd;p.gcd=.5;
 }
+/* ---- the three fused spells (1.34.0): B.hz holds what they leave in the arena ----
+   cloud: stays put · beam: one flash through a line · cone: flames that follow whoever breathes them.
+   Damage is a total, shared over n hits, and a foe's armour is taken off it once, not once a hit. w = the warning before it can hurt (foes only). */
+const HAZ={cloud:{T:3,n:6,gap:.5,r:100,sr:145,w:1},beam:{T:.45,n:1,gap:1,L:640,hw:30,shw:52,w:.95},cone:{T:1,n:5,gap:.2,L:175,cos:.86,sL:225,scos:.74,w:.7}};
+const fuseSnd=(k,v)=>{v=v||.85;if(k==='cloud'){SND('ice_beam',{v:v*.6,r:.7});SND('fire_spell',{v:v*.7,r:.75});}else if(k==='beam'){SND('charged_special',{v:v*.8,r:1.25});SND('lightning_spell',{v:v,r:.8});}else{SND('fire_spell',{v,r:.85});SND('whoosh',{v:v*.7,r:.7,d:.12});}};
+function haz(id,at,a,dmg,spr,o){const g=GEMS[id],H=HAZ[g.shape];B.hz.push(Object.assign({k:g.shape,x:at.x,y:at.y,a,dmg,n:H.n,i:0,nx:0,gap:H.gap,t:H.T,T:H.T,w:0,r:spr?H.sr:H.r,hw:spr?H.shw:H.hw,L:spr&&H.sL||H.L,cos:spr?H.scos:H.cos,els:g.els,c:g.c,rs:id},o));}
+function hazIn(z,x,y,r){const dx=x-z.x,dy=y-z.y,d=Math.hypot(dx,dy);if(z.k==='cloud')return d<z.r+r;const u=dx*Math.cos(z.a)+dy*Math.sin(z.a);
+  if(z.k==='beam')return u>-r&&u<z.L+r&&Math.abs(dy*Math.cos(z.a)-dx*Math.sin(z.a))<z.hw+r;return d<z.L+r&&(d<r+16||u/d>z.cos||Math.acos(clamp(u/d,-1,1))-Math.acos(z.cos)<Math.asin(clamp(r/d,0,1)));}
+function hazHit(z){const part=z.dmg/z.n,k=.5*(1-1/z.n),s=z.src;
+  if(z.from==='p'){B.rsrc=z.rs;for(const q of B.en)if(q.hp>0&&hazIn(z,q.x,q.y,q.r))hitEnemy(q,part+q.def*k,z.els,18/z.n,z.k==='cloud'?0:z.k==='beam'?260:90,Math.cos(z.a),Math.sin(z.a));B.rsrc=null;}
+  else if(s.foe){const f=s.foe;if(f.hp>0&&hazIn(z,f.x,f.y,8))foeHit(s,part+f.def*k/(HALL.foeMul*HALL.even[s.b.hero]*s.form),z.els,true);}
+  else if(hazIn(z,B.pl.x,B.pl.y,8))hurtPlayer(part+B.st.def*k,null,z.els);}
+function upHaz(dt){for(const z of B.hz){const s=z.src;if(s&&(s.hp<=0||(z.w>0&&s.stagT>0))){z.t=0;continue;} // a staggered caster loses the spell, and it all ends with them
+    if(z.k!=='cloud'){const o=s||B.pl;z.x=o.x;z.y=o.y;}
+    if(z.w>0){z.w-=dt;if(z.w>0)continue;z.w=0;fuseSnd(z.k,.7);if(z.k==='beam')B.shake=6;}
+    if(z.k==='cone'&&!s){const e=nearest();if(e){const da=((Math.atan2(e.y-z.y,e.x-z.x)-z.a+9.425)%6.283)-3.1416;z.a+=clamp(da,-5*dt,5*dt);}} // yours follows the nearest foe; a hero's keeps to where it warned
+    z.nx-=dt;if(z.nx<=0&&z.i<z.n&&!B.over){z.nx+=z.gap;z.i++;hazHit(z);}z.t-=dt;}
+  B.hz=B.hz.filter(z=>z.t>0);}
+// soft round light, one small picture per colour
+const PUFF={},puff=c=>PUFF[c]||(PUFF[c]=(()=>{const k=mkC(64),y=k.getContext('2d'),g=y.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,c+'ff');g.addColorStop(.45,c+'88');g.addColorStop(1,c+'00');y.fillStyle=g;y.fillRect(0,0,64,64);return k;})());
+function hazPath(z){ctx.beginPath();if(z.k==='cloud')ctx.arc(z.x,z.y,z.r,0,6.3);else if(z.k==='cone'){const h=Math.acos(z.cos);ctx.moveTo(z.x,z.y);ctx.arc(z.x,z.y,z.L,z.a-h,z.a+h);ctx.closePath();}
+  else{const c=Math.cos(z.a),n=Math.sin(z.a),h=z.hw;ctx.moveTo(z.x-n*h,z.y+c*h);ctx.lineTo(z.x+c*z.L-n*h,z.y+n*z.L+c*h);ctx.lineTo(z.x+c*z.L+n*h,z.y+n*z.L-c*h);ctx.lineTo(z.x+n*h,z.y-c*h);ctx.closePath();}}
+function drawHazLow(){for(const z of B.hz){const foe=z.from!=='p';if(z.w>0){const k=clamp(1-z.w/z.W,0,1);hazPath(z);ctx.fillStyle='#ff3b3b26';ctx.fill();ctx.strokeStyle='#ff4a4a';ctx.lineWidth=2.5;ctx.setLineDash([9,6]);ctx.stroke();ctx.setLineDash([]); // the same red every other warning uses, filling up as it gets close
+      hazPath(Object.assign({},z,{r:z.r*k,hw:z.hw*k,L:z.k==='cone'?z.L*k:z.L}));ctx.fillStyle='#ff3b3b4a';ctx.fill();}
+    else if(z.k!=='beam'){hazPath(z);ctx.globalAlpha=Math.min(1,z.t*3);ctx.fillStyle=foe?'#ff3b3b24':z.c+'1c';ctx.fill();ctx.strokeStyle=foe?'#ff5a5a':z.c+'99';ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;}}}
+function drawHazTop(){for(const z of B.hz){if(z.w>0)continue;const A=clamp(z.t*3,0,1)*clamp((z.T-z.t)*6+.25,0,1);ctx.save();
+    if(z.k==='cloud'){const P=puff('#eaf3ff'),Q=puff('#ffb48a');for(let i=0;i<20;i++){const u=(i*.618+B.t*(.22+i%3*.05))%1,a=i*2.4+Math.sin(B.t*.7+i)*.25,d=Math.sqrt((i+.5)/20)*z.r*.86,s=z.r*(.36+.3*u),f=Math.sin(u*Math.PI);ctx.globalAlpha=A*f*.5;ctx.drawImage(i%5===4?Q:P,z.x+Math.cos(a)*d-s,z.y+Math.sin(a)*d*.9-u*34-s,s*2,s*2);}}
+    else if(z.k==='beam'){const c=Math.cos(z.a),n=Math.sin(z.a),k=clamp(z.t/z.T,0,1);ctx.globalCompositeOperation='lighter';ctx.lineCap='round';const x0=z.x+c*20,y0=z.y+n*20,x1=z.x+c*z.L,y1=z.y+n*z.L;
+      for(const[w,q,a]of[[2.3,'#7a2cff',.28],[1.6,z.c,.5],[.9,'#ff9a5a',.5],[.5,'#fff',1]]){ctx.globalAlpha=a*Math.min(1,k*1.6);ctx.strokeStyle=q;ctx.lineWidth=z.hw*w*(.35+.65*k);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();}
+      ctx.globalAlpha=k;ctx.strokeStyle='#fff3b0';ctx.lineWidth=2;for(let j=0;j<2;j++){ctx.beginPath();ctx.moveTo(x0,y0);for(let d=50;d<z.L;d+=50){const o=rf(-1,1)*z.hw*1.25;ctx.lineTo(z.x+c*d-n*o,z.y+n*d+c*o);}ctx.stroke();}
+      const s=z.hw*2.6*k+10;ctx.drawImage(puff('#ffffff'),x0-s,y0-s,s*2,s*2);}
+    else{const h=Math.acos(z.cos);ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const u=(i*.618+B.t*(1.9+i%4*.15))%1,a=z.a+h*.85*Math.sin(i*12.99)*(.5+.5*u),d=16+u*(z.L-26),s=(7+u*30)*(z.L/175),C=u<.3?'#fff0a0':u<.65?'#ff9a3c':i%4===0?'#8dffb0':'#ff4a30';ctx.globalAlpha=A*(u<.1?u*10:1-sst(.6,1,u))*.75;ctx.drawImage(puff(C),z.x+Math.cos(a)*d-s,z.y+Math.sin(a)*d-s,s*2,s*2);}}
+    ctx.restore();}ctx.globalAlpha=1;}
 function limitBreak(){
   if(!B||B.over||G.p.limit<100||B.pl.jumpT>0)return;const p=B.pl,st=B.st;G.p.limit=0;p.inv=.9;B.shake=14;SND('card_cosmic_slam');SND('charged_special',{r:.8});
   B.fx.push({k:'ring',x:p.x,y:p.y,r:240,t:.5,T:.5,c:'#ffd66d'});floater(p.x,p.y-44,'CRYSTAL BURST','#ffd66d',true);
@@ -2556,7 +2609,7 @@ function upBattle(dt){
   upProjectiles(dt);
   for(const z of B.zn){z.t-=dt;if(z.t<=0){B.fx.push({k:'ring',x:z.x,y:z.y,r:z.r,t:.25,T:.25,c:z.from==='p'?EL.fire.c:'#ff5a5a'});
     if(z.from==='p'){B.rsrc=z.rs||null;aoe(z.x,z.y,z.r,z.dmg,z.el,30,300);B.rsrc=null;B.shake=8;}else if(z.src&&z.src.foe){const f=z.src.foe;if(!B.over&&f.hp>0&&Math.hypot(f.x-z.x,f.y-z.y)<z.r+8)foeHit(z.src,z.dmg,z.el,true);}else if(!B.over&&Math.hypot(B.pl.x-z.x,B.pl.y-z.y)<z.r+8)hurtPlayer(z.dmg,null,z.el);}}
-  B.zn=B.zn.filter(z=>z.t>0);
+  B.zn=B.zn.filter(z=>z.t>0);if(B.hz.length)upHaz(dt);
   for(const f of B.fx){f.t-=dt;if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;}}B.fx=B.fx.filter(f=>f.t>0);
   for(const f of B.fl){f.t-=dt;f.y-=dt*46;}B.fl=B.fl.filter(f=>f.t>0);
   for(const e of B.en)if(e.dead>0)e.dead-=dt;
@@ -2588,7 +2641,7 @@ function upPlayer(dt){
     const e=nearest(),shot=A.type==='shot';
     if(e){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;if(shot||d<270){p.fx=dx/d;p.fy=dy/d;if(!shot&&d>e.r+A.reach-16)p.lungeT=Math.min(.16,(d-e.r-A.reach+26)/520);}}
     if(shot){const pb=A.close&&e&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+70; // point-blank: the bow can't be drawn fully
-      B.pr.push({x:p.x+p.fx*14,y:p.y+p.fy*14,vx:p.fx*A.sp,vy:p.fy*A.sp,r:pb?5:6,from:'p',el:st.wEl,c:pb?'#9aa3c7':st.wEl?EL[st.wEl].c:st.cls.c,dmg:st[A.stat]*A.dmg*(pb?A.close:1)*rf(.9,1.1),life:1.3,basic:true});SND('bow_draw',{r:1.5,v:.5,max:2,jit:.1});p.atkT=.12;p.atkHit=true;p.atkCd=A.cd;}
+      B.pr.push({x:p.x+p.fx*14,y:p.y+p.fy*14,vx:p.fx*A.sp,vy:p.fy*A.sp,r:pb?5:6,from:'p',el:st.wHit,c:pb?'#9aa3c7':st.wC||st.cls.c,dmg:st[A.stat]*A.dmg*(pb?A.close:1)*rf(.9,1.1),life:1.3,basic:true});SND('bow_draw',{r:1.5,v:.5,max:2,jit:.1});p.atkT=.12;p.atkHit=true;p.atkCd=A.cd;}
     else{if(p.comboT<=0)p.combo=0;p.combo=p.combo%A.hits+1;p.atkT=.2;p.atkHit=false;p.atkCd=(p.combo===A.hits?A.cd*1.6:A.cd)/(B.prayT>0?PRAY.spd:1);p.comboT=A.cd+.5;}
   }
   if(!p.atkHit&&p.atkT<.12&&p.lungeT<=0){p.atkHit=true;swingHit();}
@@ -2619,7 +2672,8 @@ function heroAI(e,dt,d,ux,uy,sp){const k=e.b.hero,p=e.foe||B.pl,ranged=!HREACH[k
   e.skT=(e.skT==null?rf(3,5):e.skT)-dt;e.gT-=dt;e.dgCd=(e.dgCd||0)-dt;
   // react to your attacks: guard or sidestep
   let threat=(e.foe?p.st==='wind'&&p.t<.35:p.atkT>0)&&d<150;if(!threat)for(const q of B.pr){if((e.foe?q.src===p:q.from==='p')&&Math.hypot(q.x-e.x,q.y-e.y)<110&&((e.x-q.x)*q.vx+(e.y-q.y)*q.vy)>0){threat=true;break;}}
-  if(e.foe&&e.dgCd<=0){const z=B.zn.find(z=>z.src===p&&z.t<.45&&Math.hypot(z.x-e.x,z.y-e.y)<z.r+6);if(z&&Math.random()<e.react*dt*9){const zx=e.x-z.x,zy=e.y-z.y,l=Math.hypot(zx,zy);e.dgCd=rf(1.4,2.2);e.dgx=l>4?zx/l:-uy;e.dgy=l>4?zy/l:ux;e.dgT=.22;return;}} // step out of the blast circle
+  if(e.foe&&e.dgCd<=0){const z=B.zn.find(z=>z.src===p&&z.t<.45&&Math.hypot(z.x-e.x,z.y-e.y)<z.r+6);if(z&&Math.random()<e.react*dt*9){const zx=e.x-z.x,zy=e.y-z.y,l=Math.hypot(zx,zy);e.dgCd=rf(1.4,2.2);e.dgx=l>4?zx/l:-uy;e.dgy=l>4?zy/l:ux;e.dgT=.22;return;} // step out of the blast circle
+    const h=!z&&B.hz.find(h=>h.src===p&&(h.w>0?h.w<.5:h.k==='cloud')&&hazIn(h,e.x,e.y,8));if(h&&Math.random()<e.react*dt*9){const q=h.k==='cloud'?Math.atan2(e.y-h.y||.01,e.x-h.x):Math.atan2(e.y-h.y,e.x-h.x)+(Math.random()<.5?1.57:-1.57);e.dgCd=rf(1.4,2.2);e.dgx=Math.cos(q);e.dgy=Math.sin(q);e.dgT=.22;return;}} // and out of a fused spell
   if(threat&&e.dgCd<=0&&Math.random()<e.react*dt*10){e.dgCd=rf(1.4,2.2)/Math.max(.6,e.react*2);
     if(!ranged&&Math.random()<.55){e.gT=.55;}else{const sd=Math.random()<.5?1:-1;e.dgx=-uy*sd;e.dgy=ux*sd;e.dgT=.2;return;}}
   const s2=sp*(e.gT>0?.4:1);e.walk=(e.walk||0)+s2*.09;
@@ -2630,7 +2684,7 @@ function heroAI(e,dt,d,ux,uy,sp){const k=e.b.hero,p=e.foe||B.pl,ranged=!HREACH[k
   if(e.bd){ // a retired hero: regen, soul skill and the spells socketed in their gear, paid from their own MP
     const D=e.bd;if(D.st.regen)e.hp=Math.min(e.maxhp,e.hp+e.maxhp*.004*dt);
     if(D.st.soul){e.soT=(e.soT==null?rf(6,9):e.soT)-dt;if(e.soT<=0&&heroSkill(e,D.st.soul,p,d)){e.soT=rf(13,18)*DF().rec/.75;return;}}
-    e.spT=(e.spT==null?rf(2,4):e.spT)-dt;if(e.spT<=0&&e.t<=0){const ok=D.spells.filter(g=>spellMp(g,D.st)<=D.mp&&(g==='cure'?e.hp<e.maxhp*.5:g==='aero'?d<150:d<430));e.spT=rf(3.2,5.2);
+    e.spT=(e.spT==null?rf(2,4):e.spT)-dt;if(e.spT<=0&&e.t<=0){const ok=D.spells.filter(g=>spellMp(g,D.st)<=D.mp&&(g==='cure'?e.hp<e.maxhp*.5:g==='aero'||GEMS[g].shape==='cone'?d<150:d<430));e.spT=rf(3.2,5.2);
       if(ok.length){const g=ok.includes('cure')?'cure':pick(ok);D.mp-=spellMp(g,D.st);e.cst=g;windup(e,'cast',.5,0,1,.6);return;}}}
   if(e.t>0)return;
   e.gcCd=(e.gcCd||0)-dt;if(!ranged&&d>200&&d<460&&e.gcCd<=0){e.gcCd=rf(2.2,3.4);windup(e,'charge',.45,0,1.15,.8);e.cx=ux;e.cy=uy;e.dsp=k==='monk'?760:640;e.dur=Math.min(.5,(d-30)/(k==='monk'?760:640));return;}
@@ -2642,6 +2696,7 @@ function heroAI(e,dt,d,ux,uy,sp){const k=e.b.hero,p=e.foe||B.pl,ranged=!HREACH[k
     else windup(e,'slam',.7,84,1.35,1.1);}}
 function heroCast(e,p){const g=e.cst,G1=GEMS[g],pw=e.atk*G1.pow*.75,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,sp=e.bd.st.spread.includes(g);floater(e.x,e.y-e.r-22,G1.n,G1.el?EL[G1.el].c:'#8dffb0');
   if(g==='cure'){const h=Math.round(e.maxhp*(sp?.2:.13));e.hp=Math.min(e.maxhp,e.hp+h);floater(e.x,e.y-e.r-6,'+'+h,'#8dffb0',true);spark(e.x,e.y,'#8dffb0',14,140);SND('heal_spell',{v:.7});return;}
+  if(G1.shape){const k=G1.shape,w=HAZ[k].w;haz(g,k==='cloud'?p:e,Math.atan2(dy,dx),pw,sp,{from:'e',src:e,w,W:w});SND('gem_fill_up',{v:.5});if(k!=='cloud'){e.st='rec';e.t=w+HAZ[k].T+.15;}return;} // always warned first: a red shape on the ground, then the spell
   if(g==='thunder')B.zn.push({x:p.x,y:p.y,r:sp?110:66,t:.6,T:.6,dmg:pw,from:'e',el:'bolt',src:e});
   else if(g==='aero')B.zn.push({x:e.x,y:e.y,r:sp?200:140,t:.35,T:.35,dmg:pw,from:'e',el:'wind',src:e});
   else for(const o of sp?[-.35,0,.35]:[0]){const a=Math.atan2(dy,dx)+o;B.pr.push({x:e.x,y:e.y,vx:Math.cos(a)*360,vy:Math.sin(a)*360,r:9,from:'e',el:G1.el,c:EL[G1.el].c,dmg:pw*(sp?.5:1),life:2.4,src:e});}
@@ -2818,9 +2873,9 @@ function wDesc(id){const w=wOf(id,G.p.cls),u=G.p.up[id]||0,t=wTr(w);return `ATK 
 const aTr=a=>[a.res?`halves ${EL[a.res].n}`:'',a.mp?`+${a.mp} MP`:'',a.regen?'regenerates in fights':'',a.thorns?'thorns':'',a.dodge?'faster dodge':'',a.guard?'guard blocks 85%':''].filter(Boolean);
 function aDesc(id){const a=ARMOUR[id],u=G.p.up[id]||0,t=aTr(a);return `DEF ${a.def+2*u} · HP +${a.hp+6*u} · sockets ${sockTxt(layoutOf('a',id))}${t.length?' · <b style="color:#ffd66d">'+t.join(', ')+'</b>':''}`;}
 const sockTxt=L=>`<span class="sks" role="img" aria-label="${L.map(g=>g===2?'linked pair':'single').join(', ')}">${L.map(g=>g===2?'<svg viewBox="0 0 32 12"><path d="M10 6h12" stroke="#ff9df0" stroke-width="3.5"/><circle cx="6" cy="6" r="4.6" fill="#0a0c30" stroke="#ff9df0" stroke-width="2"/><circle cx="26" cy="6" r="4.6" fill="#0a0c30" stroke="#ff9df0" stroke-width="2"/></svg>':'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="#0a0c30" stroke="#aab6f5" stroke-width="2"/></svg>').join('')}</span>`; // same look as the sockets in Enhance
-const MENUAC={shop:'reward',forge:'story',craft:'reward',status:'info'};
+const MENUAC={shop:'reward',forge:'story',craft:'reward',status:'info',cforge:'story'};
 function renderMenu(){
-  const p=G.p,m=G.m,st=S();const NAMES={hub:G.shop?G.shopN||"Merchant's Rest":'Menu',status:'Status',cards:'Cards',rivals:'Rivals',equip:'Equip',gems:'Enhance',shop:'Shop',forge:'Forge',settings:'Settings',controls:'Controls',deck:'Deck editor',craft:'Crafting'};
+  const p=G.p,m=G.m,st=S();const NAMES={hub:G.shop?G.shopN||"Merchant's Rest":'Menu',status:'Status',cards:'Cards',rivals:'Rivals',equip:'Equip',gems:'Enhance',shop:'Shop',forge:'Forge',settings:'Settings',controls:'Controls',deck:'Deck editor',craft:'Crafting',cforge:'Celestial Forge'};
   const onTitle=!G.gs&&(!m||G.scene==='title');if(onTitle)G.menuTab='deck';if(!NAMES[G.menuTab])G.menuTab='hub';
   const bk=(l,a,g)=>`<button class="sm back" data-act="${a}" data-arg="${g}">${ic('left')}${l}</button><b>${NAMES[G.menuTab]}</b>`;
   let h=`<div class="mhead">${G.gs?bk(G.menuTab===G.gs.home?G.gs.back:NAMES[G.gs.home],'gsBack',''):onTitle?bk(G.view==='heroes'?'Heroes':'Main menu','closeMenu',''):G.menuTab==='hub'?`<b>${NAMES.hub}</b><button class="sm" data-act="closeMenu" aria-label="Close">✕</button>`:G.menuTab==='controls'?bk('Settings','tab','settings'):bk(G.shop?'Merchant':'Menu','tab','hub')}${G.menuTab==='shop'?`<span class="bal" aria-label="Your K-Buks">${COIN}${p.gil.toLocaleString()}</span>`:''}${G.menuTab==='status'?`<span class="bits sumb">${bit(`${Math.ceil(p.hp)}/${st.maxhp}`,'heart','#FF7A5C')}${bit(`${Math.floor(p.mp)}/${st.maxmp}`,'drop','#5C9BFF')}</span>`:''}</div><div class="mbody">`;
@@ -2830,9 +2885,11 @@ function renderMenu(){
     h+=`<div class="herocard">${hx(CLSIC[p.cls],st.cls.c)}<div><b>${heroLabel(p)}</b><span class="bits l">${bit(`Round ${m.round} of ${RND(m)}`,'flag')}${bit(`${Math.ceil(p.hp)}/${st.maxhp}`,'heart','#FF7A5C')}${bit(p.gil.toLocaleString()+' Kb','coin','#FFC93D')}</span></div></div>`;
     if(G.shop)h+=`<h3>The merchant</h3><div class="tiles two">${menuTile('tab','shop',ic('stall'),'Shop',{g:'#FFC93D',cls:'row1',sub:'Gear, cards, items'})}${menuTile('tab','forge',mi('forge-anvil'),'Forge',{g:'#FF8A5C',cls:'row1',sub:'Strengthen gear'})}</div>`;
     h+='<h3>Your hero</h3><div class="tiles four">'+menuTile('tab','status',ic('sheet'),'Status',{g:st.cls.c})+menuTile('tab','equip',gearIco('weapon',p.weapon),'Equip',{g:'#CFD6FF'})+menuTile('tab','gems',mi('star-gem'),'Enhance',{g:'#6FD3FF',badge:used||null})+menuTile('tab','craft',ic('hammer'),'Crafting',{g:'#FFC93D',badge:p.sig?'✓':p.craftHint?'NEW':null,cls:p.craftHint?'glow':''})+'</div>'
+      +(cfOpen(p)?`<div class="tiles one">${menuTile('tab','cforge',FUICO,'Celestial Forge',{g:'#C78BFF',cls:'row1',badge:p.cfSeen?null:'NEW',sub:p.fused?'Fuse two gems into one':'Your first fusion is free'})}</div>`:'')
       +'<h3>This circuit</h3><div class="tiles two">'+menuTile('tab','cards',ic('card'),'Cards',{g:'#B06BFF',cls:'row1',sub:`${m.ps.hand.length} in hand`})+menuTile('tab','rivals',ic('people'),'Rivals',{g:'#FF8A5C',cls:'row1',sub:`You are ${ordN(plc)}`})+'</div>'
       +`<h3>Help and settings</h3><div class="tiles${G.shop?' two':''}">`+menuTile('howto',null,ic('help'),'How to play',{g:'#22D39A',cls:G.shop?'row1':''})+menuTile('tab','settings',ic('gear'),'Settings',{g:'#1FB5C9',cls:G.shop?'row1':''})+(G.shop?'':menuTile('toTitle',null,ic('home'),'Save & quit',{g:'#FF6874'}))+'</div>'+(LASTREP?`<button class="sm repIn" data-act="repShow">${ic('sheet')}Battle report</button>`:''); // the way back to the last report once the result box is closed
   }else if(T==='craft'){h+=craftHTML(p);
+  }else if(T==='cforge'){h+=cforgeHTML(p);
   }else if(T==='settings'){
     h+=settingsHTML();
   }else if(T==='controls'){
@@ -3055,14 +3112,15 @@ function statusHTML(p,m,st){const C=st.cls,xp=p.lvl>=LVMAX?1:p.exp/need(p.lvl);
   return h+`<h3>Match</h3><div class="row"><div class="g">${m.def.n} - round ${m.round} of ${RND(m)}<small>${G.board.n} tiles · ${m.story?storyGoal(m):m.daily||m.starter?`boss on round ${DROUNDS}`:'bosses on rounds 10, 20, 25 and 30'}</small></div>${G.shop?'':btn('Save & quit','toTitle','')}</div>`;}
 
 /* ---- enhance: gems are stars, pluck them into the sockets ---- */
-const gemCol=g=>{const X=GEMS[g];return X.el?EL[X.el].c:X.kind==='passive'?'#ffd66d':X.kind==='support'?'#ff9df0':'#9dffb5';};
-const starSVG=g=>`<svg class="sv" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-19C1.6-5 5-1.6 19 0 5 1.6 1.6 5 0 19-1.6 5-5 1.6-19 0-5-1.6-1.6-5 0-19Z" fill="${gemCol(g)}"/><path d="M0-11C1-3 3-1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z" fill="#fff" opacity=".9" transform="rotate(45) scale(.75)"/><circle r="3.4" fill="#fff"/></svg>`;
+const gemCol=g=>{const X=GEMS[g];return X.c?X.c:X.el?EL[X.el].c:X.kind==='passive'?'#ffd66d':X.kind==='support'?'#ff9df0':'#9dffb5';};
+const gemFill=g=>GEMS[g].fus?`url(#fu${g})`:gemCol(g),gemGrad=g=>GEMS[g].fus?`<defs><linearGradient id="fu${g}"><stop offset=".2" stop-color="${EL[GEMS[g].els[0]].c}"/><stop offset=".5" stop-color="${gemCol(g)}"/><stop offset=".8" stop-color="${EL[GEMS[g].els[1]].c}"/></linearGradient></defs>`:''; // a fused gem shows both its elements, one each side
+const starSVG=g=>`<svg class="sv" viewBox="-20 -20 40 40" aria-hidden="true">${gemGrad(g)}<path d="M0-19C1.6-5 5-1.6 19 0 5 1.6 1.6 5 0 19-1.6 5-5 1.6-19 0-5-1.6-1.6-5 0-19Z" fill="${gemFill(g)}"/><path d="M0-11C1-3 3-1 11 0 3 1 1 3 0 11-1 3-3 1-11 0-3-1-1-3 0-11Z" fill="#fff" opacity=".9" transform="rotate(45) scale(.75)"/><circle r="3.4" fill="#fff"/></svg>`;
 let EN={w:'w',sel:null},SKY=null;
 const enArr=w=>w==='w'?G.p.ws:G.p.as;
-function linkTxt(w){const f=linkFx(w),t=[];if(f.el)t.push(`Strikes deal <b style="color:${EL[f.el].c}">${EL[f.el].n}</b> damage`);f.res.forEach(r=>t.push(`Halves <b style="color:${EL[r].c}">${EL[r].n}</b> damage taken`));f.spread.forEach(x=>t.push(`${GEMS[x].n} is spread`));return t.join(' · ');}
+function linkTxt(w){const f=linkFx(w),t=[];if(f.el)t.push(`Strikes deal ${[].concat(f.hit).map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(' or ')} damage${Array.isArray(f.hit)?', whichever is better':''}`);f.res.forEach(r=>t.push(`Halves <b style="color:${EL[r].c}">${EL[r].n}</b> damage taken`));f.spread.forEach(x=>t.push(`${GEMS[x].n} is spread`));return t.join(' · ');}
 function skyMount(){const p=G.p,w=EN.w,id=w==='w'?p.weapon:p.armour;
   $('menuIn').querySelector('.mbody').innerHTML=`<div class="enT"><button class="${w==='w'?'on':''}" data-act="enW" data-arg="w">${gearIco('weapon',p.weapon)}${wName(p.weapon)}</button><button class="${w==='a'?'on':''}" data-act="enW" data-arg="a">${gearIco('armour',p.armour)}${ARMOUR[p.armour].n}</button></div>
-  <div id="sky"><canvas class="sl"></canvas><div class="pool"></div><div class="it">${gearIco(w==='w'?'weapon':'armour',id)}</div><div id="skyO"></div></div><div id="enB"><div id="enI"></div><div id="enR"></div><div class="enF"><button class="sm" data-act="tab" data-arg="equip">${ic('shield')}Change gear</button></div></div>`;
+  <div id="sky"><canvas class="sl"></canvas><div class="pool"></div><div class="it">${gearIco(w==='w'?'weapon':'armour',id)}</div><div id="skyO"></div></div><div id="enB"><div id="enI"></div><div id="enR"></div><div class="enF"><button class="sm" data-act="tab" data-arg="equip">${ic('shield')}Change gear</button>${cfOpen(p)?`<button class="sm" data-act="tab" data-arg="cforge">${ic('spark')}Celestial Forge</button>`:''}</div></div>`;
   $('enR').addEventListener('click',e=>{const b=e.target.closest('button');if(b)enTapSock(+b.dataset.i);});enRoom();
   const sky=$('sky'),W=sky.clientWidth,H=sky.clientHeight,L=layoutOf(w,id),n=L.reduce((a,b)=>a+b,0);
   const band=clamp((H-300)/2,62,120),top=band,R=clamp(Math.min((H-band*2-54)/2,W/2-44),62,172),cx=W/2,cy=top+R+16,sz=R<84?46:54;
@@ -3070,17 +3128,18 @@ function skyMount(){const p=G.p,w=EN.w,id=w==='w'?p.weapon:p.armour;
   const a=[];let t=0;L.forEach((g,gi)=>{for(let j=0;j<g;j++){if(a.length)t+=j?50:72;a.push(t);}});let k=1;if(a.length>1&&t+50>360)k=360/(t+72);const so=a.map(v=>{const q=(90+(v-t/2)*k)*Math.PI/180;return[cx+Math.cos(q)*R,cy+Math.sin(q)*R];});
   const prs=[];let i=0;for(const g of L){if(g===2)prs.push([i,i+1]);i+=g;}
   // each gem has its own place in the sky, above or below the piece
-  const ks=Object.keys(GEMS),up=5,yb=cy+R+sz/2+20,bh=Math.max(54,H-yb),home={};ks.forEach((g,j)=>{const U=j<up,m=U?j:j-up,odd=m%2;home[g]=[clamp(W*(m+.5)/5,38,W-38),U?clamp((odd?.72:.32)*top,34,top-8):clamp(yb+(odd?.66:.3)*bh,yb+18,H-34)];});
+  const ks=BASEG,up=5,yb=cy+R+sz/2+20,bh=Math.max(54,H-yb),home={};ks.forEach((g,j)=>{const U=j<up,m=U?j:j-up,odd=m%2;home[g]=[clamp(W*(m+.5)/5,38,W-38),U?clamp((odd?.72:.32)*top,34,top-8):clamp(yb+(odd?.66:.3)*bh,yb+18,H-34)];});
+  FUSED.forEach((g,j)=>{const[u,v]=[[.1,.5],[.5,0],[.9,.5]][j];home[g]=[clamp(W*u,38,W-38),Math.max(top+6+(v?10+v*R:0),home.fire[1]+56)];}); // fused gems: beside the piece and just over it, between the ones they came from
   const it=sky.querySelector('.it'),iw=Math.min(R*1.5,258);it.style.cssText=`left:${cx-iw/2}px;top:${cy-iw/2}px;width:${iw}px;height:${iw}px`;sky.querySelector('.pool').style.cssText=`left:${cx-iw*.55}px;top:${cy+iw*.3}px;width:${iw*1.1}px;height:${iw*.34}px`;
   if(SKY)SKY.dead=true;SKY={W,H,cx,cy,R,sz,so,prs,home,n,parts:[],trail:[],pulse:[],dirty:1,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,FR:clamp(Math.min(W*.2,H*.25),62,170),cv:sky.querySelector('.sl')};
-  SKY.at={};ks.forEach(g=>{const[a,b]=home[g];SKY.at[g]=[clamp(a,SKY.FR*.8,W-SKY.FR*.8),clamp(b-4,SKY.FR*.72,H-SKY.FR*.72)];});let was=null;
-  {const P=G.p,own={};for(const g of new Set(P.gems))own[g]=gemN(P,g);const seen=P.gemSeen&&typeof P.gemSeen==='object'?P.gemSeen:own;SKY.fc={};for(const g in own)SKY.fc[g]=Math.max(0,gemFree(P,g)-Math.max(0,own[g]-(seen[g]||0)));P.gemSeen=own;
+  SKY.at={};Object.keys(home).forEach(g=>{const[a,b]=home[g];SKY.at[g]=[clamp(a,SKY.FR*.8,W-SKY.FR*.8),clamp(b-4,SKY.FR*.72,H-SKY.FR*.72)];});let was=null;
+  {const P=G.p,own=gemEver(P);const seen=P.gemSeen&&typeof P.gemSeen==='object'?P.gemSeen:own;SKY.fc={};for(const g in own)SKY.fc[g]=Math.max(0,gemFree(P,g)-Math.max(0,own[g]-(seen[g]||0)));P.gemSeen=own;
     if(!G.gs){const b=P.skyBorn||{};was={};for(const g in own)if(b[g])was[g]=Math.min(own[g],seen[g]||own[g]);P.skyBorn=Object.fromEntries(Object.keys(own).map(g=>[g,1]));save();}} // skyBorn: gem types whose birth has been shown, once each
   sky.addEventListener('pointerdown',skyDown);sky.addEventListener('click',e=>{if(e.detail===0){const q=e.target.closest('.st,.sk');if(q)q.dataset.g&&q.classList.contains('st')?enTapStar(q.dataset.g):enTapSock(+q.dataset.i);}});
   sky.addEventListener('pointerdown',()=>skBirthEnd(s0),true);const s0=SKY;skyDraw();skySet(SKY,was);skyLoop(SKY);}
 function skyDraw(fly){const p=G.p,s=SKY,arr=enArr(EN.w),used=new Set(p.ws.concat(p.as).filter(Boolean)),sel=EN.sel,hp=g=>{const[x,y]=s.home[g];return gemFree(p,g)>1?[clamp(x,58,s.W-58),clamp(y,48,s.H-48)]:[x,y];}; // a cluster sits a little further in from the edge so its companions fit
   $('skyO').innerHTML=s.so.map(([x,y],i)=>{const g=arr[i],hit=[...new Set(p.gems)].some(q=>gemFree(p,q)>0&&Math.abs(hp(q)[0]-x)<42&&Math.abs(hp(q)[1]-8-(y+s.sz/2+13))<33);return `<button class="sk${g?' full':''}${hit?' up':''}${sel&&sel.i===i?' sel':''}${sel&&sel.g&&!g?' can':''}" data-i="${i}" ${g?`data-g="${g}"`:''} aria-label="${g?GEMS[g].n:'Empty socket'}" style="left:${x}px;top:${y}px;--sz:${s.sz}px;--c:${g?gemCol(g):'#aab6f5'}">${g?runeRing+crystalSVG(g)+`<span class="nm">${GEMS[g].n}</span>`:''}</button>`;}).join('')
-   +Object.keys(GEMS).filter(g=>!p.gems.includes(g)).map(g=>`<span class="far" style="left:${s.home[g][0]}px;top:${s.home[g][1]}px"><i></i>${GEMS[g].n}</span>`).join('') // not found yet: a faint star, far off, with its name
+   +BASEG.filter(g=>!p.gems.includes(g)).map(g=>`<span class="far" style="left:${s.home[g][0]}px;top:${s.home[g][1]}px"><i></i>${GEMS[g].n}</span>`).join('') // not found yet: a faint star, far off, with its name
    +[...new Set(p.gems)].filter(g=>gemFree(p,g)>0).map((g,i)=>{const f=gemFree(p,g);return `<button class="st${sel&&sel.g===g?' sel':''}" data-g="${g}" data-n="${f}" aria-label="${GEMS[g].n}${f>1?', '+f+' copies':''}" style="left:${hp(g)[0]}px;top:${hp(g)[1]}px;--c:${gemCol(g)};--d:${4+i%3}s;--dl:${-i*.5}s"><span class="dr"><span class="cmp">${CLUS.slice(0,Math.min(f,6)-1).map(([x,y,z],k)=>`<i style="left:${x}px;top:${y}px;--z:${z}px;--k:${k}"></i>`).join('')}</span>${starSVG(g)}<span class="nm">${GEMS[g].n}${f>1?`<small class="xn">×${f}</small>`:''}</span></span></button>`;}).join('');
   skyWink();
   if(fly)for(const g in fly){const el=$('skyO').querySelector(`.st[data-g="${g}"]`);if(el&&el.animate)el.animate([{transform:`translate(${fly[g][0]-hp(g)[0]}px,${fly[g][1]-hp(g)[1]}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'});}
@@ -3103,7 +3162,7 @@ function enRows(){const p=G.p,w=EN.w,arr=enArr(w),L=layoutOf(w,w==='w'?p.weapon:
   $('enR').className=n>2?'cols':'';$('enR').innerHTML=`<h3>${w==='w'?wName(p.weapon):ARMOUR[p.armour].n}<small>${plural(n,'socket')}, ${arr.slice(0,n).filter(Boolean).length} filled</small></h3><div>`+L.map(g=>Array.from({length:g},(_,j)=>{const k=i++,id=arr[k],X=id&&GEMS[id];
     return `<button type="button" data-i="${k}" class="${g===2?'pr'+j:''}${X?'':' emp'}${s&&s.i===k?' sel':''}" style="--c:${X?gemCol(id):'#aab6f5'}"><i>${X?starSVG(id):''}</i><span><b>${X?X.n:'Empty socket'}</b><small>${X?(X.kind==='spell'?X.mp+' MP spell':X.kind==='support'?'Support':'Passive'):g===2?'Linked pair':'Takes any gem'}</small><em>${X?X.d:'Tap here, then tap a star.'}</em></span></button>`;}).join('')).join('')+'</div>';}
 function enInfo(){if($('enR'))enRows();const el=$('enI'),s=EN.sel,arr=enArr(EN.w),g=s&&(s.g||arr[s.i]),oth=EN.w==='w'?'a':'w';
-  if(g){const X=GEMS[g],P=G.p,n=gemN(P,g),u=gemIn(P,g);el.innerHTML=`<div><b style="color:${gemCol(g)}">${X.n}</b> <small>${X.kind==='spell'?X.mp+' MP spell':X.kind==='support'?'Support, needs a linked pair':'Passive'}${n>1?` · you have ${n}, ${u} in sockets`:''}</small><br>${X.d}${n>1?`<br><small class="cpy">${X.kind==='passive'?'More copies in sockets add less each time: two give 1.5×, three 1.75×.':X.kind==='spell'?'More copies in sockets make the spell stronger: +25% with two, +37% with three.':'Each copy works in its own linked pair.'}</small>`:''}</div>${s.g?'':'<button class="sm gold" data-act="enOut">Take out</button>'}`;return;}
+  if(g){const X=GEMS[g],P=G.p,n=gemN(P,g),u=gemIn(P,g);el.innerHTML=`<div><b style="color:${gemCol(g)}">${X.n}</b> <small>${X.kind==='spell'?X.mp+' MP '+(X.fus?'fused spell':'spell'):X.kind==='support'?'Support, needs a linked pair':'Passive'}${n>1?` · you have ${n}, ${u} in sockets`:''}</small><br>${X.d}${X.fus?' '+fuseEls(g):''}${n>1?`<br><small class="cpy">${X.kind==='passive'?'More copies in sockets add less each time: two give 1.5×, three 1.75×.':X.kind==='spell'?'More copies in sockets make the spell stronger: +25% with two, +37% with three.':'Each copy works in its own linked pair.'}</small>`:''}</div>${s.g?'':'<button class="sm gold" data-act="enOut">Take out</button>'}`;return;}
   if(s){el.innerHTML=`<div><b>Empty socket</b><br>${G.p.gems.some(x=>gemFree(G.p,x)>0)?'Tap a star to place it here.':'You have no spare gems. Win fights to find more.'}</div>`;return;}
   const o=enArr(oth).filter(Boolean),t=linkTxt(EN.w),free=G.p.gems.length-o.length-arr.filter(Boolean).length;
   el.innerHTML=`<div><b class="tip">${free?'Drag a star into a socket, or tap a star, then a socket.':'Every gem you own is in a socket. Win fights to find more.'}</b>${t?`<br><b style="font-size:12.5px">Linked:</b> ${t}`:'<br><small>It costs nothing, and you can swap gems any time.</small>'}${o.length?`<br><small>On your ${oth==='w'?'weapon':'armour'}: ${o.map(x=>`<span style="color:${gemCol(x)}">${GEMS[x].n}</span>`).join(', ')}</small>`:''}</div>`;}
@@ -3129,11 +3188,12 @@ function skyFlare([x,y],c){if(SKY.calm)return;for(let i=0;i<26;i++){const a=rf(0
    SKM: what completing a set adds. Layers, back to front: .sd (nebulae, still, baked once), .gg (the great galaxy), .sf (stars, baked once), .sl (the only one redrawn).
    In Practice the gems are lent, so the sky behind them is your own hero's. */
 const SKCAP=8,SKDUST=300;
-const SKF={fire:'nebula',blizzard:'cluster',thunder:'bolt',aero:'spiral',cure:'ring',vigor:'globe',focus:'eye',fury:'burst',elemental:'cross',spread:'fan'};
-const SKM={river:['fire','blizzard','thunder','aero'],veil:['vigor','focus','fury'],heart:['elemental','spread'],galaxy:Object.keys(GEMS)};
-const SKC={fire:['#c01a20','#ff6a1e','#ffd070'],blizzard:['#1f4be0','#4cc0ff','#d8f4ff'],thunder:['#c07800','#ffc81e','#fff08a'],aero:['#00867a','#3dffa0','#d2ffe2'],cure:['#0a8f6e','#4dff9a','#ccffdc'],vigor:['#c8641a','#ffae2e','#ffe9a8'],focus:['#8a3ad0','#ffb43a','#ffe9a8'],fury:['#d0202a','#ff9020','#ffdf90'],elemental:['#6a22e0','#ff6ae8','#ffd2f8'],spread:['#c0148a','#ff62d8','#ffd2f8']}; // cloud colours: richer than the gem's own, so they stay vivid when thin
-const skOwn=()=>{const q=G.gs?G.gs.keep:G.p,o={};for(const g of q&&q.gems||[])if(SKF[g])o[g]=(o[g]||0)+1;return o;};
+const SKF={fire:'nebula',blizzard:'cluster',thunder:'bolt',aero:'spiral',cure:'ring',vigor:'globe',focus:'eye',fury:'burst',elemental:'cross',spread:'fan',steam:'mist',plasma:'jet',wildfire:'comet'};
+const SKM={river:['fire','blizzard','thunder','aero'],veil:['vigor','focus','fury'],heart:['elemental','spread'],galaxy:BASEG};
+const SKC={fire:['#c01a20','#ff6a1e','#ffd070'],blizzard:['#1f4be0','#4cc0ff','#d8f4ff'],thunder:['#c07800','#ffc81e','#fff08a'],aero:['#00867a','#3dffa0','#d2ffe2'],cure:['#0a8f6e','#4dff9a','#ccffdc'],vigor:['#c8641a','#ffae2e','#ffe9a8'],focus:['#8a3ad0','#ffb43a','#ffe9a8'],fury:['#d0202a','#ff9020','#ffdf90'],elemental:['#6a22e0','#ff6ae8','#ffd2f8'],spread:['#c0148a','#ff62d8','#ffd2f8'],steam:['#5a6fa8','#c2d6f2','#ffe6d4'],plasma:['#5a1ee0','#c070ff','#fff0c8'],wildfire:['#c81434','#ff5a30','#d8ffb0']}; // cloud colours: richer than the gem's own, so they stay vivid when thin
+const skOwn=()=>{const q=G.gs?G.gs.keep:G.p;return q?gemEver(q):{};};
 const skSets=o=>Object.keys(SKM).filter(k=>SKM[k].every(g=>o[g]));
+const skBig=g=>g==='plasma'?1.5:1; // its jets reach out past the piece on both sides
 const skDeep=n=>clamp((n-1)/(SKCAP-1),0,1);
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v);};
 const mkC=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h||w));return c;};
@@ -3163,6 +3223,9 @@ function skCloudOf(g,n){const k=Math.min(n,SKCAP),id=g+k;if(SKI[id])return SKI[i
     eye(u,v){const a=.32,x=u*Math.cos(a)-v*Math.sin(a),y=u*Math.sin(a)+v*Math.cos(a),q=Math.hypot(x,y*3.1),disc=(1-sst(.3,.95,q))*(.5+.7*smoke(x,y*3,.7)),core=Math.exp(-(x*x+y*y*1.9)*26),lane=sst(.07,.02,Math.abs(y-.035+(smoke(x,0,.9)-.5)*.05))*sst(.9,.2,Math.abs(x)),hl=Math.exp(-((Math.hypot(x,y*1.5)-.8)**2)/.006)*.2;return[((disc*.9+core)*(1-lane*.85)+hl)*pw,.25+.35*disc+core*.6-lane*.3];},
     burst(u,v,r){const t=Math.atan2(v,u),s=N(Math.cos(t)*.55+o,Math.sin(t)*.55+r*.12),ray=Math.pow(1-Math.abs(2*s-1),4),sh=Math.exp(-((r-.68+(s-.5)*.35)**2)/.016),f=1-sst(.7,1,r);return[f*(ray*.75*sst(.05,.5,r)+sh*(.35+.6*smoke(u,v,1))+Math.exp(-r*r*16)*.7)*pw,ray*.4+sh*.25+Math.exp(-r*r*20)*.8+.1];},
     cross(u,v,r){const s=smoke(u,v,.45),q=Math.max(Math.exp(-(u*u*16+v*v*1.8)),Math.exp(-(v*v*16+u*u*1.8)));return[q*s*pw*1.15*(1-sst(.75,1,r)),.2+.4*q*s];},
+    mist(u,v,r){const s=smoke(u*1.1,v*.8+.2*Math.sin(u*3),.55),b=smoke(u*.6,v*.45+.4,.9),y=1-sst(.25,1,Math.hypot(u*1.05,(v-.12)*1.15)),c=Math.pow(.5+.5*Math.sin(u*7+Math.sin(v*3.2+1)*1.5),2);return[y*(s*.95+.45*c*(1-sst(-.2,.75,v))*b)*pw*1.25,.2+.55*s*y+(v>.25?.3*sst(.25,.6,v)*b:0)];},
+    jet(u,v,r){const a=-.3,x=u*Math.cos(a)-v*Math.sin(a),y=u*Math.sin(a)+v*Math.cos(a),s=smoke(x,y*2,.7),w=.035+.1*x*x,b=Math.exp(-(y*y)/(w*w*1.6))*(1-sst(.6,.98,Math.abs(x)))*(.55+.7*s),h=Math.exp(-(((Math.abs(x)-.72)/.17)**2+(y/.24)**2))*s*.8,d=Math.exp(-(y*y*3+x*x*90))*.55,k=Math.exp(-r*r*55);return[(b+h+d+k*1.2+Math.exp(-r*r*5)*.2)*pw*1.45,.25+.5*b+k*.9+h*.2];},
+    comet(u,v,r){const a=.7,x=(u*Math.cos(a)-v*Math.sin(a)+.78)/1.6,y=u*Math.sin(a)+v*Math.cos(a),w=.07+.5*Math.max(0,x),s=smoke(x*.9-.2,y*1.6,.8),q=x<0?0:Math.exp(-(((y+(s-.5)*.3*x)/w)**2)*1.7),l=.45+.75*Math.pow(vein(x*.7,y*1.5,.9),2),h=Math.hypot(x-.03,y*.62);return[(q*l*(1-sst(.45,1.05,x))*1.15+Math.exp(-h*h*190)*1.1)*pw*(1-sst(.88,1,r)),clamp(.95-x*.95,.08,1)*(.6+.4*s)+(Math.abs(y)>w*.75?.12:0)];},
     fan(u,v,r){const t=Math.atan2(u,-v+.55),R=Math.hypot(u,v-.55),p=Math.pow(Math.abs(Math.cos(t*3)),3)*(Math.abs(t)<1.55?1:0),s=smoke(u,v,.55),e=p*(1-sst(.7,1.45,R))*sst(0,.25,R);return[(e*(.3+.95*s)+Math.exp(-R*R*30)*.9)*pw*(1-sst(.86,1,r)),.2+.45*e*s+Math.exp(-R*R*30)*.7];}
   }[SKF[g]];return SKI[id]=skCloud(100,100,C,F);}
 const SKB=[[-.5,-.78],[.12,-.36],[-.2,-.06],[.34,.24],[.02,.42],[.3,.82]],SKX=[[0,-.74],[.74,0],[0,.74],[-.74,0]]; // the lightning, and the four elements
@@ -3177,17 +3240,19 @@ function skFeat(x,g,n,cx,cy,R){const k=Math.min(n,SKCAP),d=skDeep(k),c=gemCol(g)
   else if(K==='bolt'){for(let i=1;i<SKB.length;i++)line(SKB[i-1],SKB[i]);SKB.forEach(([u,v],i)=>star(u,v,i%2?1.3:1.7,1,(i%2?6:10)*(.7+.6*d)));many(k*2,(a,b,s)=>star(a*1.4-.7,b*1.6-.8,.4+s*.5,.7));}
   else if(K==='cross'){SKX.forEach((p,i)=>{line(p,SKX[(i+1)%4]);line(p,[0,0]);});SKX.forEach(([u,v])=>star(u,v,1.7,1,11*(.7+.6*d)));star(0,0,2.1,1,15*(.7+.6*d));many(k*2,(a,b,s)=>star(a*1.5-.75,b*1.5-.75,.4+s*.5,.7));}
   else if(K==='fan'){for(const t of[-1.05,0,1.05]){const p=[Math.sin(t)*.95,.55-Math.cos(t)*1.15];line([0,.55],p);star(...p,1.6,1,9*(.7+.6*d));}star(0,.55,1.9,1,12);many(k*2,(a,b,s)=>star(a*1.5-.75,b*1.3-.8,.4+s*.5,.7));}
-  else{many(5+k*3,(a,b,s)=>{const t=a*6.283,q=Math.sqrt(b)*.85;star(Math.cos(t)*q,Math.sin(t)*q,.4+s*.6,.75);});if(K!=='eye')star(0,0,K==='ring'?1.5:2.2,1,(K==='ring'?8:18)*(.7+.6*d));}
+  else if(K==='jet'){const c0=Math.cos(.3),s0=Math.sin(.3);for(const q of[-1,1])for(let i=1;i<4;i++)star(q*i*.24*c0,q*i*.24*s0,.7+.3*i*d,.9,i===3?8*(.7+.6*d):0);star(0,0,2.3,1,20*(.7+.6*d));many(k*3,(a,b,s)=>star(a*1.6-.8,b*1.6-.8,.4+s*.5,.6));}
+  else if(K==='comet'){const c0=Math.cos(.7),s0=Math.sin(.7),q=(x,y)=>{const X=x*1.6-.78;return[X*c0+y*s0,-X*s0+y*c0];};star(...q(.03,0),2.2,1,17*(.7+.6*d));many(8+k*4,(a,b,s)=>{const t=.12+a*.8;star(...q(t,(b-.5)*(.1+t*.95)),.45+s*.7,.85*(1.15-t));});}
+  else{many(5+k*3,(a,b,s)=>{const t=a*6.283,q=Math.sqrt(b)*.85;star(Math.cos(t)*q,Math.sin(t)*q,.4+s*.6,.75);});if(K!=='eye'&&K!=='mist')star(0,0,K==='ring'?1.5:2.2,1,(K==='ring'?8:18)*(.7+.6*d));}
   x.globalCompositeOperation='source-over';x.globalAlpha=1;}
 // the still back layer for a collection o (gem -> copies)
-function skBake(s,o,D){const{W,H}=s,c=mkC(W*D,H*D),x=c.getContext('2d'),n=Object.keys(o).length,f=n/10,N=skSmoke,sets=skSets(o);c.className='sd';x.setTransform(c.width/W,0,0,c.height/H,0,0);
+function skBake(s,o,D){const{W,H}=s,c=mkC(W*D,H*D),x=c.getContext('2d'),n=Object.keys(o).length,f=Math.min(1,n/10),N=skSmoke,sets=skSets(o);c.className='sd';x.setTransform(c.width/W,0,0,c.height/H,0,0);
   x.fillStyle='#020310';x.fillRect(0,0,W,H);const wash=(u,v,r,h,a)=>{const g=x.createRadialGradient(u*W,v*H,0,u*W,v*H,r*Math.max(W,H));g.addColorStop(0,h+Math.round(a*f*255).toString(16).padStart(2,'0'));g.addColorStop(1,h+'00');x.fillStyle=g;x.fillRect(0,0,W,H);};
   wash(.22,.16,.6,'#4a24b8',.42);wash(.85,.82,.6,'#136f96',.36);wash(.5,.48,.5,'#2c38a8',.34);
   const lay=(w,h,col,fn)=>{x.globalCompositeOperation='screen';x.imageSmoothingQuality='high';x.drawImage(skCloud(w,h,col,fn),0,0,W,H);x.globalCompositeOperation='source-over';},A=W/H;
   if(sets.includes('river'))lay(130,Math.round(130/A),['#3a3fa8','#a9b4ff','#ffffff'],(u,v)=>{const t=v*.86+u*.5+(N(u*.3+.2,v*.3)-.5)*.5,q=N(u*.55*A+.3,v*.55),l=sst(.13,.02,Math.abs(t+.03+(q-.5)*.4)),b=Math.exp(-t*t*7);return[b*(.16+.5*q)*(1-l*.7)*.85,.2+.5*b*q];});
   if(sets.includes('veil'))lay(130,Math.round(130/A),['#8a5a2a','#ffd66d','#fff6da'],(u,v)=>{const y=-.62+.16*Math.sin(u*3.1+.6)+(N(u*.35+.6,.2)-.5)*.5,h=v-y,ray=.35+.9*Math.pow(N(u*1.4+v*.1,.7),1.5);return[h<0?Math.exp(h*3.6)*ray*.5:Math.exp(-h*h*150)*ray*.5,.3+.25*ray];});
   if(sets.includes('heart')){const r=s.R*1.75;x.globalCompositeOperation='screen';x.drawImage(skCloud(80,80,['#7a1e9a','#ff8fdc','#ffe9fa'],(u,v,q)=>{const m=N(u*.4+.4+N(u*.3,v*.3)*.3,v*.4+.9),e=1-sst(.25,1,q+(m-.5)*.5);return[e*sst(.3,.75,m)*.72,.15+.5*e*m];}),s.cx-r,s.cy-r,r*2,r*2);x.globalCompositeOperation='source-over';}
-  for(const g in SKF)if(o[g])skFeat(x,g,o[g],...s.at[g],s.FR);
+  for(const g in SKF)if(o[g])skFeat(x,g,o[g],...s.at[g],s.FR*skBig(g));
   for(const g in SKF)if(o[g]){const[a,b]=s.home[g],k=x.createRadialGradient(0,0,8,0,0,42);k.addColorStop(0,'rgba(3,4,20,.62)');k.addColorStop(.6,'rgba(3,4,20,.42)');k.addColorStop(1,'rgba(3,4,20,0)');x.save();x.translate(clamp(a,58,W-58),clamp(b,48,H-48)+21);x.scale(1,.58);x.fillStyle=k;x.fillRect(-42,-42,84,84);x.restore();} // a wisp of dark dust behind each name
   return c;}
 // small stars: a few at the start, more with every gem. Each keeps its place for good, so the sky only ever gains.
@@ -3205,7 +3270,7 @@ function skySet(s,was){const sky=$('sky'),o=skOwn(),sets=skSets(o),D=SKQ?.75:Mat
   s.cv.before(SKLAST.sf);sky.classList.toggle('q1',SKQ>0);
   if(!was)return;const nu=Object.keys(o).filter(g=>!was[g]),up=Object.keys(o).filter(g=>was[g]&&Math.min(o[g],SKCAP)>Math.min(was[g],SKCAP));if(!nu.length&&!up.length)return;
   const old=skBake(s,was,SKQ?.75:1);old.classList.add('old');SKLAST.sd.before(old);sky.classList.add('birth');const c=s.birth={t:0,end:s.calm?.6:nu.length?1.8:.9,nu,up,old};
-  if(!s.calm)c.im=nu.map(g=>{const k=mkC(s.FR*2.1*1.5),x=k.getContext('2d');x.scale(1.5,1.5);skFeat(x,g,o[g],s.FR*1.05,s.FR*1.05,s.FR);return k;});skBirthFade(s);
+  if(!s.calm)c.im=nu.map(g=>{const F=s.FR*skBig(g),k=mkC(F*2.1*1.5),x=k.getContext('2d');x.scale(1.5,1.5);skFeat(x,g,o[g],F*1.05,F*1.05,F);return k;});skBirthFade(s);
   if(nu.length)SND('gem_fill_up',{v:.5});}
 function skBirthFade(s){const c=s.birth,k=s.calm||!c.nu.length?c.t/c.end:sst(.95,1.75,c.t),sky=$('sky');SKLAST.sd.style.opacity=k;SKLAST.sf.style.opacity=.25+.75*k;const g=sky.querySelector('.gg');if(g)g.style.opacity=Object.keys(SKM.galaxy).some(i=>c.nu.includes(SKM.galaxy[i]))?k:1;
   sky.querySelectorAll('.st').forEach(e=>{e.style.opacity=c.nu.includes(e.dataset.g)?(s.calm?k:sst(.6,1.1,c.t)):1;});}
@@ -3214,13 +3279,13 @@ function skBirthDraw(s,x,dt){const c=s.birth;c.t+=dt;if(c.t>=c.end){skBirthEnd(s
   c.nu.forEach((g,i)=>{const[X,Y]=s.at[g],col=gemCol(g),t=c.t-i*Math.min(.03,.25/c.nu.length),r=mulberry(i*31+5),q=clamp(t/.85,0,1);
     if(t>0&&q<1)for(let j=0;j<22;j++){const a=r()*6.283,d=(40+r()*s.FR*1.1)*(1-q*q),w=a+q*1.6;skStar(x,X+Math.cos(w)*d,Y+Math.sin(w)*d,.6+r()*.9,col,q*.9);}
     if(q>.3)skStar(x,X,Y,1+3*Math.min(q,1)*(1-sst(.9,1.5,t)),col,sst(.3,1,q)*(1-sst(1.2,1.7,t)),10+34*q*(1-sst(.95,1.5,t)));
-    const b=sst(.7,1.25,t);if(b>0){const z=s.FR*1.05*(.25+.75*b);x.globalAlpha=b*(1-sst(.95,1.75,c.t));x.drawImage(c.im[i],X-z,Y-z,z*2,z*2);x.globalAlpha=1;}
+    const b=sst(.7,1.25,t);if(b>0){const z=s.FR*skBig(g)*1.05*(.25+.75*b);x.globalAlpha=b*(1-sst(.95,1.75,c.t));x.drawImage(c.im[i],X-z,Y-z,z*2,z*2);x.globalAlpha=1;}
     if(t>.8&&!(c.rung||0)){c.rung=1;SND('gem_link',{v:.7});}});
   c.up.forEach(g=>{const[X,Y]=s.at[g],q=c.t/c.end;x.globalAlpha=(1-q)*.7;x.strokeStyle=gemCol(g);x.lineWidth=3*(1-q)+.5;x.beginPath();x.arc(X,Y,s.FR*(.2+.75*q),0,6.3);x.stroke();x.globalAlpha=1;});x.globalCompositeOperation='source-over';}
 // a gem in a socket: cut crystal, lit from inside. Spells have six sides, passives eight, supports four.
 function crystalSVG(g){const c=gemCol(g),k=GEMS[g].kind,n=k==='spell'?6:k==='passive'?8:4,P=(i,r)=>{const a=(i+(n===8?.5:0))/n*6.2832-1.5708;return[Math.cos(a)*r*(n===4?.86:1),Math.sin(a)*r];},pt=a=>a.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ');let f='';
   for(let i=0;i<n;i++){const m=(i+.5+(n===8?.5:0))/n*6.2832-1.5708,l=-Math.cos(m-.9)*.5-Math.sin(m)*.25;f+=`<polygon points="${pt([P(i,18),P(i+1,18),P(i+1,9),P(i,9)])}" fill="${l>0?'#fff':'#04051a'}" opacity="${(l>0?l*.85:-l*.8).toFixed(2)}"/>`;}
-  return `<svg class="sv cr" viewBox="-20 -20 40 40" aria-hidden="true"><defs><radialGradient id="cg${g}"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><polygon points="${pt(Array.from({length:n},(_,i)=>P(i,18)))}" fill="${c}"/>${f}<polygon points="${pt(Array.from({length:n},(_,i)=>P(i,9)))}" fill="${c}" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle class="cl" r="12" fill="url(#cg${g})"/><polygon points="${pt(Array.from({length:n},(_,i)=>P(i,18)))}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linejoin="round"/></svg>`;}
+  return `<svg class="sv cr" viewBox="-20 -20 40 40" aria-hidden="true">${gemGrad(g)}<defs><radialGradient id="cg${g}"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><polygon points="${pt(Array.from({length:n},(_,i)=>P(i,18)))}" fill="${gemFill(g)}"/>${f}<polygon points="${pt(Array.from({length:n},(_,i)=>P(i,9)))}" fill="${c}" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle class="cl" r="12" fill="url(#cg${g})"/><polygon points="${pt(Array.from({length:n},(_,i)=>P(i,18)))}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linejoin="round"/></svg>`;}
 const RUNES=['M-2 3V-3L2 0L-2 1','M-2-3L2 3M2-3L-2 3','M0 3V-3M-2-1L0-3L2-1','M-2 3V-3M2 3V-3M-2-1L2 1','M0-3L2 0L0 3L-2 0Z','M-1 3V-3L2-1M-1 0L2 2'];
 const runeRing=`<svg class="rr" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="var(--c)" stroke-linecap="round"><circle r="48" stroke-width=".8" opacity=".55"/><circle r="39.5" stroke-width=".8" opacity=".4"/>${Array.from({length:12},(_,i)=>`<path d="${RUNES[i%6]}" stroke-width="1.3" transform="rotate(${i*30}) translate(0 -43.8)"/>`).join('')}</g></svg>`;
 function skyLoop(s){const cv=s.cv,x=cv.getContext('2d'),calm=s.calm;let D=0,last=performance.now(),drawn=0,slow=0,seen=0;const size=()=>{D=SKQ>1?1:Math.min(2,devicePixelRatio||1);cv.width=s.W*D;cv.height=s.H*D;};size();
@@ -3307,6 +3372,9 @@ const ACT={
   aTab(t){G.aTab=t;ACT.view('arena');},
   craftOpen(from){G.craftBack=from;G.craftKey=null;if(G.p){G.p.craftSeen=true;G.p.craftHint=false;save();}ACT.view('craft');},
   craft(){const p=G.p,sg=SIGS[p.cls];if(p.sig)return;if(!Object.entries(sg.need).every(([k,n])=>matN(p,k)>=n))return;for(const [k,n] of Object.entries(sg.need))p.mats[k]-=n;p.sig=true;if(!p.weapons.includes('sig'))p.weapons.push('sig');save();SND('crafting_success');toast(sg.n+' crafted!'+(p.lvl<WEAPONS.sig.lvl?` Equip it at Lv ${WEAPONS.sig.lvl}.`:''));ACT.reCraft();},
+  async fuse(id){const p=G.p;if(!FUSED.includes(id)||fuseWhy(p,id))return;const X=GEMS[id],[a,b]=X.fus,c=fuseCost(p),short=c.core&&!p.sig&&matN(p,'core')-c.core<SIGS[p.cls].need.core;
+    if(await card(`Fuse ${GEMS[a].n} and ${GEMS[b].n}?`,`<p>One ${GEMS[a].n} and one ${GEMS[b].n} become <b style="color:${X.c}">${X.n}</b>. This can't be undone.</p><p>${c.core?`It costs <b>${plural(c.core,MATS.core.n)}</b> and <b class="gilc">${c.gil.toLocaleString()} Kb</b>.`:'Your first fusion is free. After this one, each costs a Boss Core and '+FUSE.gil.toLocaleString()+' Kb.'}</p>${short?`<p class="warn">Your ${SIGS[p.cls].n} needs a ${MATS.core.n} too, and this uses your last.</p>`:''}`,[['Fuse them','go','gold'],['Not yet','no']],'no')!=='go'||fuseWhy(p,id))return;
+    fuseGems(p,id);renderMenu();fuseSound();const r=await card(`You made ${X.n}`,fuseArt(id)+`<p>${X.d} ${fuseEls(id)}${fuseLv(id)}</p>`,[['See it in Enhance','go','gold'],['Done','no']],'no');if(r==='go')ACT.tab('gems');},
   sigEquip(){const p=G.p;if(!p.weapons.includes('sig')||p.lvl<WEAPONS.sig.lvl)return;p.weapon='sig';fixVitals();save();toast(SIGS[p.cls].n+' equipped');ACT.reCraft();},
   reCraft(){if(!$('menu').classList.contains('hidden'))renderMenu();else{const y=document.getElementById('title').scrollTop;renderTitle();document.getElementById('title').scrollTop=y;}},
   gauntLocked(){toast('Win the Silver Cup to unlock the Gauntlet');},
@@ -3503,6 +3571,7 @@ const HOW=()=>({board:['🎲','Board',[
   ['🗡️','Equip','Swap your weapon, armour and accessory. You see the change before you commit.'],
   [mi('star-gem'),'Enhance','Your gems are stars: drag one into a socket, or tap it and then the socket. Sockets joined by a line are linked: link Elemental with an element spell to add it to your strikes, or to resist it on armour. Link Spread with a spell to split it into three smaller shots that seek different foes, or to widen a blast or a Cure.',DGM.link],
   ['💎','Finding gems','Any fight you win on a circuit can drop a gem, and hidden caches and prizes hold them too. The ground you fight on matters: Ice country gives Ice gems more often. Copies are never wasted.'],
+  [FUICO,'Celestial Forge','Fuses two gems into one. A fused gem takes a single socket, carries both elements, and counts as whichever is better against the foe. Each fusion costs a Boss Core and 1,500 Kb, but your first is free.'],
   ['🛒','Merchants','Their stock changes every visit. Now and then one has a gem, at a high price.'],
   [mi('forge-anvil'),'The Forge','Merchants have a <b>Forge</b>. It makes the gear you\'re wearing stronger and can bore an extra gem socket.'],
   ['🔨','Crafting','This is separate from the Forge. It\'s where you make your class\'s <b>signature weapon</b>, from ingredients won against bosses, in cups and in the Gauntlet.']]],
@@ -3663,7 +3732,8 @@ function cbMount(){const c=$('cbC');if(!c)return;c.addEventListener('pointerdown
 const ladder=(F,at)=>`<div class="lad" role="img" aria-label="${F?`Fight ${at+1} of 10`:'Ten fights, each tougher than the last'}">${GOFF.map((o,i)=>`<div class="${F?(i<at?'d':i===at?'n':''):''}" style="--s:${i}">${F?face(F[i].cls[0]):''}${i+1}<small>${i>7?'×2':o?'+'+o:'='}</small></div>`).join('')}</div>`;
 
 // ---- Main menu: tile grids with gem icons (Tight Lines style), each opening its own sub-menu
-const CHANGES=[['1.33.0','2 January 2027','Win your gems',[['New','Any fight you win on a circuit can drop a gem, whatever its difficulty. The ground you fight on matters: Ice country gives Ice gems more often.'],['New','The King\'s Board now drops essences and, more rarely, Court Cores.'],['Better','Gems are won, not bought. Merchants no longer stock them as standard, but now and then one has a single gem at a high price.'],['Better','Boss Cores are a real find now: a boss drops one sometimes, not every time.']]],
+const CHANGES=[['1.34.0','2 January 2027','The Celestial Forge',[['New','A new place in the menu: the Celestial Forge fuses two gems into one. A fused gem takes a single socket and carries both elements.'],['New','Three fused spells. Fire and Blizzard make Steam, a cloud that lingers. Fire and Thunder make Plasma, a beam through everything in its path. Fire and Aero make Wildfire, a cone of flame up close.'],['New','Every hero\'s first fusion is free. After that each costs a Boss Core and 1,500 Kb. New heroes make theirs in chapter 4 of the Prologue.'],['New','Link Elemental with a fused gem to strike with both elements, or to halve both on your armour.'],['New','Each fused gem has its own place in your sky, and the gems you fuse keep theirs.']]],
+['1.33.0','2 January 2027','Win your gems',[['New','Any fight you win on a circuit can drop a gem, whatever its difficulty. The ground you fight on matters: Ice country gives Ice gems more often.'],['New','The King\'s Board now drops essences and, more rarely, Court Cores.'],['Better','Gems are won, not bought. Merchants no longer stock them as standard, but now and then one has a single gem at a high price.'],['Better','Boss Cores are a real find now: a boss drops one sometimes, not every time.']]],
 ['1.32.0','1 January 2027','Roll, then move',[['New','Roll the dice and the tile you\'ll land on lights up. Nothing moves until you press MOVE.'],['New','Before you move you can change gear and gems, drink a potion, or play Haste, Sprint, Pace or Warp.'],['New','The light shows your roll only. Extra tiles from cards are yours to count.']]],
 ['1.31.0','1 January 2027','Elements that matter',[['New','Every element beats another: Fire beats Wind, Wind beats Bolt, Bolt beats Ice, and Ice beats Fire. Hit a weakness for 50% more damage. Hit a foe whose element you lose to and you do half.'],['New','Every fight on the board shows each foe\'s element and its weakness before you start.'],['New','Every weapon strike has a 10% chance to crit. Crits now do 50% more damage instead of double, and gear can raise the chance to 40%.'],['Better','The Berserk card is gone. Any copies you had are now other common cards, usually Surge.']]],
 ['1.30.2','1 January 2027','A sky you earn',[['New','Your gems build the sky in Enhance. Each kind adds its own nebula, galaxy or constellation, every copy makes it richer, and completing a set adds something bigger.'],['New','A new kind of gem is born into your sky the next time you open Enhance. Tap to skip.'],['Better','Gems in sockets are cut crystals that glow from inside, and a working link shines with a slow pulse along it.']]],
@@ -3900,12 +3970,12 @@ const bestGear=(T,l)=>Object.keys(T).filter(k=>k!=='sig'&&T[k].lvl<=l).sort((a,b
 function applyBuild(e,q){const C=CLASSES[q.cls],st=statOf(q),ex=statOf(Object.assign({},q,{weapon:bestGear(WEAPONS,q.lvl),armour:bestGear(ARMOUR,q.lvl),acc:null,up:{},bore:{},ws:[],as:[]})); // their real kit, measured against plain shop gear for their level
   const f=mkEnemy('h_'+q.cls,q.lvl,e.x,e.y,B.biome),m=q.cls==='mage'?'mag':'str',T=TEND[tendOf(q)];
   e.lvl=q.lvl;e.hp=e.maxhp=Math.round(f.maxhp*clamp(st.maxhp/ex.maxhp,.6,1.5));e.atk=f.atk*clamp(st[m]/ex[m],.6,1.6);e.def=Math.max(0,f.def+clamp((st.def-ex.def)*.5,-q.lvl*.4,q.lvl*.8));
-  setEl(e,st.wEl||B.biome.el);if(st.res.includes(e.weak))e.weak=null; // their weapon's element if it has one, or the arena's
+  setEl(e,st.wEl||B.biome.el);e.hitEl=Array.isArray(st.wHit)?st.wHit:null;if(st.res.includes(e.weak))e.weak=null; // their weapon's element if it has one, or the arena's
   e.react=T.react;e.bd={st,mp:st.maxmp,gap:T.gap,spells:[...new Set((q.ws||[]).concat(q.as||[]).filter(g=>g&&GEMS[g]&&GEMS[g].kind==='spell'))].slice(0,4)};}
 // A hero foe's attack lands: on you, or on the other retired hero.
 function foeHit(e,raw,el,ranged){const t=e.foe;if(!t){hurtPlayer(raw,e);return;}
   if(t.hp<=0||t.airT>0)return;if(t.dgT>0){floater(t.x,t.y-t.r-10,'MISS','#cfd6ff');return;}
-  el=el||e.el;let d=Math.max(1,raw*HALL.foeMul*HALL.even[e.b.hero]*e.form-t.def*.5)*rf(.9,1.1);const weak=!!el&&el===t.weak;if(weak)d*=WEAKX;else if(el&&(el===t.res||t.bd.st.res.includes(el)))d*=RESX;
+  el=elPick(el||e.hitEl||e.el,t.weak,x=>x===t.res||t.bd.st.res.includes(x));let d=Math.max(1,raw*HALL.foeMul*HALL.even[e.b.hero]*e.form-t.def*.5)*rf(.9,1.1);const weak=!!el&&el===t.weak;if(weak)d*=WEAKX;else if(el&&(el===t.res||t.bd.st.res.includes(el)))d*=RESX;
   if(!ranged&&Math.random()<e.bd.st.crit){d*=CRIT.x;floater(t.x,t.y-t.r-30,'CRIT','#ffd84a',true);}
   if(t.gT>0){d*=.3;floater(t.x,t.y-t.r-24,'GUARD','#9fd0ff');}
   d=Math.min(t.hp,Math.round(d));t.hp-=d;t.hurt=.12;SFX.hit(weak);floater(t.x,t.y-t.r-10,d,weak?'#ffd84a':el?EL[el].c:'#fff',weak);spark(t.x,t.y,el?EL[el].c:'#fff',5,160);
@@ -4009,6 +4079,25 @@ function craftHTML(p){const sg=SIGS[p.cls],C=CLASSES[p.cls],L=WEAPONS.sig.lvl,sw
   const col=(t,w,lv,hi)=>`<div class="cmpc${hi?' hi':''}"><b>${t}</b><small>Lv ${lv}</small><span>ATK <i>${w.atk}</i></span><span>MAG <i>${w.mag}</i></span><span>Sockets <i>${w.slots.reduce((a,b)=>a+b,0)}</i></span><em>${wTr(w).join(', ')||'—'}</em></div>`;
   if(p.weapon!=='sig')h+=`<h3>Before and after<small>${eqName('weapon',p.weapon)}${p.up[p.weapon]?' +'+p.up[p.weapon]:''} to ${sg.n}</small></h3>${deltaHTML('weapon','sig')}`;
   return h+`<h3>How it compares</h3><div class="cmp">${col(WEAPONS.dragon.pre,WEAPONS.dragon,WEAPONS.dragon.lvl)}${col(WEAPONS.star.pre+' <small>(best in shops)</small>',WEAPONS.star,WEAPONS.star.lvl)}${col(sg.n,sw,L,1)}</div>`+(bar_?`<div class="fbar">${bar_}</div>`:'');}
+
+/* ---------------- THE CELESTIAL FORGE (1.34.0): fuses two gems into one ----------------
+   The Forge strengthens gear, Crafting makes things, this fuses stars. A hero's very first fusion costs only the two gems. */
+const FUSE={core:1,gil:1500};
+const FUICO='<svg class="ic" style="width:31px;height:31px" viewBox="-20 -22 40 40" aria-hidden="true"><path d="M-12 9L0-9L12 9" fill="none" stroke="#C9B6FF" stroke-width="1.8"/><g fill="#fff"><circle cx="-12" cy="9" r="3.6" fill="#FF8A5C"/><circle cx="12" cy="9" r="3.6" fill="#7FD8FF"/><path d="M0-20C1.3-11 3-9.300 11-8 3-6.700 1.300-5 0 4-1.300-5-3-6.700-11-8-3-9.300-1.300-11 0-20Z"/></g></svg>';
+const cfOpen=p=>!G.gs&&!(G.m&&G.m.story&&!p.fused); // not in Practice, and not before the lesson in a Prologue chapter
+const fuseEls=g=>`Counts as ${GEMS[g].els.map(x=>`<b style="color:${EL[x].c}">${EL[x].n}</b>`).join(' or ')}, whichever is better.`;
+const fuseLv=id=>{const l=spellLv(id,S());return l?` You'll have the MP for it at <b>Lv ${l}</b>.`:'';}; // a young hero may not be able to cast it yet, so say when
+const fuseCost=p=>p.fused?FUSE:{core:0,gil:0};
+function fuseWhy(p,id){const c=fuseCost(p),f=GEMS[id].fus,no=f.filter(g=>!gemN(p,g)),so=f.filter(g=>gemN(p,g)&&!gemFree(p,g)),nm=a=>a.map(g=>GEMS[g].n).join(' and ');
+  return no.length?`You need ${nm(no)}`:so.length?`Take ${nm(so)} out of ${so.length>1?'their sockets':'its socket'} first`:matN(p,'core')<c.core?`You need a ${MATS.core.n}`:p.gil<c.gil?`You need ${(c.gil-p.gil).toLocaleString()} more Kb`:'';}
+function fuseGems(p,id){const c=fuseCost(p);for(const g of GEMS[id].fus){p.gems.splice(p.gems.indexOf(g),1);(p.fusedOf=p.fusedOf||[]).push(g);}if(c.core)p.mats.core-=c.core;p.gil-=c.gil;p.gems.push(id);p.fused=(p.fused||0)+1;save();}
+const fuseArt=id=>`<div class="cfx" style="--c:${gemCol(id)}" aria-hidden="true"><i class="a">${starSVG(GEMS[id].fus[0])}</i><i class="b">${starSVG(GEMS[id].fus[1])}</i><i class="w"></i><i class="z">${starSVG(id)}</i></div>`;
+const fuseSound=()=>{SND('gem_fill_up',{v:.7});SND('gem_link',{d:1.05,v:.9});SND('gem_socket',{d:1.15});};
+function cforgeHTML(p){const c=fuseCost(p),cores=matN(p,'core');if(!p.cfSeen){p.cfSeen=true;save();}
+  let h=`<div class="cfi"><p>Two gems go in and one comes out. It takes a <b>single socket</b> and carries <b>both elements</b>.</p><div class="bits">${p.fused?bit(`${plural(cores,MATS.core.n)}`,'gem',cores?'#C78BFF':'#FF9AA0')+bit(p.gil.toLocaleString()+' Kb','coin','#FFC93D'):bit('Your first fusion is free','spark','#8dffb0','solid')}</div></div><div class="cfs">`;
+  h+=FUSED.map(id=>{const X=GEMS[id],[a,b]=X.fus,why=fuseWhy(p,id),n=gemN(p,id),I=g=>{const f=gemFree(p,g),t=gemN(p,g);return `<span class="${f?'':'no'}" style="--c:${gemCol(g)}">${starSVG(g)}<b>${GEMS[g].n}</b><small>${f?`${f} spare`:t?'in a socket':'none yet'}</small></span>`;};
+    return `<section class="cfr${why?'':' can'}" style="--c:${X.c}"><div class="cfl">${I(a)}<span class="z">${starSVG(id)}<b>${X.n}</b>${n?`<small>you have ${n}</small>`:''}</span>${I(b)}</div><p>${X.d} ${fuseEls(id)}</p><div class="bits">${bit(X.mp+' MP','drop','#5C9BFF')}${bit(X.cd+' s recharge','glass')}</div><button class="${why?'':'gold '}big" data-act="fuse" data-arg="${id}"${why?' disabled':''}>${why||`Fuse ${GEMS[a].n} and ${GEMS[b].n}`}<small>${c.core?`${plural(c.core,MATS.core.n)} and ${c.gil.toLocaleString()} Kb`:'Free, this once'}</small></button></section>`;}).join('');
+  return h+`</div><p class="note">Fusing uses up both gems and can't be undone. The places they earned in your sky stay lit. Spare copies come from fights, caches and prizes.</p>`;}
 
 /* ---------------- GAUNTLET: ten duels against the classes ---------------- */
 const GOFF=[0,0,1,1,1,2,2,3,2,3],GHEAL=.2;
@@ -4174,6 +4263,7 @@ function storyComplete(ch,half){const p=G.p,C=STORY[ch];p.storyR=p.storyR||[];le
 async function storyEnd(res){const m=G.m,s=m.story,C=STORY[s.ch],p=G.p;G.busy=true;
   let won=res;if(res===null)won=C.goal.race?m.dist>=m.riv[0].dist:true;
   if(C.goal.race)await card(won?'You beat Sable!':'Sable wins the qualifier',won?'<p>You cross the line first. The crowd cheers the name Galloway, a little uncertainly.</p>':'<p>Close, but Sable gets there first. You still qualify, just without the bragging rights.</p>',OK);
+  if(C.forge&&won&&!p.fused)await storyFusion();
   await card(C.t,`<p class="beat">${!won&&C.outroLose?C.outroLose:C.outro}</p>`,[['Continue','ok','gold']]);
   const html=storyComplete(s.ch,C.goal.race&&!won);
   const next=s.ch+1<STORY.length,r=await card(`Chapter ${s.ch+1} complete`,html,next?[['Next chapter','next','gold'],['Back to the journal','ok']]:[['Back to the journal','ok','gold']]);
@@ -4196,6 +4286,13 @@ async function storyForge(){
   await card("Vale's Forge",'<p class="beat">A broad man with soot to the elbows looks you over. "Felix\'s sibling? Thought so. Same stubborn chin." This is <b>Garrick Vale</b>.</p><p class="beat">"Right. Gems. Pay attention, because your brother never did."</p>',[['Show me','ok','gold']]);
   await card('Gem sockets','<div class="how">'+sockTxt([1])+' holds one gem. '+sockTxt([2])+' is a linked pair: the two gems work together.<br><br><b>Elemental + a spell</b>, linked on your <b>weapon</b>: your strikes carry that element.<br><b>Elemental + a spell</b>, linked on your <b>armour</b>: you take half damage from that element.</div><p class="beat">"Fire spirits are sparking up the forge road. Put Elemental and Fire together on your armour, then go and see what happens."</p><p class="teach">Your gems are the stars around your gear. Pick Armour at the top, then drag a star into a socket, or tap the star and then the socket.</p>',[['Open the forge','ok','gold']]);
   G.stock=rollStock();G.shop=true;G.menuTab='gems';renderMenu();$('menu').classList.remove('hidden');await new Promise(r=>{menuClose=r;});}
+// Chapter 4, after the fire spirits: your first fusion (1.34.0). The ingredients come from the fight, and you pick the pair. Only if this hero has never fused.
+async function storyFusion(){const p=G.p,pick2=FUSED.map(id=>[id,GEMS[id].fus.find(g=>g!=='fire')]);
+  const id=await card('What the spirits left','<p class="beat">Where the last spirit went out there is a <b>Fire</b> gem, still warm. In the cracked ley-tile beside it three more stars are caught, flickering.</p><p class="beat">Garrick crouches, slowly, both knees complaining. "It\'ll give up one of those before it closes. Choose. Then come with me, and don\'t tell the other smiths."</p><p class="teach">You\'ll fuse the one you pick with the Fire gem.</p>',pick2.map(([f,g])=>[`<b>${GEMS[g].n}</b><small>With Fire, it makes ${GEMS[f].n}: ${{cloud:'a cloud that lingers',beam:'a beam through everything',cone:'a cone of flame, up close'}[GEMS[f].shape]}</small>`,f,'fw']),null,{em:'spark',ac:'story'}),X=GEMS[id],g=X.fus.find(x=>x!=='fire');
+  await card('The Celestial Forge',`<p class="beat">Behind the forge, up a ladder, is a room with no roof. There's an anvil in the middle with no fire under it, and the stars overhead look close enough to touch.</p><p class="beat">"The <b>Forge</b> makes steel stronger. <b>Crafting</b> makes things. This is the <b>Celestial Forge</b>. It takes two stars and makes them one." He puts the gems in your palm and steps back. "No. Your hands, not mine."</p><div class="how">A fused gem takes a <b>single socket</b> and carries <b>both elements</b>. When you cast it, it counts as whichever is better against that foe.</div>`,[[`Fuse Fire and ${GEMS[g].n}`,'ok','gold']],null,{em:'spark',ac:'story'});
+  p.gems.push('fire',g);fuseGems(p,id);fuseSound();
+  const r=await card(`You made ${X.n}`,fuseArt(id)+`<p class="beat">The two lights lean together, and then there is only one. Garrick lets out a breath. "Your brother talked about doing that for years. Never stood still long enough."</p><div class="how"><b>${X.n}</b>: ${X.d} ${X.mp} MP.${fuseLv(id)}</div><p class="teach">Put it in a socket to cast it in fights. You'll find the Celestial Forge in the menu. From now on each fusion costs a Boss Core and ${FUSE.gil.toLocaleString()} Kb.</p>`,[['Put it in a socket','go','gold'],['Later','no']],null,{em:'spark',ac:'story'});
+  if(r==='go'){G.menuTab='gems';renderMenu();$('menu').classList.remove('hidden');await new Promise(r=>{menuClose=r;});}}
 async function storyRace(){const r=G.m.riv[0];
   await card('Sable Rook',`<p class="beat">A sharp-eyed ${CLASSES[r.cls].n} leans on the start post, deck already shuffled. "So you're the stand-in. Felix's little shadow."</p><p class="beat">"Let's see if you're any better at keeping your guard up than he was."</p>`,[['Ignore it','ok','gold']]);
   await card('Keep a counter in hand',`${FELIX('Keep a counter in hand, always.')}<div class="how">You hold a <b>Ward</b>. Tap it in your hand, then <b>Play</b>, before you roll. It cancels the next hostile card someone plays on you.</div>`,[['Got it','ok','gold']],null,{top:1});}
@@ -5526,6 +5623,7 @@ function drawBattle(){
       ctx.beginPath();ctx.arc(p.x,p.y,72*k,0,6.3);ctx.fillStyle='#ff3b3b33';ctx.fill();
       ctx.strokeStyle='#ff5a5a55';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(p.x,p.y);ctx.stroke();}}
   for(const zn of B.zn){const k=clamp(1-zn.t/zn.T,0,1),c=zn.from==='p'?'#ff9a3b':'#ff3b3b';ctx.beginPath();ctx.arc(zn.x,zn.y,zn.r,0,6.3);ctx.fillStyle=c+'2a';ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(zn.x,zn.y,zn.r*k,0,6.3);ctx.fillStyle=c+'40';ctx.fill();}
+  drawHazLow();
   const tg=B.over||B.duo?null:nearest();if(tg){ctx.strokeStyle='#ffffffaa';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.ellipse(tg.x,tg.y+tg.r*.9,tg.r+12,(tg.r+12)*.42,0,B.t*2,B.t*2+6.283);ctx.stroke();ctx.setLineDash([]);}
   for(const f of B.fx){const k=f.t/f.T;
     if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=k;ctx.lineWidth=6;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1-k*.6),0,6.3);ctx.stroke();ctx.globalAlpha=1;}
@@ -5564,6 +5662,7 @@ function drawBattle(){
     if(f.k==='arc'){const c=f.c||(f.fin?'#ffe9a8':'#ffffff');ctx.strokeStyle=c;ctx.lineCap='round';for(const [w,a] of[[f.fin?18:12,.18],[f.fin?10:6,.45],[2.5,1]]){ctx.globalAlpha=k*a;ctx.lineWidth=w;ctx.beginPath();ctx.arc(f.x,f.y,f.r*.8,f.a-f.w*(.4+.6*(1-k)),f.a+f.w*(.4+.6*(1-k)));ctx.stroke();}ctx.globalAlpha=1;}
     else if(f.k==='p'){ctx.globalAlpha=clamp(k,0,1);ctx.strokeStyle=f.c;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x-f.vx*.03,f.y-f.vy*.03);ctx.stroke();ctx.globalAlpha=1;}
     else if(f.k==='bolt'){ctx.strokeStyle=EL.bolt.c;ctx.globalAlpha=k;ctx.lineWidth=5;ctx.beginPath();let x=f.x,y=f.y;ctx.moveTo(x,y);for(let i=0;i<7;i++){x+=rf(-22,22);y-=60;ctx.lineTo(x,y);}ctx.stroke();ctx.beginPath();ctx.arc(f.x,f.y,70*(1-k*.5),0,6.3);ctx.stroke();ctx.globalAlpha=1;}}
+  drawHazTop();
   drawAmbient();
   ctx.textAlign='center';ctx.textBaseline='middle';
   drawBarks();
@@ -5753,7 +5852,7 @@ html.cc-app [data-apps],html.cc-ios [data-apps]{display:none!important}
 // Kralnu Games update check. When you push an update, change the game's version
 // AND version.json to the same new value; players then get a "new version" notice.
 (function(){
-  var NAME="Crystal Circuit",BUILD="1.33.0",CACHES=["cc-"],CHECK=true;
+  var NAME="Crystal Circuit",BUILD="1.34.0",CACHES=["cc-"],CHECK=true;
   var path=location.pathname,dir=path.replace(/[^/]*$/,''),last=0,bar=null,busy=false;
   if(/^\?v=\d+$/.test(location.search)){try{history.replaceState(history.state,'',path+location.hash)}catch(e){}}
   function build(){return String(window.kgBuild!=null?window.kgBuild:BUILD)}
