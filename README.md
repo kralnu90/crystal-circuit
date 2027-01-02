@@ -27,6 +27,12 @@ Ideas, design and testing by Kris. Built with Claude, an AI by Anthropic. Art an
 
 ## Changelog
 
+### 1.38.1 · 2 January 2027
+- **Better:** the sky in Enhance shows the gems you hold. The more you have of a kind, the brighter it shines; use your last one and its star goes out.
+- **Better:** no numbers in the sky. Tap a star, or point at it, to see how many you have spare.
+- **New:** Void drifts through the sky as a black hole, and the light bends around it.
+- **New:** Calm Sky, in Settings: softer colours and no bending light.
+
 ### 1.38.0 · 2 January 2027
 - **New:** the sky in Enhance brightens as you collect. It starts almost dark, with three faint stars, and shines in full once you own 50 gems.
 - **New:** small gems circle your gear, one for each kind you have. They stop when you touch a gem.
